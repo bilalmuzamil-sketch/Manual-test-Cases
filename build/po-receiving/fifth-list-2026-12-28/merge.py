@@ -14,8 +14,15 @@ for g in G:
     R+=[dict(x,group=g) for x in v['retire']]
 drop=FIX.get('drop',[]); C=[c for c in C if c['key'] not in drop]
 for k,x in FIX.get('set',{}).items():
+    if k not in {c['key'] for c in C}: # a confirmed live test that has to change after all: it joins the changes as an update
+        if k not in conf: bad.append((k,'set names no draft and no confirmed test')); continue
+        conf.remove(k); m=re.match(r'PR-(S\d+|D|INV)-',k); C.append(dict(D[k],action='update',tms_id=int(M[k]),released=False,group=next((g for g,v in own.items() if m and m[1] in v),'')))
+        for p in pts:
+            if p['id'] in x.get('points',[]) and k not in p['tests']: p['tests'].append(k)
     for c in C:
         if c['key']==k: c.update(x)
+MV=FIX.get('moved',{}); bad+=[(a,'moved to a test that is not there',b) for a,b in MV.items() if b not in {c['key'] for c in C} and b not in conf] # dropped double -> the test that keeps its checks
+for p in pts: p['tests']=list(dict.fromkeys(MV.get(t,t) for t in p['tests']))
 seen=collections.Counter(conf+[c['key'] for c in C if c['action']=='update']+[r['key'] for r in R])
 bad+=[('verdict count',k,n) for k,n in seen.items() if n!=1]
 for c in C:

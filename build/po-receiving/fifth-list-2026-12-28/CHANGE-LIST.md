@@ -1,0 +1,501 @@
+# PO and Receiving: list of test changes waiting for the QA lead's yes (28 Dec 2026)
+
+Nothing here is written to TMS yet.
+
+## Tests to remove (7)
+
+- [A number used by a part you cannot see is refused without naming the part](https://tms.shopview.com/cases/10007340)
+- [A new matching receipt is added to the newer pre-release vendor invoice](https://tms.shopview.com/cases/10007080)
+- [Design: A failed receipt save ends its message with Try again.](https://tms.shopview.com/cases/10007757)
+- [Design: A used part number shows This part number already exists.](https://tms.shopview.com/cases/10007732)
+- [Design: Status tooltip names Location shares above the printed total](https://tms.shopview.com/cases/10007733)
+- [Design: The Group By chip reads only Group By while Work Order is chosen](https://tms.shopview.com/cases/10007734)
+- [Design: Create Return and Create Credit are white, also on the history page](https://tms.shopview.com/cases/10007755)
+
+## Tests to correct (290)
+
+- [Add Part on Tasks offers only open jobs](https://tms.shopview.com/cases/10008042): Adding a part on Tasks needs the right to edit work order lines, not the right to order.
+- [Switching location does not carry ticked parts or show the old location](https://tms.shopview.com/cases/10006572): The bar now takes only part of the toolbar's place.
+- [A part with no sell price on an unapproved line shows on Requested](https://tms.shopview.com/cases/10006578): Cost, sell price and margin show only to staff with both money permissions, so the test now signs in with both.
+- [Completing a work order moves its unordered part from Order to Receive](https://tms.shopview.com/cases/10006583): Completing a work order orders its approved parts, so the part moves to Receive instead of vanishing.
+- [Parts could not be loaded shows Try Again and keeps the parts on screen](https://tms.shopview.com/cases/10006600): The product owner gave the exact text of the red box and said the rows look as before.
+- [Rotor cost fills the sell price from the matrix and Save quotes it](https://tms.shopview.com/cases/10006638): The group is gone from the tab once its parts are quoted, so the work order is opened from the Work Orders list.
+- [A typed sell price replaces the matrix price before Save](https://tms.shopview.com/cases/10006639): The group is gone from the tab once its parts are quoted, so the work order is opened from the Work Orders list.
+- [Requested row edits save to the work order part and its line quantity](https://tms.shopview.com/cases/10006640): The group is gone from the tab once its parts are quoted, so the work order is opened from the Work Orders list.
+- [A $0.00 sell price is enough to quote a Requested part](https://tms.shopview.com/cases/10006644): The group is gone from the tab once its parts are quoted, so the work order is opened from the Work Orders list.
+- [The bar's Save saves every ticked Requested row](https://tms.shopview.com/cases/10006645): The group is gone from the tab once its parts are quoted, so the work order is opened from the Work Orders list.
+- [An Auth To Order cost edit changes the PO line cost, not the sell price](https://tms.shopview.com/cases/10006656): PO detail now shows Cost and Total Cost, so the changed cost is read there.
+- [Ordering fewer than needed leaves the rest on Auth To Order](https://tms.shopview.com/cases/10006657): The units not ordered become their own row on the work order, with their own Order button.
+- [A row's Save locks only that row while it is still running](https://tms.shopview.com/cases/10006663): A row's own Save locks only that row, so the test now also types in another row.
+- [Switching tabs with an unsaved row asks first and Keep Editing stays](https://tms.shopview.com/cases/10006668): The product owner gave the exact one-line wording, so only that wording passes.
+- [The prompt asks to finish rows that lack a required field](https://tms.shopview.com/cases/10006670): The product owner gave the exact one-line wording, so only that wording passes.
+- [Choosing Receive with an unsaved row asks first](https://tms.shopview.com/cases/10006671): The product owner gave the exact one-line wording, so only that wording passes.
+- [Leaving Tasks with an unsaved row asks first](https://tms.shopview.com/cases/10006672): The product owner gave the exact one-line wording, so only that wording passes.
+- [A part sale group's + Add Part adds a part to that part sale](https://tms.shopview.com/cases/10006677): The message after adding a part to a part sale now has fixed words, without a line number.
+- [The page Add Part opens with Destination focused and Inventory first](https://tms.shopview.com/cases/10006679): Adding a part on Tasks needs the right to edit work order lines.
+- [Adding to a work order with two lines asks which line](https://tms.shopview.com/cases/10006680): The message after adding names the line, and the work order is now reached with steps a tester can follow.
+- [Cancel in the which-line dialog adds nothing](https://tms.shopview.com/cases/10006681): With no part on the job there is no group on Tasks, so the work order is opened from the Work Orders list.
+- [Adding to a work order with one line uses that line with no dialog](https://tms.shopview.com/cases/10006682): The message after adding names the line, and the work order is now reached with steps a tester can follow.
+- [Remove takes an added stock order off and both are in the Audit Log](https://tms.shopview.com/cases/10006689): Remove on a part added by hand now asks first, with Remove Part and Keep.
+- [The assignee follows whoever last acted on the part](https://tms.shopview.com/cases/10006694): With a filter on, the empty tab now shows its own message.
+- [On staging, a partly received part takes the receiver as its assignee](https://tms.shopview.com/cases/10007999): With a filter on, the empty tab now shows its own message.
+- [On staging, the blue New pill beside Tasks ends at one time for everyone](https://tms.shopview.com/cases/10006707): The pill lasts 5 working days with release day as day 1 and ends at one fixed time that Engineering gives QA.
+- [Each Tasks tab with no parts says so in its own words](https://tms.shopview.com/cases/10006709): Each empty tab now has its own sentence.
+- [Saving a row a teammate changed offers Refresh and keeps the typed cost](https://tms.shopview.com/cases/10006724): The message now has fixed words.
+- [Order on a part a teammate changed offers Refresh and keeps the entries](https://tms.shopview.com/cases/10008109): The message now has fixed words.
+- [Order and Save are disabled for more than the line still needs](https://tms.shopview.com/cases/10006725): The row's Save is now disabled too, with the same tooltip.
+- [The bar hides four toolbar items, stays while scrolling and X clears ticks](https://tms.shopview.com/cases/10006758): The bar replaces only Drafts, Quick Receive, Add Part and ⋮, while Search, Group By and Assignee stay.
+- [PO detail columns are in order with Items Per Package only when needed](https://tms.shopview.com/cases/10006768): PO detail now shows Cost and Total Cost after State for staff who can see money.
+- [Typing a placed part's number in Add Part adds a new, separate part](https://tms.shopview.com/cases/10006769): A placed part stays protected, while typing its number adds a new, separate part.
+- [Switching ordering off later moves approved parts to the Receive tab](https://tms.shopview.com/cases/10007923): The moved parts also go on the job's PO at once and show Awaiting with Receive.
+- [A part with no vendor moved by the switch shows Vendor Missing on Receive](https://tms.shopview.com/cases/10007926): A part with no vendor also goes on the job's PO at once.
+- [A stock part added on a work order's PO goes on its own new inventory PO](https://tms.shopview.com/cases/10007937): The product owner decided that the stock line goes on its own new inventory PO, as a Draft.
+- [A work order group's + Add Part adds a part to that work order](https://tms.shopview.com/cases/10006676): The row's own button is "Save". "Add Part" is only the toolbar button and the button in the "Which line is this part for?" box. The message after adding names the line.
+- [Add Part to Inventory makes a stock order on the Inventory tab](https://tms.shopview.com/cases/10006683): The row's own button is "Save". "Add Part" is only the toolbar button and the button in the "Which line is this part for?" box.
+- [An Inventory part added with no vendor shows under Vendor Missing](https://tms.shopview.com/cases/10006684): The row's own button is "Save". "Add Part" is only the toolbar button and the button in the "Which line is this part for?" box.
+- [Choosing a Part Library part not stocked here for Inventory](https://tms.shopview.com/cases/10006687): The row's own button is "Save". "Add Part" is only the toolbar button and the button in the "Which line is this part for?" box.
+- [Without purchasing rights, Add Part works for a job but not for Inventory](https://tms.shopview.com/cases/10006690): The row's own button is "Save". "Add Part" is only the toolbar button and the button in the "Which line is this part for?" box.
+- [Without purchasing rights, Add Part works for a part sale](https://tms.shopview.com/cases/10008124): The row's own button is "Save". "Add Part" is only the toolbar button and the button in the "Which line is this part for?" box.
+- [Add Part to Inventory refuses a number already at this location](https://tms.shopview.com/cases/10006685): The row needs a description before Save can be clicked and the message can show. The row's own button is "Save". "Add Part" is only the toolbar button and the button in the "Which line is this part for?" box.
+- [Add Part to Inventory needs a part number](https://tms.shopview.com/cases/10006686): The row's own button is "Save". "Add Part" is only the toolbar button and the button in the "Which line is this part for?" box.
+- [Add Part on a placed inventory PO makes a Draft line that Order places](https://tms.shopview.com/cases/10006726): Add Part on PO detail is a window: the part goes in with "Add" and the window is saved with "Save & Close".
+- [Add Part from an inventory PO's row menu on the Purchase Orders list](https://tms.shopview.com/cases/10006728): Add Part on PO detail is a window: the part goes in with "Add" and the window is saved with "Save & Close".
+- [Add Part on a work order PO starts on Inventory and can go on the job](https://tms.shopview.com/cases/10006732): Add Part on PO detail is a window: the part goes in with "Add" and the window is saved with "Save & Close".
+- [Add Part on a Parts Missing PO records the line as Ordered and keeps the flag](https://tms.shopview.com/cases/10006733): Add Part on PO detail is a window: the part goes in with "Add" and the window is saved with "Save & Close".
+- [After Order Details Complete, an added part is a Draft line](https://tms.shopview.com/cases/10006734): Add Part on PO detail is a window: the part goes in with "Add" and the window is saved with "Save & Close".
+- [Add Part on a PO does not offer an invoiced work order as destination](https://tms.shopview.com/cases/10006736): Add Part on PO detail is a window: the part goes in with "Add" and the window is saved with "Save & Close".
+- [Add Part on a part sale PO puts a Draft line on the part sale](https://tms.shopview.com/cases/10006737): Add Part on PO detail is a window: the part goes in with "Add" and the window is saved with "Save & Close".
+- [Add Part for a different job goes on that job's own existing PO](https://tms.shopview.com/cases/10007935): Add Part on PO detail is a window: the part goes in with "Add" and the window is saved with "Save & Close".
+- [Save as Draft gives a new PO its number at once, with no vendor or parts](https://tms.shopview.com/cases/10006773): The number in the "Save now and add the details later?" question is only a preview, so the real number is read from the message after saving.
+- [Destination box on a New PO line lists Inventory first, then jobs](https://tms.shopview.com/cases/10006777): A work order or part sale is listed only for someone who may order for it, and the part sale must be authorized.
+- [New PO asks which line the part is for when a job has two approved lines](https://tms.shopview.com/cases/10006779): The question about the line opens when "Add" is clicked, not on "Save & Close", and it lists and counts only approved lines.
+- [Cancel in "Which line is this part for?" adds nothing](https://tms.shopview.com/cases/10006780): The question opens on "Add", so Cancel leaves the part out of the parts table.
+- [A job with one approved line takes a New PO part without asking](https://tms.shopview.com/cases/10006781): Only approved lines count, so a job with one approved line and one waiting for approval must not ask.
+- [A New PO line for a part sale shows on the part sale and on Tasks](https://tms.shopview.com/cases/10006782): A part sale that is not authorized is not offered in Destination, so the set-up must say it is authorized.
+- [Two users saving drafts at the same time get different numbers](https://tms.shopview.com/cases/10006793): Both confirmations may show the same preview, and only the saved numbers must differ.
+- [The number shown before saving a Draft moves on after another save](https://tms.shopview.com/cases/10006794): The New PO window no longer shows a next number. Only the confirmation does.
+- [A discarded Draft's number is never given to a new PO](https://tms.shopview.com/cases/10006795): The confirmation shows only a preview, so the test compares the numbers in the messages after saving.
+- [Turning alternate numbering on never renumbers an existing PO](https://tms.shopview.com/cases/10006800): The Settings page saves with "Save settings", so without that step the switch goes back and the test cannot work.
+- [Turning alternate numbering off keeps A numbers and the work order's PO](https://tms.shopview.com/cases/10006801): The Settings page saves with "Save settings", so without that step the switch goes back and the test cannot work.
+- [One New PO for stock and two jobs makes three POs, with a message for each](https://tms.shopview.com/cases/10007933): One message shows for each PO, not one message with three numbers.
+- [Add Part on a PO offers only the job's approved lines](https://tms.shopview.com/cases/10008044): A Complete line must not be offered here either, and the number in the question counts only the lines offered.
+- [Receiving a Draft work-order line confirms the order and receives it](https://tms.shopview.com/cases/10006834): The set-up now names the part that stays on order, so the receipt is not the last one and the PO page shows again.
+- [Order Details Complete is disabled while added parts are unsaved](https://tms.shopview.com/cases/10006844): "Order Details Complete" is offered only on a PO with at least one saved part, and a PO with no parts keeps "Parts Missing".
+- [A failed Order shows a message and keeps the lines Draft](https://tms.shopview.com/cases/10006846): The message must have no "Try Again" button, which the test did not check.
+- [A failed Order Details Complete shows a message and keeps the flag](https://tms.shopview.com/cases/10006851): The words of the message are now decided, so the test no longer waits.
+- [A failed Save & Close that would place a PO offers Try Again](https://tms.shopview.com/cases/10006852): The words of the message are now decided. A Draft that already has a number is used, because a new PO could fail on its number and show the other message.
+- [Order Details Complete is greyed out until the part has saved](https://tms.shopview.com/cases/10006853): The button cannot be clicked while the part is saving. It becomes available once the part has saved.
+- [With ordering off, a deleted PO leaves its part on Receive with a dash for PO](https://tms.shopview.com/cases/10008013): The row must show a dash in "PO" and "PO Created", and receiving the part must put it on a new PO, because the job has none left.
+- [Deleting a partly received part keeps what was received](https://tms.shopview.com/cases/10008033): The confirmation is now named, has no tick box, and the part ends as "Received and Cancelled".
+- [Delete PO keeps a PO whose vendor invoice lines are all 0](https://tms.shopview.com/cases/10008034): He now says the last part line cannot be removed from such a PO, so the words saying the part leaves the PO are taken out. What stays certain is that the PO is kept.
+- [Cancel is refused after a teammate receives, and Try Again cancels the rest](https://tms.shopview.com/cases/10006871): What "Try Again" does is now decided: it cancels the 2 that are left.
+- [Removing a Quoted part whose line awaits approval shows one sentence](https://tms.shopview.com/cases/10006876): Groups on Tasks start closed, so "not listed" could pass by mistake. Searching each tab proves it.
+- [Deleting a part on a placed order warns, then removes its PO](https://tms.shopview.com/cases/10006882): This role can open neither the work order's Parts tab nor the Purchase Orders list. The test now starts on the "Lines" tab and the role can view purchase orders.
+- [Deleting one part keeps the PO and records it in history and Audit Log](https://tms.shopview.com/cases/10006883): This role cannot open the work order's Parts tab, so the test starts on the "Lines" tab, where the part can be deleted with only the right to edit the work order.
+- [Cancel in the delete-part warning keeps the part and its PO line](https://tms.shopview.com/cases/10006884): This role can open neither the work order's Parts tab nor the Purchase Orders list. The test now starts on the "Lines" tab and the role can view purchase orders.
+- [Deleting a line with ordered parts warns that it cannot be undone](https://tms.shopview.com/cases/10006885): Without a permission to view purchase orders the tester cannot open the Purchase Orders list that the test asks for.
+- [A part already credited to the customer is not offered for credit again](https://tms.shopview.com/cases/10006915): The list shows only after "Parts are being returned" is ticked, so that step is added.
+- [With ordering off, a removed part is on no PO until it is received](https://tms.shopview.com/cases/10006916): What the row shows is now decided: a dash in "PO" and "PO Created", no "Order" button, and "Undo Placement" greyed out.
+- [Deleting the original job keeps its PO for a line split to a new job](https://tms.shopview.com/cases/10007799): How a part is moved is now decided: "Split work order" moves a whole line to a new work order. The set-up uses it and the test no longer waits.
+- [Deleting the new job after a split takes only its part off the PO](https://tms.shopview.com/cases/10007800): How a part is moved is now decided: "Split work order" moves a whole line to a new work order. The set-up uses it and the test no longer waits.
+- [Delete PO keeps a part a teammate received while the question was open](https://tms.shopview.com/cases/10007946): After the unreceived part is removed, everything left on the PO is received, so it leaves the Purchase Orders list and is found with search.
+- [A vendor credit and its vendor invoice each show the other](https://tms.shopview.com/cases/10007006): Where each number shows is now decided: a column in the list, the credit's own page, and the credit memo number on the vendor invoice page.
+- [Returning a work order part with a core in full adds its core return](https://tms.shopview.com/cases/10007007): The two lines and their vendor invoice show on the credit's own page, so the test opens it.
+- [A received part split to a new job keeps its PO and vendor invoice](https://tms.shopview.com/cases/10007008): How a received part moves is now decided: with "Split work order", into a new work order. The test no longer waits.
+- [A credit on a paid vendor invoice stays unapplied on Returns Credits](https://tms.shopview.com/cases/10007010): The list now shows a marker with an exact word: "Unapplied".
+- [Parts Waiting opens every waiting part, whichever PO it is on](https://tms.shopview.com/cases/10007027): The set-up now says how a part ends on another job's PO ("Split work order"), and the column has to be turned on first.
+- [Without Delete permission there is no Delete PO and no Discard Draft](https://tms.shopview.com/cases/10007435): A Draft never offers "Delete PO" to anyone, so the check that matters without the Delete permission is that "Discard Draft" is missing too.
+- [A Part Library viewer sees only the Inventory and Receive tabs, read-only](https://tms.shopview.com/cases/10007454): These staff see only the Inventory and Receive tabs, and Tasks opens on Inventory.
+- [A Part Library viewer sees stock parts and plain PO numbers on Receive](https://tms.shopview.com/cases/10007455): Tasks opens on Inventory for these staff, and work order parts do not show to them on Receive.
+- [A Part Library viewer sees the Part Numbers window read-only](https://tms.shopview.com/cases/10007458): Part numbers are linked from the Inventory page, not from the Part Library.
+- [Add Part on PO detail starts the Destination at Inventory](https://tms.shopview.com/cases/10006813): Add Part on PO detail opens a window with "Add" and "Save & Close". The test called it a row and did not name the button that saves, so a tester could not follow it.
+- [Add Part for a two-line work order asks which line and uses the job's own PO](https://tms.shopview.com/cases/10006814): Add Part on PO detail opens a window with "Add" and "Save & Close". The test called it a row and did not name the button that saves, so a tester could not follow it.
+- [A reserved Draft becomes the work order's PO when the job has none](https://tms.shopview.com/cases/10006815): Add Part on PO detail opens a window with "Add" and "Save & Close". The test called it a row and did not name the button that saves, so a tester could not follow it.
+- [A part put on a reserved Draft goes to the job's existing PO](https://tms.shopview.com/cases/10006816): Add Part on PO detail opens a window with "Add" and "Save & Close". The test called it a row and did not name the button that saves, so a tester could not follow it.
+- [A reserved Draft left with no parts is removed](https://tms.shopview.com/cases/10006817): Add Part on PO detail opens a window with "Add" and "Save & Close". The test called it a row and did not name the button that saves, so a tester could not follow it.
+- [With alternate numbering, a reserved Draft that becomes a job's PO](https://tms.shopview.com/cases/10006818): Add Part on PO detail opens a window with "Add" and "Save & Close". The test called it a row and did not name the button that saves, so a tester could not follow it.
+- [A reserved PO marked ordered by phone keeps its number for a job part](https://tms.shopview.com/cases/10006819): Add Part on PO detail opens a window with "Add" and "Save & Close". The test called it a row and did not name the button that saves, so a tester could not follow it.
+- [A reserved Draft with stock keeps its number when a job part is added](https://tms.shopview.com/cases/10007936): Add Part on PO detail opens a window with "Add" and "Save & Close". The test called it a row and did not name the button that saves, so a tester could not follow it.
+- [A Draft with no vendor cannot be ordered but can still be saved](https://tms.shopview.com/cases/10006837): Add Part on PO detail opens a window with "Add" and "Save & Close". The test called it a row and did not name the button that saves, so a tester could not follow it.
+- [Phoned-in parts can be added in two saves and the flag stays](https://tms.shopview.com/cases/10006838): Add Part on PO detail opens a window with "Add" and "Save & Close". The test called it a row and did not name the button that saves, so a tester could not follow it.
+- [Order Details Complete clears Parts Missing and later parts are Draft](https://tms.shopview.com/cases/10006839): Add Part on PO detail opens a window with "Add" and "Save & Close". The test called it a row and did not name the button that saves, so a tester could not follow it.
+- [Without Order parts, Add Part cannot put a part on the work order](https://tms.shopview.com/cases/10007447): Add Part on PO detail opens a window with "Add" and "Save & Close". The test called it a row and did not name the button that saves, so a tester could not follow it.
+- [Order Details Complete in the Tasks window clears the flag](https://tms.shopview.com/cases/10006843): The window saves with "Add" and "Save & Close", which closes it, so the window is opened again before "Order Details Complete".
+- [A vendor changed by another user stops an open receipt from saving](https://tms.shopview.com/cases/10008027): PO detail has no box to change the vendor of an ordered part; staff change it on the Tasks "Receive" tab. The test also now proves that the message stays when Receive Parts is clicked again.
+- [Quick Receive offers only approved and Complete lines](https://tms.shopview.com/cases/10008032): Quick Receive now opens with one part row already there, so the test no longer adds the first row with "+ Add Part". The question "Which line is this part for?" also counts only the two lines it offers.
+- [Receive on a work order part ticks every waiting part from that vendor](https://tms.shopview.com/cases/10006917): Receive Parts shows one vendor at a time, so the other vendor's part is not in the list at all, instead of showing without a tick.
+- [Receive Parts shows Destination and PO in their own columns](https://tms.shopview.com/cases/10006938): The destination and the PO now have their own two columns, instead of one line under the description.
+- [Changing Vendor on a job's PO moves the parts and the vendor invoice](https://tms.shopview.com/cases/10006943): The vendor of a stock PO is locked on Receive Parts, so the test now changes the vendor on a work order's PO that has one vendor.
+- [Receiving puts inventory parts in the default bin once](https://tms.shopview.com/cases/10006955): The destination and the PO now have their own two columns, instead of a line under the description.
+- [A part with two bins lets staff choose the bin on Receive Parts](https://tms.shopview.com/cases/10006956): The same part from the same vendor on two stock POs now shows two rows to choose from. The two POs are now from different vendors, so the test still checks only the bin.
+- [The same part waiting for two jobs must be picked before saving](https://tms.shopview.com/cases/10006958): The product owner answered: Receive Parts has no search. It shows one row for each job waiting for the same part, without ticks, and staff tick what arrived.
+- [An inventory PO with no lines can be received after Add Part](https://tms.shopview.com/cases/10006966): The New PO window shows no PO number now. A number shows only in the "Save now and add the details later?" question, and the real one in the message after saving.
+- [A part missing from a placed PO is added and received on one invoice](https://tms.shopview.com/cases/10006974): Add Part on a PO lists the job's lines, not its existing parts. The forgotten hose is now typed in as a new part on the work order's approved line.
+- [Switching location in another tab stops the receipt from saving](https://tms.shopview.com/cases/10006975): The test now also proves that the message has no button of its own and stays when Receive Parts is clicked again.
+- [Freight and a vendor charge do not change the vendor tax on Receive Parts](https://tms.shopview.com/cases/10006981): The link on Receive Parts reads "+ Vendor charge", not "+ Add Vendor Charge".
+- [Core and environmental fee rows on Receive take no freight share](https://tms.shopview.com/cases/10006983): Receive on a work order part ticks all of that vendor's waiting parts, so the battery is already ticked and the step that ticked it would have unticked it.
+- [Quick Receive opens with one part row and the cursor in Vendor](https://tms.shopview.com/cases/10006985): Quick Receive opens with one part row already there, not empty.
+- [Quick Receive Add Part adds a line, moves the cursor and prices from the matrix](https://tms.shopview.com/cases/10006987): Quick Receive now opens with one part row already there, so the test no longer adds the first row with "+ Add Part".
+- [Quick Receive destination lists open jobs and asks which line](https://tms.shopview.com/cases/10006988): Quick Receive now opens with one part row already there, so the test no longer adds the first row with "+ Add Part". The part sale must be authorized, because one that isn't is no longer offered.
+- [Quick Receive needs vendor, number, date and complete lines to enable](https://tms.shopview.com/cases/10006989): Quick Receive now opens with one part row already there, so the test no longer adds the first row with "+ Add Part". That row counts as a part only once something is typed in it.
+- [Quick Receive's greyed-out button names the first thing missing](https://tms.shopview.com/cases/10006990): The product owner listed the messages and their order. The first part row is already there, and the invoice date message comes before "Add at least one part."
+- [Quick Receive puts parts on POs as New PO would and records it in History](https://tms.shopview.com/cases/10006991): Quick Receive now opens with one part row already there, so the test no longer adds the first row with "+ Add Part". The work orders' lines are now approved, because only such lines are offered.
+- [Quick Receive saves one vendor invoice with totals and the hint](https://tms.shopview.com/cases/10006992): Quick Receive now opens with one part row already there, so the test no longer adds the first row with "+ Add Part".
+- [Quick Receive without See Financial Data saves the cost missing](https://tms.shopview.com/cases/10006993): Quick Receive now opens with one part row already there, so the test no longer adds the first row with "+ Add Part".
+- [Double-clicking Receive Parts in Quick Receive saves one receipt](https://tms.shopview.com/cases/10006995): Quick Receive now opens with one part row already there, so the test no longer adds the first row with "+ Add Part".
+- [A failed Quick Receive save keeps the window filled in](https://tms.shopview.com/cases/10006997): Quick Receive now opens with one part row already there, so the test no longer adds the first row with "+ Add Part".
+- [Changing a Quick Receive destination before saving uses the last choice](https://tms.shopview.com/cases/10006996): Quick Receive now opens with one part row already there, so the test no longer adds the first row with "+ Add Part". The work order's line is now approved, because only such a work order is offered.
+- [A part on a job's order and a stock order shows two rows to adjust](https://tms.shopview.com/cases/10006998): The product owner answered: a job's order and a stock order for the same part show as two rows, each with its quantity filled in, and staff change the quantities there.
+- [Raising the two rows above the total ordered asks before saving](https://tms.shopview.com/cases/10007964): The product owner answered: the two orders show as two rows, and the question shows only when the two rows together are more than is still to come on both.
+- [Quick Receive's messages on a job's part name the job type](https://tms.shopview.com/cases/10008110): Quick Receive now opens with one part row already there, so the test no longer adds the first row with "+ Add Part". The part sale is authorized and the work order's line approved, because others are not offered.
+- [From the Work Orders list any receiver can set a missing vendor](https://tms.shopview.com/cases/10008111): A waiting part with no vendor opens without a tick, so the test now ticks it.
+- [Quick Receive does not offer work orders without the Order parts permission](https://tms.shopview.com/cases/10007951): Quick Receive now opens with one part row already there, so the test no longer adds the first row with "+ Add Part". The work order's line is approved and the part sale authorized, so only the missing permission can hide one of them.
+- [Quick Receive does not offer part sales without Part sales Create & Edit](https://tms.shopview.com/cases/10007952): Quick Receive now opens with one part row already there, so the test no longer adds the first row with "+ Add Part". The work order's line is approved and the part sale authorized, so only the missing permission can hide one of them.
+- [With alternate numbering on, Quick Receive gives the work order PO an A number](https://tms.shopview.com/cases/10007953): Quick Receive now opens with one part row already there, so the test no longer adds the first row with "+ Add Part". The work order's line is approved, because only such a work order is offered.
+- [Cancel or X on the reopened freight box keeps the freight](https://tms.shopview.com/cases/10007093): The product owner answered: Cancel or X closes the box and keeps the freight that was added before.
+- [Continue Receiving shows saved freight that can't be changed there](https://tms.shopview.com/cases/10007095): The product owner answered: Continue Receiving shows the saved freight, and staff can't change or remove it there.
+- [With no new freight, parts received later carry no freight share](https://tms.shopview.com/cases/10007104): This is true only when no new freight is typed on the later receipt. The title now says so, and the test checks that the saved freight shows.
+- [Edit a work-order part number on the Tasks Receive tab](https://tms.shopview.com/cases/10007310): The page is called "Part Library", not "Catalog". A part typed on a job now enters the Part Library as soon as it is saved, so the new number may be found there; what must not happen is a link to the old part.
+- [Receiving under an old number changes Last received, not Current](https://tms.shopview.com/cases/10007336): The part number of a stock PO line is read-only on Receive Parts when it is filled in, so the test now receives the old number with Quick Receive.
+- [A user without Part Library rights cannot link or set Current](https://tms.shopview.com/cases/10007337): The product owner answered: staff who can't link numbers still see them, read-only. The test no longer accepts two different results.
+- [Another company's catalog is not shown by a linked number](https://tms.shopview.com/cases/10007344): The page is called "Part Library", not "Catalog".
+- [Tasks Add Part to Inventory counts periods in the duplicate check](https://tms.shopview.com/cases/10007351): A new stock number is added to Inventory only when it is received, so the ordered 332.34 shows on the Tasks "Inventory" tab, not on the Inventory page.
+- [A number typed on the Requested tab is received on the part with that number](https://tms.shopview.com/cases/10007353): The product owner said where to look: the receipt shows on the part's Part Library page when the location's row is opened. The role also needed the right to order parts.
+- [A failed Save Link keeps the confirmation open with Try Again](https://tms.shopview.com/cases/10008119): The product owner gave the exact words of the message.
+- [A failed carrier invoice save keeps the entries and offers Try Again](https://tms.shopview.com/cases/10007119): The test was held because a failed save "cannot be caused by hand". It can: a tester turns the computer's network off, as other tests of this feature already do.
+- [A failed receipt save keeps the freight and offers Try Again](https://tms.shopview.com/cases/10007124): The test was held because a failed save "cannot be caused by hand". It can: a tester turns the computer's network off, as other tests of this feature already do.
+- [A vendor freight credit lowers a job's Freight line](https://tms.shopview.com/cases/10007135): Create Credit has a "Freight" row with the price filled in, not a freight amount box, and a freight credit needs no part. The test now also proves a part credit.
+- [A freight credit below the invoiced freight flags the difference](https://tms.shopview.com/cases/10007169): The freight credit is typed on the "Freight" row of Create Credit, with a quantity and a price.
+- [A job whose freight share is $0.00 gets no Freight line](https://tms.shopview.com/cases/10007136): The leftover cent goes to the part on the lowest PO, not to the top row on the screen, so the test now names the part.
+- [The Freight row has no ⋮ for someone who cannot edit the job](https://tms.shopview.com/cases/10007142): The user could not open a work order or see the $15.00 with the role the test gave, so the role now has the two permissions the step needs.
+- [The invoice, PDF, email and portal show the freight once](https://tms.shopview.com/cases/10007145): Freight counts in the Subtotal wherever a Subtotal shows, and the test did not check the invoice Subtotal.
+- [The estimate and its PDF show the Freight line as a fee](https://tms.shopview.com/cases/10007146): Freight counts in the Subtotal wherever a Subtotal shows, and the test did not check the estimate Subtotal.
+- [The customer approval page leaves Freight out of the Price Summary](https://tms.shopview.com/cases/10007147): The customer approval page is the one place where the Subtotal leaves freight out, and the test did not check that Subtotal.
+- [Two POs from one vendor save as one vendor invoice](https://tms.shopview.com/cases/10007174): Destination and PO are two columns on Receive Parts, not a line under the description.
+- [The old Accept Delivery address opens the receive screen](https://tms.shopview.com/cases/10007179): The product owner told us the old address, so a tester can now type it in the browser.
+- [Quick Receive asks to add to a saved vendor invoice](https://tms.shopview.com/cases/10007187): Quick Receive opens with one blank part row, so no row has to be added first.
+- [Tax and vendor charges show as soon as Receive Parts opens](https://tms.shopview.com/cases/10007199): The hint about discounts is the tooltip of the "+ Vendor charge" link, not of the amount box.
+- [Same number at another location warns and holds the new invoice](https://tms.shopview.com/cases/10007217): A held duplicate also shows "Confirm Location Share" and "Not A Separate Vendor Invoice", and the first step held several actions.
+- [Not A Separate Vendor Invoice takes the stock off and restores Avg Cost](https://tms.shopview.com/cases/10007224): The test opened the purchase order's history but judged the vendor invoice's history; it now opens the right one.
+- [Not A Separate Vendor Invoice takes the job cost off a work order](https://tms.shopview.com/cases/10007225): The Receive tab was judged without a step that opens it, and its groups start closed.
+- [Not A Separate is blocked once a part on it is invoiced](https://tms.shopview.com/cases/10007226): The message shows in place of the button, so there is no button to click.
+- [A deleted vendor invoice drops out of the Vendor Bill Export](https://tms.shopview.com/cases/10007246): Deleting always asks first, and the test left the confirmation step out.
+- [Deleting a vendor invoice sends cores back with their parts](https://tms.shopview.com/cases/10007300): The groups on the Receive tab start closed, so the part cannot be seen before its group is opened.
+- [Delete on a Complete work order refuses Create Invoice](https://tms.shopview.com/cases/10007301): The product owner gave the exact message a tester sees, and the user needs invoicing rights to click "Create Invoice".
+- [Second location's share confirms against the printed total](https://tms.shopview.com/cases/10007205): The groups on the Receive tab start closed, so the row cannot be ticked before its group is opened.
+- [Each location's share works out tax on its own parts](https://tms.shopview.com/cases/10007206): The groups on the Receive tab start closed, so the row cannot be ticked before its group is opened.
+- [A share above the printed total holds only that share](https://tms.shopview.com/cases/10007208): The groups on the Receive tab start closed, so the row cannot be ticked before its group is opened.
+- [Shares adding up to less than the printed total do not hold](https://tms.shopview.com/cases/10007210): The groups on the Receive tab start closed, so the row cannot be ticked before its group is opened.
+- [A third share sees the printed total read-only and can record another](https://tms.shopview.com/cases/10007213): The groups on the Receive tab start closed, so the row cannot be ticked before its group is opened.
+- [Quick Receive offers only open jobs with an approved or Complete line](https://tms.shopview.com/cases/10007253): Quick Receive now leaves out a work order with no approved or Complete line and a part sale that is not authorized, and it opens with a blank row.
+- [A wrong carrier invoice amount is fixed with Edit Vendor Invoice](https://tms.shopview.com/cases/10008022): A carrier invoice has a Subtotal and a Tax field, not a freight amount.
+- [A cancelled duplicate vendor invoice stays listed and can be filtered](https://tms.shopview.com/cases/10008030): A cancelled duplicate also shows a Total Cost of $0.00 and only "History" in its menu.
+- [Delete is refused with an alert when someone else has just paid the invoice](https://tms.shopview.com/cases/10007987): The product owner named the message a tester sees, and Delete is gone after the refresh.
+- [Delete is refused with an alert when someone else has just made a return](https://tms.shopview.com/cases/10007988): The product owner named the message a tester sees, and Delete is gone after the refresh.
+- [On a Fixed Line Total line a new cost leaves the only part's share as it was](https://tms.shopview.com/cases/10007033): The part on a Fixed Line Total line shows its share of the $250.00, so no own price of $90.00 can be set up or read. The test now notes the share before the receipt and checks it is the same after.
+- [A part never priced on a Fixed Line Total line shows its share, not a blank](https://tms.shopview.com/cases/10007968): Ammar now says a part on a Fixed Line Total line always shows its share of the fixed amount, never a blank. The test expected an empty price.
+- [A blank price on a line awaiting approval is suggested from the matrix](https://tms.shopview.com/cases/10007038): A part on a line awaiting approval cannot be ordered, so the set-up could not be made. The part is now ordered while its line is approved and the line then goes back to needing approval.
+- [A received cost keeps up to five decimals on the job's part](https://tms.shopview.com/cases/10007053): A cost is no longer rounded to two decimals on the job: it keeps up to five.
+- [Profit and margin show Cost Pending while a part sale has no cost](https://tms.shopview.com/cases/10007082) (stays on hold): Ammar has named the report (Sales) and its columns, so the steps are now written out. It stays on hold only because engineering still has to confirm the list.
+- [The Sales report leaves vendor freight out and counts customer freight](https://tms.shopview.com/cases/10007083): Ammar named the Sales report and where Freight counts in it, and this part does not depend on the list engineering still has to confirm. The test can now be run.
+- [A missing cost on stock does not block the customer's invoice](https://tms.shopview.com/cases/10007084): Stock and job parts are no longer on one PO, so the set-up now has the two parts on their own POs, received together on one vendor invoice.
+- [A matching receipt goes to the newest first-saved invoice that can take parts](https://tms.shopview.com/cases/10008113): What counts is which vendor invoice was first saved most recently. Later edits do not count. The three records on staging were all first saved in one receipt, so they cannot show this; new ones are needed before the feature reaches staging.
+- [Receiving at a new cost puts no price on an internal work order](https://tms.shopview.com/cases/10007061): An internal work order shows no sell prices, so the tester could never see $60.00. The test now checks that the cost changes and no price appears.
+- [An internal work order gets no customer Freight line](https://tms.shopview.com/cases/10007060): Ammar added that these jobs get no message either. The test now checks that nothing about the Freight line shows after the receipt.
+- [A No Charge work order gets no customer Freight line](https://tms.shopview.com/cases/10007062): Ammar added that these jobs get no message either. The test now checks that nothing about the Freight line shows after the receipt.
+- [A No Charge line stays at $0.00 while the billable line reprices](https://tms.shopview.com/cases/10007970): Every part on a No Charge line shows $0.00, so $20.00 could never be seen. The test now checks that the price stays $0.00.
+- [Splitting a work order keeps both work orders in the histories](https://tms.shopview.com/cases/10007366): Ammar has said how a part moves to another job: only with Split work order, which makes a new work order. The test can now be run.
+- [Adding a part to a draft inventory PO records Added to PO only](https://tms.shopview.com/cases/10007367): Add Part on PO detail is a window. The part is put in its list with "Add" and saved with "Save & Close"; no button there saves a line with "Add Part".
+- [Phone-order details entered later keep the placement time separate](https://tms.shopview.com/cases/10007372): Add Part on PO detail is a window. The part is put in its list with "Add" and saved with "Save & Close"; no button there saves a line with "Add Part".
+- [Work order Audit Log records quoting, approval, order and receipt](https://tms.shopview.com/cases/10007377): Ammar has now given the exact entry name, so the test checks that name.
+- [Work order Audit Log records an undone placement](https://tms.shopview.com/cases/10007378): Ammar has now given the exact entry name, so the test checks that name.
+- [Work order Audit Log records vendor, number, text, quantity and cost changes](https://tms.shopview.com/cases/10007379): Ammar gave the exact entry names, a description change is one of them, and more than the job needs cannot be typed on Auth To Order, so the quantity is now changed on the work order.
+- [Work order Audit Log records the price set at receipt and a Sell override](https://tms.shopview.com/cases/10007380): Ammar has now given the exact entry name, so the test checks that name.
+- [Work order Audit Log records a deleted vendor invoice](https://tms.shopview.com/cases/10007383): Ammar has now given the exact entry name, so the test checks that name.
+- [Work order Audit Log records Not A Separate Vendor Invoice](https://tms.shopview.com/cases/10007384): Ammar has given the exact entry name and the exact status, so the test checks both.
+- [Work order Audit Log records a part deleted from a placed order](https://tms.shopview.com/cases/10007385): Ammar has now given the exact entry name, so the test checks that name.
+- [Work order Audit Log records a part being added to a PO](https://tms.shopview.com/cases/10007386): Ammar has now given the exact entry name, so the test checks that name.
+- [Work order Audit Log records Receive Later](https://tms.shopview.com/cases/10007387): Ammar has now given the exact entry name, so the test checks that name.
+- [Part sale Audit Log records a cost change](https://tms.shopview.com/cases/10007388): Ammar has now given the exact entry name, so the test checks that name.
+- [QB Unexported report: no Export buttons without purchasing Create & Edit](https://tms.shopview.com/cases/10008037): The two buttons are not shown at all to these staff, so there is nothing to try. The test now checks the row is there without them.
+- [A received vendor invoice makes one QuickBooks bill with the same total](https://tms.shopview.com/cases/10007469): Receive Parts has no "Save" button: the button reads "Receive Parts" with the number of ticked lines. The step now names the button the tester will see.
+- [QuickBooks bill lines are rounded to the cent and match the received total](https://tms.shopview.com/cases/10007470): Receive Parts has no "Save" button: the button reads "Receive Parts" with the number of ticked lines. The step now names the button the tester will see.
+- [A vendor invoice number over 21 characters uses its last 21 in QuickBooks](https://tms.shopview.com/cases/10007471): Receive Parts has no "Save" button: the button reads "Receive Parts" with the number of ticked lines. The step now names the button the tester will see.
+- [Saving a receipt that cannot go to QuickBooks says so and keeps the receipt](https://tms.shopview.com/cases/10007474): Receive Parts has no "Save" button: the button reads "Receive Parts" with the number of ticked lines. The step now names the button the tester will see.
+- [Same vendor invoice number at two locations makes two QuickBooks bills](https://tms.shopview.com/cases/10007480): Receive Parts has no "Save" button: the button reads "Receive Parts" with the number of ticked lines. The step now names the button the tester will see.
+- [The QuickBooks bill note lists every PO on the vendor invoice](https://tms.shopview.com/cases/10007484): Receive Parts has no "Save" button: the button reads "Receive Parts" with the number of ticked lines. The step now names the button the tester will see.
+- [Two vendor invoices on one PO make two QuickBooks bills](https://tms.shopview.com/cases/10007485): Receive Parts has no "Save" button: the button reads "Receive Parts" with the number of ticked lines. The step now names the button the tester will see.
+- [A shop not connected to QuickBooks never shows a QuickBooks failure](https://tms.shopview.com/cases/10007489): The step names the real button, and Ammar has said which message a shop with no accounting connected sees.
+- [A held vendor invoice is not sent to QuickBooks until the hold clears](https://tms.shopview.com/cases/10007490): The step names the real button, and the accounting message is only for shops on Accounting Hub, so a QuickBooks shop with a held vendor invoice sees plain "Receipt saved".
+- [A vendor invoice with no hold posts to Accounting Hub as one bill](https://tms.shopview.com/cases/10007493): Receive Parts has no "Save" button: the button reads "Receive Parts" with the number of ticked lines. The step now names the button the tester will see.
+- [Stock, job, freight and vendor charge lines post to their own accounts](https://tms.shopview.com/cases/10007494): Receive Parts has no "Save" button: the button reads "Receive Parts" with the number of ticked lines. The step now names the button the tester will see.
+- [Double-clicking Receive Parts makes one vendor invoice and one bill](https://tms.shopview.com/cases/10007496): Receive Parts has no "Save" button: the button reads "Receive Parts" with the number of ticked lines. The step now names the button the tester will see.
+- [Freight with no Freight account saves the receipt and holds the vendor invoice](https://tms.shopview.com/cases/10007497): The step names the real button, and Ammar has said this message shows after every held receipt in a shop on Accounting Hub.
+- [A vendor charge posts to Other Vendor Charges and leaves costs unchanged](https://tms.shopview.com/cases/10007505): Receive Parts has no "Save" button: the button reads "Receive Parts" with the number of ticked lines. The step now names the button the tester will see.
+- [A vendor charge with no Other Vendor Charges account holds the vendor invoice](https://tms.shopview.com/cases/10007506): The step names the real button, and Ammar has said this message shows after every held receipt in a shop on Accounting Hub.
+- [QuickBooks shop: unmapped vendor charge goes to QB Unexported, Retry once mapped](https://tms.shopview.com/cases/10007508): The step names the real button and the message the shop sees when the send fails.
+- [A receipt whose vendor invoice is held says accounting needs attention](https://tms.shopview.com/cases/10007495): Ammar added that this message keeps the link to the vendor invoice, so the test now uses that link.
+- [After the Freight account is set, Retry posts the held vendor invoice once](https://tms.shopview.com/cases/10007499): The test now also checks what Ammar added: setting the account alone sends nothing, the badge and reason stay until Retry, and a message confirms the send.
+- [After the charges account is set, Retry posts the held vendor invoice once](https://tms.shopview.com/cases/10007507): The test now also checks what Ammar added: setting the account alone sends nothing, the badge and reason stay until Retry, and a message confirms the send.
+- [A freight credit posts to the Freight account and changes no part cost](https://tms.shopview.com/cases/10007515): Ammar has said how a freight credit is entered: a row called Freight with quantity 1 and a price staff can lower. The steps now say this.
+- [A tax-only correction posts to the original tax account](https://tms.shopview.com/cases/10007516): The result now says plainly which date must show: November, the first open month, and not the day of the edit. The set-up says November is open.
+- [A correction in a closed period waits for Confirm Correction](https://tms.shopview.com/cases/10007520): The result now says plainly which date must show: November, the first open month, and not the day of the edit. The set-up says November is open.
+- [API: a part on a split work order reads the new job and keeps its original](https://tms.shopview.com/cases/10007528): A part no longer moves to a job that already exists. The set-up now uses Split work order, which makes a new work order.
+- [API: the correction history lists every split of a line in order](https://tms.shopview.com/cases/10008005): A part no longer moves to a job that already exists. The set-up now uses Split work order, which makes a new work order. A received part is not moved to stock this way, so the second move is a second split.
+- [API: a split line brings its vendor invoice into the updates](https://tms.shopview.com/cases/10008009): A part no longer moves to a job that already exists. The set-up now uses Split work order, which makes a new work order.
+- [API: a split line reads each destination and its quantity](https://tms.shopview.com/cases/10007529): Ammar has said how one supplier line comes to cover a job and stock: the same part on a job's order and on a stock order, received together. The set-up now says how to make it.
+- [A held vendor invoice stays visible in ShopView with the same number and PO](https://tms.shopview.com/cases/10007532): The step names the real button, and Ammar has said this message shows after every held receipt in a shop on Accounting Hub.
+- [Vendor invoice information that cannot load shows Try Again](https://tms.shopview.com/cases/10007533): Ammar has named the screen: the vendor invoice page. The test is written out. A developer has to make the page fail to load.
+- [Design: Tasks toolbar shows its controls in the right order](https://tms.shopview.com/cases/10007674): The set-up left out a click: without a part, Save & Close asks "Save now and add the details later?" and the order is a draft only after "Save as Draft".
+- [Design: Long names keep the Drafts window readable](https://tms.shopview.com/cases/10007689): The set-up left out a click: without a part, Save & Close asks "Save now and add the details later?" and the order is a draft only after "Save as Draft".
+- [Design: Drafts button opens a window with Open PO on each row](https://tms.shopview.com/cases/10007702): The set-up left out a click: without a part, Save & Close asks "Save now and add the details later?" and the order is a draft only after "Save as Draft".
+- [Design: A draft PO with no lines says No part lines on this PO yet.](https://tms.shopview.com/cases/10007714): The set-up left out a click: without a part, Save & Close asks "Save now and add the details later?" and the order is a draft only after "Save as Draft".
+- [Design: Purchase Orders ⋮ sits right of New PO with Audit Log first](https://tms.shopview.com/cases/10007715): The set-up left out a click: without a part, Save & Close asks "Save now and add the details later?" and the order is a draft only after "Save as Draft".
+- [Design: The black selection bar counts parts in collapsed groups](https://tms.shopview.com/cases/10007693): The bar no longer hides the whole toolbar: Search, Group By and Assignee stay and can be used while parts are ticked.
+- [Design: Drafts button is hidden when no purchase order is a draft](https://tms.shopview.com/cases/10007703): Adding what is missing is no longer enough: a complete draft stays in Drafts, marked "Not Ordered", until it is ordered.
+- [Design: Quick Receive opens with today's date and its buttons in one row](https://tms.shopview.com/cases/10007711): Quick Receive now opens with one blank part row, so "+ Add Part" adds a second one.
+- [Design: New PO shows Please add parts to order and no PO number](https://tms.shopview.com/cases/10007712): The New PO window shows no number any more; the next number shows only in the question "Save now and add the details later?".
+- [Design: PO detail shows its parts columns in order](https://tms.shopview.com/cases/10007713): The PO page now shows Cost and Total Cost after State to staff who can see financial data.
+- [Design: Create Return and Create Credit sit beside Edit Vendor Invoice](https://tms.shopview.com/cases/10007720): The two buttons are standard white buttons, and they do not show on the history page.
+- [Design: Part Numbers window shows Number and Status with Current in green](https://tms.shopview.com/cases/10007721): The Part Numbers window opens from the part's blue part number in the Inventory list.
+- [Design: Esc on a filled Add Part row asks to discard it](https://tms.shopview.com/cases/10007726): The question is titled "Discard this part?" and also offers "Keep Editing".
+- [Design: The Drafts window shows PO, Missing, Vendor, Created By, Created On](https://tms.shopview.com/cases/10007740): He chose the PRD's columns: Created By comes before the date, and the date column is called "Created On".
+- [Design: Receive Parts and Total Cost are written with capital letters](https://tms.shopview.com/cases/10007741): He chose capital letters for both: "Receive Parts" and "Total Cost".
+- [Design: Receive Parts has Destination and PO columns](https://tms.shopview.com/cases/10007742): He chose the design here: Destination and PO are two columns of their own.
+- [Design: The Receive tab shows Status after PO Created, and Qty in full](https://tms.shopview.com/cases/10007743): He chose the PRD's order, and Qty must show three digits in full.
+- [Design: Receive Parts shows long descriptions in full](https://tms.shopview.com/cases/10007744): He chose that the whole description shows, with or without the Freight column.
+- [Design: The New PO parts table fits its window with no sideways scrolling](https://tms.shopview.com/cases/10007745): He chose that the parts table fits the New PO window with no sideways scrolling.
+- [Design: Add Part on Tasks says what is still needed on the Save button](https://tms.shopview.com/cases/10007748): He chose no messages in the fields: Save stays off and its tooltip names what is still needed.
+- [Design: The PO column tooltip on Tasks says a dash until the part is on a PO](https://tms.shopview.com/cases/10007750): He chose new words, because a part on a draft order already has a PO number.
+- [Design: The + Vendor charge link has its own tooltip and no info icon](https://tms.shopview.com/cases/10007754): He chose the link name "+ Vendor charge" with its own tooltip and no info icon.
+- [Design: Quick Receive opens with one blank part row ready](https://tms.shopview.com/cases/10007756): He chose the design's blank first row, but Cost and Sell Price start empty and an untouched row does not count as a part.
+- [Design: A failed Tasks refresh says the parts below were not refreshed](https://tms.shopview.com/cases/10007777): He chose that the red box is enough and the rows look as before. The step now also says how to make the refresh fail.
+- [Deleting a job whose parts were all returned keeps its PO, off the list](https://tms.shopview.com/cases/10007662): The order is kept and can be opened, but it is not on the Purchase Orders list any more and shows Fulfilled.
+- [Credits tab gains only an Unapplied marker, Create Credit stays as before](https://tms.shopview.com/cases/10007570): Every credit now carries a new marker, which the "before" picture does not have. Everything else stays the same.
+- [Purchase Orders search ignores spaces, hyphens, dots, asterisks and case](https://tms.shopview.com/cases/10007665): Receive Parts has no part search. Staff search by part number on the Purchase Orders list, so the same check moves there.
+- [With Require Receiving on, the line completes but the work order waits](https://tms.shopview.com/cases/10007589): Completing a line shows no such words. What can be seen is that the line completes while the work order does not, so the test now checks that.
+- [With Require Receiving on, Finance waits for the receipt](https://tms.shopview.com/cases/10007592): He gave the exact behaviour: the button opens the completion window, which says to receive the part first and keeps its own Create Invoice off.
+- [A vendor credit stays open on Credits until it is applied](https://tms.shopview.com/cases/10007620): The Credits list has no "open" word or amount: an unused credit now shows the marker "Unapplied".
+- [A vendor payment that does not apply the credit leaves it open](https://tms.shopview.com/cases/10007621): The Credits list has no "open" word or amount: an unused credit now shows the marker "Unapplied".
+- [A part with no part number cannot be received and adds nothing to Inventory](https://tms.shopview.com/cases/10007655) (stays on hold): The "before" pictures show that today the part cannot be received without a part number, so this test contradicts itself. The PRD does not say which is right after the release.
+- [Order (2) on the work order's bar orders ticked parts on an approved line](https://tms.shopview.com/cases/10007780): The bar never orders a part on a line that is still waiting for approval, so the old set-up cannot work.
+- [Parts ordered by Order (n) or by completion turn Overdue after 10 days](https://tms.shopview.com/cases/10007783): The set-up must use a part on an approved line, because the bar and the completion order parts only on approved or complete lines.
+- [A $0.00 vendor payment settles an unpaid invoice and its credit](https://tms.shopview.com/cases/10007613): A credit now shows one of two words on Returns, Credits: Unapplied or Applied. The test used other words.
+- [Lowering a paid invoice's cost creates a vendor credit](https://tms.shopview.com/cases/10007258): A credit now shows one of two words on Returns, Credits: Unapplied or Applied. The test used other words.
+- [Wrong vendor on a paid invoice is fixed with a full credit](https://tms.shopview.com/cases/10007272): A credit now shows one of two words on Returns, Credits: Unapplied or Applied. The test used other words.
+- [Design: Adding a part to a work order on Tasks says where it went](https://tms.shopview.com/cases/10007776): The button on the Add Part row on Tasks is called Save. "Add Part" is the button that opens the row.
+- [Of two old vendor invoices with one number, the newer takes the new part](https://tms.shopview.com/cases/10007307): What counts is which vendor invoice was first saved most recently, and later edits do not count. The two old records on staging were first saved in one receipt, so they cannot show this. New ones are needed before the feature reaches staging.
+- [A work-order part with a $0.00 sell price can still be received](https://tms.shopview.com/cases/10007585): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [Receiving at a new cost keeps the line's margin](https://tms.shopview.com/cases/10007656): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [A receipt cannot change a cost once the work order is invoiced](https://tms.shopview.com/cases/10007594): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [The PO line takes the cost the stock was received at](https://tms.shopview.com/cases/10007596): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [Editing a received stock line's cost on an unpaid invoice re-averages Avg Cost](https://tms.shopview.com/cases/10007658): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [A cost edit re-averages stock on hand and leaves used units at their cost](https://tms.shopview.com/cases/10007659): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [Correction save failure keeps the entries](https://tms.shopview.com/cases/10007276): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [Receiving again after delete on an invoiced job takes the new cost](https://tms.shopview.com/cases/10007297): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [Typing 0.00 confirms a $0.00 cost](https://tms.shopview.com/cases/10008118): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [An unconfirmed $0.00 cost holds the vendor invoice](https://tms.shopview.com/cases/10007231): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [Cancel on Edit Vendor Invoice leaves the invoice unchanged](https://tms.shopview.com/cases/10007255): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [Freight and carrier invoice need Create & Edit as well as financial access](https://tms.shopview.com/cases/10007450): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [A cost changed on the Inventory tab goes on the PO line only](https://tms.shopview.com/cases/10006745): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [An Inventory part with no cost goes on the PO at $0.00](https://tms.shopview.com/cases/10006750): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [Receiving a reorder on a paid work order changes only the part's cost](https://tms.shopview.com/cases/10006868): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [Entering a missing cost later re-averages only the stock left](https://tms.shopview.com/cases/10007047): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [A missing cost entered later re-averages with the older stock](https://tms.shopview.com/cases/10007048): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [A confirmed $0.00 cost is kept apart from a blank cost](https://tms.shopview.com/cases/10007086): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+- [Radiator awaiting approval is hidden and the approved hose gets its cost](https://tms.shopview.com/cases/10006580): Wording corrected to what the requirements say the screen shows (unit costs with five decimals, credit statuses or button name).
+
+## New tests (192)
+
+- Stock added to a phoned order goes on a new PO that is already Ordered [Order work-order parts and inventory]
+- Each stock part added on a work order's PO makes its own new PO [Order work-order parts and inventory]
+- Stock added on a PO with no vendor waits in Drafts as Vendor Missing [Order work-order parts and inventory]
+- A PO line's Cost and Total Cost follow the received cost and a Cancel [Order work-order parts and inventory]
+- PO detail has no Cost or Total Cost without See Financial Data [Order work-order parts and inventory]
+- Raising an ordered quantity on the work order raises it on the PO [Order work-order parts and inventory]
+- Lowering an ordered quantity on the work order does not count as cancelled [Order work-order parts and inventory]
+- After a partial receipt only the quantity still to come can be changed [Order work-order parts and inventory]
+- A fully received part's quantity is locked on the work order [Order work-order parts and inventory]
+- Changing the part still to order leaves the ordered part's PO alone [Order work-order parts and inventory]
+- A part added with a typed $0.00 price on an unapproved line is Quoted [Gather and follow parts needs]
+- A part added to an unapproved line on an internal work order is Quoted [Gather and follow parts needs]
+- On a Fixed Line Total line a new cost moves the parts' shares [Gather and follow parts needs]
+- A cost changed on the Receive tab moves the sell price too [Gather and follow parts needs]
+- A price typed before the first cost becomes the tier's price at receipt [Gather and follow parts needs]
+- A stock part given a new vendor on Receive moves to a new PO [Gather and follow parts needs]
+- Changing the vendor of a partly received stock part moves only the rest [Gather and follow parts needs]
+- Two stock parts moved to the same vendor get two new POs [Gather and follow parts needs]
+- A stock part keeps its Overdue days when its vendor changes [Gather and follow parts needs]
+- An old stock PO with a vendor invoice stays when its only line moves away [Gather and follow parts needs]
+- A job's vendor part is in the Part Library as soon as it is saved [Gather and follow parts needs]
+- A job's part with no cost enters the Part Library once the cost is typed [Gather and follow parts needs]
+- The same new stock number can be added twice and becomes one part [Gather and follow parts needs]
+- On Receive, select all waits until one part shows which vendor to receive [Order work-order parts and inventory]
+- On Receive, parts with no vendor count as a separate vendor [Order work-order parts and inventory]
+- Search, Group By, Assignee and + Add Part stay usable while parts are ticked [Order work-order parts and inventory]
+- Clear all filters clears Assignee and keeps the search and Group By [Gather and follow parts needs]
+- A teammate changing another part does not stop my Save [Order work-order parts and inventory]
+- A row's Save after a teammate ordered the part asks for a refresh [Order work-order parts and inventory]
+- The bar names the missing vendor first, then the first part over its need [Order work-order parts and inventory]
+- Add Part on Tasks names the fields that are still needed [Gather and follow parts needs]
+- Closing an Add Part row with details typed asks "Discard this part?" [Gather and follow parts needs]
+- An Add Part row with nothing typed closes without a question [Gather and follow parts needs]
+- The PO column header on Tasks explains what the dash means [Gather and follow parts needs]
+- Saving a new vendor says it is now in every vendor list [Gather and follow parts needs]
+- The bar's Save locks the whole table until it finishes [Gather and follow parts needs]
+- A teammate's stock order from another page blocks mine until a reload [Order work-order parts and inventory]
+- A teammate putting a stock part on a Draft PO does not block my order [Order work-order parts and inventory]
+- Add Part on a Complete work order's PO offers stock and other open jobs [Order work-order parts and inventory]
+- + Add Part under a phoned order with no parts adds an Ordered part [Gather and follow parts needs]
+- A part added to a PO whose only line was removed is a Draft [Gather and follow parts needs]
+- A group's + Add Part asks which line and offers lines not yet approved [Gather and follow parts needs]
+- The Inventory page colours Total Qty by the Min and Max of the part [Order work-order parts and inventory]
+- Total Qty adds only the bins that are above zero [Order work-order parts and inventory]
+- Tasks counts stock on order, the Under-supplied filter does not [Order work-order parts and inventory]
+- With ordering off, cancelled units the job still needs go back to Receive [Gather and follow parts needs]
+- Quick Receive closes at once when nothing was entered [Receive actual quantities in one flow]
+- A failed Accounting Hub send shows its message, and Retry sends it [Keep Accounting Hub bills and credits aligned]
+- On staging, a job part on a PO closed before release still shows on Receive [To be Run On Staging]
+- The vendor copy prints only what is still to come [Obtain and share the PO reference]
+- A vendor with nothing left to come has no vendor copy buttons [Obtain and share the PO reference]
+- A Draft with nothing missing stays in Drafts as Not Ordered [Obtain and share the PO reference]
+- Save & Close on a complete Draft opened from Drafts places the order [Obtain and share the PO reference]
+- A Draft PO offers Discard Draft and no Delete PO [Correct preparation and resolve actual commitments]
+- Removing the only line keeps the PO and shows Parts Missing [Correct preparation and resolve actual commitments]
+- A part added to a PO left with no lines is a Draft until ordered [Correct preparation and resolve actual commitments]
+- Delete PO removes a PO that was left with no lines [Correct preparation and resolve actual commitments]
+- The last line stays while a vendor invoice points to the PO [Correct preparation and resolve actual commitments]
+- Deleting a part keeps its PO when the PO has a vendor invoice [Correct preparation and resolve actual commitments]
+- Delete PO keeps a PO whose only vendor invoice was cancelled [Correct preparation and resolve actual commitments]
+- A part on an invoiced, paid or closed job cannot be deleted [Correct preparation and resolve actual commitments]
+- A job line with received parts cannot be deleted [Correct preparation and resolve actual commitments]
+- A placed PO with a Draft part left stays open and listed [Correct preparation and resolve actual commitments]
+- Parts Waiting with two vendors opens on the first vendor by name [Open Receive Parts from Waiting On Parts]
+- Parts Waiting lists a part with no vendor unticked [Open Receive Parts from Waiting On Parts]
+- Part Library Create & Edit alone still gives read-only Tasks [Preserve page permissions and financial visibility]
+- A credit reads Unapplied until all of it is used, then Applied [Track delivery problems and corrections]
+- Where review is required, Create Invoice waits for a Complete work order [Receive when a packing slip comes before the vendor invoice]
+- A partly credited part offers only the quantity left to credit [Correct preparation and resolve actual commitments]
+- Issue Credit says so when no part is left to credit [Correct preparation and resolve actual commitments]
+- Saving stock and job parts as Drafts shows one message for each PO [Obtain and share the PO reference]
+- A waiting part on a declined line does not block completing the job [Receive when a packing slip comes before the vendor invoice]
+- A fully returned part does not block completing the job [Receive when a packing slip comes before the vendor invoice]
+- Vendor is locked on Receive Parts for a stock PO [Receive actual quantities in one flow]
+- Vendor is locked when a receipt covers a job's PO and a stock PO [Receive actual quantities in one flow]
+- Without Create & Edit, Vendor is read-only from a work order or the PO list [Receive actual quantities in one flow]
+- Without Create & Edit, Vendor is read-only on a part sale's Receive Parts [Receive actual quantities in one flow]
+- Without Create & Edit, Vendor is read-only in the Complete wizard [Receive actual quantities in one flow]
+- Without Create & Edit, staff can still switch between a PO's vendors [Receive actual quantities in one flow]
+- From Tasks, PO detail or Work Orders any receiver can change the vendor [Receive actual quantities in one flow]
+- A part on two stock POs shows a row for each PO to pick from [Receive actual quantities in one flow]
+- A matching part left unticked keeps waiting while other parts are saved [Receive actual quantities in one flow]
+- A part ticked on Tasks is already the pick between two matching jobs [Receive actual quantities in one flow]
+- Receive Parts has no search and leaves out a part that is only requested [Receive actual quantities in one flow]
+- Receiving from a Purchase Orders row returns to the list with its search kept [Receive actual quantities in one flow]
+- Quick Receive asks before it closes when only a vendor was chosen [Receive actual quantities in one flow]
+- Ticks and switching a PO's vendor do not ask to discard on closing [Receive actual quantities in one flow]
+- Quick Receive names a paid vendor invoice that can't take more parts [Receive actual quantities in one flow]
+- Quick Receive leaves out jobs with nothing approved to receive on [Receive actual quantities in one flow]
+- On PO detail a stock line's quantity is saved with the row's Save [Receive actual quantities in one flow]
+- On PO detail a job part's quantity is read-only and its number is not [Receive actual quantities in one flow]
+- A failed row save on PO detail keeps the typed quantity and offers Try Again [Receive actual quantities in one flow]
+- Leaving PO detail with an unsaved row drops the edit without a warning [Receive actual quantities in one flow]
+- Without See Financial Data, Quick Receive offers only Inventory [Receive actual quantities in one flow]
+- Without See Financial Data, New PO offers only Inventory as Destination [Receive actual quantities in one flow]
+- Without See Financial Data, Add Part on PO detail offers only Inventory [Receive actual quantities in one flow]
+- Without See Financial Data, Tasks Add Part still adds a part to a work order [Gather and follow parts needs]
+- Receive Later is not offered to staff without See Financial Data [Receive when a packing slip comes before the vendor invoice]
+- The trash icon removes freight that is not saved yet [Enter vendor and carrier freight on Receive]
+- $0.05 freight over nine parts gives the first part a share below zero [Enter vendor and carrier freight on Receive]
+- The leftover cent goes to the first part added to the lowest PO [Enter vendor and carrier freight on Receive]
+- A receipt list ignores capitals, spaces and hyphens in the part number [Keep confirmed alternate part numbers searchable]
+- A receipt from before the release leaves the part with other periods [To be Run On Staging]
+- Stock combined before the release under one number is not split [To be Run On Staging]
+- API: the part number without periods stays as it is for connected apps [Expose truthful vendor invoice line destinations]
+- Freight shares that add up to less than $0.00 give no Freight line [Show work-order freight and vendor extras]
+- The Freight line stays on the original job after Split work order [Show work-order freight and vendor extras]
+- After a split, deleting the vendor invoice takes the freight off the original [Show work-order freight and vendor extras]
+- After a split, a freight credit comes off the original job's Freight line [Show work-order freight and vendor extras]
+- Freight on a part received after a split goes to the new work order [Show work-order freight and vendor extras]
+- After a split, a credit on an invoiced original job flags Needs Freight Review [Show work-order freight and vendor extras]
+- The Sales report counts the Freight line in Adjustments [Show work-order freight and vendor extras]
+- Service Advisor Analysis counts the Freight line in Adjustments [Show work-order freight and vendor extras]
+- Sales By Customer counts the Freight line in Adjustments [Show work-order freight and vendor extras]
+- Sales By Representative counts the Freight line in Adjustments [Show work-order freight and vendor extras]
+- Work In Progress counts the Freight line in Adjustments [Show work-order freight and vendor extras]
+- Sales Tax Collected includes the Freight line in the invoice total [Show work-order freight and vendor extras]
+- Mark Reviewed in the deletion message clears Needs Freight Review [Show work-order freight and vendor extras]
+- Lowering a core charge on a paid invoice creates a vendor credit [Keep one vendor invoice across POs]
+- Raising a core charge on a paid invoice makes an additional vendor invoice [Keep one vendor invoice across POs]
+- A core charge can still be corrected after its core is marked Ok [Keep one vendor invoice across POs]
+- A core charge can be corrected after a core return, which stays as it was [Keep one vendor invoice across POs]
+- A 0.00 cost typed on Tasks does not hold the vendor invoice [Keep one vendor invoice across POs]
+- A 0.00 cost typed on the work order does not hold the vendor invoice [Keep one vendor invoice across POs]
+- Quick Receive takes a typed 0.00 cost and never shows Cost missing [Keep one vendor invoice across POs]
+- The bulk receive page shows Cost missing on $0.00 until 0.00 is typed [Keep one vendor invoice across POs]
+- Typing 0.00 in Edit Vendor Invoice clears the Line cost missing hold [Keep one vendor invoice across POs]
+- A part sale line with an unconfirmed cost holds the vendor invoice [Keep one vendor invoice across POs]
+- Edit Vendor Invoice refuses a number used at another location [Keep one vendor invoice across POs]
+- Edit Vendor Invoice refuses a vendor who has the number at another location [Keep one vendor invoice across POs]
+- Not A Separate takes Quick Receive parts off the job and keeps the PO [Keep one vendor invoice across POs]
+- Not A Separate takes Quick Receive stock off and keeps the empty PO [Keep one vendor invoice across POs]
+- A cancelled duplicate vendor invoice is not in the Vendor Bill Export [Keep one vendor invoice across POs]
+- After a cancelled duplicate, the number is held again, not added to it [Keep one vendor invoice across POs]
+- Not A Separate is blocked once stock from the receipt was used [Keep one vendor invoice across POs]
+- Delete is refused with an alert when someone else has just made a credit [Keep one vendor invoice across POs]
+- Delete Vendor Invoice is not offered on a linked additional vendor invoice [Keep one vendor invoice across POs]
+- Delete Vendor Invoice is not offered in a closed period [Keep one vendor invoice across POs]
+- An unpaid carrier invoice lets staff change its carrier, number and date [Keep one vendor invoice across POs]
+- On a paid carrier invoice only Subtotal and Tax can be changed [Keep one vendor invoice across POs]
+- A wrong carrier on a paid carrier invoice is fixed with a full credit [Keep one vendor invoice across POs]
+- Total Cost counts parts, tax, freight and vendor charges on both lists [Keep one vendor invoice across POs]
+- New PO does not offer a job with no approved line or an open part sale quote [Obtain and share the PO reference]
+- Add Part on a PO does not offer a job with no approved line [Obtain and share the PO reference]
+- Add Part on Tasks offers every line, and a Complete line reopens [Gather and follow parts needs]
+- Adding a part to a Complete line on the work order reopens the line [Gather and follow parts needs]
+- No + Add Part under a Complete, invoiced, paid or closed work order [Gather and follow parts needs]
+- + Add Part does not show under an invoiced or paid part sale [Gather and follow parts needs]
+- Add Part on Tasks works for a work order without the Order parts permission [Gather and follow parts needs]
+- Add Part on Tasks leaves out jobs the user cannot add parts to [Gather and follow parts needs]
+- Partly paid or closed-period carrier invoices only let the money change [Keep one vendor invoice across POs]
+- + Add Part under a PO with no parts yet offers approved lines only [Gather and follow parts needs]
+- Entering a missing stock cost leaves used units at the cost they were used at [Price parts at receipt and complete missing costs]
+- On a Fixed Line Total line with two parts a new cost moves their shares [Price parts at receipt and complete missing costs]
+- A receiver who cannot see prices still triggers the first-cost price [Price parts at receipt and complete missing costs]
+- US QuickBooks: the bill leaves out the tax and keeps freight and charges [Keep QuickBooks bills complete and recoverable]
+- Canada QuickBooks: a changed tax updates the bill to the same tax and total [Keep QuickBooks bills complete and recoverable]
+- US QuickBooks: a changed cost updates the bill and still sends no tax [Keep QuickBooks bills complete and recoverable]
+- A Draft PO shows the vendors of its lines in the Vendor column [Find POs and trace purchasing history]
+- Vendor column shows how many parts on a job's PO have no vendor [Find POs and trace purchasing history]
+- A stock PO shows no vendor warning and a PO with no lines Parts Missing [Find POs and trace purchasing history]
+- Vendor invoice history load failure shows Try Again [Find POs and trace purchasing history]
+- A return of 100 parts at $1.23456 totals $123.46 [Price parts at receipt and complete missing costs]
+- With a second hold open, Retry shows only after that hold clears [Keep Accounting Hub bills and credits aligned]
+- A held vendor invoice with no account hold posts by itself when it clears [Keep Accounting Hub bills and credits aligned]
+- API: outstanding parts of an invoiced part sale can be received [Expose truthful vendor invoice line destinations]
+- A confirmed $0.00 cost shows $0.00 and its normal margin in the Sales report [Price parts at receipt and complete missing costs]
+- A Found part shows no Cost Pending in the Sales report [Price parts at receipt and complete missing costs]
+- Report totals count known costs and show Cost Pending beside them (on hold) [Price parts at receipt and complete missing costs]
+- Service Advisor Analysis shows Cost Pending for a missing part cost (on hold) [Price parts at receipt and complete missing costs]
+- Sales By Customer shows Cost Pending for a missing part cost (on hold) [Price parts at receipt and complete missing costs]
+- Sales By Representative shows Cost Pending for a missing part cost (on hold) [Price parts at receipt and complete missing costs]
+- Sales By Tier shows Cost Pending for a missing part cost (on hold) [Price parts at receipt and complete missing costs]
+- Sales By Category shows Cost Pending for a missing part cost (on hold) [Price parts at receipt and complete missing costs]
+- Parts Velocity shows Cost Pending for stock received without a cost (on hold) [Price parts at receipt and complete missing costs]
+- Inventory Value shows Cost Pending for stock received without a cost (on hold) [Price parts at receipt and complete missing costs]
+- Internal Work Orders report shows Cost Pending for a missing part cost (on hold) [Price parts at receipt and complete missing costs]
+- A job part taken from stock with no cost shows Cost Pending in Sales (on hold) [Price parts at receipt and complete missing costs]
+- A pre-release receipt left at $0.00 shows Cost Pending in Sales (on hold) [To be Run On Staging]
+- Canada QuickBooks: a bill carries the parts, freight, charge and tax of ShopView [Keep QuickBooks bills complete and recoverable]
+- Canada QuickBooks: a vendor invoice with no tax still makes its bill [Keep QuickBooks bills complete and recoverable]
+- Canada QuickBooks: an additional vendor invoice carries its share of the tax [Keep QuickBooks bills complete and recoverable]
+- US QuickBooks: an additional vendor invoice is sent without its tax [Keep QuickBooks bills complete and recoverable]
+- Canada QuickBooks: a vendor credit carries its share of the tax [Keep QuickBooks bills complete and recoverable]
+- US QuickBooks: a vendor credit is sent without its tax [Keep QuickBooks bills complete and recoverable]
+- US QuickBooks: a correction of the tax only sends nothing to QuickBooks (on hold) [Keep QuickBooks bills complete and recoverable]
+- QuickBooks shop: a part number change in a closed month is not held [Price parts at receipt and complete missing costs]
+- Switching ordering off moves a job part off a Draft PO, not the stock part [Hold estimates and confirm actual placement]
+- Add Part on Tasks drops letters and refuses a negative cost [Gather and follow parts needs]
+- Add Part on Tasks accepts a negative sell price [Gather and follow parts needs]
+- A job part added on Tasks with no sell price goes to Requested [Gather and follow parts needs]
+- Quick Receive with an empty cost saves and holds the vendor invoice [Receive actual quantities in one flow]

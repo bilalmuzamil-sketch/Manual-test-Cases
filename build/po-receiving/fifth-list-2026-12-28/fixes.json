@@ -1,0 +1,4700 @@
+{
+ "drop": [
+  "PR-F5-5-13",
+  "PR-F5-5-14",
+  "PR-F5-5-15",
+  "PR-F5-5-05",
+  "PR-F5-5-03",
+  "PR-F5-1-46",
+  "PR-F5-1-47",
+  "PR-F5-4-38",
+  "PR-F5-4-41",
+  "PR-F5-6-06"
+ ],
+ "moved": {
+  "PR-F5-5-13": "PR-F5-1-06",
+  "PR-F5-5-14": "PR-F5-1-08",
+  "PR-F5-5-15": "PR-F5-1-09",
+  "PR-F5-5-05": "PR-F5-1-14",
+  "PR-F5-5-03": "PR-F5-1-15",
+  "PR-F5-1-46": "PR-F5-2-14",
+  "PR-F5-1-47": "PR-F5-2-14",
+  "PR-F5-4-38": "PR-S3-07",
+  "PR-F5-4-41": "PR-F5-1-41",
+  "PR-F5-6-06": "PR-F5-4-20"
+ },
+ "set": {
+  "PR-F5-1-15": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F5-1-15-HOSE\" shows \"No cost yet\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The cell shows 40.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Unsaved\" goes away and the Cost shows $40.00."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A message says 1 part was ordered and names the PO."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-F5-1-15-HOSE\" is listed with cost $40.00000 and sell price $100.00: ordering did not change the price."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "Receive Parts opens with cost $40.00000."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"Vendor Invoice #\" shows \"PR-F5-1-15-INV\"."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "Receive Parts closes with no error message."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "\"PR-F5-1-15-HOSE\" shows cost $40.00 and sell price $60.00 ($40.00 + 50%), not $100.00."
+     ]
+    }
+   ]
+  },
+  "PR-F5-2-14": {
+   "steps": [
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Search for the noted number.",
+    "Open the PO.",
+    "Click \"Receive\".",
+    "Type \"PR-F5-2-14-INV\" in \"Vendor Invoice #\".",
+    "Click \"Receive Parts (1)\".",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Search for the noted number.",
+    "Open the PO."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The PO is listed with the order status \"Ordered\", not \"Draft\" or \"Partial Delivery\", and \"PR-F5-2-14 Napa +1\" in Vendor."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-F5-2-14 Hose\" shows \"Draft\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Receive Parts opens with \"PR-F5-2-14 Napa\" in Vendor and \"PR-F5-2-14 Filter\" ticked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Vendor Invoice #\" shows \"PR-F5-2-14-INV\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The receipt saves."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The PO is still listed. Its order status reads \"Partial Delivery\", not \"Fulfilled\".",
+      "Vendor reads \"PR-F5-2-14 Valley\", the vendor of the Draft part, with no \"+1\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"PR-F5-2-14 Filter\" shows Received 1.",
+      "\"PR-F5-2-14 Hose\" still shows \"Draft\"."
+     ]
+    }
+   ]
+  },
+  "PR-F5-1-41": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The add-part row opens under the group."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The number shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The description shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The quantity shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"Which line is this part for?\" opens and lists \"PR-F5-1-41 Brakes\" and \"PR-F5-1-41 Cooling\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The line is chosen."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "A message starts with \"Added\" and ends \"It is in Requested.\""
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"PR-F5-1-41-CLAMP\" is on the \"PR-F5-1-41 Cooling\" line and not on \"PR-F5-1-41 Brakes\"."
+     ]
+    }
+   ]
+  },
+  "PR-F5-4-40": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Add Part window opens with \"Destination\" reading \"Inventory\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "That work order is offered."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "That work order is not offered: it has no approved line."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "That part sale is not offered: it is not authorized."
+     ]
+    }
+   ]
+  },
+  "PR-INV-060": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Invoicing & payments → Create & Edit'.",
+    "Make sure this location is connected to QuickBooks with bookkeeping on.",
+    "Have vendor invoice PR-INV-60-1 received for this test from \"PR-INV-60 Vendor\" for $100.00, unpaid, in an open accounting period.",
+    "Have a vendor credit created for this test for \"PR-INV-60 Vendor\", credit memo number PR-INV-60-C1, for $100.00, none of it used, so it reads \"Unapplied\" on Returns › Credits."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The row's actions show."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The vendor payment window opens for $100.00."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "PR-INV-60-C1 shows as applied for $100.00 and the payment amount reads $0.00 ($100.00 invoice − $100.00 credit)."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The payment saves and PR-INV-60-1 shows as paid."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Returns page opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Credits tab opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "PR-INV-60-C1 is listed with the marker \"Applied\": all $100.00 of it is used."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "In QuickBooks, the bill is closed."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "In QuickBooks, the credit is closed."
+     ]
+    }
+   ],
+   "points": [
+    "C43",
+    "R63"
+   ],
+   "source": "PRD Review page, question 63 (saved 27 Dec 2026 00:25 UTC): \"Every credit on Returns › Credits shows a marker: Unapplied or Applied (S7-R14). A credit stays Unapplied while any of it is left, even when part of it is used. It changes to Applied when all of it is used.\" PRD comment 1105199142, 27 Dec 2026 21:59 UTC, item 43, says the same.",
+   "why": "A credit now shows one of two words on Returns, Credits: Unapplied or Applied. The test used other words.",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026"
+  },
+  "PR-S13-85": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The vendor invoice page for \"PR-S13-85-INV\" opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The page turns into the form with the yellow paid alert."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A \"Credit memo number\" field appears with \"PR-S13-85-INV-C1\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Correction PR-S13-85-INV-C1 saved.\" shows.",
+      "\"PR-S13-85-INV\" still reads Paid."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Returns page opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Credit \"PR-S13-85-INV-C1\" is listed with the marker \"Unapplied\", for $13.65 ($13.00 + 5% tax $0.65)."
+     ]
+    }
+   ],
+   "points": [
+    "C43",
+    "R63"
+   ],
+   "source": "PRD Review page, question 63 (saved 27 Dec 2026 00:25 UTC): \"Every credit on Returns › Credits shows a marker: Unapplied or Applied (S7-R14). A credit stays Unapplied while any of it is left, even when part of it is used. It changes to Applied when all of it is used.\" PRD comment 1105199142, 27 Dec 2026 21:59 UTC, item 43, says the same.",
+   "why": "A credit now shows one of two words on Returns, Credits: Unapplied or Applied. The test used other words.",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026"
+  },
+  "PR-S13-99": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The vendor invoice page for \"PR-S13-99-INV\" opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The vendor field is disabled with the paid tooltip."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A \"Credit memo number\" field shows \"PR-S13-99-INV-C1\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Correction PR-S13-99-INV-C1 saved.\" shows."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Returns page opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Credit \"PR-S13-99-INV-C1\" is listed with the marker \"Unapplied\", for $230.00 ($200.00 + $10.00 + $15.00 + $5.00)."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The radiator is back on the Receive tab."
+     ]
+    }
+   ],
+   "points": [
+    "C43",
+    "R63"
+   ],
+   "source": "PRD Review page, question 63 (saved 27 Dec 2026 00:25 UTC): \"Every credit on Returns › Credits shows a marker: Unapplied or Applied (S7-R14). A credit stays Unapplied while any of it is left, even when part of it is used. It changes to Applied when all of it is used.\" PRD comment 1105199142, 27 Dec 2026 21:59 UTC, item 43, says the same.",
+   "why": "A credit now shows one of two words on Returns, Credits: Unapplied or Applied. The test used other words.",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026"
+  },
+  "PR-D-95": {
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the blue \"Add Part\" button in the toolbar.",
+    "Type \"PR-D-95 Customer\" in Destination.",
+    "Click the work order for \"PR-D-95 Customer\" in the list.",
+    "Type \"PR-D-95-WB\" in Part number.",
+    "Type \"PR-D-95 Wiper blade\" in Description.",
+    "Type 1 in Quantity.",
+    "Choose \"PR-D-95 Vendor\" in Vendor.",
+    "Click \"Save\" on the row."
+   ],
+   "points": [
+    "Q104"
+   ],
+   "source": "PO and Receiving question page, question 104 (saved 27 Dec 2026 19:07 UTC): \"Save is disabled, with the tooltip \"Still needed: [fields].\" Add Part needs a Destination, a Description and a Qty above 0.\" The design (board 1.16) shows the same button.",
+   "why": "The button on the Add Part row on Tasks is called Save. \"Add Part\" is the button that opens the row.",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026"
+  },
+  "PR-S13-134": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "This test's parts show."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The row for the pads is ticked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Receive Parts opens with the pads."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The field shows \"PR-S13-134-PRE\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The dialog \"Add to vendor invoice PR-S13-134-PRE?\" opens and reads \"Vendor invoice PR-S13-134-PRE from PR-S13-134 Vendor (PO …) already exists. These parts will be added to it.\", with the PO number noted for \"PR-S13-134 Customer B\".",
+      "It does not name the PO of \"PR-S13-134 Customer A\", although that vendor invoice was edited last."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The receipt saves."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "Two rows for \"PR-S13-134-PRE\" still show."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "\"PR-S13-134 Pads\" is on it at $150.00."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "It still has only its own part. \"PR-S13-134 Pads\" is not on it."
+     ]
+    }
+   ],
+   "title": "Of two old vendor invoices with one number, the newer takes the new part",
+   "steps": [
+    "Open \"Tasks\".",
+    "Click the \"Receive\" tab.",
+    "Open the group that holds this test's part, with the group's arrow.",
+    "Tick the row for the pads.",
+    "Click \"Receive\".",
+    "Type \"PR-S13-134-PRE\" in \"Vendor Invoice #\".",
+    "Click \"Receive Parts\".",
+    "Click \"Add to Vendor Invoice\".",
+    "Go to \"Vendor Invoices\".",
+    "Search \"PR-S13-134-PRE\".",
+    "Open the one that shows the PO of \"PR-S13-134 Customer B\".",
+    "Click \"Vendor Invoices\" in the breadcrumbs.",
+    "Open the \"PR-S13-134-PRE\" that shows the PO of \"PR-S13-134 Customer A\"."
+   ],
+   "preconditions": [
+    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+    "Use the staging environment, at one location. Do the steps after the feature is deployed to staging.",
+    "Have a vendor created for this test, \"PR-S13-134 Vendor\".",
+    "On staging, before the feature was deployed there, have two vendor invoices numbered \"PR-S13-134-PRE\" from \"PR-S13-134 Vendor\", both unpaid, one for each of two work orders' POs: \"PR-S13-134 Customer A\" and \"PR-S13-134 Customer B\". The one for Customer A was first saved at least one day before the one for Customer B, in a receipt of its own. Note the PO number of each.",
+    "After the one for Customer B was saved, the one for Customer A was edited and saved again, still before the deployment.",
+    "Do not use the vendor invoices \"PR-S13-134-OLD\" (POs S2-48325 and S2-48326): both were first saved in the same receipt, so neither is the newer one. Records like these cannot be made after the deployment.",
+    "After the deployment, have a work order for a customer created for this test, \"PR-S13-134 Customer\", with an approved part line \"PR-S13-134 Pads\", cost $150.00, quantity 1, ordered from \"PR-S13-134 Vendor\" so that it sits on a placed purchase order."
+   ],
+   "points": [
+    "C51",
+    "Q56"
+   ],
+   "refs": "SV-13726 (S13-R4 S13-R10) SV-13722 (S9-R25)",
+   "source": "PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 51: \"'Most recent' means the one first saved most recently that can still take parts. Later edits don't count.\" PO and Receiving question page, question 56 (saved 27 Dec 2026 00:26 UTC): \"Go by the date the vendor invoice was first saved, not its invoice date. Later edits or added parts don't change the order.\"",
+   "why": "What counts is which vendor invoice was first saved most recently, and later edits do not count. The two old records on staging were first saved in one receipt, so they cannot show this. New ones are needed before the feature reaches staging.",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026"
+  },
+  "PR-S9-62": {
+   "preconditions": [
+    "Use the staging environment. Do the steps after the feature is deployed to staging.",
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+    "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+    "On staging, before the feature was deployed there, have three vendor invoices numbered 96202 from \"PR-S9-62b Vendor\", one for each of three work orders' POs: \"PR-S9-62b Customer F\" (part \"PR-S9-62b Pad\"), \"PR-S9-62b Customer G\" (part \"PR-S9-62b Belt\") and \"PR-S9-62b Customer H\" (part \"PR-S9-62b Cap\"). Each was first saved on a different day, in that order: F first, G second, H last. Note the PO number of each.",
+    "The one for F has the latest invoice date, is unpaid, and was edited after the other two were saved. The one for G is unpaid. The one for H is paid in full.",
+    "Do not change or receive on these three records before the test: vendor invoices like these cannot be made after the deployment. Do not use the ones numbered 96201: they were all first saved in the same receipt, so none of them is the newest.",
+    "After the deployment, have a work order created for \"PR-S9-62b Customer J\" with \"PR-S9-62b Hose\" (quantity 1, cost $15.00) ordered from \"PR-S9-62b Vendor\", on a placed PO.",
+    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-62b Hose\"."
+   ]
+  },
+  "PR-F5-1-28": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Work at one location for the whole test.",
+    "Have a vendor named \"PR-F5-1-28 Vendor\".",
+    "Have a work order for customer \"PR-F5-1-28 Customer\" with one approved line holding part \"PR-F5-1-28-HOSE\" (description \"PR-F5-1-28 Hose\", quantity 2, vendor \"PR-F5-1-28 Vendor\", cost $25.00, sell price $40.00), not ordered.",
+    "Have a second user \"PR-F5-1-28 Teammate\" whose role has 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data', signed in in a second browser, on the work order's \"Parts\" tab.",
+    "In the first browser, start on the Parts page (top menu \"Parts\")."
+   ]
+  },
+  "PR-S1-32": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-S1-32-HOSE\" and \"PR-S1-32-BELT\" show."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The computer shows it is offline."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "A red box says \"Parts could not be loaded.\" and \"The parts below were not refreshed.\", with a \"Try Again\" button.",
+      "\"PR-S1-32-HOSE\" and \"PR-S1-32-BELT\" are still on screen, each with quantity 1 and vendor \"PR-S1-32 Vendor\", and nothing on the rows marks them as not refreshed.",
+      "The Auth To Order tab is still open and Search still shows \"PR-S1-32-HOSE\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The computer is back online."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The red box is gone.",
+      "The \"PR-S1-32 Customer\" group is listed with 1 part, \"PR-S1-32-HOSE\"."
+     ]
+    }
+   ]
+  },
+  "PR-S9-34": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"Vendor Invoice #\" shows 93401."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Cost box shows $44.00."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Receive Parts closes with no error message."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-S9-34 Lamp\" shows as received with cost $44.00.",
+      "No sell price shows on the line or on the part."
+     ]
+    }
+   ]
+  },
+  "PR-S15-10": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Both lines are listed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The line is ticked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The menu lists \"Split work order\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A confirmation opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "A new work order is made. Note its number."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The line with \"PR-S15-10-BP\" is on it, and the part shows \"Received\".",
+      "The part still shows the original PO number."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The menu shows \"Audit Log\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The move is listed with both work order numbers."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "Only the line with \"PR-S15-10-FL\" is left."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The menu shows \"Audit Log\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The move is listed with both work order numbers."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The noted PO is listed: it still waits for \"PR-S15-10-FL\"."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The row menu opens with \"History\"."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The history page opens with \"Purchase Orders › History\" at the top.",
+      "The move of \"PR-S15-10-BP\" names both work orders, who moved it and when."
+     ]
+    }
+   ]
+  },
+  "PR-F5-5-02": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The job line total reads $250.00.",
+      "Both parts show a sell price: each one's share of the fixed amount. Note both, and add them up."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Receive Parts opens with both parts."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Vendor Invoice #\" shows F5502-INV."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Cost box shows $90.00000."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Receive Parts closes with no error message."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"PR-F5-5-02 Pad\" shows cost $90.00 and a higher sell price than noted. \"PR-F5-5-02 Rotor\" shows cost $40.00 and a lower sell price than noted.",
+      "The two sell prices add up to the total noted in step 1.",
+      "The job line total still reads $250.00."
+     ]
+    }
+   ],
+   "steps": [
+    "Open the work order for \"PR-F5-5-02 Customer\".",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
+    "Click \"Receive\" on the row of the PO that holds \"PR-F5-5-02 Pad\".",
+    "In \"Vendor Invoice #\", type \"F5502-INV\".",
+    "In the Cost box of \"PR-F5-5-02 Pad\", replace $60.00000 with 90.00.",
+    "Click \"Receive Parts (2)\".",
+    "Open the work order for \"PR-F5-5-02 Customer\"."
+   ]
+  },
+  "PR-F5-1-16": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Do the steps around midday (12:00 PM) in the location's time zone, with the computer set to that time zone, so that today is the same date on every screen.",
+    "Have a vendor named \"PR-F5-1-16 Vendor\".",
+    "Have a vendor named \"PR-F5-1-16 Vendor Two\".",
+    "Have a placed inventory PO for \"PR-F5-1-16 Vendor\" with one line, \"PR-F5-1-16-FILTER\" (description \"PR-F5-1-16 Filter\", quantity 5, cost $8.00), nothing received, placed at least 2 days before the test. Note its number.",
+    "Start on the Parts page (top menu \"Parts\")."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the \"Receive\" tab.",
+    "Type \"PR-F5-1-16\" in Search.",
+    "Expand the group.",
+    "Choose \"PR-F5-1-16 Vendor Two\" in the Vendor of \"PR-F5-1-16-FILTER\".",
+    "Click \"Save\" on the row.",
+    "Click the new PO number on the row.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the first noted PO number in the list's search.",
+    "Replace the search with the second noted PO number."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Inventory group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F5-1-16-FILTER\" shows the noted PO number."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The new vendor shows and \"Unsaved\" shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The part stays on the Receive tab with \"PR-F5-1-16 Vendor Two\" and a different PO number. Note it.",
+      "PO Created shows today's date."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "PO detail opens for \"PR-F5-1-16 Vendor Two\" with one line, \"PR-F5-1-16-FILTER\", Ordered 5, State \"Ordered\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "No PO is listed: the old PO was left empty and is gone."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The new PO is listed with \"PR-F5-1-16 Vendor Two\"."
+     ]
+    }
+   ]
+  },
+  "PR-F5-1-19": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Do the steps around midday (12:00 PM) in the location's time zone, with the computer set to that time zone, so that today is the same date on every screen.",
+    "Have a vendor named \"PR-F5-1-19 Vendor\".",
+    "Have a vendor named \"PR-F5-1-19 Vendor Two\".",
+    "Have a placed inventory PO for \"PR-F5-1-19 Vendor\" with one line, \"PR-F5-1-19-FILTER\" (quantity 5, cost $8.00), ordered 11 calendar days before today in the location's time zone, nothing received. Place this order ahead of the test day.",
+    "Start on the Parts page (top menu \"Parts\")."
+   ]
+  },
+  "PR-S14-44": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Work order lines → Create & Edit', 'Part Library and Inventory → View' and 'See Financial Data'.",
+    "Work at a location you can access.",
+    "Do the steps around midday (12:00 PM) in the location's time zone, with the computer set to that time zone, so that today is the same date on every screen.",
+    "Have a vendor created for this test, \"PR-S14-44 Vendor\".",
+    "Have an inventory part created for this test at this location, part number \"PR-S14-44-332.34\", description \"PR-S14-44 Seal A\", quantity on hand 2.",
+    "Have an inventory part created for this test at this location, part number \"PR-S14-44-33234\", description \"PR-S14-44 Seal B\", quantity on hand 2.",
+    "Have a work order created for this test for customer \"PR-S14-44 Customer\" with one line awaiting approval. The line holds a vendor part \"PR-S14-44 Seal\" (quantity 1, cost $10.00, no sell price, no part number, vendor \"PR-S14-44 Vendor\").",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on."
+   ]
+  },
+  "PR-S6-74": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The window has one part row: \"Destination\" reads \"Inventory\", \"Qty\" reads 1, and \"Cost\" and \"Sell Price\" are blank.",
+      "\"Receive Parts\" is greyed out."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The tooltip reads \"Choose a vendor from the list.\""
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Vendor\" reads \"PR-S6-74 Napa\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The tooltip reads \"Enter the vendor invoice number.\""
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Vendor Invoice #\" reads \"PR-S6-74-46\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Receive Parts\" is still greyed out."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The tooltip reads \"Enter the invoice date as MM/DD/YYYY.\""
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The date you typed shows in the box."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The tooltip reads \"Add at least one part.\""
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "\"Qty\" reads 0."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The tooltip reads \"Part number is required.\""
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The part number shows."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The tooltip reads \"Description is required.\""
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "The description shows."
+     ]
+    },
+    {
+     "step": 16,
+     "results": [
+      "The tooltip reads \"Quantity must be above 0.\""
+     ]
+    },
+    {
+     "step": 17,
+     "results": [
+      "\"Receive Parts\" can be clicked."
+     ]
+    },
+    {
+     "step": 18,
+     "results": [
+      "\"Destination\" is empty."
+     ]
+    },
+    {
+     "step": 19,
+     "results": [
+      "The tooltip reads \"Choose a destination from the list.\""
+     ]
+    },
+    {
+     "step": 20,
+     "results": [
+      "\"Receive Parts\" can be clicked."
+     ]
+    },
+    {
+     "step": 21,
+     "results": [
+      "\"Receive Parts\" is greyed out."
+     ]
+    },
+    {
+     "step": 22,
+     "results": [
+      "The tooltip reads \"Cost and sell price must be numbers of 0 or more.\""
+     ]
+    }
+   ]
+  },
+  "PR-F5-4-34": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The carrier invoice page opens with \"PR-F5-4-34 Carrier\", total $31.50."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The page turns into the form.",
+      "\"Carrier\", the invoice number, the invoice date, \"Subtotal\" and \"Tax\" can be changed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Carrier\" shows \"PR-F5-4-34 Carrier 2\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The number shows \"PR-F5-4-34-FRT2\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "12/02/2026 shows in the box."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Vendor Invoice PR-F5-4-34-FRT2 saved.\" shows.",
+      "The page shows \"PR-F5-4-34 Carrier 2\", \"PR-F5-4-34-FRT2\", 12/02/2026 and total $31.50."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "One row shows: \"PR-F5-4-34-FRT2\" from \"PR-F5-4-34 Carrier 2\", $31.50. No linked credit or additional vendor invoice is listed."
+     ]
+    }
+   ]
+  },
+  "PR-S18-24": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at this location.",
+    "Work at a location whose books are in Accounting Hub (not QuickBooks). Fiscal Period Closure is on, October 2026 is closed, and November 2026 and the later months are open.",
+    "Read every date below in the location's time zone.",
+    "Make sure Accounting settings has the Freight account and Other Vendor Charges set.",
+    "Have vendor invoice \"PRS18-24-88624\" for vendor \"PR-S18-24 Vendor\" dated 10/10/2026, 1 \"PR-S18-24 Pump\" at $100.00 and tax $5.00 (total $105.00), posted."
+   ],
+   "steps": [
+    "Open vendor invoice \"PRS18-24-88624\".",
+    "Choose \"Edit Vendor Invoice\".",
+    "Change Tax to $7.00.",
+    "Save the correction.",
+    "Choose \"Confirm Correction\".",
+    "In Accounting Hub, open the additional vendor invoice.",
+    "In Accounting Hub, open the original vendor invoice \"PRS18-24-88624\" as the control record."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The page shows total $105.00."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Edit Vendor Invoice opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Total reads $107.00."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A linked additional vendor invoice of $2.00 is created and held with \"Closed period correction waiting for confirmation\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The hold clears."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "It shows $2.00 on the same tax account the original vendor invoice used.",
+      "Its date is in November 2026, the first open month. It is not the day of the edit and not in October 2026."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "It still shows $105.00 and its own date, 10/10/2026."
+     ]
+    }
+   ]
+  },
+  "PR-S18-28": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at this location.",
+    "Work at a location whose books are in Accounting Hub (not QuickBooks). Fiscal Period Closure is on, October 2026 is closed, and November 2026 and the later months are open.",
+    "Read every date below in the location's time zone.",
+    "Make sure Accounting settings has the Freight account and Other Vendor Charges set.",
+    "Have vendor invoice \"PRS18-28-88628\" for vendor \"PR-S18-28 Vendor\" dated 10/12/2026, 1 inventory \"PR-S18-28 Pump\" at $100.00, posted."
+   ],
+   "steps": [
+    "Open vendor invoice \"PRS18-28-88628\".",
+    "Choose \"Edit Vendor Invoice\".",
+    "Change the cost to $110.00.",
+    "Save the correction.",
+    "Choose \"Confirm Correction\".",
+    "In Accounting Hub, open the correction of \"PRS18-28-88628\".",
+    "In Accounting Hub, open the original vendor invoice \"PRS18-28-88628\" as the control record."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The page shows $100.00."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Edit Vendor Invoice opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The line shows $110.00."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The vendor invoice is held with \"Closed period correction waiting for confirmation\"; \"Confirm Correction\" and \"Discard Correction\" show."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The hold clears."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "It shows $10.00 ($110.00 − $100.00).",
+      "Its date is in November 2026, the first open month. It is not the day of the edit and not in October 2026."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "It still shows $100.00 and its own date, 10/12/2026."
+     ]
+    }
+   ]
+  },
+  "PR-F5-2-17": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts menu shows \"Part Library\" and \"Supply Chain\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Tasks opens on the \"Inventory\" tab.",
+      "Only two tabs show: \"Inventory\" and \"Receive\". There is no \"Requested\" and no \"Auth To Order\" tab."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The \"PR-F5-2-17 Vendor\" group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F5-2-17 Filter\" is listed. Its fields cannot be changed and it has no \"Order\" button.",
+      "No dollar amount shows on the page."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The group of the inventory PO is listed."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-F5-2-17 Belt\" is listed as still to be received.",
+      "It has no \"Receive\" and no \"Cancel\" that can be clicked, and none of its fields can be changed.",
+      "No dollar amount shows on the page.",
+      "Its PO number shows as plain text, not a link.",
+      "\"PR-F5-2-17 Hose\" is not listed: only stock parts show."
+     ]
+    }
+   ],
+   "preconditions": [
+    "Sign in as a user whose role has 'Part Library and Inventory → Create & Edit' and does not have any 'Vendor and order management' permission, 'Work orders → Order parts', 'Part sales → Create & Edit' or 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F5-2-17 Vendor\".",
+    "Have an inventory part created for this test, \"PR-F5-2-17 Filter\", with Min 4, Total Qty 0, vendor \"PR-F5-2-17 Vendor\" and cost $8.00, not on order.",
+    "Have a placed inventory PO for \"PR-F5-2-17 Vendor\" with 1 \"PR-F5-2-17 Belt\" at $5.00, nothing received.",
+    "Have a work order created for this test, by a user with full rights, for customer \"PR-F5-2-17 Customer\" with one approved line holding \"PR-F5-2-17 Hose\" (quantity 1, cost $5.00, vendor \"PR-F5-2-17 Vendor\"), ordered and not received."
+   ],
+   "steps": [
+    "Open the \"Parts\" menu in the left navigation.",
+    "Choose \"Tasks\" under \"Supply Chain\".",
+    "Type \"PR-F5-2-17\" in Search.",
+    "Click \"Expand All\".",
+    "Click the \"Receive\" tab.",
+    "Type \"PR-F5-2-17\" in Search.",
+    "Click \"Expand All\"."
+   ]
+  },
+  "PR-S16-23": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts menu shows \"Part Library\" and \"Supply Chain\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Tasks opens on the \"Inventory\" tab.",
+      "Only two tabs show: \"Inventory\" and \"Receive\". There is no \"Requested\" and no \"Auth To Order\" tab."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The \"PR-S16-23 Vendor\" group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-S16-23 Filter\" is listed. Its fields cannot be changed and it has no \"Order\" button.",
+      "No dollar amount shows on the page."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The group of the inventory PO is listed."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-S16-23 Belt\" is listed as still to be received.",
+      "It has no \"Receive\" and no \"Cancel\" that can be clicked, and none of its fields can be changed.",
+      "No dollar amount shows on the page."
+     ]
+    }
+   ],
+   "preconditions": [
+    "Sign in as a user whose role has 'Part Library and Inventory → View' and does not have any 'Vendor and order management' permission, 'Work orders → Order parts', 'Part sales → Create & Edit' or 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-S16-23 Vendor\".",
+    "Have an inventory part created for this test, \"PR-S16-23 Filter\", with Min 4, Total Qty 0, vendor \"PR-S16-23 Vendor\" and cost $8.00, not on order.",
+    "Have a placed inventory PO for \"PR-S16-23 Vendor\" with 1 \"PR-S16-23 Belt\" at $5.00, nothing received."
+   ],
+   "steps": [
+    "Open the \"Parts\" menu in the left navigation.",
+    "Choose \"Tasks\" under \"Supply Chain\".",
+    "Type \"PR-S16-23\" in Search.",
+    "Click \"Expand All\".",
+    "Click the \"Receive\" tab.",
+    "Type \"PR-S16-23\" in Search.",
+    "Click \"Expand All\"."
+   ]
+  },
+  "PR-A2-17": {
+   "preconditions": [
+    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at both locations.",
+    "Use two locations that share the same company books, called the first location and the second location below.",
+    "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+    "Have a vendor created for this test, \"PR-A2-17 Vendor\".",
+    "At the first location, have vendor invoice \"PR-A2-17-88\" from \"PR-A2-17 Vendor\" saved for any part.",
+    "At the second location, have vendor invoice \"PR-A2-17-88\" from \"PR-A2-17 Vendor\" received for 1 \"PR-A2-17 Filter\" at $30.00, held as \"Duplicate invoice number waiting for confirmation\".",
+    "At the second location, have a second vendor invoice \"PR-A2-17-OK\" from \"PR-A2-17 Vendor\" for $25.00, unpaid and not held.",
+    "Work at the second location."
+   ],
+   "steps": [
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Open vendor invoice \"PR-A2-17-88\".",
+    "Click \"Not A Separate Vendor Invoice\".",
+    "Go to \"Vendor Invoices\".",
+    "Type \"PR-A2-17\" in the search box.",
+    "Click the \"⋮\" on the row of \"PR-A2-17-88\".",
+    "Close the menu.",
+    "Choose \"Cancelled: Not A Separate Vendor Invoice\" in the \"Status\" filter.",
+    "Choose \"Unpaid\" in the \"Status\" filter."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The vendor invoice page opens with the duplicate reason."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The status reads \"Cancelled: Not A Separate Vendor Invoice\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"PR-A2-17-88\" is still listed, with the status \"Cancelled: Not A Separate Vendor Invoice\".",
+      "Its Total Cost reads $0.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The menu lists \"History\" and nothing else."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The menu closes."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"PR-A2-17-88\" is listed and \"PR-A2-17-OK\" is not."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"PR-A2-17-OK\" is listed and \"PR-A2-17-88\" is not."
+     ]
+    }
+   ]
+  },
+  "PR-F5-1-50": {
+   "steps": [
+    "Click \"Receive\".",
+    "Type \"PR-F5-1-50-INV\" in \"Vendor Invoice #\".",
+    "Click \"Receive Parts (1)\".",
+    "Click \"Vendor Invoices\" in the Parts left navigation (top menu \"Parts\").",
+    "Type \"PR-F5-1-50-INV\" in the list's search.",
+    "Open the vendor invoice.",
+    "Click \"Retry\" while Accounting Hub still cannot be reached.",
+    "Have the connection to Accounting Hub restored.",
+    "Click \"Retry\".",
+    "Open the vendor's bills in Accounting Hub."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Receive Parts opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"Vendor Invoice #\" shows \"PR-F5-1-50-INV\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Receipt saved. Accounting completion still needs attention.\" shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The vendor invoice is listed. Its Status column shows \"The vendor invoice could not be sent to Accounting Hub.\" with \"Retry\" under it and no badge."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"The vendor invoice could not be sent to Accounting Hub.\" shows with \"Retry\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "It fails again: \"The vendor invoice could not be sent to Accounting Hub.\" and \"Retry\" still show."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "Accounting Hub can be reached again."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"Vendor invoice PR-F5-1-50-INV was sent to Accounting Hub.\" shows.",
+      "\"The vendor invoice could not be sent to Accounting Hub.\" no longer shows."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "Exactly one bill \"PR-F5-1-50-INV\" is there, total $8.00."
+     ]
+    }
+   ],
+   "points": [
+    "C58.13",
+    "C56",
+    "Q87"
+   ],
+   "source": "PRD comment of 27 Dec 2026, item 58: \"Accounting Hub send fails: \"The vendor invoice could not be sent to Accounting Hub.\" with Retry. After Retry works: \"Vendor invoice [number] was sent to Accounting Hub.\"\" PO and Receiving question page, question 87 (saved 27 Dec 2026 00:26 UTC): \"The Status column on Vendor Invoices and the vendor invoice page then show \"The vendor invoice could not be sent to Accounting Hub.\" with Retry under it, and no badge. After Retry works: \"Vendor invoice [number] was sent to Accounting Hub.\", and the failure message goes. If it fails again, the message and Retry stay.\""
+  },
+  "PR-F5-1-13": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Both parts show Sell Price $75.00, half of $150.00 each, because their costs are equal."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Nothing opens to type in: the sell price is read-only."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Description shows the text."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The cell shows 100.00 and \"Unsaved\" shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-F5-1-13-ROTOR\" leaves the Requested tab."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "Tasks loads again."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-F5-1-13-PAD\" shows a lower Sell Price than the $75.00 of step 3."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"PR-F5-1-13-ROTOR\" shows more than $75.00 and \"PR-F5-1-13-PAD\" less than $75.00.",
+      "The two sell prices add up to $150.00."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The line still totals $150.00."
+     ]
+    }
+   ]
+  },
+  "PR-A2-21": {
+   "steps": [
+    "Open the PO's \"⋮\" menu.",
+    "Click \"Delete PO\".",
+    "Click \"Delete PO\" in the confirmation.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the PO number in the list's search.",
+    "Open the PO.",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type \"PR-A2-21-INV\" in the search box."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The menu shows \"Delete PO\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The confirmation says that received lines and their vendor invoices stay."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The PO itself is not removed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The PO is still listed."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"PR-A2-21 Hose\" is still on it."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"PR-A2-21-INV\" is still listed with total $0.00."
+     ]
+    }
+   ]
+  },
+  "PR-F5-2-11": {
+   "steps": [
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Search for the noted number.",
+    "Open the PO.",
+    "Open the PO's ⋮ menu.",
+    "Click \"Delete PO\".",
+    "Click \"Delete PO\" in the confirmation.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Search for the noted number.",
+    "Open the PO.",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Search for \"PR-F5-2-11-88\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The PO is listed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-F5-2-11 Filter\" is on it with nothing received."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The menu shows \"Delete PO\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The confirmation opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The PO itself is not removed."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The PO is still listed."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"PR-F5-2-11 Filter\" is still on it."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The vendor invoice is still listed with the status \"Cancelled: Not A Separate Vendor Invoice\"."
+     ]
+    }
+   ]
+  },
+  "PR-F5-1-10": {
+   "title": "Changing the part still to order leaves the ordered part's PO alone",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Work at one location for the whole test.",
+    "Have a vendor named \"PR-F5-1-10 Vendor\".",
+    "Have a work order for customer \"PR-F5-1-10 Customer\" with one approved line holding part \"PR-F5-1-10-HOSE\" (description \"PR-F5-1-10 Hose\", quantity 3, vendor \"PR-F5-1-10 Vendor\", cost $25.00, sell price $40.00), of which 2 were ordered on Auth To Order (Qty changed to 2, then \"Order\") and none received. Note the PO number."
+   ],
+   "steps": [
+    "Open the work order for \"PR-F5-1-10 Customer\" from \"Work Orders\" in the top menu.",
+    "Click the \"Parts\" tab.",
+    "Change the quantity of the row that is Auth to order to 4.",
+    "Save the part.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the noted PO number in the list's search.",
+    "Open the PO."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"PR-F5-1-10-HOSE\" shows on two rows: quantity 2, Awaiting, and quantity 1, Auth to order."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The quantity field shows 4."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "That row shows quantity 4, Auth to order.",
+      "The other row still shows quantity 2, Awaiting."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The PO is listed."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-F5-1-10-HOSE\" still shows Ordered 2 and Outstanding 2."
+     ]
+    }
+   ]
+  },
+  "PR-F5-6-03": {
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the blue \"Add Part\" button in the toolbar.",
+    "Choose the noted work order in \"Destination\".",
+    "Type \"PR-F5-6-03 Clip\" in \"Description\".",
+    "Type 1 in \"Qty\".",
+    "Type 10.00 in \"Cost\".",
+    "Type -3.00 in \"Sell price\".",
+    "Click \"Save\".",
+    "Open the work order for \"PR-F5-6-03 Customer\" from \"Work Orders\" in the top menu.",
+    "Click the \"Parts\" tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Add Part row opens and \"Sell price\" is empty."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The description shows."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The quantity shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The cost shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Sell price\" shows the negative amount and no message shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The part is added and a message says it was added to the noted work order."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-F5-6-03 Clip\" shows with cost $10.00 and a sell price of minus $3.00."
+     ]
+    }
+   ]
+  },
+  "PR-F5-1-14": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F5-1-14-PAD\" shows cost $60.00000 and sell price $90.00."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The cell shows 66.00 and \"Unsaved\" shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The row shows cost $66.00000 and sell price $99.00 ($66.00 × $90.00 ÷ $60.00)."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"PR-F5-1-14-PAD\" shows cost $66.00 and sell price $99.00."
+     ]
+    }
+   ]
+  },
+  "PR-F5-1-04": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "It shows Ordered 10, Cost $5.00 and Total Cost $50.00 (10 × $5.00)."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Receive Parts opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Vendor Invoice #\" shows \"PR-F5-1-04-INV\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The quantity shows 6."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The cost shows $6.00000."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Receive Parts closes with no error message."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "It shows Received 6, Outstanding 4, Cost $6.00 and Total Cost $60.00 (10 × $6.00)."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "A confirmation titled \"Cancel the 4 PR-F5-1-04 Filter not yet received?\" opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The line shows Ordered 10, Received 6, Cancelled 4, Outstanding 0, Cost $6.00 and Total Cost $36.00 ($6.00 × (10 − 4))."
+     ]
+    }
+   ]
+  },
+  "PR-F5-5-01": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "It shows \"PR-F5-5-01 Belt\" × 4 with an empty cost."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The page turns into the form."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The line Total reads $40.00 (4 × $10.00)."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The vendor invoice shows cost $10.00000 for the line."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Inventory page opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The quantity in stock reads 5.",
+      "Avg Cost reads $9.60 ((1 × $8.00 + 4 × $10.00) ÷ 5): the 5 used units came off the oldest receipt."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The 5 \"PR-F5-5-01 Belt\" still show cost $4.80 each, not $0.00 and not $9.60."
+     ]
+    }
+   ]
+  },
+  "PR-F5-4-18": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F5-4-18 Clip\" shows \"No cost yet\" and no amber \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The cell can be typed in."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The cell shows 0.00 and \"Unsaved\" shows on the row."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Unsaved\" goes away and the Cost shows $0.00."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "A message names the PO number and \"PR-F5-4-18 Vendor\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-F5-4-18 Clip\" shows."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The row is ticked."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "Receive Parts opens. The Cost box of \"PR-F5-4-18 Clip\" reads $0.00000 with no amber outline and no \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The field shows \"PR-F5-4-18-INV\"."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The receipt saves."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 16,
+     "results": [
+      "The vendor invoice reads Unpaid with no \"Needs Export Review\" badge and no \"Line cost missing\".",
+      "The line cost reads $0.00000."
+     ]
+    }
+   ]
+  },
+  "PR-F5-4-19": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A new part row opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The part number shows."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The description shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The quantity shows 1."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The vendor shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The cost shows 0.00 with no amber \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The sell price shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"PR-F5-4-19 Clip\" is listed on the line."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The part shows Awaiting."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"PR-F5-4-19 Clip\" shows."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The row is ticked."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "Receive Parts opens. The Cost box of \"PR-F5-4-19 Clip\" reads $0.00000 with no amber outline and no \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "The field shows \"PR-F5-4-19-INV\"."
+     ]
+    },
+    {
+     "step": 16,
+     "results": [
+      "The receipt saves."
+     ]
+    },
+    {
+     "step": 17,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 18,
+     "results": [
+      "The vendor invoice reads Unpaid with no \"Needs Export Review\" badge and no \"Line cost missing\".",
+      "The line cost reads $0.00000."
+     ]
+    }
+   ]
+  },
+  "PR-F5-4-20": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Quick Receive window opens with one part row, \"Cost\" blank."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Vendor\" reads \"PR-F5-4-20 Vendor\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The field shows \"PR-F5-4-20-INV\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Part Number\" reads \"PR-F5-4-20 Clip\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Description\" reads \"PR-F5-4-20 Free Clip\".",
+      "The blank \"Cost\" box has no amber outline and no \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Cost\" reads 0.00 with no amber outline."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The receipt saves."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The vendor invoice reads Unpaid with no \"Needs Export Review\" badge and no \"Line cost missing\".",
+      "The line cost reads $0.00000."
+     ]
+    }
+   ]
+  },
+  "PR-F5-4-21": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The bar reads \"1 selected\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The bulk receive page opens. The Cost box of \"PR-F5-4-21 Filter\" reads $0.00 with an amber outline and \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The amber outline and \"Cost missing\" go away."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The field shows \"PR-F5-4-21-INV\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The PO is saved as received."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The vendor invoice reads Unpaid with no \"Needs Export Review\" badge and no \"Line cost missing\".",
+      "The line cost reads $0.00000."
+     ]
+    }
+   ]
+  },
+  "PR-F5-4-22": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Needs Export Review\" badge shows with \"Line cost missing\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The page turns into the form. The Cost box of \"PR-F5-4-22 Filter\" reads $0.00000 with an amber outline and \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The amber outline and \"Cost missing\" go away."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Vendor Invoice PR-F5-4-22-INV saved.\" shows.",
+      "The badge and \"Line cost missing\" are gone. The status reads Unpaid."
+     ]
+    }
+   ]
+  },
+  "PR-F5-5-06": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Receive Parts opens with 3 \"PR-F5-5-06 Brake Pad\" at $40.00000."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Vendor Invoice #\" shows F5506-INV."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The freight box opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The amount shows 15.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "A Freight row of $15.00 shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A new vendor charge row shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The row reads \"Shop fee\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The row shows $5.00."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The tax box opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "Total reads $150.00 (3 × $40.00 + $15.00 + $5.00 + $10.00)."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"Receipt saved\" shows."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "It shows Tax $10.00 and Total $150.00, with no \"QB Unexported\" badge."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "One bill \"F5506-INV\" is found."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "It shows parts $120.00, freight $15.00 and \"Shop fee\" $5.00, and no tax.",
+      "Its total is $140.00: $10.00 lower than in ShopView ($150.00 − $10.00 tax)."
+     ]
+    }
+   ]
+  },
+  "PR-F5-5-34": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Receive Parts opens with 3 \"PR-F5-5-34 Brake Pad\" at $40.00000."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Vendor Invoice #\" shows F5534-INV."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The freight box opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The amount shows 15.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "A Freight row of $15.00 shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A new vendor charge row shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The row reads \"Shop fee\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The row shows $5.00."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The tax box opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "Total reads $150.00 (3 × $40.00 + $15.00 + $5.00 + $10.00)."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"Receipt saved\" shows."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "It shows Tax $10.00 and Total $150.00, with no \"QB Unexported\" badge."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "One bill \"F5534-INV\" is found."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "It shows parts $120.00, freight $15.00, \"Shop fee\" $5.00 and tax $10.00.",
+      "Its total is $150.00, the same as in ShopView."
+     ]
+    }
+   ]
+  },
+  "PR-F5-5-35": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Receive Parts opens with 1 \"PR-F5-5-35 Strut\" at $100.00000."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Vendor Invoice #\" shows F5535-INV."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Tax is $0.00 and Total reads $100.00."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Receipt saved\" shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "It shows Total $100.00, with no \"QB Unexported\" badge."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "One bill \"F5535-INV\" is found."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "It shows the part at $100.00, no tax amount and a total of $100.00."
+     ]
+    }
+   ]
+  },
+  "PR-F5-3-30": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Part Library page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"PR-F5-3-30-332.34\" is listed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The part's page opens with its \"Parts\" table."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Invoice number \"PR-F5-3-30-INV\" is no longer listed, although the \"before\" picture shows it."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Vendor invoice \"PR-F5-3-30-INV\" is listed."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "It still holds \"PR-F5-3-30-33234\", quantity 1, at $5.00000."
+     ]
+    }
+   ]
+  },
+  "PR-F5-4-44": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+    "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+    "Have a vendor created for this test, \"PR-F5-4-44 Vendor\".",
+    "Have five work orders, each with one part from \"PR-F5-4-44 Vendor\" ordered and not received: one for \"PR-F5-4-44 Open\" that is not Complete, one for \"PR-F5-4-44 Complete\" that is Complete, one for \"PR-F5-4-44 Invoiced\" that is invoiced, one for \"PR-F5-4-44 Paid\" that is paid, and one No Charge work order for \"PR-F5-4-44 Closed\" that is closed."
+   ]
+  },
+  "PR-F5-2-12": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Work order lines → Create & Edit'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+    "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+    "Have a vendor created for this test, \"PR-F5-2-12 Vendor\".",
+    "Have three work orders created for this test, each with one approved line holding \"PR-F5-2-12 Hose\" (quantity 5, vendor \"PR-F5-2-12 Vendor\") with 3 of the 5 received: one for customer \"PR-F5-2-12 Invoiced\" that is invoiced and not paid, one for customer \"PR-F5-2-12 Paid\" that is invoiced and paid in full, and a No Charge work order for customer \"PR-F5-2-12 Closed\" that is closed.",
+    "Have a fourth work order created for this test, for customer \"PR-F5-2-12 Open\", that is open and not invoiced, with the same part: \"PR-F5-2-12 Hose\" (quantity 5, vendor \"PR-F5-2-12 Vendor\") with 3 of the 5 received."
+   ],
+   "steps": [
+    "Open the work order for \"PR-F5-2-12 Open\".",
+    "Open the work order for \"PR-F5-2-12 Invoiced\".",
+    "Open the work order for \"PR-F5-2-12 Paid\".",
+    "Open the work order for \"PR-F5-2-12 Closed\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"PR-F5-2-12 Hose\" is on its line.",
+      "Its row has a delete icon that can be clicked. Do not click it."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"PR-F5-2-12 Hose\" is on its line.",
+      "Its row has no delete icon that can be clicked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-F5-2-12 Hose\" is on its line.",
+      "Its row has no delete icon that can be clicked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F5-2-12 Hose\" is on its line.",
+      "Its row has no delete icon that can be clicked."
+     ]
+    }
+   ]
+  },
+  "PR-F5-5-09": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View'.",
+    "Work at a location you can access.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have two vendors created for this test, \"PR-F5-5-09 Napa\" and \"PR-F5-5-09 Parts Co\".",
+    "Have a work order created for this test, by a user with full rights, with one approved line holding \"PR-F5-5-09-A\" (quantity 1, vendor \"PR-F5-5-09 Napa\") and \"PR-F5-5-09-B\" (quantity 1, vendor \"PR-F5-5-09 Parts Co\"). Both were ordered and then put back with \"Undo Placement\", so both are Draft lines on the work order's PO and nothing is on order. Note the PO number."
+   ]
+  },
+  "PR-F5-1-36": {
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the \"Inventory\" tab.",
+    "Type \"PR-F5-1-36\" in Search.",
+    "Expand the vendor group.",
+    "Tick \"PR-F5-1-36-FILTER\".",
+    "In the second browser, click \"Save & Close\" in the New PO window.",
+    "In the first browser, without reloading the page, click \"Order\" on the bar.",
+    "Reload the page.",
+    "Click the \"Inventory\" tab.",
+    "Type \"PR-F5-1-36\" in Search.",
+    "Expand the vendor group.",
+    "Click \"Order\" on the row."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Inventory tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The \"PR-F5-1-36 Vendor\" group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F5-1-36-FILTER\" shows with Order Qty 8 (10 − 2)."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The bar shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The PO is saved as ordered with \"PR-F5-1-36 Vendor\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Nothing is ordered. The row shows \"PR-F5-1-36-FILTER was ordered by PR-F5-1-36 Teammate at\" and the time, then \"Untick it to continue.\""
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "Tasks loads again."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Inventory tab opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The \"PR-F5-1-36 Vendor\" group is listed: 2 in stock + 1 on order = 3, still at or below Min 4."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "\"PR-F5-1-36-FILTER\" shows with Order Qty 7 (10 − 2 − 1)."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "A message says the part was ordered and names the PO."
+     ]
+    }
+   ]
+  },
+  "PR-F5-1-08": {
+   "steps": [
+    "Open the work order for \"PR-F5-1-08 Customer\" from \"Work Orders\" in the top menu.",
+    "Click the \"Parts\" tab.",
+    "Type 0 as the quantity still to come.",
+    "Save the part.",
+    "Change the quantity still to come to 5.",
+    "Save the part.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the noted PO number in the list's search.",
+    "Open the PO."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"PR-F5-1-08-HOSE\" shows 1 received and 3 still to come."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "0 is typed in the field."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "0 is not saved: it must be more than 0. The hose still shows 1 received and 3 still to come."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The field shows 5."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The hose shows 1 received and 5 still to come."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The PO is listed."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"PR-F5-1-08-HOSE\" shows Ordered 6 (1 + 5), Received 1, Outstanding 5."
+     ]
+    }
+   ]
+  },
+  "PR-F5-3-25": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'Work orders → Receive later', and does not have 'See Financial Data' or 'Work orders → Order parts'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
+    "Have a vendor created for this test, \"PR-F5-3-25 Napa\".",
+    "Have a work order created for this test, by a user with full rights, for customer \"PR-F5-3-25 Customer\" with one approved line holding only part \"PR-F5-3-25 Filter\" (quantity 1, cost $10.00, vendor \"PR-F5-3-25 Napa\"), ordered and not received.",
+    "Have a second browser (or a private window) signed in as a second user whose role has 'Work orders → View', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Work orders → Receive later', 'Vendor and order management → View', 'Part Library and Inventory → View' and 'See Financial Data'."
+   ],
+   "steps": [
+    "Open the work order for \"PR-F5-3-25 Customer\".",
+    "Open \"Tasks\".",
+    "Click the \"Receive\" tab.",
+    "Open the group of the work order, with the group's arrow.",
+    "In the second browser, open the same work order.",
+    "In the second browser, click the arrow beside \"Receive\" on \"PR-F5-3-25 Filter\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"PR-F5-3-25 Filter\" is listed with no \"Receive Later\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F5-3-25 Filter\" is listed with \"Receive\", and with no \"Receive Later\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"PR-F5-3-25 Filter\" is listed with \"Receive\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "A menu opens with \"Receive Later\"."
+     ]
+    }
+   ]
+  },
+  "PR-F5-4-47": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Part sales → View' and 'See Financial Data', and does not have 'Work order lines → Create & Edit' or 'Part sales → Create & Edit'.",
+    "Work at one location for the whole test.",
+    "Have a work order for customer \"PR-F5-4-47 Customer\" with one approved line. Note its number.",
+    "Have a part sale for customer \"PR-F5-4-47 Customer\" that is authorized and not invoiced. Note its number.",
+    "Have a second browser (or a private window) signed in as a second user with the same permissions plus 'Work order lines → Create & Edit' and 'Part sales → Create & Edit'."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the blue \"Add Part\" button in the toolbar.",
+    "Type the noted work order number in Destination.",
+    "Replace it with the noted part sale number.",
+    "In the second browser, click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "In the second browser, click the blue \"Add Part\" button in the toolbar.",
+    "In the second browser, type the noted work order number in Destination.",
+    "In the second browser, replace it with the noted part sale number."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The add-part row opens with \"Inventory\" at the top of the Destination list."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order is not offered. \"Inventory\" is still offered."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The part sale is not offered. \"Inventory\" is still offered."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The add-part row opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The work order is offered."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The part sale is offered."
+     ]
+    }
+   ]
+  },
+  "PR-F5-1-33": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Work at one location for the whole test.",
+    "Have a vendor named \"PR-F5-1-33 Vendor\".",
+    "Have a work order for customer \"PR-F5-1-33 Customer\" with one line that is not approved holding \"PR-F5-1-33 Lamp\" (quantity 1, no sell price), and one approved line holding \"PR-F5-1-33 Hose\" (quantity 1, vendor \"PR-F5-1-33 Vendor\", cost $5.00, sell price $9.00), not ordered, and \"PR-F5-1-33 Belt\" (same details), ordered and not received.",
+    "Have an inventory part \"PR-F5-1-33 Filter\" at this location with Min 4, Max 10, Total Qty 0, vendor \"PR-F5-1-33 Vendor\" and cost $8.00, not on order.",
+    "Start on the Parts page (top menu \"Parts\")."
+   ]
+  },
+  "PR-F5-4-31": {
+   "steps": [
+    "In browser 1, go to \"Vendor Invoices\".",
+    "In browser 1, click the \"⋮\" on the \"PR-F5-4-31-INV\" row.",
+    "In browser 1, click \"Delete Vendor Invoice\".",
+    "In browser 2, open vendor invoice \"PR-F5-4-31-INV\".",
+    "In browser 2, click \"Create Credit\".",
+    "In browser 2, type 1 as the quantity on the \"PR-F5-4-31 Filter\" row.",
+    "In browser 2, change the price on that row to 5.00.",
+    "In browser 2, save the credit.",
+    "In browser 1, click \"Delete Vendor Invoice\" in the question.",
+    "In browser 1, click \"Refresh\" in the alert.",
+    "In browser 1, click the \"⋮\" on the \"PR-F5-4-31-INV\" row.",
+    "In browser 1, open the \"PR-F5-4-31 Filter\" part."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"Delete Vendor Invoice\" is offered."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The \"Delete vendor invoice PR-F5-4-31-INV?\" question opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Create Credit\" shows at the top right."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Create Credit page opens with \"PR-F5-4-31 Vendor\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The row shows quantity 1."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The row shows the price 5.00."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The credit is recorded."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The question closes and a yellow alert under the Vendor Invoices title reads \"This invoice changed. Refresh to see the latest details. Your entries will be kept.\" with \"Refresh\".",
+      "The vendor invoice is not deleted."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The list shows \"PR-F5-4-31-INV\" with its latest details."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The menu opens. \"Delete Vendor Invoice\" is not listed."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "In Stock still reads 2."
+     ]
+    }
+   ]
+  },
+  "PR-F5-6-02": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Add Part row opens with the cursor in \"Destination\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The description shows."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The quantity shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Cost\" stays empty: the letters are not kept."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Sell price\" stays empty: the letters are not kept.",
+      "\"Save\" can still be clicked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The amount is typed in \"Cost\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The part is not added and a message about the cost shows.",
+      "The Add Part row stays open with the description still in it."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"Cost\" shows 10.00."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The part is added and a message says it was added to the noted work order."
+     ]
+    }
+   ]
+  },
+  "PR-F5-5-24": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Service Advisor Analysis: Parts Cost, Parts Profit, Parts Margin, Total Profit, Total Margin\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  },
+  "PR-F5-5-25": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Sales By Customer and Sales By Representative: Parts Margin, Margin, Margin %\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  },
+  "PR-F5-5-26": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Sales By Customer and Sales By Representative: Parts Margin, Margin, Margin %\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  },
+  "PR-F5-5-27": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Sales By Tier and Sales By Category: Parts Cost, Parts Margin, Parts Margin %\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  },
+  "PR-F5-5-28": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Sales By Tier and Sales By Category: Parts Cost, Parts Margin, Parts Margin %\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  },
+  "PR-F5-5-29": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Parts Velocity: Avg Cost, Margin, Margin %\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  },
+  "PR-F5-5-30": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Inventory Value: Unit Cost, Margin, Margin %, Total Cost\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  },
+  "PR-F5-5-31": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Internal Work Orders: Parts cost, Redo parts cost\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  },
+  "PR-INV-038": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order's PO is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Receive Parts opens with \"PR-INV-38 Bulb\": Cost $4.00000, Sell $0.00."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"PR-INV-38 Bulb\" is ticked."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Vendor Invoice #\" shows PR-INV-38-1."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Invoice Date\" shows the date."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"Receive Parts (1)\" is enabled with no blocking tooltip, as in the \"before\" screenshot."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The receipt saves with no question.",
+      "\"PR-INV-38 Bulb\" keeps sell price $0.00."
+     ]
+    }
+   ]
+  },
+  "PR-INV-043": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order's PO is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Receive Parts opens with \"PR-INV-43 Rotor\": Cost $60.00000, Sell $90.00."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"PR-INV-43 Rotor\" is ticked."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Sell changes to $99.00 ($66.00 × 1.5, keeping the 1.5 markup of $90.00 ÷ $60.00).",
+      "The notice reads \"Updating the cost also updates the sell price.\""
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Vendor Invoice #\" shows PR-INV-43-1."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"Invoice Date\" shows the date."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The receipt saves and \"PR-INV-43 Rotor\" shows cost $66.00 and sell price $99.00."
+     ]
+    }
+   ]
+  },
+  "PR-INV-045": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order's PO is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Receive Parts opens with \"PR-INV-45 Valve\", Cost $40.00000 and Sell $90.00."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"PR-INV-45 Valve\" is ticked."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Vendor Invoice #\" shows PR-INV-45-1."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Invoice Date\" shows the date."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "Cost shows $45.00000."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The Finance tab opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The customer invoice is created and the work order shows as invoiced."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The receipt is refused with: \"The cost of part PRINV45-VLV can't be changed because its work order is invoiced or paid. Reload the page and try again.\"",
+      "Receive Parts stays open with the entries."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "No vendor invoice PR-INV-45-1 is listed: nothing in the receipt saved. Clearing the search shows the list's other vendor invoices again."
+     ]
+    }
+   ]
+  },
+  "PR-INV-047-2": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Receive Parts opens with \"PR-INV-47b Filter\" at Cost $8.00000."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-INV-47b Filter\" is ticked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Vendor Invoice #\" shows PR-INV-47b-1."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Invoice Date\" shows the date."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Cost shows $8.50000."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The receipt saves."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The PO is listed in the search results."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "PO detail opens.",
+      "The \"PR-INV-47b Filter\" line shows cost $8.50.",
+      "The PO's history still shows the line ordered at $8.00."
+     ]
+    }
+   ]
+  },
+  "PR-INV-048": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The vendor invoice page opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The page turns into the edit form."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The cost shows $12.00000."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Vendor Invoice PR-INV-48-1 saved.\" shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Inventory list opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Total Qty reads 4.",
+      "Avg Cost reads $12.00 (4 × $12.00 ÷ 4)."
+     ]
+    }
+   ]
+  },
+  "PR-INV-048-2": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The vendor invoice page opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The page turns into the edit form."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The cost shows $12.00000."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Vendor Invoice PR-INV-48b-1 saved.\" shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Inventory list opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Total Qty reads 2.",
+      "Avg Cost reads $12.00: the 2 filters still in stock take the new cost."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The 2 \"PR-INV-48b Filter\" parts on the work order still show cost $10.00 each."
+     ]
+    }
+   ]
+  },
+  "PR-S13-103": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The vendor invoice page for \"PR-S13-103-INV\" opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The page turns into the form."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The additional invoice number field shows \"PR-S13-103-INV-A1\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The network is off."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"The correction could not be saved. Your entries are kept.\" shows with \"Try Again\".",
+      "The cost still shows $93.00000."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The network is back on."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Correction PR-S13-103-INV-A1 saved.\" shows once."
+     ]
+    }
+   ]
+  },
+  "PR-S13-124": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "This test's parts show."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The row for the radiator is ticked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Receive Parts opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Cost shows $310.00000."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Vendor Invoice #\" shows \"PR-S13-124-INV2\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The receipt saves."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The radiator's cost reads $310.00 and its sell price still reads $420.00; the issued invoice is unchanged."
+     ]
+    }
+   ]
+  },
+  "PR-S13-139": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-S13-139 Filter\" shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-S13-139 Filter\" is ticked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Receive Parts opens. The Cost box of \"PR-S13-139 Filter\" reads $0.00000 with an amber outline and \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The amber outline and \"Cost missing\" go away."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The field shows \"PR-S13-139-INV\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The receipt saves."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"Line cost missing\" does not show. The line cost reads $0.00."
+     ]
+    }
+   ]
+  },
+  "PR-S13-58": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-S13-58 Filter\" shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-S13-58 Filter\" is ticked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Receive Parts opens. The Cost box of \"PR-S13-58 Filter\" reads $0.00000 with an amber outline and \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The field shows \"PR-S13-58-INV\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The receipt saves."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The badge shows \"Needs Export Review\" with \"Line cost missing\"."
+     ]
+    }
+   ]
+  },
+  "PR-S13-82": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Total reads $80.00."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The page turns into the form."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Total reads $93.00."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The page leaves edit mode and the cost reads $80.00000 and Total reads $80.00."
+     ]
+    }
+   ]
+  },
+  "PR-S16-19": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The row \"PR-S16-19 Starter\" shows its cost $210.00."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Receive Parts opens with the line \"PR-S16-19 Starter\" and its Cost $210.00000.",
+      "\"+ Add Freight\" and \"+ Record Carrier Invoice\" do not appear under the parts list.",
+      "Tax shows as a figure that cannot be clicked to type.",
+      "The \"Qty Received\" box can be typed in."
+     ]
+    }
+   ]
+  },
+  "PR-S2-33": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Inventory tab opens, grouped by vendor."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The \"PR-S2-33 Vendor\" group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The group's parts show."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The cell shows 9.50."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "A toast names the new PO."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Inventory group is listed."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "Receive Parts opens.",
+      "The cost shows $9.50000."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The part's own cost is still $8.00."
+     ]
+    }
+   ]
+  },
+  "PR-S2-38": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Inventory tab opens, grouped by vendor."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The \"PR-S2-38 Vendor\" group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The group's parts show."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "A toast names the new PO."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Inventory group is listed."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "Receive Parts opens and the line's cost is $0.00000, ready to be entered there."
+     ]
+    }
+   ]
+  },
+  "PR-S5-15": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Receive Parts opens with the 4 \"PR-S5-15 Filter\""
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The quantity reads 4"
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The cost reads $6.00000"
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The invoice number reads \"PR-S5-15 INV2\""
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The receipt saves"
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"PR-S5-15 Filter\" shows the received cost $6.00",
+      "Its sell price still reads $8.00"
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The invoice still reads $80.00 for \"PR-S5-15 Filter\" (10 × $8.00) and is unchanged"
+     ]
+    }
+   ]
+  },
+  "PR-S9-06": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The job line total reads $250.00.",
+      "\"PR-S9-6 Brake Pad\" shows cost $60.00 and a sell price: its share of the $250.00. Note that sell price."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Receive Parts opens with \"PR-S9-6 Brake Pad\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Vendor Invoice #\" shows 90601."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Cost box shows $66.00000."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Receive Parts closes with no error message."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"PR-S9-6 Brake Pad\" shows cost $66.00.",
+      "Its sell price is the one noted in step 1: the higher cost did not change it.",
+      "The job line total still reads $250.00."
+     ]
+    }
+   ]
+  },
+  "PR-S9-20": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The vendor invoice opens with \"PR-S9-20 Bulb\" × 10 and an empty cost."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Cost box of \"PR-S9-20 Bulb\" is empty with the amber hint \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The amber border goes away and the line Total reads $50.00 (10 × $5.00)."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The vendor invoice shows cost $5.00000 for the line."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Inventory page opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The quantity in stock reads 6.",
+      "Avg Cost reads $5.00 (6 × $5.00 ÷ 6)."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The 4 \"PR-S9-20 Bulb\" parts used on the work order still show cost $0.00."
+     ]
+    }
+   ]
+  },
+  "PR-S9-21": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The vendor invoice opens with \"PR-S9-21 Belt\" × 4 and an empty cost."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Edit Vendor Invoice opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The line Total reads $40.00 (4 × $10.00)."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The vendor invoice shows cost $10.00000 for the line."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Inventory page opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The quantity in stock reads 10.",
+      "Avg Cost reads $8.80 ((6 × $8.00 + 4 × $10.00) ÷ 10)."
+     ]
+    }
+   ]
+  },
+  "PR-S9-55": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Reports page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Sales report opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The part sale for \"PR-S9-55 Customer\" is listed with revenue $200.00."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Each of the four shows \"Cost Pending\". Profit does not show $200.00 and Margin does not show 100%."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The vendor invoice opens with an empty cost."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The page turns into the form."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Cost box shows $120.00000."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The vendor invoice saves."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The Reports page opens."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The Sales report opens."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "On the row for \"PR-S9-55 Customer\", Parts Cost reads $120.00 and Profit reads $80.00 ($200.00 − $120.00).",
+      "Margin reads 40% ($80.00 ÷ $200.00).",
+      "\"Cost Pending\" no longer shows on the row, and revenue still reads $200.00."
+     ]
+    }
+   ]
+  },
+  "PR-S9-59": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"Vendor Invoice #\" shows 95901."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The amber border of that Cost box goes away."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Receive Parts closes with no error message.",
+      "The Cost box of \"PR-S9-59 Fan\" still showed the amber \"Cost missing\" hint, and saving was allowed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The vendor invoice opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-S9-59 Free Clip\" shows cost $0.00000 with no amber border.",
+      "\"PR-S9-59 Fan\" shows an empty Cost box with the amber hint \"Cost missing\"."
+     ]
+    }
+   ]
+  },
+  "PR-TP-C-05": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The job line total reads $250.00.",
+      "The sell price of \"PR-TP-C-05 Sensor\" is not blank: it shows its share of the $250.00. Note that sell price."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Receive Parts opens with \"PR-TP-C-05 Sensor\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Vendor Invoice #\" shows 990005."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Cost box shows $40.00000."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Receive Parts closes with no error message."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"PR-TP-C-05 Sensor\" shows cost $40.00.",
+      "Its sell price is the one noted in step 1. It is not blank and it did not change to the matrix price of $60.00 ($40.00 + 50%).",
+      "The job line total still reads $250.00."
+     ]
+    }
+   ]
+  },
+  "PR-S1-12": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed with a count of 1 part."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Only \"PR-S1-12-HOSE\" is listed, and its Cost cell shows \"No cost yet\".",
+      "\"PR-S1-12-RAD\" is not listed."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The cell's text is selected so it can be typed over."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The cell shows 22.50 and an amber \"Unsaved\" shows beside the row's Save."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Unsaved\" goes away.",
+      "The Cost shows $22.50."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The work order shows cost $22.50 and sell price $40.00 on the hose part."
+     ]
+    }
+   ]
+  },
+  "PR-S1-88": {
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-S1-88\" in Search.",
+    "Expand the work order group.",
+    "Click the Cost cell of \"PR-S1-88-HOSE\".",
+    "Type 27.00.",
+    "Click \"Save\" on the row.",
+    "Click the PO number on the row.",
+    "Open the work order for \"PR-S1-88 Customer\" from \"Work Orders\" in the top menu.",
+    "Click the \"Parts\" tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The hose shows cost $25.00000."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The text is selected."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The cell shows 27.00."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The row shows cost $27.00000."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "PO detail opens. The hose line shows Cost $27.00 and Total Cost $54.00 (2 × $27.00)."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-S1-88-HOSE\" still shows sell price $40.00."
+     ]
+    }
+   ]
+  }
+ }
+}

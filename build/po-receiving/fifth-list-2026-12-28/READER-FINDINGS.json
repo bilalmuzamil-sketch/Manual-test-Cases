@@ -1,0 +1,1966 @@
+[
+ {
+  "key": "PR-F5-1-10",
+  "severity": "wrong",
+  "problem": "Steps 5 and 6 type Qty 4 on an Auth To Order row that needs only 1 and expect Save to work. Save is refused there, so the test fails on a correct build. The rule being tested (question 69) is about changing the quantity on the work order.",
+  "source": "PRD comment item 58 with S2-R18: a Qty above what the job still needs disables Order and the row's Save, with \"Only [N] still needed.\" R2: the rest is \"its own row\"; R69: \"If the rest of the part is on its own Auth To Order row, changing one row doesn't change the other.\"",
+  "fix": {
+   "title": "Changing the part still to order leaves the ordered part's PO alone",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Work at one location for the whole test.",
+    "Have a vendor named \"PR-F5-1-10 Vendor\".",
+    "Have a work order for customer \"PR-F5-1-10 Customer\" with one approved line holding part \"PR-F5-1-10-HOSE\" (description \"PR-F5-1-10 Hose\", quantity 3, vendor \"PR-F5-1-10 Vendor\", cost $25.00, sell price $40.00), of which 2 were ordered on Auth To Order (Qty changed to 2, then \"Order\") and none received. Note the PO number."
+   ],
+   "steps": [
+    "Open the work order for \"PR-F5-1-10 Customer\" from \"Work Orders\" in the top menu.",
+    "Click the \"Parts\" tab.",
+    "Change the quantity of the row that is Auth to order to 4.",
+    "Save the part.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the noted PO number in the list's search.",
+    "Open the PO."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"PR-F5-1-10-HOSE\" shows on two rows: quantity 2, Awaiting, and quantity 1, Auth to order."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The quantity field shows 4."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "That row shows quantity 4, Auth to order.",
+      "The other row still shows quantity 2, Awaiting."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The PO is listed."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-F5-1-10-HOSE\" still shows Ordered 2 and Outstanding 2."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-1-15",
+  "severity": "wrong",
+  "problem": "Steps 4 and 6 read a sell price on Auth To Order, which has no Sell Price column (Cost only). Steps 10 and 11 show the cost with two decimals where Receive and Receive Parts show five. The price check stays in step 10, on Receive, which does show Sell Price.",
+  "source": "Design columns: Auth To Order has Cost and no Sell Price; Receive has Cost and Sell Price (design-2026-12-21/DESIGN-VISUAL-INVENTORY.md). Question page Q4 / S1-R19: \"Tasks shows five decimals when the part has a PO line, and two when it doesn't.\" PRD S6-R22: \"In Receive Parts, accept unit costs to five decimal places and display all five ... a unit cost of $2 displays as $2.00000.\"",
+  "fix": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F5-1-15-HOSE\" shows \"No cost yet\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The cell shows 40.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Unsaved\" goes away and the Cost shows $40.00."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A message says 1 part was ordered and names the PO."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-F5-1-15-HOSE\" is listed with cost $40.00000 and sell price $100.00: ordering did not change the price."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "Receive Parts opens with cost $40.00000."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"Vendor Invoice #\" shows \"PR-F5-1-15-INV\"."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "Receive Parts closes with no error message."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "\"PR-F5-1-15-HOSE\" shows cost $40.00 and sell price $60.00 ($40.00 + 50%), not $100.00."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-6-03",
+  "severity": "wrong",
+  "problem": "Step 11 reads the sell price on Auth To Order, which has no Sell Price column, so the one result this test is for cannot be seen.",
+  "source": "Design columns: Auth To Order has Cost and no Sell Price (design-2026-12-21/DESIGN-VISUAL-INVENTORY.md).",
+  "fix": {
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the blue \"Add Part\" button in the toolbar.",
+    "Choose the noted work order in \"Destination\".",
+    "Type \"PR-F5-6-03 Clip\" in \"Description\".",
+    "Type 1 in \"Qty\".",
+    "Type 10.00 in \"Cost\".",
+    "Type -3.00 in \"Sell price\".",
+    "Click \"Save\".",
+    "Open the work order for \"PR-F5-6-03 Customer\" from \"Work Orders\" in the top menu.",
+    "Click the \"Parts\" tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Add Part row opens and \"Sell price\" is empty."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The description shows."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The quantity shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The cost shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Sell price\" shows the negative amount and no message shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The part is added and a message says it was added to the noted work order."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-F5-6-03 Clip\" shows with cost $10.00 and a sell price of minus $3.00."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-1-14",
+  "severity": "wrong",
+  "problem": "The unit cost is written with two decimals in step 4, step 6, where the screen shows five. A tester would fail a correct build.",
+  "source": "Question page Q4 / S1-R19: \"Tasks shows five decimals when the part has a PO line, and two when it doesn't.\"",
+  "fix": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F5-1-14-PAD\" shows cost $60.00000 and sell price $90.00."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The cell shows 66.00 and \"Unsaved\" shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The row shows cost $66.00000 and sell price $99.00 ($66.00 × $90.00 ÷ $60.00)."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"PR-F5-1-14-PAD\" shows cost $66.00 and sell price $99.00."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-1-04",
+  "severity": "wrong",
+  "problem": "The unit cost is written with two decimals in step 5, where the screen shows five. A tester would fail a correct build.",
+  "source": "PRD S6-R22: \"In Receive Parts, accept unit costs to five decimal places and display all five ... a unit cost of $2 displays as $2.00000.\" (PO detail keeps $5.00 and $6.00, as in item 17 of the PRD comment.)",
+  "fix": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "It shows Ordered 10, Cost $5.00 and Total Cost $50.00 (10 × $5.00)."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Receive Parts opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Vendor Invoice #\" shows \"PR-F5-1-04-INV\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The quantity shows 6."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The cost shows $6.00000."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Receive Parts closes with no error message."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "It shows Received 6, Outstanding 4, Cost $6.00 and Total Cost $60.00 (10 × $6.00)."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "A confirmation titled \"Cancel the 4 PR-F5-1-04 Filter not yet received?\" opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The line shows Ordered 10, Received 6, Cancelled 4, Outstanding 0, Cost $6.00 and Total Cost $36.00 ($6.00 × (10 − 4))."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-5-01",
+  "severity": "wrong",
+  "problem": "The unit cost is written with two decimals in step 6, where the screen shows five. A tester would fail a correct build.",
+  "source": "Question page Q34: \"The vendor invoice page and Edit Vendor Invoice both show the unit cost to five decimals (S6-R22).\"",
+  "fix": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "It shows \"PR-F5-5-01 Belt\" × 4 with an empty cost."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The page turns into the form."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The line Total reads $40.00 (4 × $10.00)."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The vendor invoice shows cost $10.00000 for the line."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Inventory page opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The quantity in stock reads 5.",
+      "Avg Cost reads $9.60 ((1 × $8.00 + 4 × $10.00) ÷ 5): the 5 used units came off the oldest receipt."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The 5 \"PR-F5-5-01 Belt\" still show cost $4.80 each, not $0.00 and not $9.60."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-5-02",
+  "severity": "wrong",
+  "problem": "The unit cost is written with two decimals in step 6 (action and result), where Receive Parts shows five.",
+  "source": "PRD S6-R22: \"In Receive Parts, accept unit costs to five decimal places and display all five ... a unit cost of $2 displays as $2.00000.\"",
+  "fix": {
+   "steps": [
+    "Open the work order for \"PR-F5-5-02 Customer\".",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
+    "Click \"Receive\" on the row of the PO that holds \"PR-F5-5-02 Pad\".",
+    "In \"Vendor Invoice #\", type \"F5502-INV\".",
+    "In the Cost box of \"PR-F5-5-02 Pad\", replace $60.00000 with 90.00.",
+    "Click \"Receive Parts (2)\".",
+    "Open the work order for \"PR-F5-5-02 Customer\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The job line total reads $250.00.",
+      "Both parts show a sell price: each one's share of the fixed amount. Note both, and add them up."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Receive Parts opens with both parts."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Vendor Invoice #\" shows F5502-INV."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Cost box shows $90.00000."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Receive Parts closes with no error message."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"PR-F5-5-02 Pad\" shows cost $90.00 and a higher sell price than noted. \"PR-F5-5-02 Rotor\" shows cost $40.00 and a lower sell price than noted.",
+      "The two sell prices add up to the total noted in step 1.",
+      "The job line total still reads $250.00."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-4-18",
+  "severity": "wrong",
+  "problem": "The unit cost is written with two decimals in step 12, step 16, where the screen shows five. A tester would fail a correct build.",
+  "source": "PRD S6-R22: \"In Receive Parts, accept unit costs to five decimal places and display all five ... a unit cost of $2 displays as $2.00000.\" Question page Q34: \"The vendor invoice page and Edit Vendor Invoice both show the unit cost to five decimals (S6-R22).\"",
+  "fix": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F5-4-18 Clip\" shows \"No cost yet\" and no amber \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The cell can be typed in."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The cell shows 0.00 and \"Unsaved\" shows on the row."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Unsaved\" goes away and the Cost shows $0.00."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "A message names the PO number and \"PR-F5-4-18 Vendor\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-F5-4-18 Clip\" shows."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The row is ticked."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "Receive Parts opens. The Cost box of \"PR-F5-4-18 Clip\" reads $0.00000 with no amber outline and no \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The field shows \"PR-F5-4-18-INV\"."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The receipt saves."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 16,
+     "results": [
+      "The vendor invoice reads Unpaid with no \"Needs Export Review\" badge and no \"Line cost missing\".",
+      "The line cost reads $0.00000."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-4-19",
+  "severity": "wrong",
+  "problem": "The unit cost is written with two decimals in step 14, step 18, where the screen shows five. A tester would fail a correct build.",
+  "source": "PRD S6-R22: \"In Receive Parts, accept unit costs to five decimal places and display all five ... a unit cost of $2 displays as $2.00000.\" Question page Q34: \"The vendor invoice page and Edit Vendor Invoice both show the unit cost to five decimals (S6-R22).\"",
+  "fix": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A new part row opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The part number shows."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The description shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The quantity shows 1."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The vendor shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The cost shows 0.00 with no amber \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The sell price shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"PR-F5-4-19 Clip\" is listed on the line."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The part shows Awaiting."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"PR-F5-4-19 Clip\" shows."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The row is ticked."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "Receive Parts opens. The Cost box of \"PR-F5-4-19 Clip\" reads $0.00000 with no amber outline and no \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "The field shows \"PR-F5-4-19-INV\"."
+     ]
+    },
+    {
+     "step": 16,
+     "results": [
+      "The receipt saves."
+     ]
+    },
+    {
+     "step": 17,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 18,
+     "results": [
+      "The vendor invoice reads Unpaid with no \"Needs Export Review\" badge and no \"Line cost missing\".",
+      "The line cost reads $0.00000."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-4-20",
+  "severity": "wrong",
+  "problem": "The unit cost is written with two decimals in step 10, where the screen shows five. A tester would fail a correct build.",
+  "source": "Question page Q34: \"The vendor invoice page and Edit Vendor Invoice both show the unit cost to five decimals (S6-R22).\"",
+  "fix": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Quick Receive window opens with one part row, \"Cost\" blank."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Vendor\" reads \"PR-F5-4-20 Vendor\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The field shows \"PR-F5-4-20-INV\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Part Number\" reads \"PR-F5-4-20 Clip\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Description\" reads \"PR-F5-4-20 Free Clip\".",
+      "The blank \"Cost\" box has no amber outline and no \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Cost\" reads 0.00 with no amber outline."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The receipt saves."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The vendor invoice reads Unpaid with no \"Needs Export Review\" badge and no \"Line cost missing\".",
+      "The line cost reads $0.00000."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-4-21",
+  "severity": "wrong",
+  "problem": "The unit cost is written with two decimals in step 8, where the screen shows five. A tester would fail a correct build.",
+  "source": "Question page Q34: \"The vendor invoice page and Edit Vendor Invoice both show the unit cost to five decimals (S6-R22).\"",
+  "fix": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The bar reads \"1 selected\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The bulk receive page opens. The Cost box of \"PR-F5-4-21 Filter\" reads $0.00 with an amber outline and \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The amber outline and \"Cost missing\" go away."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The field shows \"PR-F5-4-21-INV\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The PO is saved as received."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The vendor invoice reads Unpaid with no \"Needs Export Review\" badge and no \"Line cost missing\".",
+      "The line cost reads $0.00000."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-4-22",
+  "severity": "wrong",
+  "problem": "The unit cost is written with two decimals in step 3, where the screen shows five. A tester would fail a correct build.",
+  "source": "Question page Q34: \"The vendor invoice page and Edit Vendor Invoice both show the unit cost to five decimals (S6-R22).\"",
+  "fix": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Needs Export Review\" badge shows with \"Line cost missing\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The page turns into the form. The Cost box of \"PR-F5-4-22 Filter\" reads $0.00000 with an amber outline and \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The amber outline and \"Cost missing\" go away."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Vendor Invoice PR-F5-4-22-INV saved.\" shows.",
+      "The badge and \"Line cost missing\" are gone. The status reads Unpaid."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-5-06",
+  "severity": "wrong",
+  "problem": "The unit cost is written with two decimals in step 2, where the screen shows five. A tester would fail a correct build.",
+  "source": "PRD S6-R22: \"In Receive Parts, accept unit costs to five decimal places and display all five ... a unit cost of $2 displays as $2.00000.\"",
+  "fix": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Receive Parts opens with 3 \"PR-F5-5-06 Brake Pad\" at $40.00000."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Vendor Invoice #\" shows F5506-INV."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The freight box opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The amount shows 15.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "A Freight row of $15.00 shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A new vendor charge row shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The row reads \"Shop fee\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The row shows $5.00."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The tax box opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "Total reads $150.00 (3 × $40.00 + $15.00 + $5.00 + $10.00)."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"Receipt saved\" shows."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "It shows Tax $10.00 and Total $150.00, with no \"QB Unexported\" badge."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "One bill \"F5506-INV\" is found."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "It shows parts $120.00, freight $15.00 and \"Shop fee\" $5.00, and no tax.",
+      "Its total is $140.00: $10.00 lower than in ShopView ($150.00 − $10.00 tax)."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-5-34",
+  "severity": "wrong",
+  "problem": "The unit cost is written with two decimals in step 2, where the screen shows five. A tester would fail a correct build.",
+  "source": "PRD S6-R22: \"In Receive Parts, accept unit costs to five decimal places and display all five ... a unit cost of $2 displays as $2.00000.\"",
+  "fix": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Receive Parts opens with 3 \"PR-F5-5-34 Brake Pad\" at $40.00000."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Vendor Invoice #\" shows F5534-INV."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The freight box opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The amount shows 15.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "A Freight row of $15.00 shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A new vendor charge row shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The row reads \"Shop fee\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The row shows $5.00."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The tax box opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "Total reads $150.00 (3 × $40.00 + $15.00 + $5.00 + $10.00)."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"Receipt saved\" shows."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "It shows Tax $10.00 and Total $150.00, with no \"QB Unexported\" badge."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "One bill \"F5534-INV\" is found."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "It shows parts $120.00, freight $15.00, \"Shop fee\" $5.00 and tax $10.00.",
+      "Its total is $150.00, the same as in ShopView."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-5-35",
+  "severity": "wrong",
+  "problem": "The unit cost is written with two decimals in step 2, where the screen shows five. A tester would fail a correct build.",
+  "source": "PRD S6-R22: \"In Receive Parts, accept unit costs to five decimal places and display all five ... a unit cost of $2 displays as $2.00000.\"",
+  "fix": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Receive Parts opens with 1 \"PR-F5-5-35 Strut\" at $100.00000."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Vendor Invoice #\" shows F5535-INV."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Tax is $0.00 and Total reads $100.00."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Receipt saved\" shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "It shows Total $100.00, with no \"QB Unexported\" badge."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "One bill \"F5535-INV\" is found."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "It shows the part at $100.00, no tax amount and a total of $100.00."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-3-30",
+  "severity": "wrong",
+  "problem": "The unit cost is written with two decimals in step 7, where the screen shows five. A tester would fail a correct build.",
+  "source": "Question page Q34: \"The vendor invoice page and Edit Vendor Invoice both show the unit cost to five decimals (S6-R22).\"",
+  "fix": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Part Library page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"PR-F5-3-30-332.34\" is listed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The part's page opens with its \"Parts\" table."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Invoice number \"PR-F5-3-30-INV\" is no longer listed, although the \"before\" picture shows it."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Vendor invoice \"PR-F5-3-30-INV\" is listed."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "It still holds \"PR-F5-3-30-33234\", quantity 1, at $5.00000."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-4-44",
+  "severity": "cannot-run",
+  "problem": "The closed No Charge work order cannot be made unless \"Internal Work Orders\" is on, and the test does not ask for it.",
+  "source": "The live No Charge tests and PR-F5-1-12 and PR-F5-5-31 all ask for this setting.",
+  "fix": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+    "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+    "Have a vendor created for this test, \"PR-F5-4-44 Vendor\".",
+    "Have five work orders, each with one part from \"PR-F5-4-44 Vendor\" ordered and not received: one for \"PR-F5-4-44 Open\" that is not Complete, one for \"PR-F5-4-44 Complete\" that is Complete, one for \"PR-F5-4-44 Invoiced\" that is invoiced, one for \"PR-F5-4-44 Paid\" that is paid, and one No Charge work order for \"PR-F5-4-44 Closed\" that is closed."
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-2-12",
+  "severity": "cannot-run",
+  "problem": "The closed No Charge work order cannot be made unless \"Internal Work Orders\" is on, and the test does not ask for it. Also, \"no delete icon\" has nothing to compare with: the test would pass if the icon were missing everywhere.",
+  "source": "R18: \"a part on an invoiced, paid or closed job can't be deleted\", while a partly received part on an open job can be deleted (PRD comment item 12).",
+  "fix": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Work order lines → Create & Edit'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+    "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+    "Have a vendor created for this test, \"PR-F5-2-12 Vendor\".",
+    "Have three work orders created for this test, each with one approved line holding \"PR-F5-2-12 Hose\" (quantity 5, vendor \"PR-F5-2-12 Vendor\") with 3 of the 5 received: one for customer \"PR-F5-2-12 Invoiced\" that is invoiced and not paid, one for customer \"PR-F5-2-12 Paid\" that is invoiced and paid in full, and a No Charge work order for customer \"PR-F5-2-12 Closed\" that is closed.",
+    "Have a fourth work order created for this test, for customer \"PR-F5-2-12 Open\", that is open and not invoiced, with the same part: \"PR-F5-2-12 Hose\" (quantity 5, vendor \"PR-F5-2-12 Vendor\") with 3 of the 5 received."
+   ],
+   "steps": [
+    "Open the work order for \"PR-F5-2-12 Open\".",
+    "Open the work order for \"PR-F5-2-12 Invoiced\".",
+    "Open the work order for \"PR-F5-2-12 Paid\".",
+    "Open the work order for \"PR-F5-2-12 Closed\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"PR-F5-2-12 Hose\" is on its line.",
+      "Its row has a delete icon that can be clicked. Do not click it."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"PR-F5-2-12 Hose\" is on its line.",
+      "Its row has no delete icon that can be clicked."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-F5-2-12 Hose\" is on its line.",
+      "Its row has no delete icon that can be clicked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F5-2-12 Hose\" is on its line.",
+      "Its row has no delete icon that can be clicked."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-5-09",
+  "severity": "cannot-run",
+  "problem": "The test does not say how two approved parts come to be on a Draft PO with nothing ordered, and does not ask for \"Require Ordering Parts\" on. With it off those parts are no longer Draft and the PO leaves Drafts.",
+  "source": "PRD comment item 16: \"When Require Ordering Parts is turned off, an approved job part on a Draft PO moves to Receive as Awaiting and its line is no longer Draft.\" S5-R16: Undo Placement \"returns those lines to Draft on their PO\".",
+  "fix": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View'.",
+    "Work at a location you can access.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have two vendors created for this test, \"PR-F5-5-09 Napa\" and \"PR-F5-5-09 Parts Co\".",
+    "Have a work order created for this test, by a user with full rights, with one approved line holding \"PR-F5-5-09-A\" (quantity 1, vendor \"PR-F5-5-09 Napa\") and \"PR-F5-5-09-B\" (quantity 1, vendor \"PR-F5-5-09 Parts Co\"). Both were ordered and then put back with \"Undo Placement\", so both are Draft lines on the work order's PO and nothing is on order. Note the PO number."
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-1-36",
+  "severity": "weak",
+  "problem": "After the reload the test searches at once. No source says a reload stays on the Inventory tab, and Tasks otherwise opens on Requested, where the vendor group is not listed.",
+  "source": "S1: Tasks opens on the Requested tab. No source line covers a reload.",
+  "fix": {
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the \"Inventory\" tab.",
+    "Type \"PR-F5-1-36\" in Search.",
+    "Expand the vendor group.",
+    "Tick \"PR-F5-1-36-FILTER\".",
+    "In the second browser, click \"Save & Close\" in the New PO window.",
+    "In the first browser, without reloading the page, click \"Order\" on the bar.",
+    "Reload the page.",
+    "Click the \"Inventory\" tab.",
+    "Type \"PR-F5-1-36\" in Search.",
+    "Expand the vendor group.",
+    "Click \"Order\" on the row."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Inventory tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The \"PR-F5-1-36 Vendor\" group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F5-1-36-FILTER\" shows with Order Qty 8 (10 − 2)."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The bar shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The PO is saved as ordered with \"PR-F5-1-36 Vendor\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Nothing is ordered. The row shows \"PR-F5-1-36-FILTER was ordered by PR-F5-1-36 Teammate at\" and the time, then \"Untick it to continue.\""
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "Tasks loads again."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Inventory tab opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The \"PR-F5-1-36 Vendor\" group is listed: 2 in stock + 1 on order = 3, still at or below Min 4."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "\"PR-F5-1-36-FILTER\" shows with Order Qty 7 (10 − 2 − 1)."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "A message says the part was ordered and names the PO."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-1-08",
+  "severity": "weak",
+  "problem": "Step 3 says 0 \"cannot be saved\" but nothing is saved in that step, so the tester has nothing to judge.",
+  "source": "R69: \"After a partial receipt, staff can still change the quantity still to come. It must be more than 0.\"",
+  "fix": {
+   "steps": [
+    "Open the work order for \"PR-F5-1-08 Customer\" from \"Work Orders\" in the top menu.",
+    "Click the \"Parts\" tab.",
+    "Type 0 as the quantity still to come.",
+    "Save the part.",
+    "Change the quantity still to come to 5.",
+    "Save the part.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the noted PO number in the list's search.",
+    "Open the PO."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"PR-F5-1-08-HOSE\" shows 1 received and 3 still to come."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "0 is typed in the field."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "0 is not saved: it must be more than 0. The hose still shows 1 received and 3 still to come."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The field shows 5."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The hose shows 1 received and 5 still to come."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The PO is listed."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"PR-F5-1-08-HOSE\" shows Ordered 6 (1 + 5), Received 1, Outstanding 5."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-2-17",
+  "severity": "weak",
+  "problem": "The answer the test quotes says Receive shows only stock parts, and item 34 says the PO number is not a link. Neither is checked, and no job part exists that could wrongly show.",
+  "source": "R57: \"Receive shows only inventory (stock) parts on order. Work-order and part-sale parts don't show.\" PRD comment item 34: \"The PO number shows but isn't a link\".",
+  "fix": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Part Library and Inventory → Create & Edit' and does not have any 'Vendor and order management' permission, 'Work orders → Order parts', 'Part sales → Create & Edit' or 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F5-2-17 Vendor\".",
+    "Have an inventory part created for this test, \"PR-F5-2-17 Filter\", with Min 4, Total Qty 0, vendor \"PR-F5-2-17 Vendor\" and cost $8.00, not on order.",
+    "Have a placed inventory PO for \"PR-F5-2-17 Vendor\" with 1 \"PR-F5-2-17 Belt\" at $5.00, nothing received.",
+    "Have a work order created for this test, by a user with full rights, for customer \"PR-F5-2-17 Customer\" with one approved line holding \"PR-F5-2-17 Hose\" (quantity 1, cost $5.00, vendor \"PR-F5-2-17 Vendor\"), ordered and not received."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts menu shows \"Part Library\" and \"Supply Chain\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Tasks opens on the \"Inventory\" tab.",
+      "Only two tabs show: \"Inventory\" and \"Receive\". There is no \"Requested\" and no \"Auth To Order\" tab."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The \"PR-F5-2-17 Vendor\" group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F5-2-17 Filter\" is listed. Its fields cannot be changed and it has no \"Order\" button.",
+      "No dollar amount shows on the page."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The group of the inventory PO is listed."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-F5-2-17 Belt\" is listed as still to be received.",
+      "It has no \"Receive\" and no \"Cancel\" that can be clicked, and none of its fields can be changed.",
+      "No dollar amount shows on the page.",
+      "Its PO number shows as plain text, not a link.",
+      "\"PR-F5-2-17 Hose\" is not listed: only stock parts show."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-3-25",
+  "severity": "weak",
+  "problem": "\"No Receive Later\" would also pass if the choice were missing for everyone or the record were set up wrongly. The test needs a user who does see it on the same part.",
+  "source": "Q116: \"Receive Later sits with Receive on the work order, which needs Order parts\".",
+  "fix": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'Work orders → Receive later', and does not have 'See Financial Data' or 'Work orders → Order parts'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
+    "Have a vendor created for this test, \"PR-F5-3-25 Napa\".",
+    "Have a work order created for this test, by a user with full rights, for customer \"PR-F5-3-25 Customer\" with one approved line holding only part \"PR-F5-3-25 Filter\" (quantity 1, cost $10.00, vendor \"PR-F5-3-25 Napa\"), ordered and not received.",
+    "Have a second browser (or a private window) signed in as a second user whose role has 'Work orders → View', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Work orders → Receive later', 'Vendor and order management → View', 'Part Library and Inventory → View' and 'See Financial Data'."
+   ],
+   "steps": [
+    "Open the work order for \"PR-F5-3-25 Customer\".",
+    "Open \"Tasks\".",
+    "Click the \"Receive\" tab.",
+    "Open the group of the work order, with the group's arrow.",
+    "In the second browser, open the same work order.",
+    "In the second browser, click the arrow beside \"Receive\" on \"PR-F5-3-25 Filter\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"PR-F5-3-25 Filter\" is listed with no \"Receive Later\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F5-3-25 Filter\" is listed with \"Receive\", and with no \"Receive Later\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"PR-F5-3-25 Filter\" is listed with \"Receive\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "A menu opens with \"Receive Later\"."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-4-47",
+  "severity": "weak",
+  "problem": "\"Not offered\" would also pass if the two records could never be chosen, or the search did not find numbers. The test needs a user who is offered both.",
+  "source": "Q8: \"a work order needs Work order lines › Create & Edit and a part sale needs Part sales › Create & Edit\".",
+  "fix": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Part sales → View' and 'See Financial Data', and does not have 'Work order lines → Create & Edit' or 'Part sales → Create & Edit'.",
+    "Work at one location for the whole test.",
+    "Have a work order for customer \"PR-F5-4-47 Customer\" with one approved line. Note its number.",
+    "Have a part sale for customer \"PR-F5-4-47 Customer\" that is authorized and not invoiced. Note its number.",
+    "Have a second browser (or a private window) signed in as a second user with the same permissions plus 'Work order lines → Create & Edit' and 'Part sales → Create & Edit'."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the blue \"Add Part\" button in the toolbar.",
+    "Type the noted work order number in Destination.",
+    "Replace it with the noted part sale number.",
+    "In the second browser, click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "In the second browser, click the blue \"Add Part\" button in the toolbar.",
+    "In the second browser, type the noted work order number in Destination.",
+    "In the second browser, replace it with the noted part sale number."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The add-part row opens with \"Inventory\" at the top of the Destination list."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order is not offered. \"Inventory\" is still offered."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The part sale is not offered. \"Inventory\" is still offered."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The add-part row opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The work order is offered."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The part sale is offered."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-1-33",
+  "severity": "weak",
+  "problem": "The test creates no parts. On a tab with nothing listed there may be no column header to hover over.",
+  "source": "PRD comment item 58 (S1-R47) gives the tooltip for the column header on Tasks.",
+  "fix": {
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Work at one location for the whole test.",
+    "Have a vendor named \"PR-F5-1-33 Vendor\".",
+    "Have a work order for customer \"PR-F5-1-33 Customer\" with one line that is not approved holding \"PR-F5-1-33 Lamp\" (quantity 1, no sell price), and one approved line holding \"PR-F5-1-33 Hose\" (quantity 1, vendor \"PR-F5-1-33 Vendor\", cost $5.00, sell price $9.00), not ordered, and \"PR-F5-1-33 Belt\" (same details), ordered and not received.",
+    "Have an inventory part \"PR-F5-1-33 Filter\" at this location with Min 4, Max 10, Total Qty 0, vendor \"PR-F5-1-33 Vendor\" and cost $8.00, not on order.",
+    "Start on the Parts page (top menu \"Parts\")."
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-6-06",
+  "severity": "weak",
+  "problem": "Repeats PR-F5-4-20, which does the same Quick Receive with 0.00 typed and also checks that no amber \"Cost missing\" shows, that the status is Unpaid and that there is no \"Needs Export Review\" badge. Nothing in this test is checked only here.",
+  "source": "Both rest on the same rule: a 0.00 typed by staff with See Financial Data counts as confirmed (PRD comment item 44, Q111).",
+  "fix": {
+   "action": "remove (covered by PR-F5-4-20; add S6-R43 to that test's refs)"
+  }
+ },
+ {
+  "key": "PR-F5-4-31",
+  "severity": "wording",
+  "problem": "Step 6 bundles several actions: quantity, price and save.",
+  "source": "Test format: one action per step.",
+  "fix": {
+   "steps": [
+    "In browser 1, go to \"Vendor Invoices\".",
+    "In browser 1, click the \"⋮\" on the \"PR-F5-4-31-INV\" row.",
+    "In browser 1, click \"Delete Vendor Invoice\".",
+    "In browser 2, open vendor invoice \"PR-F5-4-31-INV\".",
+    "In browser 2, click \"Create Credit\".",
+    "In browser 2, type 1 as the quantity on the \"PR-F5-4-31 Filter\" row.",
+    "In browser 2, change the price on that row to 5.00.",
+    "In browser 2, save the credit.",
+    "In browser 1, click \"Delete Vendor Invoice\" in the question.",
+    "In browser 1, click \"Refresh\" in the alert.",
+    "In browser 1, click the \"⋮\" on the \"PR-F5-4-31-INV\" row.",
+    "In browser 1, open the \"PR-F5-4-31 Filter\" part."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"Delete Vendor Invoice\" is offered."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The \"Delete vendor invoice PR-F5-4-31-INV?\" question opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Create Credit\" shows at the top right."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Create Credit page opens with \"PR-F5-4-31 Vendor\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The row shows quantity 1."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The row shows the price 5.00."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The credit is recorded."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The question closes and a yellow alert under the Vendor Invoices title reads \"This invoice changed. Refresh to see the latest details. Your entries will be kept.\" with \"Refresh\".",
+      "The vendor invoice is not deleted."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The list shows \"PR-F5-4-31-INV\" with its latest details."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The menu opens. \"Delete Vendor Invoice\" is not listed."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "In Stock still reads 2."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-6-02",
+  "severity": "wording",
+  "problem": "Step 8 gives two possible results (\"shows the negative amount, or a message…\"), so any behaviour passes. Step 9 is the real check.",
+  "source": "Q104: \"A negative cost isn't accepted and shows today's own message.\"",
+  "fix": {
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Add Part row opens with the cursor in \"Destination\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The description shows."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The quantity shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Cost\" stays empty: the letters are not kept."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Sell price\" stays empty: the letters are not kept.",
+      "\"Save\" can still be clicked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The amount is typed in \"Cost\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The part is not added and a message about the cost shows.",
+      "The Add Part row stays open with the description still in it."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"Cost\" shows 10.00."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The part is added and a message says it was added to the noted work order."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "PR-F5-5-24",
+  "severity": "wording",
+  "problem": "The quoted source is the row for the Sales report, not for the report this test opens.",
+  "source": "Q53: \"Service Advisor Analysis: Parts Cost, Parts Profit, Parts Margin, Total Profit, Total Margin\"",
+  "fix": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Service Advisor Analysis: Parts Cost, Parts Profit, Parts Margin, Total Profit, Total Margin\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  }
+ },
+ {
+  "key": "PR-F5-5-25",
+  "severity": "wording",
+  "problem": "The quoted source is the row for the Sales report, not for the report this test opens.",
+  "source": "Q53: \"Sales By Customer and Sales By Representative: Parts Margin, Margin, Margin %\"",
+  "fix": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Sales By Customer and Sales By Representative: Parts Margin, Margin, Margin %\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  }
+ },
+ {
+  "key": "PR-F5-5-26",
+  "severity": "wording",
+  "problem": "The quoted source is the row for the Sales report, not for the report this test opens.",
+  "source": "Q53: \"Sales By Customer and Sales By Representative: Parts Margin, Margin, Margin %\"",
+  "fix": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Sales By Customer and Sales By Representative: Parts Margin, Margin, Margin %\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  }
+ },
+ {
+  "key": "PR-F5-5-27",
+  "severity": "wording",
+  "problem": "The quoted source is the row for the Sales report, not for the report this test opens.",
+  "source": "Q53: \"Sales By Tier and Sales By Category: Parts Cost, Parts Margin, Parts Margin %\"",
+  "fix": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Sales By Tier and Sales By Category: Parts Cost, Parts Margin, Parts Margin %\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  }
+ },
+ {
+  "key": "PR-F5-5-28",
+  "severity": "wording",
+  "problem": "The quoted source is the row for the Sales report, not for the report this test opens.",
+  "source": "Q53: \"Sales By Tier and Sales By Category: Parts Cost, Parts Margin, Parts Margin %\"",
+  "fix": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Sales By Tier and Sales By Category: Parts Cost, Parts Margin, Parts Margin %\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  }
+ },
+ {
+  "key": "PR-F5-5-29",
+  "severity": "wording",
+  "problem": "The quoted source is the row for the Sales report, not for the report this test opens.",
+  "source": "Q53: \"Parts Velocity: Avg Cost, Margin, Margin %\"",
+  "fix": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Parts Velocity: Avg Cost, Margin, Margin %\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  }
+ },
+ {
+  "key": "PR-F5-5-30",
+  "severity": "wording",
+  "problem": "The quoted source is the row for the Sales report, not for the report this test opens.",
+  "source": "Q53: \"Inventory Value: Unit Cost, Margin, Margin %, Total Cost\"",
+  "fix": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Inventory Value: Unit Cost, Margin, Margin %, Total Cost\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  }
+ },
+ {
+  "key": "PR-F5-5-31",
+  "severity": "wording",
+  "problem": "The quoted source is the row for the Sales report, not for the report this test opens. It also reads only \"Parts cost\" and leaves out \"Redo parts cost\", the second column named for this report, so that column has no test.",
+  "source": "Q53: \"Internal Work Orders: Parts cost, Redo parts cost\"",
+  "fix": {
+   "source": "PO and Receiving question page, question 53 (saved 27 Dec 2026 19:07 UTC): \"Cost Pending shows in these columns. Engineering still has to confirm this list. [...] - Internal Work Orders: Parts cost, Redo parts cost\". PRD comment 1105199142 of Ammar Mughamis, 27 Dec 2026 21:59 UTC, item 59: \"Please confirm this list of reports and columns, because QA needs it to finish those tests.\""
+  }
+ }
+]

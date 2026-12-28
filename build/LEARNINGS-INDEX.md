@@ -16,7 +16,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 
 ## Before writing or changing test cases
 - Before changing an existing test, start from its LIVE text: the build verification session corrects set-ups in TMS, so our saved library can be behind (Technician Production, 26 Dec 2026) → `build/technician-production/PROJECT-STATE.md`.
-- A PowerTools link (powertools.shopview.com/md-viewer/…) opens only with a ShopView Google sign-in: ask the QA lead for the .md file at once.
+- PowerTools (powertools.shopview.com): the saved key (environment secret, 28 Dec 2026) works with `curl -H "Authorization: Bearer dummy"`. It opens test plans (`/api/v1/test-plans`), PowerTools PRDs (`/api/v1/prds`, 335, mostly AI-written, not our Confluence PRDs) and the MCP address `/mcp`; docs at `/docs/api`. It does NOT open `/md-viewer/…` links (tech plans): no route or tool exists, they need the Google sign-in, so ask the QA lead for the .md file at once. Look only.
 - Set-up belongs to the case and to nothing else; no case leans on another (L-11). Nothing is held for what a tester can obtain (L-10).
 - One action per step (L-08); split independent checks (L-09); a changed case is changed top to bottom (L-06).
 - A tester must be able to set it up (L-14); "does not appear" needs a control (L-15); say what is seen, not "as in the design" (L-16).
