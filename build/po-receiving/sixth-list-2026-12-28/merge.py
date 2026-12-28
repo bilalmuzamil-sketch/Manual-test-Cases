@@ -29,7 +29,7 @@ d['steps'][10]='Type the older noted PO number in the global search box at the t
 d['steps'][11]='Click the PO in the search results.'
 WHERE='The Vendor Bill Export is the "Vendor Bill" file: Reports, then "Export Reports" in the left menu, then "Vendor Bill" in "Report Name".'
 NOW='AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026'
-for k in ('PR-S13-59','PR-S13-71','PR-S13-72','PR-S13-73','PR-INV-049-3','PR-INV-057','PR-INV-063','PR-INV-063-2','PR-INV-083','PR-F5-4-28'):
+for k in ('PR-S13-59','PR-S13-71','PR-S13-72','PR-S13-73','PR-INV-049-3','PR-INV-057','PR-INV-063','PR-INV-063-2','PR-F5-4-28'):
     d=old(k); d['preconditions']=d['preconditions']+[WHERE]; d['why']='says where the Vendor Bill Export is'
 for k,d in A.items(): # Continue Receiving saves with "Save to Saved Invoice (N)" (S6-R38)
     s=' '.join(d['steps'])

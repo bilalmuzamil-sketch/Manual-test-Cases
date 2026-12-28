@@ -154,7 +154,7 @@ QA lead: "Filter now, update TMS". 150 questions checked: 111 kept (renumbered 1
 
 
 ## Sixth list, from Ammar's 36 answers of 28 Dec 2026 (READY, waiting for the QA lead's yes; nothing written to TMS)
-- `sixth-list-2026-12-28/`: `merge.py` -> `SIXTH-LIST.json` (85 changed, 132 new, 0 removed), `gate.py` passes, notes per part in `out/NOTES-*.md`.
+- `sixth-list-2026-12-28/`: `merge.py` -> `SIXTH-LIST.json` (84 changed, 132 new, 0 removed; PR-INV-083 left alone, its live text is already right), `gate.py` passes, notes per part in `out/NOTES-*.md`.
 - 14 tests come off HOLD. 31 tests go on HOLD for SV-14295 (Board Backlog, not built): 26 where a sell price, 5 where a missing description decides Requested or Quoted.
 - SV-14295 settles one point: parts already on a work order keep their status on release day.
 - A work order has only one open PO today. It gets a second one after the first is received in full. PR-F6-1-31 uses that; it needs one staging record before the deployment.
