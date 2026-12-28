@@ -141,3 +141,8 @@ QA lead: "Filter now, update TMS". 150 questions checked: 111 kept (renumbered 1
 - Records and pictures: `staging-seed-2026-12-28/SEED-MANIFEST.json`. Six tests updated in TMS by `tms-2026-12-28/write_seed.py` (10008113, 10007307, 10008279, 10008280, 10008356 held, 10007637). The live text is newer than `FIFTH-LIST.json` for these.
 - PR-F5-1-51 is not written: its record cannot be made and no old one exists (Ammar: then skip it).
 - PROPOSALS.md approved and done the same day (`tms-2026-12-28/write_two.py`): 10007646 rewritten on work order S2-62724; 10007617 moved to "Developer or automated checks" with HOLD and taken out of run 99 (1,492 tests). Ammar told by Slack direct message about questions 127 to 131.
+
+## 28 Dec 2026 (evening): check for more questions for Ammar (QA lead: "see if more questions need to be added for him")
+- Three workers read PRD v146, all 197 answers, the PRD comment, the plan and the tests (`questions-2026-12-28b/`: A, B, C .json/.md, `make_seed.py`, `seed/`). 18 found, 1 double merged: 17 new questions, plus points 59 to 62 = **132 to 152 on the page "PO and Receiving questions"**, read back equal. Open now: 127 to 152 (26). Ammar not yet told about 132 to 152 (ask first).
+- Five candidates left out on purpose as too rare or too small (last table in B.md).
+- Test gaps found, not written (ask first): Vendor Credit Memo export with linked credits (S13-R15); the first cost typed in Edit Vendor Invoice on a job part that already has a typed price (S9-R24, comment item 6).
