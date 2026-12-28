@@ -1,0 +1,49 @@
+== start 16:29:55Z taxes 599, free 580, free ZZ78 485
+ok    | tax set by hand on work order S15078-19896 | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+ok    | another customer saved | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | screen Settings → Taxes, "ZZ78 Tax 002": trash icon pale, cannot be clicked ("Cannot delete currently used tax") | B10-work-order-tax-used.png
+ok    | delete of the used tax (work order) refused | 400 {"errors":[{"error":"Tax is not deletable as it is used by one or more workplaces, companies, work orders, or vendors"}]}
+ok    | tax taken off the work order | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+ok    | screen Settings → Taxes, "ZZ78 Tax 002": trash icon red, can be clicked ("Delete Tax") | B11-work-order-tax-released.png
+ok    | two saved addresses with taxes, no document yet | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | estimate: Ship To = Alpha | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+ok    | another customer saved | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | screen Settings → Taxes, "ZZ78 Tax 002": trash icon pale, cannot be clicked ("Cannot delete currently used tax") | B12-ship-to-tax-used.png
+ok    | delete of the used tax (open estimate Ship To) refused | 400 {"errors":[{"error":"Tax is not deletable as it is used by one or more workplaces, companies, work orders, or vendors"}]}
+ok    | Ship To Alpha → Beta: Alpha free, Beta locked | all 599 flags compared, wrong 0  | date moved on 2 (ZZ78 Tax 002, ZZ78 Tax 003)
+ok    | Ship To back to This customer | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 003)
+ok    | screen Settings → Taxes, "ZZ78 Tax 003": trash icon red, can be clicked ("Delete Tax") | B13-ship-to-tax-released.png
+ok    | two work orders ship to Alpha | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+ok    | one of the two deleted: still in use | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | screen Settings → Taxes, "ZZ78 Tax 002": trash icon pale, cannot be clicked ("Cannot delete currently used tax") | B14-two-jobs-one-deleted.png
+ok    | estimate approved (now a work order) | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | the last work order deleted | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+ok    | screen Settings → Taxes, "ZZ78 Tax 002": trash icon red, can be clicked ("Delete Tax") | B15-deleted-work-order.png
+declined: 201 {"data":{"work_order_id":"9dc9e424-6349-4a38-8470-4d22473968b8","message":"Status changed."}}
+ok    | estimate declined: a declined one is still an open document, so still in use | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+ok    | declined one deleted | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+ok    | part sale P15078-435: Ship To = Beta | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 003)
+ok    | another customer saved | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | screen Settings → Taxes, "ZZ78 Tax 003": trash icon pale, cannot be clicked ("Cannot delete currently used tax") | B16-part-sale-ship-to.png
+ok    | part sale deleted | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 003)
+ok    | new part sale takes the customer’s default Ship To | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+ok    | new work order takes it too | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | part sale deleted: the work order still holds it | all 599 flags compared, wrong 0  | date moved on 0 ()
+address change with Update All: 200 {"data":{"id":"f1339451-7092-4078-890f-1cf4311bf04e","name":"ZZ78 Alpha Yard","address_1":"634 Water Street","address_2":null,"city":"Kelowna","state_or_province":"British Columbia","postal_code":"V1Y
+ok    | Alpha gets another tax, "Update All" open documents (work order Ship To tax now ZZ78 Tax 004) | all 599 flags compared, wrong 0  | date moved on 2 (ZZ78 Tax 004, ZZ78 Tax 002)
+ok    | a second work order to Beta | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 003)
+change customer: 200 {"data":{"linesPricedForPreviousCustomer":{"count":0,"tierName":null,"noticeId":null,"workOrderTierName":null,"customerName":null,"customerTierName":null}}}
+ok    | work order's customer changed (its Ship To tax: none) | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 003)
+one-off: 200
+ok    | one-off Ship To address with a tax | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+ok    | one-off taken off | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+ok    | by-hand tax on a work order that ships to This customer | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+NOTE | work order with ONLY a by-hand tax deleted: flag deletable=false at once (develop does not refresh here: a false at once is the old way too)
+ok    | … and after the next save | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+ok    | open work order S15078-19902 at South Dallas Service Center ships to Beta (seen from the home location) | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 003)
+ok    | saved at the home location: still in use | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | screen Settings → Taxes, "ZZ78 Tax 003": trash icon pale, cannot be clicked ("Cannot delete currently used tax") | B17-other-location-job.png
+deleted there: 201
+ok    | deleted at the other location | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 003)
+ok    | last one deleted | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 004)
+== end part 2: steps 31, not right 0

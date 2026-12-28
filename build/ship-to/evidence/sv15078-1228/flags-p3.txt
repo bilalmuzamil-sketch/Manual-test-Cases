@@ -1,0 +1,36 @@
+== start 16:32:41Z taxes 599, free 580, free ZZ78 485
+ok    | work order S15078-19903 complete, not invoiced | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+ok    | invoiced: an invoice frees the Ship To tax | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+ok    | screen Settings → Taxes, "ZZ78 Tax 002": trash icon red, can be clicked ("Delete Tax") | B18-invoiced-free.png
+ok    | another customer saved: still free | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | invoice reversed: in use again | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+ok    | screen Settings → Taxes, "ZZ78 Tax 002": trash icon pale, cannot be clicked ("Cannot delete currently used tax") | B19-reversed-used.png
+ok    | delete of the used tax (reversed invoice) refused | 400 {"errors":[{"error":"Tax is not deletable as it is used by one or more workplaces, companies, work orders, or vendors"}]}
+ok    | invoiced again | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+ok    | payment: paid; status Paid | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | screen Settings → Taxes, "ZZ78 Tax 002": trash icon red, can be clicked ("Delete Tax") | B20-paid-free.png
+new line on the PAID work order: 409 {"errors":[{"error":"Lines cannot be added to an invoiced or paid work order."}]}; jobs of the customer: paid
+  first one is now Paid, new one none
+ok    | paid one opened again by a new line | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | invoiced work order with a by-hand tax (status Invoiced): a work order's own tax stays in use | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 003)
+ok    | delete of the used tax (invoiced work order, by-hand tax) refused | 400 {"errors":[{"error":"Tax is not deletable as it is used by one or more workplaces, companies, work orders, or vendors"}]}
+Internal Work Orders switched on: 200 {"data":{"internal_work_orders":true,"first_enable":true,"flagged_customer_ids":[]}}
+category 201{"data":{"key":"c_0f64d23016d2a8a239144361e0397a32"}}
+category no_charge: {"key":"c_0f64d23016d2a8a239144361e0397a32","list":"no_charge","name":"ZZ78 no_charge","is_default":false,"requires_original_work_order":false,"archived":false,"internal_customers_count":0,"internal_c
+category 201{"data":{"key":"c_859be73318770c504b6fc664ee2646a5"}}
+category internal: {"key":"c_859be73318770c504b6fc664ee2646a5","list":"internal","name":"ZZ78 internal","is_default":false,"requires_original_work_order":false,"archived":false,"internal_customers_count":0,"internal_cus
+ok    | work order S15078-19905 complete, ships to Gamma | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 002)
+convert to No Charge: 200 {"data":{"work_order_id":"78bfec9b-148e-4b6a-a27e-f40ad43df21b","classification":"no_charge","no_charge_category":{"key":"c_0f64d23016d2a8a239144361e0397a32","name":"ZZ78 no_charge","archived":false},
+line Error: fixed line: HTTP 422 {"errors":[{"fixed_price_not_available":"A line of a No Charge work order has no fixed price."}]}
+ok    | No Charge work order, still open | all 599 flags compared, wrong 0  | date moved on 0 ()
+close No Charge 409 {"errors":[{"no_completed_line":"A work order must have at least one completed line in order for it to be eligible for invoicing."}]}; preview 200 {"data":{"work_order_id":"78bfec9b-148e-4b6a-a27e-f40ad43df21b","classification":"no_charge","category":{"key":"c_0f64d23016d2a8a239144361e0397a32","name":"ZZ78 no_charge","archived":false},"original_required_missing":false,"is_complete":true,"posting_date_default":"2026-12-28","money_visible":true,
+closed No Charge: 409; status Complete, shown complete, no_charge
+line Error: fixed line: HTTP 422 {"errors":[{"fixed_price_not_available":"A line of an internal work order has no fixed price."}]}
+ok    | Internal work order, open | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 004)
+close Internal 409 {"errors":[{"no_completed_line":"A work order must have at least one completed line in order for it to be eligible for invoicing."}]}; preview 200 {"data":{"work_order_id":"7137b3bd-baa1-409a-a287-4ed8909d961b","classification":"internal","category":{"key":"c_859be73318770c504b6fc664ee2646a5","name":"ZZ78 internal","archived":false},"original_required_missing":false,"is_complete":true,"posting_date_default":"2026-12-28","money_visible":true,"h
+closed Internal: 409; status Complete, shown complete, internal
+split: 201 {"data":{"id":"a1656415-c047-4f45-832c-a6f0e9caae60"}}
+ok    | work order split in two | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | the first deleted: the split one still holds it | all 599 flags compared, wrong 0  | date moved on 0 ()
+WRONG | both deleted | all 599 flags compared, wrong 2 ZZ78 Tax 002 shows false, rule says true; ZZ78 Tax 002 shows false, rule says true | date moved on 0 ()
+== end part 3: steps 14, not right 1

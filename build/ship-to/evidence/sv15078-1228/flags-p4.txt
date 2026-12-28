@@ -1,0 +1,20 @@
+== start 16:34:54Z taxes 599, free 577, free ZZ78 482
+default before: GST,HST BC
+default now: ZZ78 Tax 005
+WRONG | tax 1 is the default now (HST BC loses its second mark and nobody uses it) | all 599 flags compared, wrong 2 HST BC shows false, rule says true; HST BC shows false, rule says true | date moved on 3 (ZZ78 Tax 005, GST, HST BC)
+ok    | screen Settings → Taxes, "ZZ78 Tax 005": trash icon pale, cannot be clicked ("Cannot delete currently used tax") | B23-default-tax.png
+ok    | delete of the used tax (default) refused | 400 {"errors":[{"error":"Tax is not deletable as it is used by one or more workplaces, companies, work orders, or vendors"}]}
+WRONG | default goes from tax 1 to tax 2: old one free, new one locked | all 599 flags compared, wrong 2 HST BC shows false, rule says true; HST BC shows false, rule says true | date moved on 2 (ZZ78 Tax 005, ZZ78 Tax 006)
+ok    | screen Settings → Taxes, "ZZ78 Tax 005": trash icon red, can be clicked ("Delete Tax") | B24-old-default-free.png
+ok    | screen Settings → Taxes, "ZZ78 Tax 006": trash icon pale, cannot be clicked ("Cannot delete currently used tax") | B25-new-default-locked.png
+WRONG | another customer saved | all 599 flags compared, wrong 2 HST BC shows false, rule says true; HST BC shows false, rule says true | date moved on 0 ()
+WRONG | default back to GST | all 599 flags compared, wrong 2 HST BC shows false, rule says true; HST BC shows false, rule says true | date moved on 2 (GST, ZZ78 Tax 006)
+ok    | delete of the free tax (was the default) works | 204
+WRONG | a free tax renamed | all 598 flags compared, wrong 2 HST BC shows false, rule says true; HST BC shows false, rule says true | date moved on 1 (ZZ78 Tax 008)
+WRONG | a new tax made: starts free | all 599 flags compared, wrong 2 HST BC shows false, rule says true; HST BC shows false, rule says true | date moved on 0 ()
+public API: customer gets a tax 200 {"data":{"id":"24e1b876-774f-4466-8f1f-3ccb5167dd12","name":"ZZ78 Public Api 671941","address_1":"78 Orchard Road","address_2":null,"city":"Kelowna","state_or_province":"British Columbia","postal_code
+WRONG | public API: customer’s tax set | all 599 flags compared, wrong 2 HST BC shows false, rule says true; HST BC shows false, rule says true | date moved on 1 (ZZ78 Tax 008)
+public API: taken off 200
+WRONG | public API: customer’s tax taken off | all 599 flags compared, wrong 2 HST BC shows false, rule says true; HST BC shows false, rule says true | date moved on 1 (ZZ78 Tax 008)
+== end part 4: steps 8, not right 8
+== start 16:35:49Z taxes 599, free 577, free ZZ78 481

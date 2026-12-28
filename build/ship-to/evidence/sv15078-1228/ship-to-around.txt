@@ -1,0 +1,30 @@
+work order S15078-19916
+messages: ["check_circle\nTax changed to ZZ78 Five 387151 (5%).\nClose"]
+Ship To Yard Five (5%): subtotal Subtotal $221.00 | tax ZZ78 Five 387151 (5%) $11.05 | total Total $232.05
+flags: Five del false, Twelve del true
+Ship To changed on the screen, answered 1.30 s after opening the list
+messages: ["check_circle\nTax changed to ZZ78 Twelve 387151 (12%).\nClose"]
+Ship To Yard Twelve (12%): subtotal Subtotal $221.00 | tax ZZ78 Twelve 387151 (12%) $26.52 | total Total $247.52
+flags: Five del true, Twelve del false
+LOG: Work Order Log search Search close Event User Line Details Date arrow_drop_up Time Tax overridden Admin ShopView - Taxes: ZZ78 Five 387151 → ZZ78 Twelve 387151 Rate: 5% → 12% Dec 28, 2026 10:47 AM Ship To changed Admin ShopView - Ship To: ZZ78 Yard Five · 500 Water Street · Kelowna, British Columbia V1Y 1J1 → ZZ78 Yard Twelve · 1200 Water Street · Kelowna, British Columbia V1Y 1J1 Dec 28, 2026 10:47 AM Tax overridden Admin ShopView - Taxes: GST → ZZ78 Five 387151 Rate: 5% → 5% Dec 28, 2026 10:47 AM Ship To changed Admin ShopView - Ship To: This customer → ZZ78 Yard Five · 500 Water Street · Kelowna, British Columbia V1Y 1J1 Dec 28, 2026 10:47 AM Line created Admin ShopView ZZAUTOTEST fixed 200.00 - Dec 28, 2026 10:46 AM Created Admin ShopView - - Dec 28, 2026 10:46 AM
+RED on the page and in the network: nothing
+before (both work orders ship to A): A,B,C deletable = false,true,true
+before (both work orders ship to A): A,B,C deletable = false,true,true
+two windows, two clicks at once: 200 at 48.615 | 200 at 48.701
+after (one to B, one to C): A,B,C deletable = false,false,false — the rule says true,false,false
+RED: nothing
+20 rounds, two work orders leave the same tax at the same moment: wrong flags in 20 rounds round 0: false,false,false answers 200,200; round 1: false,false,false answers 200,200; round 2: false,false,false answers 200,200; round 3: false,false,false answers 200,200; round 4: false,false,false answers 200,200; round 5: false,false,false answers 200,200
+after the next save: true,false,false
+20 rounds, two customers leave the same tax at the same moment: wrong flags in 20 rounds round 0: false,false,false answers 200,200; round 1: false,false,false answers 200,200; round 2: false,false,false answers 200,200; round 3: false,false,false answers 200,200; round 4: false,false,false answers 200,200; round 5: false,false,false answers 200,200
+the live delete of A answers 204
+before (both work orders ship to A): A,B,C deletable = false,true,true
+two windows, two clicks at once: 200 at 07.640 | 200 at 07.559
+after (one to B, one to C): A,B,C deletable = false,false,false — the rule says true,false,false
+RED: nothing
+20 rounds, two work orders leave the same tax at the same moment: wrong flags in 20 rounds round 0: false,false,false answers 200,200; round 1: false,false,false answers 200,200; round 2: false,false,false answers 200,200; round 3: false,false,false answers 200,200; round 4: false,false,false answers 200,200; round 5: false,false,false answers 200,200
+after the next save: true,false,false
+20 rounds, two customers leave the same tax at the same moment: wrong flags in 20 rounds round 0: false,false,false answers 200,200; round 1: false,false,false answers 200,200; round 2: false,false,false answers 200,200; round 3: false,false,false answers 200,200; round 4: false,false,false answers 200,200; round 5: false,false,false answers 200,200
+the trash icon of A now: grey ("Cannot delete currently used tax")
+after the next save of any customer: true,false,false
+10 rounds, the second save 0.6 s after the first: wrong flags in 0 rounds
+10 rounds, one customer lets A go while another takes it: wrong flags in 10 rounds round 0: true,false,true; round 1: true,false,true; round 2: true,false,true; round 3: true,false,true; round 4: true,false,true the live delete of the used A answers 400 {"errors":[{"error":"Tax is not deletable as it is used by one or more workplaces, companies, work orders, or vendors"}]}

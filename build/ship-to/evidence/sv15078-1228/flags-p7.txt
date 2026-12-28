@@ -1,0 +1,9 @@
+== start 17:07:14Z taxes 608, free 577, free ZZ78 477
+after a plain save, flags that moved: none
+new location: 201 {"data":{"workplace_id":"6209b0cc-e451-49f5-8625-f66874edebcc"}}
+NOTE | right after making the location its tax shows deletable=true (develop's create-location code does not refresh)
+ok    | delete of the used tax (new location, whatever the flag says) refused | 400 {"errors":[{"error":"Tax is not deletable as it is used by one or more workplaces, companies, work orders, or vendors"}]}
+ok    | after the next save | all 608 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 011)
+ok    | 32 locked taxes: the live delete refuses 32, lets through 0  (Exempt, GST, HST BC, QA bulk 095, QA bulk 096, QA bulk 097, QA bulk 098, QA bulk 099, QA bulk 100, Tax A, Zero Rated, Zero Tax, ZZ78 Both A 387151, ZZ78 Both A 798460, ZZ78 Both B 798460, ZZ78 Both C 387151, ZZ78 Both C 592303, ZZ78 Tax 002, ZZ78 Tax 003, ZZ78 Tax 004, ZZ78 Tax 006, ZZ78 Tax 007, ZZ78 Tax 008 R, ZZ78 Tax 009, ZZ78 Tax 011, ZZ78 Tax 041, ZZ78 Tax 042, ZZ78 Tax 191, ZZ78 Tax 192, ZZ78 Tax 491, ZZ78 Tax 492, ZZ78 Twelve 387151)
+ok    | 576 free taxes: the live delete removes 576, refuses 0 
+taxes left 32

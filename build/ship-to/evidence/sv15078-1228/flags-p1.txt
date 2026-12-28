@@ -1,0 +1,39 @@
+== start 16:27:43Z taxes 600, free 582, free ZZ78 487
+ok    | two customers made, no tax of their own | all 600 flags compared, wrong 0  | date moved on 0 ()
+ok    | screen Settings → Taxes, "ZZ78 Tax 001": trash icon red, can be clicked ("Delete Tax") | B01-customer-tax-before.png
+ok    | customer A gets the tax | all 600 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 001)
+ok    | another customer saved: still in use | all 600 flags compared, wrong 0  | date moved on 0 ()
+ok    | screen Settings → Taxes, "ZZ78 Tax 001": trash icon pale, cannot be clicked ("Cannot delete currently used tax") | B02-customer-tax-used.png
+ok    | delete of the used tax (customer) refused | 400 {"errors":[{"error":"Tax is not deletable as it is used by one or more workplaces, companies, work orders, or vendors"}]}
+ok    | customer B gets the same tax | all 600 flags compared, wrong 0  | date moved on 0 ()
+ok    | customer A lets go: B still uses it, must stay locked | all 600 flags compared, wrong 0  | date moved on 0 ()
+ok    | screen Settings → Taxes, "ZZ78 Tax 001": trash icon pale, cannot be clicked ("Cannot delete currently used tax") | B03-two-users-one-released.png
+ok    | delete of the used tax (second customer still uses it) refused | 400 {"errors":[{"error":"Tax is not deletable as it is used by one or more workplaces, companies, work orders, or vendors"}]}
+ok    | customer B lets go too | all 600 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 001)
+ok    | screen Settings → Taxes, "ZZ78 Tax 001": trash icon red, can be clicked ("Delete Tax") | B04-customer-tax-released.png
+ok    | delete of the free tax (released by both customers) works | 204
+ok    | saved Ship To address (default) with a tax, no document: a saved address never locks a tax | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | new vendor with the tax | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 003)
+ok    | another customer saved | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | screen Settings → Taxes, "ZZ78 Tax 003": trash icon pale, cannot be clicked ("Cannot delete currently used tax") | B05-vendor-tax-used.png
+ok    | delete of the used tax (vendor) refused | 400 {"errors":[{"error":"Tax is not deletable as it is used by one or more workplaces, companies, work orders, or vendors"}]}
+ok    | vendor AND customer use it | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | vendor goes to another tax: customer still holds the first | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 004)
+ok    | customer lets go | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 003)
+ok    | screen Settings → Taxes, "ZZ78 Tax 003": trash icon red, can be clicked ("Delete Tax") | B06-vendor-tax-released.png
+ok    | vendor deleted | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 004)
+ok    | location Fort Worth Fleet Center gets the tax | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 005)
+ok    | another customer saved | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | screen Settings → Taxes, "ZZ78 Tax 005": trash icon pale, cannot be clicked ("Cannot delete currently used tax") | B07-location-tax-used.png
+ok    | delete of the used tax (location) refused | 400 {"errors":[{"error":"Tax is not deletable as it is used by one or more workplaces, companies, work orders, or vendors"}]}
+ok    | location back to its own tax | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 005)
+ok    | screen Settings → Taxes, "ZZ78 Tax 005": trash icon red, can be clicked ("Delete Tax") | B08-location-tax-released.png
+ok    | OTHER location gets the tax (South Dallas Service Center) | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 006)
+ok    | saved at the home location | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | screen Settings → Taxes, "ZZ78 Tax 006": trash icon pale, cannot be clicked ("Cannot delete currently used tax") | B09-other-location-tax.png
+ok    | other location back | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 006)
+ok    | customer with the tax | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 007)
+customer deleted: 201 {"data":{"company_id":"402d3bc6-d5df-4fca-995e-e951ea993425"}}
+ok    | customer deleted (no save after it) | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | tax of a DELETED customer after another save: flag deletable=false, the live delete answers 400 {"errors":[{"error":"Tax is not deletable as it is used by one or more workplaces, companies, work orders, or vendors"}]}
+== end part 1: steps 21, not right 0

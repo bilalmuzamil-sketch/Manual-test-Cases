@@ -1,0 +1,10 @@
+org B taxes at first: Exempt def false del true | Zero Tax def true del false | ZZ78 B Location Tax def false del false | ZZ78 B One def false del false | ZZ78 B Three def false del true | ZZ78 B Two def false del false
+org B: ZZ78 Second Org 599299
+public API on for org B: 200 {"data":{"message":"Features per organization changed successfully."}}
+key for org B: 201
+customer B 201
+before: org A 608 taxes, org B 6: ZZ78 B Three del true 2026-12-28T16:49:21Z | ZZ78 B Location Tax del false 2026-12-28T16:49:23Z | ZZ78 B One del false 2026-12-28T16:50:17Z | Exempt del true 2026-12-28T16:49:23Z | ZZ78 B Two del false 2026-12-28T16:49:31Z | Zero Tax del false 2026-12-28T16:49:23Z
+save in A (customer gets "ZZ78 Tax 011"): changed in A: ZZ78 Tax 011 | changed in B: nothing
+save in B (customer One → Three): changed in B: ZZ78 B Three (One del false, Three del false) | changed in A: nothing
+save in A (customer lets go): changed in A: ZZ78 Tax 011 | changed in B: nothing
+organization A tries to delete org B's free tax: 400 {"errors":[{"error":"Tax not found"}]}; still there in B: true

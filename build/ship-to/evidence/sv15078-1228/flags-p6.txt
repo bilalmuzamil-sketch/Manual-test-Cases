@@ -1,0 +1,26 @@
+== start 16:45:17Z taxes 599, free 575, free ZZ78 479
+  completed: 201 
+ok    | No Charge work order S15078-19912, complete, not closed | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 009)
+  close No Charge: 201 ; status Invoiced, shown closed, no_charge
+ok    | No Charge closed: free | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 009)
+ok    | screen Settings → Taxes, "ZZ78 Tax 009": trash icon red, can be clicked ("Delete Tax") | B21-no-charge-closed.png
+ok    | another customer saved: still free | all 599 flags compared, wrong 0  | date moved on 0 ()
+ok    | No Charge reopened: in use again | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 009)
+ok    | screen Settings → Taxes, "ZZ78 Tax 009": trash icon pale, cannot be clicked ("Cannot delete currently used tax") | B22-no-charge-reopened.png
+ok    | delete of the used tax (reopened No Charge) refused | 400 {"errors":[{"error":"Tax is not deletable as it is used by one or more workplaces, companies, work orders, or vendors"}]}
+  close No Charge again: 201 ; status Invoiced, shown closed, no_charge
+ok    | closed again | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 009)
+  completed: 201 
+ok    | Internal work order S15078-19913, complete, not closed | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 010)
+  close Internal: 201 ; status Invoiced, shown closed, internal
+ok    | Internal closed: free | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 010)
+ok    | Internal reopened: in use again | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 010)
+ok    | screen Settings → Taxes, "ZZ78 Tax 010": trash icon pale, cannot be clicked ("Cannot delete currently used tax") | B26-internal-reopened.png
+  close Internal again: 201 ; status Invoiced, shown closed, internal
+ok    | closed again | all 599 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 010)
+ok    | delete of the free tax (only on a closed Internal work order) works | 204
+ok    | work order with two lines | all 598 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 009)
+ok    | split in two | all 598 flags compared, wrong 0  | date moved on 0 ()
+ok    | the first deleted: the split one still holds the tax | all 598 flags compared, wrong 0  | date moved on 0 ()
+ok    | both deleted | all 598 flags compared, wrong 0  | date moved on 1 (ZZ78 Tax 009)
+== end part 6: steps 13, not right 0
