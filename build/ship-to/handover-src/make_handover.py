@@ -26,8 +26,10 @@ ONE = {'10005698': ('developer', 'a paid work order that is reopened: ShopView i
        '10005779': ('portal', 'reads the invoice data the customer portal uses')}
 KIND = collections.OrderedDict([('design', 'Design — how it looks'), ('release', 'Release day (records made before the release)'), ('snapshot', 'Needed values saved before the release'), ('portal', 'Customer portal'), ('quickbooks', 'QuickBooks'),
         ('developer', 'Needed a developer, or a state the product cannot make'), ('manual', 'Better by hand (special set-up, very long, or judged by eye)'), ('connection', 'Special connection setting (offline, slowed, or a made-up server failure)'), ('timing', 'Depends on clicking within a split second')])
+TRY = set(filter(None, os.environ.get('HANDOVER_TRY', '').split(',')))
 def why(r):
     i = r['case']; c = C[i]; t = json.dumps(c, ensure_ascii=False); T = c['title']
+    if TRY: return None if i in TRY else ('manual', 'not in this trial')  # HANDOVER_TRY=<ids>: a package with only these tests, to see whether an excluded test can be automated (Rule 183)
     if i in ONE: return ONE[i]
     if r['area'] == 'Design': return 'design', ''
     if r['area'] == 'Customer portal': return 'portal', ''
