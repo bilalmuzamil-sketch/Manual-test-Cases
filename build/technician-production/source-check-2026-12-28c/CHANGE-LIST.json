@@ -1,0 +1,105 @@
+{
+ "update": [
+  {
+   "key": "S1-09",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 1: Find the report",
+   "title": "Every shop has the report with no setting to turn on",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Use a second organization (shop) in the test account where nobody has changed any setting for this report."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Reports menu opens and lists Technician Production under Performance."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Technician Production\" report opens."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: READY",
+   "refs": "SV-12778, ROLL-ALL",
+   "pictures": [],
+   "basis": [
+    "ROLL-ALL"
+   ],
+   "held": false
+  }
+ ],
+ "create": [
+  {
+   "key": "S11-30",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 11: My Timesheets summary",
+   "title": "A new shop sees the My Timesheets summary card with no setting to turn on",
+   "preconditions": [
+    "Sign in as the administrator of a second organization, made as below; its role Admin has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name \"TP-S11-30 Organization\" and Work Order Start Number 1, then click Register.",
+    "Open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.",
+    "Make its first location: click New Location, fill Name \"TP-S11-30 Location\", Shop Id \"T1\", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.",
+    "Make a department in it (Settings → Departments → New Department): a new organization has none.",
+    "In Settings → Staff, on your own row, click \"0 Department\", pick that department in Select Department, click \"Enroll\" and close the window.",
+    "On the same row click the pencil icon, choose \"TP-S11-30 Location\" in Location, turn Time Clock on and click \"Save & Close\". ShopView then signs you out: sign in again as the same administrator. My Timesheets is now in your profile menu.",
+    "Change nothing else: nobody has changed any setting for this card in a new organization, and nobody has clocked in."
+   ],
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The profile menu opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "My Timesheets opens, with its Date Range chip and its table.",
+      "Above the table, one card shows three sections: \"Clocked Hours\", \"Completed Hours\" and \"Invoiced Hours\".",
+      "Every figure on the card reads 0.00, because this shop has no hours yet."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-14146, S11-R1, S11-R10, ROLL-ALL",
+   "pictures": [],
+   "basis": [
+    "S11-R1",
+    "S11-R2",
+    "S11-R10"
+   ],
+   "held": false
+  }
+ ],
+ "remove": [
+  "S9-12",
+  "S11-27"
+ ],
+ "edit": {
+  "S1-09": {
+   "id": 10006205,
+   "rep": [
+    [
+     "expected",
+     "AUTOMATION: HOLD - Chris Ward answered on 12/28/2026 that every shop has the report and there is no switch. Can run when the version without the switch is on the QA site",
+     "AUTOMATION: READY"
+    ]
+   ]
+  }
+ },
+ "staging_folder": []
+}

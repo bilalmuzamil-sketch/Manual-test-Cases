@@ -1,0 +1,97 @@
+{
+ "case": {
+  "id": 10008152,
+  "project_id": 1,
+  "section_id": 10000227,
+  "title": "With Technician Production switched off, My Timesheets shows no summary card",
+  "template": 1,
+  "preconditions": "<ul><li>Sign in as the administrator of a second organization, made as below; its role Admin has &#039;Work orders → View mode → Full View&#039;.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name &#34;TP-S11-27 Organization&#34; and Work Order Start Number 1, then click Register.</li><li>Open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.</li><li>Make its first location: click New Location, fill Name &#34;TP-S11-27 Location&#34;, Shop Id &#34;T1&#34;, Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save &amp; Close.</li><li>The on/off switch of Technician Production is off for this new organization. It was turned on only for the main test shop.</li><li>Make a department in it (Settings → Departments → New Department): a new organization has none.</li><li>In Settings → Staff, on your own row, click &#34;0 Department&#34;, pick that department in Select Department, click &#34;Enroll&#34; and close the window.</li><li>On the same row click the pencil icon, choose &#34;TP-S11-27 Location&#34; in Location, turn Time Clock on and click &#34;Save &amp; Close&#34;. ShopView then signs you out: sign in again as the same administrator. My Timesheets is now in your profile menu.</li></ul>",
+  "steps": "<ol><li>Click your name at the top right.</li><li>Click My Timesheets.</li></ol>",
+  "steps_separated": null,
+  "expected": "<p><strong>Step 1:</strong></p><ul><li>The profile menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>My Timesheets opens, with its Date Range chip and its table.</li><li>No summary card with WO Hours, Completed Hours and Invoiced Hours shows above the table.</li></ul><p></p><p>Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.</p><p>AUTOMATION: READY</p>",
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 0,
+  "test_layer": 1,
+  "refs": "SV-14146, S11-R1",
+  "display_order": 26,
+  "version_no": 2,
+  "created_by": 4,
+  "updated_by": 4,
+  "created_at": "2026-12-26T21:24:20+00:00",
+  "updated_at": "2026-12-26T21:53:36+00:00",
+  "deleted_at": null
+ },
+ "run_item": {
+  "id": 786637,
+  "run_id": 90,
+  "case_id": 10008152,
+  "case_version_id": 40422,
+  "version_no": 2,
+  "title": "With Technician Production switched off, My Timesheets shows no summary card",
+  "section_id": 10000227,
+  "section_name": "Story 11: My Timesheets summary",
+  "display_order": 278,
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 0,
+  "test_layer": 1,
+  "refs": "SV-14146, S11-R1",
+  "assigned_to": 6,
+  "current_status": 1,
+  "latest_result": {
+   "id": 123119,
+   "status": 1,
+   "created_by": 4,
+   "created_at": "2026-12-27T00:30:11+00:00"
+  },
+  "case_deleted": false,
+  "is_latest_version": true
+ },
+ "results": [
+  {
+   "id": 123119,
+   "run_item_id": 786637,
+   "run_id": 90,
+   "case_id": 10008152,
+   "status": 1,
+   "comment": "Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.3-5a5b6fa, 27 Dec 2026, 00:25 UTC. The steps were followed on the screen and every expected result was checked.\n- What the test checks holds: With Technician Production switched off, My Timesheets shows no summary card. → Passed\n- Step 1: The profile menu opens. Seen: the menu lists My Timesheets. → Verified (Screenshot 1)\n- Step 2: My Timesheets opens, with its Date Range chip and its table. Seen: My Timesheets is open: calendar_today Date Range: Today. → Verified (Screenshot 2)\n- Step 2: No summary card with WO Hours, Completed Hours and Invoiced Hours shows above the table. Seen: no summary card between the chip and the table. → Verified (Screenshot 2)",
+   "elapsed_seconds": null,
+   "version": "v26.52.3-5a5b6fa",
+   "defects": null,
+   "source": "api",
+   "created_by": 4,
+   "api_key_id": 15,
+   "created_at": "2026-12-27T00:30:11+00:00",
+   "case_version_no": 2,
+   "attachments": [
+    {
+     "id": 20092,
+     "owner_type": "result",
+     "owner_id": 123119,
+     "filename": "10008152-Screenshot-1.png",
+     "mime": "image/png",
+     "size_bytes": 105234,
+     "created_by": 4,
+     "created_at": "2026-12-27T00:30:12+00:00",
+     "url": "/api/v1/attachments/20092"
+    },
+    {
+     "id": 20094,
+     "owner_type": "result",
+     "owner_id": 123119,
+     "filename": "10008152-Screenshot-2.png",
+     "mime": "image/png",
+     "size_bytes": 101424,
+     "created_by": 4,
+     "created_at": "2026-12-27T00:30:12+00:00",
+     "url": "/api/v1/attachments/20094"
+    }
+   ]
+  }
+ ]
+}

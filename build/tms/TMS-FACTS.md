@@ -14,7 +14,7 @@ Client: `build/testing-tools/tms_client.py`, with `export TMS_API_KEY=dummy` (th
 - Move run entries to the newest wording, results kept: `POST /runs/RUN/items/update-version {"case_ids": [...]}`. Entries that hold a result only with the QA lead's yes, by name.
 - Results of one entry: `GET /run-items/ITEM/results`.
 - Find one case in a run: `GET /runs/RUN/items?q=C<id>`. Nightly runs hold about 14,000 entries each, so never page through all of them: use `build/testing-tools/tms_snapshot_fast.py` (about 30 seconds; the full read takes over five minutes).
-- Deleting a case removes it from every run, closed ones too; `POST /cases/ID/restore` brings it back (lesson L-24).
+- Deleting a case removes it from every run, closed ones too; `POST /cases/ID/restore` brings it back (lesson L-24). Seen since 28 Dec 2026: the entry stays in the run with `case_deleted: true` and keeps its recorded results (run 90, 10008151 and 10008152; runs 59 and 66 too), so a run's total does not go down.
 
 ## Pattern for a write (copy the newest one)
 `build/founder-mode/ship-to/tms-2026-12-23-v38/write.py`: dry run first, refuses if a case changed since the draft, reads every write back, adds to the run, moves the run entries. Drafts: `build/founder-mode/ship-to/answers-50-51-2026-12-23/make_drafts.py`.
