@@ -2,8 +2,9 @@
 
 ## 28 Dec 2026, 04:50 UTC: repeat run on Staging v26.52.3-b750e6c before the release of 29 Dec (his question: ready to ship tomorrow?)
 - Main list (365): 350 as on 26 Dec; the other 15 run again: site slow under 6 lanes, credits of 26 Dec used up, special methods (ST_OLDWAY, spare location, second organization signed in again with tests/11 without PHASE).
-- Queue, one after the other: chain28.sh (7 again + solo 10) → 28b (credits 10005760/10005915, 10005906) → 28c (10005594 10005698 10006539 10005635 10005659) → 28d (design 75). Copies in stg/repeat-1228/; compare with `python3 stg/repeat-1228/r28.py main|solo|design|qb` (skips st-g91/92: those are the negative controls with a wrong last letter).
-- Still to do: QuickBooks 19 (sign-in asked, W78), 32 "noengine" tests done by hand on 26 Dec; then the answer ready / not ready.
+- 05:40 UTC: main 365 + solo 10 complete, nothing new. SV-15020 on Staging (v26.52.3-3745d95): 10005732 Passed (123301), 10005730 waits for W79. QuickBooks sign-in 05:07, Canada read, US being read.
+- Running (all scripts in stg/repeat-1228/, status /tmp/claude-0/shipto.status): design (chain28d), late tests + put back Las Goku (new18: matches emptied, tax back), readings + tall pictures (qbfull28, ends "QBFULL28 DONE"), release-day checks + last tests (last28), address suggestions + portal (last28b, ends "LAST28B DONE").
+- Then: compare QuickBooks numbers (`run70/qb_fill_staging.py` logic), look at the design pictures, tell him ready / not ready.
 
 ## 26 Dec 2026, 22:20 UTC: PAUSED for Technician Production (QA lead: "Ok save the state. We. An come back but in the meantime we need to start running the test cases for the Technician production")
 
