@@ -22,12 +22,13 @@ START = float(open('/tmp/claude-0/shipto/r29.start').read()); ISO = time.strftim
 for f in glob.glob('/tmp/claude-0/out/st-g*/*/result.json'):
     if os.path.getmtime(f) > START and not re.search(r'/st-g9[12]', f):
         RAN[json.load(open(f))['id']] = os.path.getmtime(f)
+HELD = json.load(open('repeat/held.json')) if os.path.exists('repeat/held.json') else {}   # ran and matches, waits for an answer
 ST = {1: 'Passed', 5: 'Failed', 2: 'Blocked'}; rows = []
 for r, l in zip(R, L):
     m = re.match(r'^\s*((?:SV-\d+[,\s]*)+)-\s+', r['title']); ticket = m.group(1).strip() if m else ''; title = re.sub(r'^Staging - ', '', r['title'][m.end():] if m else r['title'])
     n = next((x for x in l if x['created_at'][:16] >= ISO and re.match(r'\W*(Passed|Failed|Blocked|Retest)\b.{0,40}Staging', x.get('comment') or '')), None); w = re.match(r'\W*(\w+)', n['comment']).group(1) if n else ''
     st = {'Passed': 'Passed', 'Failed': 'Failed', 'Blocked': 'Blocked'}.get(w, 'Not run yet'); why = ''
-    if st == 'Not run yet' and r['case'] in RAN: st = 'Run, being checked'
+    if st == 'Not run yet' and r['case'] in RAN: st = 'Run, being checked'; why = HELD.get(r['case'], '')
     elif st == 'Failed': why = 'Developer fix' + (f' ({ticket})' if ticket else '')
     elif st == 'Blocked': why = 'See the comment in the test run'
     rows.append(dict(test=r['run_test'], case=r['case'], area=r['section'].replace(' — how it looks', ''), title=title, state=st, waiting_on=why, ticket=ticket if st == 'Failed' else '', tested_at=(n or {}).get('created_at', '')[:16].replace('T', ' ')))
