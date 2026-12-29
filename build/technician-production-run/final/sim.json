@@ -52,7 +52,7 @@
   "lines": [
    [
     "1.1",
-    "look",
+    "fail",
     "The phone menu opens.",
     ""
    ],
@@ -196,9 +196,9 @@
   "lines": [
    [
     "1.1",
-    "look",
+    "ok",
     "The Reports menu opens and lists Technician Production under Performance.",
-    ""
+    "the menu lists Technician Production"
    ],
    [
     "2.1",
@@ -598,7 +598,7 @@
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "Only TP-S2-13fa Ana and TP-S2-13fa Ben are selected.",
     "2 in the list, ticked: TP-S2-13fa Ana, TP-S2-13fa Ben"
    ],
@@ -658,7 +658,7 @@
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "Only TP-S2-14fa Ana and TP-S2-14fa Ben are selected.",
     "2 in the list, ticked: TP-S2-14fa Ana, TP-S2-14fa Ben"
    ],
@@ -670,7 +670,7 @@
    ],
    [
     "7.2",
-    "look",
+    "ok",
     "Totals ELR reads $100.00/hr: total labor $400.00 ÷ total Clocked Hrs 4.00. It is not the average of the two rows ($166.67).",
     "Totals ELR $100.00/hr"
    ],
@@ -772,7 +772,7 @@
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "Only TP-S2-16fa Ana and TP-S2-16fa Ben are selected.",
     "2 in the list, ticked: TP-S2-16fa Ana, TP-S2-16fa Ben"
    ],
@@ -1095,9 +1095,9 @@
    ],
    [
     "7.1",
-    "fail",
+    "ok",
     "The report shows that one day.",
-    "Date: This month; picked: undefined"
+    "Date: This month; picked: This month"
    ],
    [
     "8.1",
@@ -1574,9 +1574,9 @@
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "7.1",
@@ -2245,9 +2245,9 @@
    ],
    [
     "3.2",
-    "look",
+    "ok",
     "The shop supplies, the invoice fee and the adjustment are in none of the figures.",
-    ""
+    "TP-S4-14fa Ana: labor $300.00, parts $100.00; the lines alone are $300.00 and $100.00"
    ]
   ],
   "unknown": []
@@ -2443,7 +2443,7 @@
    ],
    [
     "5.4",
-    "fail",
+    "ok",
     "Two of the three read Parts Earned $16.67, the third reads $16.66.",
     "Parts Earned: $16.66, $16.67, $16.67"
    ],
@@ -3494,7 +3494,7 @@
     "3.1",
     "ok",
     "TP-S5-13fa Ana is in the list. TP-S5-13fa Ben is not.",
-    "1 in the list, ticked: TP-S5-13fa Ana; TP-S5-13fa Ana: listed, ticked; TP-S5-13fa Ben is not in the list"
+    "the list: TP-S5-13fa Ana ✓"
    ],
    [
     "4.1",
@@ -3996,9 +3996,9 @@
    ],
    [
     "10.1",
-    "fail",
+    "ok",
     "The three add back to the all-rates Subtotal: $140.00 + $360.00 + $80.00 = $580.00.",
-    "$140.00, $360.00, $80.00 and $580.00. were each read on the technician's row in this test"
+    "$140.00, $360.00, $80.00 and $580.00 were each read on the technician's row in this test"
    ]
   ],
   "unknown": []
@@ -4302,9 +4302,9 @@
    ],
    [
     "2.1",
-    "look",
+    "fail",
     "The chips read Date, Hours, Lines, Technician, Labor Rate. There is no Location chip.",
-    ""
+    "Date: This month · Hours: Estimated time · Lines: All lines · Technician: All technicians · Labor Rate: All labor rates · Location: TP Location-A"
    ]
   ],
   "unknown": []
@@ -4536,25 +4536,25 @@
     "2.1",
     "look",
     "The chips sit on their own line under the tabs, starting at the left edge of the title, and wrap onto a further line if needed.",
-    ""
+    "the places of the chips could not be read"
    ],
    [
     "2.2",
     "look",
     "No chip is hidden and there is no scroll arrow.",
-    ""
+    "the places of the chips could not be read"
    ],
    [
     "3.1",
     "look",
     "The chips are still under the tabs, starting at the left edge of the title, wrapped onto as many lines as needed.",
-    ""
+    "the places of the chips could not be read"
    ],
    [
     "3.2",
     "look",
     "All six chips show in full and there is no scroll arrow.",
-    ""
+    "the places of the chips could not be read"
    ]
   ],
   "unknown": [
@@ -4584,15 +4584,15 @@
    ],
    [
     "4.1",
-    "fail",
+    "ok",
     "The report shows that period.",
-    "Date: This month; picked: undefined"
+    "Date: This month; picked: This month"
    ],
    [
     "5.1",
     "fail",
     "The list has no \"Test-SV-13755 Location C rate\" option and no \"Deleted labor rate\" option. With every rate selected, Test-SV-13755 Rate Tech reads Labor Earned $100.00 from \"Test-SV-13755 Location C Line\".",
-    "no row for \"Deleted labor rate\""
+    "No labor rate; Test-SV-13755 Rate Tech Labor Earned no row"
    ],
    [
     "6.1",
@@ -4622,7 +4622,7 @@
     "10.1",
     "fail",
     "Every labor rate is selected. Test-SV-13755 Rate Tech reads Labor Earned $100.00 again.",
-    "1 in the list, ticked: No labor rate; no row for \"Test-SV-13755 Location C Line\""
+    "1 in the list, ticked: No labor rate; Test-SV-13755 Rate Tech Labor Earned no row"
    ],
    [
     "11.1",
@@ -6686,7 +6686,7 @@
    ],
    [
     "3.1",
-    "look",
+    "ok",
     "The customer name reads in full (Customer is about 28 characters wide). WO Line takes the rest of the width.",
     "Customer column ,Technician,Date,Work Order,Customer,WO Line,Estimated Hrs,Clocked Hrs,Labor Delta,ELR,Labor Earned,Parts Earned,Subtotal px wide, name not cut; WO Line ,Technician,Date,Work Order,Customer,WO Line,Estimated Hrs,Clocked Hrs,Labor Delta,ELR,Labor Earned,Parts Earned,Subtotal px"
    ],
@@ -6762,7 +6762,7 @@
     "3.1",
     "fail",
     "The menu offers \"Download Summary (PDF)\", \"Download Expanded View (PDF)\", \"Download Summary (CSV)\" and \"Download Expanded View (CSV)\".",
-    ""
+    "menu"
    ]
   ],
   "unknown": []
@@ -6784,9 +6784,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -6834,9 +6834,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -6890,9 +6890,9 @@
    ],
    [
     "4.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "5.1",
@@ -6968,9 +6968,9 @@
    ],
    [
     "9.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "10.1",
@@ -7016,9 +7016,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -7052,9 +7052,9 @@
    ],
    [
     "9.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "10.1",
@@ -7088,9 +7088,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -7132,9 +7132,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -7194,9 +7194,9 @@
    ],
    [
     "7.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "8.1",
@@ -7254,9 +7254,9 @@
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "7.1",
@@ -7316,9 +7316,9 @@
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "7.1",
@@ -7352,9 +7352,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -7364,9 +7364,9 @@
    ],
    [
     "5.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "6.1",
@@ -7403,9 +7403,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -7459,9 +7459,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -7501,9 +7501,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -7537,9 +7537,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -7573,9 +7573,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -7611,7 +7611,7 @@
     "9.1",
     "ok",
     "The menu opens.",
-    "Date"
+    "menu"
    ],
    [
     "10.1",
@@ -7644,9 +7644,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -7688,7 +7688,7 @@
     "5.1",
     "ok",
     "The menu opens.",
-    "Date"
+    "menu"
    ],
    [
     "6.1",
@@ -7756,13 +7756,13 @@
     "8.1",
     "ok",
     "The menu opens.",
-    "Date"
+    "menu"
    ],
    [
     "9.1",
-    "look",
+    "fail",
     "No file downloads. A warning toast shows \"Empty export\" with \"Export didn't yield any results\" and fades after about 5 seconds.",
-    ""
+    "no message"
    ]
   ],
   "unknown": [
@@ -7803,7 +7803,7 @@
     "5.1",
     "ok",
     "The menu opens.",
-    "Date"
+    "menu"
    ],
    [
     "6.1",
@@ -7815,7 +7815,7 @@
     "7.1",
     "ok",
     "The menu opens.",
-    "Date"
+    "menu"
    ],
    [
     "8.1",
@@ -7876,9 +7876,9 @@
    ],
    [
     "8.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "9.1",
@@ -7906,9 +7906,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -8020,9 +8020,9 @@
    ],
    [
     "7.1",
-    "fail",
+    "ok",
     "The table shows \"No record matches these filters\". There is no \"Clear all filters\" button.",
-    "No record matches these filters Try changing filters to widen your results. Clear all filters; the button \"Clear all filters\" shows"
+    "No record matches these filters Try changing filters to widen your results. Clear all filters"
    ],
    [
     "8.1",
@@ -8205,9 +8205,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -8786,9 +8786,9 @@
    ],
    [
     "4.1",
-    "look",
+    "fail",
     "The gap is 24 pixels (48 on a screen that saves screenshots at double size).",
-    ""
+    " px measured from the bottom of the last row of chips to the top of the column headers"
    ]
   ],
   "unknown": [
@@ -8836,9 +8836,9 @@
    ],
    [
     "2.1",
-    "look",
+    "ok",
     "The report opens. TP-S10-5fa Ana's +0.50 is green and TP-S10-5fa Ben's -0.50 is red.",
-    "Technician Production, Completed tab"
+    "Technician Production, Completed tab; Ana +0.50 rgb(30, 130, 60), Ben -0.50 rgb(200, 30, 30)"
    ],
    [
     "3.1",
@@ -8848,9 +8848,9 @@
    ],
    [
     "4.1",
-    "look",
+    "fail",
     "The app turns dark. TP-S10-5fa Ana's +0.50 keeps the same green and TP-S10-5fa Ben's -0.50 the same red.",
-    ""
+    "Ana +0.50 rgb(30, 130, 60), Ben -0.50 rgb(200, 30, 30); in light mode rgb(30, 130, 60) and rgb(200, 30, 30); dark mode off"
    ]
   ],
   "unknown": [
@@ -8874,9 +8874,9 @@
    ],
    [
     "3.1",
-    "look",
+    "fail",
     "The \"Not clocked\" tag shows in the muted grey text colour, smaller than the row text.",
-    ""
+    "tag undefined undefined, row text undefined undefined"
    ]
   ],
   "unknown": []
@@ -8906,19 +8906,19 @@
     "4.1",
     "look",
     "The filter chips sit in one row under the tabs; they do not wrap onto a second line.",
-    ""
+    "the places of the chips could not be read"
    ],
    [
     "4.2",
     "look",
     "The title, the tabs and the table stay as on a desktop.",
-    ""
+    "the places of the chips could not be read"
    ],
    [
     "5.1",
     "look",
     "The chips that did not fit come into view, up to the last one.",
-    ""
+    "the places of the chips could not be read"
    ]
   ],
   "unknown": [
@@ -8968,9 +8968,9 @@
    ],
    [
     "2.1",
-    "look",
+    "ok",
     "Clocked Hours shows one row, \"WO Hours\", reading 2.25. The 1.00 hour of internal time is not in it.",
-    "Clocked Hours: WO Hours 2.25 · Completed Hours: Tech Time 1.50, Estimated Time 2.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 2.25, Internal 1.00, Total 3.25; Clocked Hours: WO Hours 2.25 · Completed Hours: Tech Time 1.50, Estimated Time 2.00 · Invoiced Hours: Tech Time "
+    "Clocked Hours: WO Hours 2.25 · Completed Hours: Tech Time 1.50, Estimated Time 2.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 2.25, Internal 1.00, Total 3.25"
    ],
    [
     "2.2",
@@ -9449,9 +9449,9 @@
    ],
    [
     "3.1",
-    "look",
+    "ok",
     "My Timesheets does not open.",
-    ""
+    "the address reads /reports/technician-production; the page shows \"x\""
    ]
   ],
   "unknown": []
@@ -9543,9 +9543,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -10094,7 +10094,7 @@
     "2.3",
     "look",
     "No chip is hidden behind a scroll arrow and no chip overlaps another, as in the attached pictures.",
-    ""
+    "the places of the chips could not be read"
    ]
   ],
   "unknown": []
@@ -10832,9 +10832,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -10894,9 +10894,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -10950,9 +10950,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -11012,7 +11012,7 @@
     "5.1",
     "ok",
     "The menu opens.",
-    "Date"
+    "menu"
    ],
    [
     "6.1",
@@ -11054,9 +11054,9 @@
    ],
    [
     "4.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "5.1",
@@ -11313,9 +11313,9 @@
    ],
    [
     "2.4",
-    "look",
+    "ok",
     "TP-D-32fa Ana's +0.50 is green and TP-D-32fa Ben's -0.50 is red; Subtotal stays bold.",
-    ""
+    "Ana +0.50 rgb(30, 130, 60), Ben -0.50 rgb(200, 30, 30)"
    ]
   ],
   "unknown": []
@@ -11657,9 +11657,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -11681,9 +11681,9 @@
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "7.1",
@@ -11917,9 +11917,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -12697,7 +12697,7 @@
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "Only TP-S2-20fa Ana and TP-S2-20fa Ben are selected.",
     "2 in the list, ticked: TP-S2-20fa Ana, TP-S2-20fa Ben"
    ],
@@ -12903,7 +12903,7 @@
    ],
    [
     "7.1",
-    "look",
+    "ok",
     "The TP-S9-10fa Ana row still shows, with Labor Earned $200.00. That work order is not invoiced, so the row would be missing if the Invoiced rows had arrived last.",
     "TP-S9-10fa Ana Labor Earned $200.00"
    ],
@@ -12957,9 +12957,9 @@
    ],
    [
     "7.1",
-    "look",
+    "ok",
     "Every figure on the card reads \"0.00\", the figures of last month. The 2.25, 1.50 and 2.00 of this year do not come back.",
-    "Clocked Hours: WO Hours 0.00 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 0.00, Internal 0.00, Total 0.00; Clocked Hours: WO Hours 0.00 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time "
+    "Clocked Hours: WO Hours 0.00 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 0.00, Internal 0.00, Total 0.00"
    ]
   ],
   "unknown": []
@@ -13421,7 +13421,7 @@
     "3.1",
     "ok",
     "TP-S5-44fa Ana and TP-S5-44fa Ben are in the list. TP-S5-44fa Cal is not.",
-    "2 in the list, ticked: TP-S5-44fa Ana, TP-S5-44fa Ben; TP-S5-44fa Ana: listed, ticked; TP-S5-44fa Ben: listed, ticked; TP-S5-44fa Cal is not in the list"
+    "the list: TP-S5-44fa Ana ✓, TP-S5-44fa Ben ✓"
    ],
    [
     "4.1",
@@ -13511,7 +13511,7 @@
     "6.1",
     "ok",
     "TP-S5-45fa Ana and TP-S5-45fa Ben are in the list. TP-S5-45fa Cal is not.",
-    "2 in the list, ticked: TP-S5-45fa Ana, TP-S5-45fa Ben; TP-S5-45fa Ana: listed, ticked; TP-S5-45fa Ben: listed, ticked; TP-S5-45fa Cal is not in the list"
+    "the list: TP-S5-45fa Ana ✓, TP-S5-45fa Ben ✓"
    ],
    [
     "7.1",
@@ -13581,9 +13581,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -13623,9 +13623,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -13673,9 +13673,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -13715,9 +13715,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -13739,7 +13739,7 @@
    ],
    [
     "7.1",
-    "fail",
+    "ok",
     "The Column Selection list opens.",
     "the list is open"
    ],
@@ -13757,9 +13757,9 @@
    ],
    [
     "10.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "11.1",
@@ -14203,9 +14203,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -14227,9 +14227,9 @@
    ],
    [
     "7.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "8.1",
@@ -14458,9 +14458,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -14488,9 +14488,9 @@
    ],
    [
     "8.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "9.1",
@@ -14526,9 +14526,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -14556,9 +14556,9 @@
    ],
    [
     "8.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "9.1",
@@ -14638,9 +14638,9 @@
    ],
    [
     "10.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "11.1",
@@ -14742,9 +14742,9 @@
    ],
    [
     "12.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "13.1",
@@ -14941,9 +14941,9 @@
    ],
    [
     "7.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "8.1",
@@ -15163,7 +15163,7 @@
     "5.1",
     "look",
     "The Clock Out window opens. If the work order opens instead, click the running time once more.",
-    "Clocked Hours: WO Hours 6.17 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 6.17, Internal 0.00, Total 6.17"
+    "Clocked Hours: WO Hours 6.21 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 6.21, Internal 0.00, Total 6.21"
    ],
    [
     "6.1",
@@ -15248,7 +15248,7 @@
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "Only TP-S5-48fa Ana and TP-S5-48fa Cal are selected.",
     "3 in the list, ticked: TP-S5-48fa Ana, TP-S5-48fa Cal"
    ],
@@ -15346,7 +15346,7 @@
     "6.1",
     "ok",
     "TP-S5-49fa Ana and TP-S5-49fa Ben are in the list. TP-S5-49fa Cal is not.",
-    "2 in the list, ticked: TP-S5-49fa Ana, TP-S5-49fa Ben; TP-S5-49fa Ana: listed, ticked; TP-S5-49fa Ben: listed, ticked; TP-S5-49fa Cal is not in the list"
+    "the list: TP-S5-49fa Ana ✓, TP-S5-49fa Ben ✓"
    ],
    [
     "7.1",
@@ -15452,9 +15452,9 @@
    ],
    [
     "22.1",
-    "look",
+    "ok",
     "The TP-S5-49fa Cal row shows again: TP-S5-49fa Cal was left selected.",
-    ""
+    "TP-S5-49fa Cal has a row: 1.00 hours, $100.00"
    ]
   ],
   "unknown": []
@@ -15566,9 +15566,9 @@
    ],
    [
     "14.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "15.1",
@@ -15668,7 +15668,7 @@
     "12.1",
     "ok",
     "\"TP-S4-44fa Line 1 edited\" is not listed under it.",
-    "there is no \"undefined\" row; the rows are: "
+    "there is no \"Deleted technician\" row; the rows are: "
    ],
    [
     "12.2",
@@ -15798,7 +15798,7 @@
     "15.1",
     "ok",
     "\"TP-S4-45fa Line 1 edited\" is not listed under it.",
-    "there is no \"undefined\" row; the rows are: "
+    "there is no \"Deleted technician\" row; the rows are: "
    ],
    [
     "15.2",
@@ -15991,7 +15991,7 @@
     "13.1",
     "ok",
     "\"TP-S4-48fa Line 1\" is not listed under it.",
-    "there is no \"undefined\" row; the rows are: Deleted technician, TP-S4-48fa Ana"
+    "under \"Deleted technician\": no lines"
    ]
   ],
   "unknown": [
@@ -16091,7 +16091,7 @@
     "13.1",
     "ok",
     "\"TP-S4-49fa Line 1\" is not listed under it.",
-    "there is no \"undefined\" row; the rows are: Deleted technician"
+    "under \"Deleted technician\": no lines"
    ]
   ],
   "unknown": [
@@ -16554,9 +16554,9 @@
    ],
    [
     "9.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "10.1",
@@ -17631,7 +17631,7 @@
     "7.1",
     "fail",
     "TP-S5-53fa Ana reads Labor Invoiced $440.00.",
-    "no row for TP-S5-53fa Ana"
+    "TP-S5-53fa Ana Labor Invoiced no row"
    ],
    [
     "8.1",
@@ -17643,7 +17643,7 @@
     "8.2",
     "fail",
     "The two rates alone add back to all rates: $330.00 + $110.00 = $440.00.",
-    "$330.00, $110.00 and $440.00. were each read on the technician's row in this test"
+    "$330.00, $110.00 and $440.00 were each read on the technician's row in this test"
    ]
   ],
   "unknown": []
@@ -17834,7 +17834,7 @@
     "6.1",
     "ok",
     "The table shows \"No record matches these filters\". There is no TP-S5-56fa Ana row.",
-    "No record matches these filters Try changing filters to widen your results. Clear all filters; no row \"TP-S5-56fa Ana\""
+    "No record matches these filters Try changing filters to widen your results. Clear all filters"
    ],
    [
     "7.1",
@@ -17888,7 +17888,7 @@
     "15.1",
     "ok",
     "The table shows \"No record matches these filters\". There is no TP-S5-56fa Ana row.",
-    "No record matches these filters Try changing filters to widen your results. Clear all filters; no row \"TP-S5-56fa Ana\""
+    "No record matches these filters Try changing filters to widen your results. Clear all filters"
    ]
   ],
   "unknown": [
@@ -18389,51 +18389,51 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "Top to bottom: TP-S7-30fa Ben (3.00), TP-S7-30fa Ana (2.00), TP-S7-30fa Cal (1.00).",
-    "technicians from the top: TP-S7-30fa Ben ($180.00) is number 1; TP-S7-30fa Ana ($200.00) is number 2; TP-S7-30fa Cal ($310.00) is number 3; TP-S7-30fa Ben Subtotal $180.00, not 3.00; TP-S7-30fa Ana Subtotal $200.00, not 2.00; TP-S7-30fa Cal Subtotal $310.00, not 1.00"
+    "technicians from the top: TP-S7-30fa Ben (3.00) is number 1; TP-S7-30fa Ana (2.00) is number 2; TP-S7-30fa Cal (1.00) is number 3"
    ],
    [
     "4.1",
-    "fail",
+    "ok",
     "Top to bottom: TP-S7-30fa Ana (3.00), TP-S7-30fa Cal (1.50), TP-S7-30fa Ben (1.00).",
-    "technicians from the top: TP-S7-30fa Ana ($200.00) is number 1; TP-S7-30fa Cal ($310.00) is number 2; TP-S7-30fa Ben ($180.00) is number 3; TP-S7-30fa Ana Subtotal $200.00, not 3.00; TP-S7-30fa Cal Subtotal $310.00, not 1.50; TP-S7-30fa Ben Subtotal $180.00, not 1.00"
+    "technicians from the top: TP-S7-30fa Ana (3.00) is number 1; TP-S7-30fa Cal (1.50) is number 2; TP-S7-30fa Ben (1.00) is number 3"
    ],
    [
     "5.1",
-    "fail",
+    "ok",
     "Top to bottom: TP-S7-30fa Ben (+2.00), TP-S7-30fa Cal (-0.50), TP-S7-30fa Ana (-1.00).",
-    "technicians from the top: TP-S7-30fa Ben ($180.00) is number 1; TP-S7-30fa Cal ($310.00) is number 2; TP-S7-30fa Ana ($200.00) is number 3; TP-S7-30fa Ben Subtotal $180.00, not +2.00; TP-S7-30fa Cal Subtotal $310.00, not -0.50; TP-S7-30fa Ana Subtotal $200.00, not -1.00"
+    "technicians from the top: TP-S7-30fa Ben (+2.00) is number 1; TP-S7-30fa Cal (-0.50) is number 2; TP-S7-30fa Ana (-1.00) is number 3"
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "Top to bottom: TP-S7-30fa Ana (-1.00), TP-S7-30fa Cal (-0.50), TP-S7-30fa Ben (+2.00).",
-    "technicians from the top: TP-S7-30fa Ana ($200.00) is number 1; TP-S7-30fa Cal ($310.00) is number 2; TP-S7-30fa Ben ($180.00) is number 3; TP-S7-30fa Ana Subtotal $200.00, not -1.00; TP-S7-30fa Cal Subtotal $310.00, not -0.50; TP-S7-30fa Ben Subtotal $180.00, not +2.00"
+    "technicians from the top: TP-S7-30fa Ana (-1.00) is number 1; TP-S7-30fa Cal (-0.50) is number 2; TP-S7-30fa Ben (+2.00) is number 3"
    ],
    [
     "7.1",
-    "fail",
+    "ok",
     "Top to bottom: TP-S7-30fa Cal ($200.00/hr = 300 ÷ 1.50), TP-S7-30fa Ben ($150.00/hr = 150 ÷ 1.00), TP-S7-30fa Ana ($66.67/hr = 200 ÷ 3.00).",
-    "technicians from the top: TP-S7-30fa Cal ($310.00) is number 1; TP-S7-30fa Ben ($180.00) is number 2; TP-S7-30fa Ana ($200.00) is number 3; TP-S7-30fa Cal Subtotal $310.00, not $200.00/hr; TP-S7-30fa Ben Subtotal $180.00, not $150.00/hr; TP-S7-30fa Ana Subtotal $200.00, not $66.67/hr"
+    "technicians from the top: TP-S7-30fa Cal ($200.00/hr) is number 1; TP-S7-30fa Ben ($150.00/hr) is number 2; TP-S7-30fa Ana ($66.67/hr) is number 3"
    ],
    [
     "8.1",
-    "fail",
+    "ok",
     "Top to bottom: TP-S7-30fa Ben (2), then TP-S7-30fa Ana and TP-S7-30fa Cal (1 each, so by name).",
-    "technicians from the top: TP-S7-30fa Ben ($180.00) is number 1; TP-S7-30fa Ana ($200.00) is number 2; TP-S7-30fa Cal ($310.00) is number 3; TP-S7-30fa Ben Subtotal $180.00, not 2; TP-S7-30fa Ana Subtotal $200.00, not 1; TP-S7-30fa Cal Subtotal $310.00, not 1"
+    "technicians from the top: TP-S7-30fa Ben (2) is number 1; TP-S7-30fa Ana (1) is number 2; TP-S7-30fa Cal (1) is number 3"
    ],
    [
     "9.1",
-    "fail",
+    "ok",
     "Top to bottom: TP-S7-30fa Cal ($300.00), TP-S7-30fa Ana ($200.00), TP-S7-30fa Ben ($150.00).",
-    "technicians from the top: TP-S7-30fa Cal ($310.00) is number 1; TP-S7-30fa Ana ($200.00) is number 2; TP-S7-30fa Ben ($180.00) is number 3; TP-S7-30fa Cal Subtotal $310.00, not $300.00; TP-S7-30fa Ben Subtotal $180.00, not $150.00"
+    "technicians from the top: TP-S7-30fa Cal ($300.00) is number 1; TP-S7-30fa Ana ($200.00) is number 2; TP-S7-30fa Ben ($150.00) is number 3"
    ],
    [
     "10.1",
-    "fail",
+    "ok",
     "Top to bottom: TP-S7-30fa Ben ($30.00), TP-S7-30fa Cal ($10.00), TP-S7-30fa Ana ($0.00).",
-    "technicians from the top: TP-S7-30fa Ben ($180.00) is number 1; TP-S7-30fa Cal ($310.00) is number 2; TP-S7-30fa Ana ($200.00) is number 3; TP-S7-30fa Ben Subtotal $180.00, not $30.00; TP-S7-30fa Cal Subtotal $310.00, not $10.00; TP-S7-30fa Ana Subtotal $200.00, not $0.00"
+    "technicians from the top: TP-S7-30fa Ben ($30.00) is number 1; TP-S7-30fa Cal ($10.00) is number 2; TP-S7-30fa Ana ($0.00) is number 3"
    ]
   ],
   "unknown": []
@@ -18461,27 +18461,27 @@
    ],
    [
     "4.1",
-    "fail",
+    "ok",
     "Top to bottom: \"TP-S7-31fa Line 3\" ($400.00/hr = 200 ÷ 0.50), \"TP-S7-31fa Line 1\" ($50.00/hr = 100 ÷ 2.00), \"TP-S7-31fa Line 2\" (dash).",
-    "lines from the top: TP-S7-31fa Line 3 ($200.00) is number 1; TP-S7-31fa Line 1 ($100.00) is number 2; TP-S7-31fa Line 2 ($300.00) is number 3; TP-S7-31fa Line 3 Subtotal $200.00, not $400.00/hr; TP-S7-31fa Line 1 Subtotal $100.00, not $50.00/hr; TP-S7-31fa Line 2 Subtotal $300.00, not —"
+    "lines from the top: TP-S7-31fa Line 3 ($400.00/hr) is number 1; TP-S7-31fa Line 1 ($50.00/hr) is number 2; TP-S7-31fa Line 2 (—) is number 3"
    ],
    [
     "5.1",
-    "fail",
+    "ok",
     "Top to bottom: \"TP-S7-31fa Line 1\" ($50.00/hr), \"TP-S7-31fa Line 3\" ($400.00/hr), \"TP-S7-31fa Line 2\" (dash, still last).",
-    "lines from the top: TP-S7-31fa Line 1 ($100.00) is number 1; TP-S7-31fa Line 3 ($200.00) is number 2; TP-S7-31fa Line 2 ($300.00) is number 3; TP-S7-31fa Line 1 Subtotal $100.00, not $50.00/hr; TP-S7-31fa Line 3 Subtotal $200.00, not $400.00/hr; TP-S7-31fa Line 2 Subtotal $300.00, not —"
+    "lines from the top: TP-S7-31fa Line 1 ($50.00/hr) is number 1; TP-S7-31fa Line 3 ($400.00/hr) is number 2; TP-S7-31fa Line 2 (—) is number 3"
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "Top to bottom: \"TP-S7-31fa Line 2\" (+1.00), \"TP-S7-31fa Line 3\" (+0.50), \"TP-S7-31fa Line 1\" (-1.00).",
-    "lines from the top: TP-S7-31fa Line 2 ($300.00) is number 1; TP-S7-31fa Line 3 ($200.00) is number 2; TP-S7-31fa Line 1 ($100.00) is number 3; TP-S7-31fa Line 2 Subtotal $300.00, not +1.00; TP-S7-31fa Line 3 Subtotal $200.00, not +0.50; TP-S7-31fa Line 1 Subtotal $100.00, not -1.00"
+    "lines from the top: TP-S7-31fa Line 2 (+1.00) is number 1; TP-S7-31fa Line 3 (+0.50) is number 2; TP-S7-31fa Line 1 (-1.00) is number 3"
    ],
    [
     "7.1",
-    "fail",
+    "ok",
     "Top to bottom: \"TP-S7-31fa Line 1\" (2.00), \"TP-S7-31fa Line 3\" (0.50), \"TP-S7-31fa Line 2\" (0.00).",
-    "lines from the top: TP-S7-31fa Line 1 ($100.00) is number 1; TP-S7-31fa Line 3 ($200.00) is number 2; TP-S7-31fa Line 2 ($300.00) is number 3; TP-S7-31fa Line 1 Subtotal $100.00, not 2.00; TP-S7-31fa Line 3 Subtotal $200.00, not 0.50; TP-S7-31fa Line 2 Subtotal $300.00, not 0.00"
+    "lines from the top: TP-S7-31fa Line 1 (2.00) is number 1; TP-S7-31fa Line 3 (0.50) is number 2; TP-S7-31fa Line 2 (0.00) is number 3"
    ],
    [
     "8.1",
@@ -18523,7 +18523,7 @@
     "5.1",
     "ok",
     "The panel closes and a Location column shows.",
-    "Technician | Date | Work Order | Customer | WO Line | Location | Estimated Hrs | Clocked Hrs | Labor Delta | ELR | Labor Earned | Parts Earned | Subtotal"
+    "Technician | Date | Work Order | Customer | WO Line | Location | Jobs | Estimated Hrs | Clocked Hrs | Labor Delta | ELR | Billed Labor Rate | Labor Earned | Parts Earned | Subtotal"
    ],
    [
     "6.1",
@@ -18559,7 +18559,7 @@
     "9.1",
     "ok",
     "Under TP-S7-32fa Ana: \"TP-S7-32fa Alignment\" ($150.00), then \"TP-S7-32fa Brake check\" ($100.00).",
-    "lines from the top: TP-S7-32fa Alignment is number 1; TP-S7-32fa Brake check is number 2"
+    "lines from the top: TP-S7-32fa Alignment ($150.00) is number 1; TP-S7-32fa Brake check ($100.00) is number 2"
    ],
    [
     "9.2",
@@ -18571,7 +18571,7 @@
     "10.1",
     "ok",
     "Under TP-S7-32fa Ana: \"TP-S7-32fa Brake check\" ($100.00), then \"TP-S7-32fa Alignment\" ($150.00).",
-    "lines from the top: TP-S7-32fa Brake check is number 1; TP-S7-32fa Alignment is number 2"
+    "lines from the top: TP-S7-32fa Brake check ($100.00) is number 1; TP-S7-32fa Alignment ($150.00) is number 2"
    ],
    [
     "10.2",
@@ -18725,15 +18725,15 @@
    ],
    [
     "4.1",
-    "look",
+    "ok",
     "TP-S8-32fa Ana's row shows. There is no TP-S8-32fa Ben row.",
-    "no row \"TP-S8-32fa Ben\""
+    "TP-S8-32fa Ana has a row: 1.00 hours, $100.00; no row \"TP-S8-32fa Ben\""
    ],
    [
     "5.1",
     "ok",
     "The menu opens.",
-    "Lines"
+    "menu"
    ],
    [
     "6.1",
@@ -18791,9 +18791,9 @@
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "7.1",
@@ -18875,9 +18875,9 @@
    ],
    [
     "10.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "11.1",
@@ -18941,9 +18941,9 @@
    ],
    [
     "7.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "8.1",
@@ -19001,9 +19001,9 @@
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "7.1",
@@ -19067,27 +19067,27 @@
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "7.1",
-    "look",
+    "fail",
     "No file downloads. A warning toast shows \"Empty export\" with \"Export didn't yield any results\" and fades after about 5 seconds.",
-    ""
+    "no message"
    ],
    [
     "8.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "9.1",
-    "look",
+    "fail",
     "No file downloads. A warning toast shows \"Empty export\" with \"Export didn't yield any results\" and fades after about 5 seconds.",
-    ""
+    "no message"
    ]
   ],
   "unknown": [
@@ -19123,9 +19123,9 @@
    ],
    [
     "4.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "5.1",
@@ -19147,9 +19147,9 @@
    ],
    [
     "8.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "9.1",
@@ -19203,9 +19203,9 @@
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "7.1",
@@ -19259,9 +19259,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -19283,13 +19283,13 @@
    ],
    [
     "7.1",
-    "fail",
+    "look",
     "The menu opens. \"Download Summary (CSV)\" shows no spinner.",
-    ""
+    "menu"
    ],
    [
     "8.1",
-    "look",
+    "ok",
     "A CSV downloads. A toast shows \"Success\" with \"Data exported successfully.\"",
     "2-technician-production-summary-x.csv"
    ]
@@ -19315,9 +19315,9 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "4.1",
@@ -19339,9 +19339,9 @@
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "7.1",
@@ -19397,13 +19397,13 @@
     "6.1",
     "ok",
     "The Invoiced tab is selected. The old rows may still show.",
-    "active tab: Invoiced"
+    "Invoiced"
    ],
    [
     "7.1",
-    "fail",
+    "ok",
     "The menu opens. If it cannot be opened yet, keep clicking until it opens.",
-    ""
+    "menu"
    ],
    [
     "8.1",
@@ -19473,9 +19473,9 @@
    ],
    [
     "6.1",
-    "look",
+    "fail",
     "The list of locations opens.",
-    "Clocked Hours: WO Hours 1.00 · Completed Hours: Tech Time 1.50, Estimated Time 2.00 · Invoiced Hours: Tech Time 1.50, Estimated Time 2.00 · Totals row: WO 1.00, Internal 0.00, Total 1.00"
+    "Date Range"
    ],
    [
     "7.1",
@@ -19633,7 +19633,7 @@
     "4.1",
     "fail",
     "WO Hours on the card reads the time since midnight (for example about 9.00 at 9:00 AM), not the whole time since the clock-in (about 15.00).",
-    "WO Hours 0.00; since midnight at the location 0.17"
+    "WO Hours 0.00; since midnight at the location 0.21"
    ],
    [
     "4.2",
@@ -20154,7 +20154,7 @@
     "4.2",
     "fail",
     "The two lines with the dash come last.",
-    "undefined from the top: "
+    "Billed Labor Rate from the top: "
    ],
    [
     "5.1",
@@ -20166,13 +20166,13 @@
     "5.2",
     "fail",
     "The two lines with the dash still come last.",
-    "undefined from the top: "
+    "Billed Labor Rate from the top: "
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "7.1",
@@ -20194,9 +20194,9 @@
    ],
    [
     "9.1",
-    "fail",
+    "ok",
     "The menu opens.",
-    ""
+    "menu"
    ],
    [
     "10.1",

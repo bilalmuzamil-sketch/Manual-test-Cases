@@ -42,7 +42,7 @@ export function csv(f: string): string[][] { const t = fs.readFileSync(f, 'utf8'
 export async function showCsv(page: Page, f: string, out: string, rows = 40) { const R = csv(f); const p = await page.context().newPage(); const e = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); await p.setContent(`<meta charset=utf-8><body style="font:13px Arial;margin:16px"><b>${e(path.basename(f))}</b> (${R.length} rows)<table style="border-collapse:collapse;margin-top:8px">${R.slice(0, rows).map((r, i) => `<tr><td style="color:#888;padding:3px 6px">${i + 1}</td>${r.map((c) => `<td style="border:1px solid #bbb;padding:3px 7px;white-space:pre">${e(c)}</td>`).join('')}</tr>`).join('')}</table>`); await p.screenshot({ path: out, fullPage: true }); await p.close(); }
 // ---- checking an expected line ----
 export type Verdict = { st: 'ok' | 'fail' | 'look'; seen?: string; boxes?: number[][] };
-const NAME = String.raw`TP-(?:S\d+-\d+|INV-\d+|ST-\d+|D-\d+)\w* [A-Z][\p{L}-]*(?: \d+| [A-Z](?= |"|'|$))?`; const VAL = String.raw`\(?[-+−]?\$?\d[\d,]*(?:\.\d+)?\)?(?:/hr)?|\(-\$[\d,.]+\)(?:/hr)?`;
+const NAME = String.raw`TP-(?:S\d+-\d+|INV-\d+|ST-\d+|D-\d+)\w* [A-Z][\p{L}-]*(?: \d+| [A-Z](?= |"|'|$))?|Test-SV-13755 (?:Rate|Shared|Fee|No Company) Tech`; const VAL = String.raw`\(?[-+−]?\$?\d[\d,]*(?:\.\d+)?\)?(?:/hr)?|\(-\$[\d,.]+\)(?:/hr)?`;
 const COLS = Object.keys(COL).filter((c) => !['Technician', 'Date', 'Invoice', 'Work Order', 'Customer', 'WO Line', 'Location'].includes(c)).sort((a, b) => b.length - a.length).join('|');
 const clean = (v: string) => v.replace(/−/g, '-').replace(/[.,;:]$/, '');
 export function figures(line: string, prev: { subj?: string; kind?: string; col?: string; under?: string }) {   // → [{subject, kind, col, value}]
