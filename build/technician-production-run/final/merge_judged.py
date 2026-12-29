@@ -3,7 +3,7 @@
 import json, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); J = lambda f, d: json.load(open(f'{H}/{f}')) if os.path.exists(f'{H}/{f}') else d
 C = {c['id']: c for c in J('cases.json', [])}; j, c, hold, bad = J('judged.json', {}), J('cleared.json', []), J('hold.json', {}), []
-for k in (1, 2, 3, 4):
+for k in range(0, 9):
     for i, L in J(f'judged-part{k}.json', {}).items():
         for l, t in L.items():
             s, n = l.split('.')
