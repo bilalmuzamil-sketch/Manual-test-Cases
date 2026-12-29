@@ -18,6 +18,7 @@ for i in ids:
     print(f"{i:<18} {g['what']}\n    before {say(l)} {(l or {}).get('seen', 'not run')[:230]}\n    after  {say(r)} {(r or {}).get('seen', 'not run')[:230]}")
 with open(out + '/side.csv', 'w', newline='') as f: csv.writer(f).writerows([['claim', 'group', 'what', 'before: expected', 'before: seen', 'before', 'after: expected', 'after: seen', 'after', 'picture']] + rows)
 try:
+    if os.environ.get('NOPICS'): raise ImportError   # only the claims
     from PIL import Image, ImageDraw, ImageFont
     F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 34); n = 0
     for i in ids:
@@ -27,7 +28,7 @@ try:
         for im, t, c in zip(A, (f"BEFORE the change ({L[i]['site'] if i in L else ''})", f"AFTER the change ({R[i]['site'] if i in R else ''})"), ('#b91c1c', '#15803d')): d.text((x0 + 20, 24), t, font=F, fill=c); o.paste(im, (x0, 90)); x0 += im.width + 40
         o.save(f'{out}/{p}'); n += 1
     print(f'{n} picture pairs in {out}')
-except ImportError: print('no picture pairs: run it with /usr/bin/python3 (Pillow)')
+except ImportError: os.environ.get('NOPICS') or print('no picture pairs: run it with /usr/bin/python3 (Pillow)')
 have = lambda S: {x['check'] for x in S.values()}; miss = lambda S: [str(c) for c in CHECKS if c not in have(S)]; bad = lambda S: [i for i in ids if i in S and not S[i]['ok']]
 ctl = [i for i in R if R[i]['group'] == 'question' and i.endswith('.ask') and R[i]['ok']]; q = [i for i in R if R[i]['group'] == 'quiet']
 print(f"\nBEFORE {len(L)} claims, wrong: {', '.join(bad(L)) or 'none'}; checks not run: {', '.join(miss(L)) or 'none'}\nAFTER  {len(R)} claims, wrong: {', '.join(bad(R)) or 'none'}; checks not run: {', '.join(miss(R)) or 'none'}")
