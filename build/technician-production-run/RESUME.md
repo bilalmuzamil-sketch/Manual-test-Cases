@@ -1,6 +1,6 @@
 > **29 Dec 2026 — the final round is prepared, not started: read `final/README.md`. Start only after the QA lead's green signal: `final/start.sh --check`, then `final/start.sh`.**
 >
-> **The 35 tests that need Staging with the report on it: `staging/README.md`. `staging/start_staging.sh --check` says whether the report is there; the readings before the release are in `staging/before/` (taken 29 Dec).**
+> **The 35 tests that need Staging with the report on it: `staging/README.md`. `staging/start_staging.sh --check` says whether the report is there; the readings before the release are in `staging/before/` (taken 29 Dec). After them all test-site tests run again on Staging: `staging/all/start_all.sh --check`.**
 
 # RESUME — Technician Production, TMS run 90, test site sv13755 (state 27 Dec 2026 02:15 UTC)
 
