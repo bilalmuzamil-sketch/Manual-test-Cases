@@ -6018,3 +6018,11 @@ Both were written on 25 December 2026 and removed the same day on his word: *"re
 4. **Before a "new" learning is written, the old ones are searched.** If it was there already, that is a rediscovery: say so in the entry ("known since …"), mend the old note's words so that it is found, add the question that failed to `recall_questions.json`, and count it in `build/REDISCOVERIES.md` with the reason why it was not found.
 5. **The search puts learned notes above project notes**, a rare word above a common one, and words that stand together in one paragraph above words scattered over a long text. A change to it must keep every question of `recall_questions.json` answered (Rule 129).
 **First case, the same day:** "`GET /api/labour-types` is scoped to your active workplace" stood in the playbook since 4 August; the Ship To jobs kept one labor type for all locations, test 10005906 failed in Run 3, and I found the reason again from the failure.
+
+## STANDING RULE 185 — EVERY MESSAGE TO HIM CARRIES A HEADING WITH THE NAME OF THE FEATURE IT IS ABOUT (QA lead 2026-12-29, permanent)
+**His words (29 Dec 2026):** *"make sure that when you update me for Ship To or for Technician Production your every mesage hsould have the heading for the feature you are sending me the update, and make it a permanent rule forver to do the same always."*
+1. **The first line of every message is the feature's name as a heading** (`# Ship To`, `# Technician Production`): reports, short progress lines, questions, answers, hourly checks. Every feature, not only these two.
+2. **News about two features in one message:** each feature has its own heading and everything about it stands under it, its questions too. Nothing about one feature stands under the other one's heading.
+3. **His own words quoted first (Rule 161), the word list (151) and "Still waiting on you" (166)** stand under the heading they belong to.
+4. **A message about no feature** (a rule, a tool, a sign-in) has a heading that says what it is about.
+5. **Enforced:** `waiting_on_you.py --check-draft` refuses a draft whose first line is no heading.

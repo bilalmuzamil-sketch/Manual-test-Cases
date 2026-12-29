@@ -7,8 +7,10 @@ tables in that script, never this file.
 
 **See also:** build/aging-reports/PROJECT-STATE.md · build/report-suite/PROJECT-STATE.md · build/filters/PROJECT-STATE.md · playbook "N. REPORT SUITE QA BRANCH sv8582" · playbook "§O — FILTERS QA BRANCH" · playbook "§S — LIST ENDPOINTS DO NOT ALL TAKE THE SAME PAGING PARAMETERS"
 
-## Facts (117)
+## Facts (119)
 
+- A status page stood empty for the QA lead: its data files were stored with the wrong kind; how to SEE a page before telling him it is ready · The page's own error report (data/users/me/check) exists only while he has it open; empty = no proof. (L1016 · 2026-12-28)
+- A list that stays on its grey loading bars: how it was looked into, what ShopView does, and the weak spot in our own relay · So grey bars for less than a minute = no answer yet, and only a recorded request says who is to blame. (L1014 · 2026-12-28)
 - Retesting a fixed report filter: what to cover, and the location list that draws only 30 names · Script technician-production-run/e2e/tests/53-one-rate-fixed (PART=steps, lines, both, old, expand). (L0997 · 2026-12-27)
 - Technician Utilization is empty: it lists only staff with Billable = Yes (New Staff starts at No), and its Date chip has no "Yesterday"; clocking out from the running time leaves you on the work order · A technician made with Time Clock only never appears ("No record matches these filters"). (L0996 · 2026-12-27)
 - New Timesheet window crashes when a name is typed into Select Staff before the list is open; and what the X of New Customer Payment does · The first search looked for the words "New Timesheet" and read the first 15 by date; the cause was guessed from one try. (L0994 · 2026-12-27)

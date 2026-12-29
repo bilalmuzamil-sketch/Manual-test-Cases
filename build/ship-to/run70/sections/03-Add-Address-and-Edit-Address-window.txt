@@ -801,7 +801,7 @@ Step 11:
  - The window closes.
  - The "Ship To" field reads "This customer".
  - "ST-S3-21 Same" is not added to the Ship To list.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 370975 · case 10005586 · Add Address closes at once on X, Cancel or Escape when nothing changed
@@ -1029,7 +1029,7 @@ PRE:
  - Have an Estimate work order for "ST-S3-29 Shop" created for this test (work order ST-S3-29).
 STEPS:
 - Open work order ST-S3-29 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X.
- - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Tap the pencil at the top right of the box with the work order's number, then look at the Customer card.
  - Tap the "Ship To" field.
  - Tap "Add Address".
 EXPECTED:
@@ -1286,7 +1286,7 @@ Step 11:
  - Name shows "ST-S3-38 Lake Yard".
 Step 12:
  - The window closes and the "Ship To" field reads "ST-S3-38 Lake Yard" with "4338 Lakeshore Road, Kelowna" under it.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 383935 · case 10005920 · Renaming a saved address to another saved address's Name is refused
@@ -1324,7 +1324,7 @@ Step 8:
  - The window closes.
 Step 9:
  - The Ship To list shows "ST-S3-39 North Yard" and "ST-S3-39 South Lot", and "ST-S3-39 North Yard" is listed once.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 383943 · case 10005925 · A second address held in Edit Customer with the same Name is refused
@@ -1501,7 +1501,7 @@ Step 13:
 Step 14:
  - Right after the "ST-S3-42 Shop" row, a row reads "ST-S3-42 Yard" with "Kelowna, BC", a check mark and an edit icon: the one-off for this work order.
  - The saved address "ST-S3-42 Yard" follows it without a check mark, and is listed once as a saved address.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 383946 · case 10005928 · An address held in Edit Asset with a saved address's Name is refused
@@ -2176,7 +2176,8 @@ Step 12:
  - The "Ship To" field still reads "ST-V43-11 Front Gate".
 Step 13:
  - "ST-V43-11 Front Gate" is in the list as a saved address of the customer.
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-bf6f0e9 (QA site sv13755) on 12/28/2026.
+AUTOMATION: READY
 
 ### item 786861 · case 10008381 · Editing a one-off Ship To into the customer's own address asks first
 PRE:
@@ -2206,7 +2207,8 @@ Step 6:
  - The window closes and the "Ship To" field reads "This customer".
 Step 7:
  - The "Ship To" field still reads "This customer".
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-bf6f0e9 (QA site sv13755) on 12/28/2026.
+AUTOMATION: READY
 
 ### item 786862 · case 10008382 · On a part sale, adding the customer's own address asks to use This customer
 PRE:
@@ -2248,7 +2250,8 @@ Step 10:
  - The window closes and the "Ship To" field reads "This customer".
 Step 11:
  - "ST-V43-13 Same" was not added to the list.
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-bf6f0e9 (QA site sv13755) on 12/28/2026.
+AUTOMATION: READY
 
 ### item 786863 · case 10008390 · On a work order, an address someone else just saved is refused with a message
 PRE:
@@ -2325,4 +2328,5 @@ Step 21:
  - The window closes and the "Ship To" field reads "ST-V43-21 Mine".
 Step 22:
  - The list shows both "ST-V43-21 Mine" and "ST-V43-21 Theirs".
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-bf6f0e9 (QA site sv13755) on 12/28/2026.
+AUTOMATION: READY

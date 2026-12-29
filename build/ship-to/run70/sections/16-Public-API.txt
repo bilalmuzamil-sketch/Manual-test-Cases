@@ -41,7 +41,7 @@ Step 1:
 Step 2:
  - The notes read "ST-API-3 updated", so the update went through.
  - The details still show "Ship To: ST-API-3 Yard".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371150 · case 10005783 · A work order created through the Public API takes the default and its tax
@@ -78,7 +78,7 @@ Step 5:
  - The Contact shows the customer's contact.
 Step 6:
  - The tax is $12.00 (12% of $100.00) and the total $112.00.
-Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371151 · case 10005784 · A Public API work order on an asset takes the asset's Ship To
@@ -97,7 +97,7 @@ Step 2:
  - Work order ST-API-5 opens.
 Step 3:
  - The "Ship To" field reads "ST-API-5 Asset Yard".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 697871 · case 10007814 · Deleting a saved address does not move an invoiced work order's API update time
@@ -113,7 +113,7 @@ STEPS:
  - Click the "Ship To" field.
  - Click the edit icon of "ST-API-6 Yard".
  - Click "Delete" in the Edit Address window.
- - Click "Delete" in the Confirmation window.
+ - Click "Delete" in the Delete Address window.
  - Click "Save" in the Edit Customer window.
  - Send the request "Get work order" for work order ST-API-6 again, as in step 1.
 EXPECTED:
@@ -135,7 +135,7 @@ Step 8:
  - The window closes: the address is deleted.
 Step 9:
  - The response is 200 and the last-updated time is exactly the one written down in step 1: deleting the address did not touch the invoiced work order.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 697894 · case 10007824 · Changing a work order's customer through the Public API resets its Ship To

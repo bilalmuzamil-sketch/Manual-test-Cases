@@ -1,5 +1,14 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
+## 29 Dec 2026, 07:50 UTC: PAUSED on the QA lead's word ("Save the state and Pause here, let me prepare a few things first and then you can resume")
+**His order (29 Dec 07:35 UTC), not started:** run ALL Ship To tests again as the FINAL run before the release, with a NEW status page ("Ship To final tests before release"), at the same time as all Technician Production tests, each job with its own workers.
+**Done:** 10005698, 10006539, 10007902 saved as Passed on his yes (results 123909 to 123911): the second run is 545 of 545 Passed; page Bk8f1iJd… refreshed data in report/repeat (upload it: datasets still version 9).
+**To resume:**
+1. Needs from him: new sign-ins for Staging (and QA sites) and QuickBooks (all ended 29 Dec 07:40 UTC, every saved one tried: 401). Staging is now v26.52.4-487fd3d.
+2. Four NEW tests in run 70 (10008661 to 10008664) and wording changed by another session on 29 Dec (`run70/changes-1229/wording-changed-by-others.txt`): rebuild `e2e/cases/*.json` from the fresh `run70/sections`, correct the scripts where the words changed, make scripts for the four.
+3. Copy `stg/repeat-1229` to a new round (r30: marker r30.start, ST_ROUND=r30 in post_run70.py/post_hand.py/make_repeat_csv.py, new page artifact), snapshot of run 70 first, then a.sh, qb.sh, post_round.sh, b.sh. Method and traps: L1017 (10005769 without ST_WORKPLACE; never post by hand what the poster posts).
+4. At most 3 lanes for Ship To while Technician Production runs too (4 processors).
+
 ## 28 Dec 2026, 23:59 UTC: SECOND FULL RUN on Staging v26.52.4-8ce4030 FINISHED (his order 28 Dec 19:57)
 - 545 tests in the run (4 more are taken out): 542 Passed tonight, nothing failed. 3 ran and match but have no result of tonight, they wait for his answer: 10005698 + 10006539 (W90), 10007902 (W91; ready: `cd run70; ST_SITE=staging ST_ROUND=r29 python3 post_run70.py 13 --only 10007902`). Their older results stay Passed.
 - 29 tests carry the same Passed result twice (24 design, 5 from the moved ledger), 4 were posted again with better pictures. No result was lost (snapshot compared).

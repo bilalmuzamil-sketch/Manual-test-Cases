@@ -11,7 +11,7 @@ Step 1:
  - Work order ST-S8-1 opens in Estimate.
 Step 2:
  - The "Ship To" field reads "ST-S8-1 Asset Yard" with "901 Harvey Avenue, Kelowna" under it.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371056 · case 10005681 · A new work order on an asset with no Ship To takes the customer's default
@@ -26,7 +26,7 @@ Step 1:
  - Work order ST-S8-2 opens.
 Step 2:
  - The "Ship To" field reads "ST-S8-2 Default Yard".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371057 · case 10005682 · A new work order without an asset takes the customer's default
@@ -49,7 +49,7 @@ Step 1:
 Step 2:
  - The "Ship To" field reads "ST-S8-3 Default Yard".
 Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: a new work order without an asset (the window asks for one).
-AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+AUTOMATION: HOLD - retired on 12/29/2026 (QA lead): the New Work Order window always asks for an asset, so no user can create this situation
 
 ### item 371058 · case 10005683 · With no asset Ship To and no default a new work order is This customer
 PRE:
@@ -70,7 +70,7 @@ Step 1:
  - Work order ST-S8-4 opens.
 Step 2:
  - The "Ship To" field reads "This customer".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371059 · case 10005684 · A default Ship To filled in on a new work order brings its tax
@@ -98,7 +98,7 @@ Step 2:
 Step 3:
  - The estimate's tax is "ST-S8-5 HST" at 12%: $12.00 on $100.00, not the location's 5% ($5.00).
  - The total is $112.00 ($100.00 + $12.00).
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371060 · case 10005685 · An asset's Ship To filled in on a new work order brings its tax
@@ -125,7 +125,7 @@ Step 2:
  - The line shows the part at $100.00.
 Step 3:
  - The estimate's tax is $12.00 (12% of $100.00) and the total is $112.00.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371061 · case 10005686 · A new part sale takes the customer's default and its tax
@@ -207,7 +207,7 @@ Step 1:
  - Work order ST-S8-10 opens.
 Step 2:
  - The "Ship To" field reads "ST-S8-10 Yard".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371065 · case 10005690 · A work order made from a due maintenance service starts on the asset's Ship To
@@ -223,7 +223,7 @@ Step 1:
  - Work order ST-S8-11 opens.
 Step 2:
  - The "Ship To" field reads "ST-S8-11 Asset Yard".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371066 · case 10005691 · A work order made from an inspection starts on the default
@@ -238,7 +238,7 @@ Step 1:
  - Work order ST-S8-12 opens.
 Step 2:
  - The "Ship To" field reads "ST-S8-12 Yard".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371067 · case 10005692 · Change Customer resets the Ship To to the new customer's default and tax
@@ -306,7 +306,7 @@ Step 4:
  - "ST-S8-14 New" is picked.
 Step 5:
  - The "Ship To" field reads "This customer": it re-defaults from the new customer, never from the asset.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371069 · case 10005694 · Changing only the contact keeps the Ship To and its tax
@@ -495,7 +495,7 @@ Step 4:
  - The line shows the part at $100.00.
 Step 5:
  - The tax is the location's tax at 5%: $5.00 on $100.00, total $105.00, not 9%.
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 667266 · case 10006539 · Reopening a paid work order whose Ship To tax was deleted falls back quietly
@@ -692,7 +692,7 @@ PRE:
 - Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Work orders → Delete', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
  - Make sure "Internal Work Orders" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category that does not ask for the original work order.
  - Have two customers created for this test: "ST-V43-5 Old", with a saved Ship To address "ST-V43-5 Old Yard" (4305 Harvey Avenue, Kelowna, British Columbia V1Y 4A5), and "ST-V43-5 New", with a saved Ship To address "ST-V43-5 New Yard" (5305 Harvey Avenue, Kelowna, British Columbia V1Y 5A5), its default Ship To, and with a contact (the "Change Customer" window lists only customers that have a contact).
- - Have a closed No Charge work order for "ST-V43-5 Old" created for this test whose Ship To is "ST-V43-5 Old Yard" (work order ST-V43-5). To make it: create a work order with one line; click its three dots, then "Convert to No Charge", pick a category and click "Convert to No Charge"; pick the Ship To; mark the line Complete; then click "Close Work Order". Its status reads Closed.
+ - Have a closed No Charge work order for "ST-V43-5 Old" created for this test whose Ship To is "ST-V43-5 Old Yard" (work order ST-V43-5). To make it: create a work order with one line; click its three dots, then "Convert to No Charge", pick a category and click "Convert to No Charge"; pick the Ship To; click "Approve" on the line, then "Complete" (fill in the tech story and the mileage if it asks); on the Finance tab click "Mark Reviewed", then "Close Work Order". Its status reads Closed.
 STEPS:
 - Open work order ST-V43-5 (type its number in the search box at the top of the page and click its row in the results).
  - Look at the Customer card at the left of the page (on a computer it is already open).
@@ -718,7 +718,8 @@ Step 6:
 Step 7:
  - The customer reads "ST-V43-5 New".
  - The "Ship To" field reads "ST-V43-5 New Yard", the new customer's default.
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-bf6f0e9 (QA site sv13755) on 12/28/2026.
+AUTOMATION: READY
 
 ### item 786874 · case 10008378 · Reopening a closed work order whose Ship To tax was deleted shows no message
 PRE:
@@ -727,7 +728,7 @@ PRE:
  - Make sure "Internal Work Orders" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category that does not ask for the original work order.
  - Have a tax created for this test, "ST-V43-9 HST" at 12%.
  - Have a customer created for this test, "ST-V43-9 Shop", with a saved Ship To address "ST-V43-9 Yard" at 4309 Gordon Drive, Kelowna, British Columbia V1Y 4A9, with Taxes "ST-V43-9 HST".
- - Have a closed No Charge work order for "ST-V43-9 Shop" created for this test whose Ship To is "ST-V43-9 Yard" (work order ST-V43-9). To make it: create a work order with one line; click its three dots, then "Convert to No Charge", pick a category and click "Convert to No Charge"; pick the Ship To; mark the line Complete; then click "Close Work Order". Its status reads Closed.
+ - Have a closed No Charge work order for "ST-V43-9 Shop" created for this test whose Ship To is "ST-V43-9 Yard" (work order ST-V43-9). To make it: create a work order with one line; click its three dots, then "Convert to No Charge", pick a category and click "Convert to No Charge"; pick the Ship To; click "Approve" on the line, then "Complete" (fill in the tech story and the mileage if it asks); on the Finance tab click "Mark Reviewed", then "Close Work Order". Its status reads Closed.
  - No other work order or part sale uses "ST-V43-9 HST".
 STEPS:
 - Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
@@ -753,4 +754,5 @@ Step 6:
  - The "Ship To" field still reads "ST-V43-9 Yard".
 Step 7:
  - The log has no tax change entry from the reopening and no other entry about the deleted tax. (The older entry "Tax overridden", from making the work order, is still there.)
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-bf6f0e9 (QA site sv13755) on 12/28/2026.
+AUTOMATION: READY

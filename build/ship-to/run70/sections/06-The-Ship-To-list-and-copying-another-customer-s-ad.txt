@@ -25,14 +25,14 @@ Step 3:
  - "ST-S6-1 Lake Yard" reads "Kelowna, BC · ST-S6-1 HST (12%)" under its name and has a check mark.
  - "ST-S6-1 Spokane Yard" reads "Spokane, WA · ST-S6-1 HST (12%)" under its name.
  - A divider, then "Add Address" is the last row.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371020 · case 10005637 · A long saved address name ends in dots and its tax still shows
 PRE:
 - Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
  - Have a tax created for this test, "ST-S6-2 HST" at 12%.
- - Have a customer created for this test, "ST-S6-2 Shop", with two saved Ship To addresses with Taxes "ST-S6-2 HST": "ST-S6-2 Okanagan Lakeshore Heavy Equipment Marshalling Yard North Gate" at 602 Pandosy Street, Kelowna, British Columbia V1Y 1C2, and "ST-S6-2_OKANAGANLAKESHOREHEAVYEQUIPMENTMARSHALLINGYARD&'"# at 702 Pandosy Street, Kelowna, British Columbia V1Y 1C3 (no spaces, with special characters).
+ - Have a customer created for this test, "ST-S6-2 Shop", with two saved Ship To addresses with Taxes "ST-S6-2 HST": "ST-S6-2 Okanagan Lakeshore Heavy Equipment Marshalling Yard North Gate" at 602 Pandosy Street, Kelowna, British Columbia V1Y 1C2, and "ST-S6-2_OKANAGANLAKESHOREHEAVYEQUIPMENTMARSHALLINGYARD&'"#" at 702 Pandosy Street, Kelowna, British Columbia V1Y 1C3 (no spaces, with special characters).
  - Have an Estimate work order for "ST-S6-2 Shop" created for this test (work order ST-S6-2).
 Attached pictures
 st-p02-customer-change-1-new-2026-12-17.png
@@ -54,7 +54,7 @@ Step 3:
  - Each long name stays on one line and ends in "…".
  - The line under each name wraps if needed, so "ST-S6-2 HST (12%)" shows in full on both rows.
  - No row overlaps the next one and the list does not scroll sideways.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371021 · case 10005638 · Typing three letters in Name lists other customers' addresses
@@ -89,7 +89,7 @@ Step 5:
  - Suggestions open under Name, headed "From other customers".
  - "ST-S6-3 Zorvane Haulage" is suggested.
  - No other field of the window changed.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371022 · case 10005639 · Fewer than three letters show no suggestions
@@ -483,7 +483,7 @@ Step 9:
  - The Edit Customer window opens.
 Step 10:
  - "Mill Gate" is listed as a saved address of "ST-S6-13 Shop".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371032 · case 10005649 · A copy in Edit Customer is held and dropped when the window is closed unsaved
@@ -823,7 +823,7 @@ Step 2:
 Step 3:
  - "ST-S6-25 Lake Yard" shows "Kelowna, BC · ST-S6-25 HST (12%)" under its name.
  - "ST-S6-25 Yard" shows "Kelowna, BC" alone under its name, with no " · " and no tax after it.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 371247 · case 10005800 · A deleted customer's saved addresses are never suggested
@@ -1003,7 +1003,7 @@ Step 8:
  - Name shows "ST-S6-30 Pandosy Yard".
 Step 9:
  - The window closes and the "Ship To" field reads "ST-S6-30 Pandosy Yard" with "730 Pandosy Street, Kelowna" under it.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 712482 · case 10007882 · A tax that comes with a picked suggestion is not replaced by an earlier tax
@@ -1092,7 +1092,8 @@ Step 1:
 Step 2:
  - The list shows, from top to bottom: "ST-V43-15 Shop" with "This customer" under it, "ST-V43-15 Aspen Yard", "ST-V43-15 Birch Yard", "ST-V43-15 Cedar Yard", then a divider and "Add Address".
  - The saved addresses are in A to Z order, not in the order they were added.
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-bf6f0e9 (QA site sv13755) on 12/28/2026.
+AUTOMATION: READY
 
 ### item 786872 · case 10008385 · A new address not saved yet is listed after the saved ones
 PRE:
@@ -1142,4 +1143,5 @@ Step 13:
  - The Edit Customer window opens.
 Step 14:
  - Now that it is saved, "ST-V43-16 Aspen Yard" is listed first, then "ST-V43-16 Birch Yard" and "ST-V43-16 Cedar Yard".
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-bf6f0e9 (QA site sv13755) on 12/28/2026.
+AUTOMATION: READY

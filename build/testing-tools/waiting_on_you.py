@@ -4,6 +4,7 @@ others, for), so every message to him can end with "Still waiting on you". --che
 "Still waiting on you" section covering every OPEN row IN WORDS (or, with no OPEN row, the words "not waiting on you"), and refuses the
 register's own numbers (W17, C6) anywhere in it: QA lead 2026-12-23, "What is W17 ? never say anthing like this without the context". --selftest proves both.
 Since 26 Dec 2026 it also refuses "waiting for a colleague" for a test (a case link with no ticket on that line) whose every way of unblocking is not written down (Rule 157, unblock_gate.py).
+Since 29 Dec 2026 it also refuses a draft whose first line is no heading naming the feature (Rule 185).
 Usage: python3 build/testing-tools/waiting_on_you.py [--project "Bill To"] | --check-draft <draft.md> | --selftest"""
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -23,6 +24,8 @@ def open_rows(text, project=None):
 
 def check(draft, reg_text, ladder=None):
     o = open_rows(reg_text); low = draft.lower(); bad = []
+    first = next((l for l in draft.splitlines() if l.strip()), '')
+    if not re.match(r'#{1,3} \S', first): bad.append('the first line is no heading with the name of the feature (Rule 185), e.g. "# Ship To"')
     if 'still waiting on you' not in low: bad.append('no "Still waiting on you" section (Rule 166)')
     if not o and 'not waiting on you' not in low and 'nothing' not in low: bad.append('no OPEN rows: say "Nothing — I am not waiting on you for anything."')
     mine = [l for l in draft.splitlines() if not l.lstrip().startswith('>')]   # a quote of his own words is exempt
@@ -49,12 +52,13 @@ def selftest():
          ('accept his own words quoting a number', '> "What is W1?"\nStill waiting on you:\n1. A new Staging sign-in …', True)]
     ok = True
     for n, d, want in t:
-        got = not check(d, reg); print(('PASS ' if got == want else 'FAIL ') + n); ok &= got == want
+        got = not check('# Ship To\n' + d, reg); print(('PASS ' if got == want else 'FAIL ') + n); ok &= got == want
     e = '| C1 | 2026-12-11 | Bill To | QA lead | CLOSED | old | chat | done |'
-    g = not check('Still waiting on you: Nothing — I am not waiting on you for anything.', e); print(('PASS ' if g else 'FAIL ') + 'accept nothing-open'); ok &= g
+    g = not check('# Ship To\nStill waiting on you: Nothing — I am not waiting on you for anything.', e); print(('PASS ' if g else 'FAIL ') + 'accept nothing-open'); ok &= g
     N = 'Still waiting on you: Nothing — I am not waiting on you for anything.\n**Waiting for colleagues**\n- Dipesh: '
     for n, d, want in [('refuse a test waiting for a colleague with nothing tried (Rule 157)', N + '[one](https://tms.shopview.com/cases/1)', False), ('accept a test waiting for the fix of a ticket', N + 'https://x/browse/SV-1 for [one](https://tms.shopview.com/cases/1)', True)]:
-        got = not check(d, e, {}); print(('PASS ' if got == want else 'FAIL ') + n); ok &= got == want
+        got = not check('# Ship To\n' + d, e, {}); print(('PASS ' if got == want else 'FAIL ') + n); ok &= got == want
+    g = bool(check('Still waiting on you: Nothing — I am not waiting on you for anything.', e)); print(('PASS ' if g else 'FAIL ') + 'refuse a message without a feature heading (Rule 185)'); ok &= g
     return 0 if ok else 1
 
 if __name__ == '__main__':

@@ -7,8 +7,10 @@ tables in that script, never this file.
 
 **See also:** playbook §C. Work Orders · playbook §D. WO Lines · playbook "§Y — WORK ORDER LINES: EVERY STATUS AND EVERY OPERATION" · playbook "CREATE INVOICE IS GATED ON THE WORK ORDER BEING COMPLETE" · playbook "PROVEN: UI-driven WO seeding"
 
-## Facts (31)
+## Facts (33)
 
+- Which use locks a tax ("Cannot delete currently used tax"), how to measure it with 600 taxes, and two saves at the same moment (L1013 · 2026-12-28)
+- 24 new Ship To tests done by two workers beside a big run: how, and facts about closed work orders and the tax search · New tests of a run: fetch_run70.py → own section file → make_cases.py → gaps.sh <nn> shows the sentences without a rule. (L1011 · 2026-12-28)
 - A labor fee that belongs to no line CAN be made (corrects L0989): fee on an extra $0.00 line, invoice the job, delete that line with "delete several lines" · Seen: $300 + $100 with a loose $40.00 → $330.00 and $110.00 (S13755-20509, TP S4); $100 + $100 finished on two days with a loose $25.01 → $112.50 and $112.51 (S13755-19935, TP Two Days). (L0990 · 2026-12-27; supersedes part of L0989)
 - An invoiced work order with a line never marked Complete, and a labor fee that belongs to no line: states the app refuses to make today; look in the old records · A shop feature that only developers can switch on: in my own browser, add it to the answer of /api/organization/feature-flags (e2e/tests/32-own-switch); say so in the result and ask the QA lead whether it counts (Rule 171). (L0989 · 2026-12-27; partly superseded by L0990 — read that first)
 - The New Line window opens AGAIN after it is closed quickly; run a corrected text literally before writing it · ST_LITERAL=1 makes the Ship To runner do only what the steps say; the notes name a window "no step so far mentions". (L0969 · 2026-12-25)
@@ -40,4 +42,3 @@ tables in that script, never this file.
 - A row can carry several three-dot menus, and .first() picks the wrong one · The fix that generalises: never take .first() of a control that a row may have several of. (L0204)
 - prove the search before trusting its zero · /api/work-orders?search= returns 78 rows for a customer name and 0 for a real work-order number. (L0077)
 - strip <style> before matching anything in a rendered document · It did not: my marks() helper stripped tags but not the <style> block, and the two designs ship different CSS. (L0072)
-- Closed work orders (No Charge, Internal): ids, log entries after Reopen, the category fills itself on the screen; new tests done by workers in a git worktree beside a running proof, pictures checked and posted by me (L1011)

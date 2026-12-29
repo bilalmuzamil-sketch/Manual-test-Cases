@@ -913,12 +913,12 @@ PRE:
  - Have a customer created for this test, "ST-TP-3 Shop", with Taxes on "Default Tax Settings" and a saved Ship To address "ST-TP-3 Yard" (1303 Gordon Drive, Kelowna, British Columbia V1Y 9R3) with Taxes "ST-TP-3 HST", set as its default Ship To, and an asset "ST-TP-3 Unit" with no Ship To of its own.
  - No work order or part sale uses "ST-TP-3 HST" (only the saved address holds it).
 STEPS:
-- Open Settings → Taxes.
+- Open Settings → Taxes and reload the page.
  - Click "ST-TP-3 HST".
  - Click the close X of the Edit Tax window.
  - Create a new work order for "ST-TP-3 Shop" on asset "ST-TP-3 Unit" (work order ST-TP-3): click Work Orders in the top menu, then "Create Work Order", pick the customer and the asset, then "Save". If a "New Line" window opens by itself, close it with its X.
  - Expand the Customer card.
- - Open Settings → Taxes.
+ - Open Settings → Taxes and reload the page.
  - Click "ST-TP-3 HST".
 EXPECTED:
 Step 1:
@@ -935,7 +935,7 @@ Step 6:
  - "ST-TP-3 HST" is listed.
 Step 7:
  - The "Edit Tax" window opens and its "Delete" button is greyed out: the open work order's Ship To now uses the tax, so it cannot be deleted.
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 697867 · case 10007806 · Reversing an invoice puts the work order's Ship To tax back in use
@@ -946,12 +946,12 @@ PRE:
  - Have a work order for "ST-TP-4 Shop" created for this test with one line carrying one part sold at $100.00, whose Ship To is "ST-TP-4 Yard", invoiced, with no payment, deposit or credit applied (so Reverse is allowed) (work order ST-TP-4).
  - No other work order or part sale uses "ST-TP-4 HST".
 STEPS:
-- Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
+- Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu) and reload the page.
  - Click "ST-TP-4 HST".
  - Click the close X of the Edit Tax window.
  - Open work order ST-TP-4's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
  - Click the three dots beside "New Payment" on the Finance tab, then "Reverse", then "Reverse" in the Warning window.
- - Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
+ - Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu) and reload the page.
  - Click "ST-TP-4 HST".
 EXPECTED:
 Step 1:
@@ -968,7 +968,7 @@ Step 6:
  - "ST-TP-4 HST" is listed.
 Step 7:
  - The "Edit Tax" window opens and its "Delete" button is greyed out: the work order is open again and its Ship To "ST-TP-4 Yard" uses the tax.
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 697868 · case 10007807 · A Ship To tax can be deleted straight after its only work order is deleted
@@ -979,13 +979,13 @@ PRE:
  - Have an Estimate work order for "ST-TP-5 Shop" created for this test whose Ship To is "ST-TP-5 Yard" (work order ST-TP-5).
  - No other work order or part sale uses "ST-TP-5 HST".
 STEPS:
-- Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
+- Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu) and reload the page.
  - Click "ST-TP-5 HST".
  - Click the close X of the Edit Tax window.
  - Open work order ST-TP-5 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X.
  - Click the three dots at the top right of the work order (on its Lines tab), then "Delete Work Order".
  - Click "Delete" in the Confirmation window.
- - Straight away, open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
+ - Straight away, open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu) and reload the page.
  - Click "ST-TP-5 HST".
  - Click "Delete", then "Delete" again in the window that asks "Are you sure you want to delete this tax?".
 EXPECTED:
@@ -1007,7 +1007,7 @@ Step 8:
  - The "Edit Tax" window opens and its "Delete" button can be clicked straight away (it is not greyed out): no open document uses the tax any more.
 Step 9:
  - The tax is deleted and is no longer listed.
-Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 697876 · case 10007819 · Reversing an invoice whose Ship To tax was deleted falls back quietly
@@ -1060,7 +1060,7 @@ STEPS:
 - Open work order ST-V35-2-1 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X.
  - Click the three dots at the top right of the work order (on its Lines tab), then "Delete Work Order".
  - Click "Delete" in the Confirmation window.
- - Straight away, open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
+ - Straight away, open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu) and reload the page.
  - Click "ST-V35-2 HST".
 EXPECTED:
 Step 1:
@@ -1073,7 +1073,7 @@ Step 4:
  - "ST-V35-2 HST" is listed.
 Step 5:
  - The "Edit Tax" window opens and its "Delete" button is greyed out: open work order ST-V35-2-2 still uses the tax.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 697878 · case 10007821 · Picking This customer on the only work order frees its Ship To tax
@@ -1087,7 +1087,7 @@ STEPS:
 - Open work order ST-V35-3 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X.
  - Look at the Customer card at the left of the page (on a computer it is already open).
  - Pick "This customer" in the "Ship To" field.
- - Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
+ - Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu) and reload the page.
  - Click "ST-V35-3 HST".
  - Click "Delete", then "Delete" again in the window that asks "Are you sure you want to delete this tax?".
 EXPECTED:
@@ -1103,7 +1103,7 @@ Step 5:
  - The "Edit Tax" window opens and its "Delete" button can be clicked (it is not greyed out): no open document uses the tax any more.
 Step 6:
  - The tax is deleted and is no longer listed.
-Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 697879 · case 10007829 · A Ship To tax can be deleted straight after its only part sale is deleted
@@ -1114,13 +1114,13 @@ PRE:
  - Have an Estimate part sale for "ST-V35-14 Shop" created for this test whose Ship To is "ST-V35-14 Yard" (part sale ST-V35-14).
  - No other work order or part sale uses "ST-V35-14 HST".
 STEPS:
-- Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
+- Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu) and reload the page.
  - Click "ST-V35-14 HST".
  - Click the close X of the Edit Tax window.
  - Open part sale ST-V35-14 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed). If an "Add Part" window opens by itself, close it with its X.
  - Click the three dots at the top right of the part sale, then "Delete Part Sale".
  - Click "Delete" in the Confirmation window.
- - Straight away, open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
+ - Straight away, open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu) and reload the page.
  - Click "ST-V35-14 HST".
  - Click "Delete", then "Delete" again in the window that asks "Are you sure you want to delete this tax?".
 EXPECTED:
@@ -1142,7 +1142,7 @@ Step 8:
  - The "Edit Tax" window opens and its "Delete" button can be clicked straight away (it is not greyed out): no open document uses the tax any more.
 Step 9:
  - The tax is deleted and is no longer listed.
-Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
+Last checked against build v26.52.4-487fd3d (staging) on 12/29/2026.
 AUTOMATION: READY
 
 ### item 786875 · case 10008373 · A closed work order's Ship To no longer blocks deleting its tax
@@ -1151,7 +1151,7 @@ PRE:
  - Make sure "Internal Work Orders" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category that does not ask for the original work order.
  - Have a tax created for this test, "ST-V43-4 Used" at 12%.
  - Have a customer created for this test, "ST-V43-4 Shop", with a saved Ship To address "ST-V43-4 Yard" at 4304 Gordon Drive, Kelowna, British Columbia V1Y 4A4, with Taxes "ST-V43-4 Used".
- - Have a closed No Charge work order for "ST-V43-4 Shop" created for this test whose Ship To is "ST-V43-4 Yard" (work order ST-V43-4). To make it: create a work order with one line; click its three dots, then "Convert to No Charge", pick a category and click "Convert to No Charge"; pick the Ship To; mark the line Complete; then click "Close Work Order". Its status reads Closed.
+ - Have a closed No Charge work order for "ST-V43-4 Shop" created for this test whose Ship To is "ST-V43-4 Yard" (work order ST-V43-4). To make it: create a work order with one line; click its three dots, then "Convert to No Charge", pick a category and click "Convert to No Charge"; pick the Ship To; click "Approve" on the line, then "Complete" (fill in the tech story and the mileage if it asks); on the Finance tab click "Mark Reviewed", then "Close Work Order". Its status reads Closed.
  - No other work order or part sale uses "ST-V43-4 Used".
 STEPS:
 - Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
@@ -1167,4 +1167,5 @@ Step 3:
  - The tax is deleted and is no longer listed.
 Step 4:
  - Work order ST-V43-4 opens, still Closed, and its "Ship To" field still reads "ST-V43-4 Yard".
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-bf6f0e9 (QA site sv13755) on 12/28/2026.
+AUTOMATION: READY
