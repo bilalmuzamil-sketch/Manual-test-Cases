@@ -304,3 +304,11 @@ Test used: would a better model fix it? Yes = LLM. No (screen, save, permission,
 - Teammates' tickets were not touched.
 
 **Round 11 onwards:** functional checks first (two people on one order, sending while a plan is building, saving, permissions, hours and part sums, edits by hand surviving, price-hidden role). LLM findings only as comments on the 14 tickets.
+
+## Round 11 (29 Dec 2026, Staging v26.52.5-c960de8) - functional checks, in progress
+Recall: "shopcoach functional hand edits undo two people" -> used the go.py/qs.py helpers and the SV-15106 / 15163 / 15278 tickets. Tools: `/tmp/coach/q/ta.py` (hand edits step by step), `bb.py` (two people).
+- Right: hand edits (hours 0 and 0.33, Tech, quantity, add, rename and remove a part, remove line) survive a change to another line and are saved as shown on Add (S2-81923, 81925, 81929, 81930, 81949); Undo restores hours, parts and the removed line; removing the same line twice is refused.
+- Right, two people (S2-81933, 81934): both send at once = one accepted, the other told "ShopCoach is answering. Try again when the reply is in." with the text kept; same hours edited by both = the second is asked which to keep; both press Add = lines go on once.
+- Known: Tech stays when a shared job is unticked or removed (SV-15163, Code Review); combining loses hand quantities, part numbers and typed hours (SV-15278, 15255); second person sees nothing live (SV-15104).
+- To decide: chat times follow the computer's time zone, work order History follows the shop's (S2-81923: 11:15 AM against 10:14 AM from a New York computer).
+- Still running: special characters, odd quantities, a 30-job request (S2-81954).
