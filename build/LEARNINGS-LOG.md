@@ -1290,3 +1290,6 @@ TMS returns a deleted test like a normal one and the run still lists it; only de
 
 ## L0132 — 2026-12-29 — A line made behind the screen keeps only its first technician; staff lists do not filter
 work-orders/lines/create with several assigned_techs records only the lead, so shares in the report are wrong. Put the others on by hand in Edit Line. The Add Technician and Select Staff lists do not filter while typing: scroll to the exact name (p330_byhand.mjs, ts.mjs).
+
+## L0133 — 2026-12-29 — A lead technician picked seconds before Edit Line is lost on save: walk at a person's pace, then repeat fast
+Edit Line opened within 4 s of picking the lead sends an empty technician list, though the window shows the name. My first two fast walks made the SV-15130 fix look broken; controls (20 s wait, reload, nobody deleted, no edit) showed a separate fault. Read the end state after a reload, never in the same window.

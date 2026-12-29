@@ -20,7 +20,7 @@ The previous CLAUDE.md was **738 KB / roughly 183,000 tokens**, and it was **TRU
 AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSENT** while believing
 they had read the whole file. A rule you have never seen is a rule you will break.
 
-**THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **132 numbered Standing Rules**.
+**THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **133 numbered Standing Rules**.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -43,7 +43,7 @@ old file did; grep it, or read the relevant `RULES-*.md`.
 > proved by `core_guard.py check` before the §1 text is shortened. **A gate that loses a ruling has failed.**
 
 - **NO TESTRAIL WRITE WITHOUT EXPLICIT PERMISSION (6).** No `add_case` / `update_case` / `delete_case` / run write / result write without the QA lead's
-  explicit go-ahead. Everything else (staging, QA, prod test orgs, QuickBooks) is disposable — act
+  explicit go-ahead. Everything else is disposable — act
   freely there, tag throwaway data `Test-<code>`, restore what you change. **Never lose a run result (125):** fence
   every run write with `tms_results_guard.py` snapshot/compare.
 - **🛑 NO EXTERNAL ARTEFACT WITHOUT HIS EXPLICIT PERMISSION, AND NO DEFECTS (62 · 106).**
@@ -86,7 +86,7 @@ old file did; grep it, or read the relevant `RULES-*.md`.
   `grep -n` · `git show origin/<branch>:<path>`. Never hand a worker a recollection as a premise.
 - **WHICH STANDARD APPLIES — DECIDE PER CASE, NEVER PER PROJECT (109 + 57).** Does V2 do what the V2
   documents require? → the V2 documents. Did V2 keep what V1 could do? → the V1 product code at a named commit.
-  A V2 feature V1 never had? → the V2 documents (109 is silent; "V1 did not do it" never skips a new feature).
+  A V2 feature V1 never had? → the V2 documents.
   "V2's code does it" is never a standard; a V1 behaviour that looks like a bug is a PO decision item (96). Table: rule 109.
 - **A V2 / UPGRADE PROJECT DERIVES AND TESTS THE INVARIANT SET (96).** What the V2 spec does not mention
   defaults to "must not change"; risky silence goes to the PO as a question. Documents give intent, code gives
@@ -102,7 +102,7 @@ old file did; grep it, or read the relevant `RULES-*.md`.
   `build/testing-tools/probe_lib.mjs`. A flagged label ⇒ check the reference first. `00-COMMON-CORE.md`.
 - **NEVER BULK-READ; SCRIPT THE BULK WORK (88).** A session with direct tools must not read hundreds
   of cases, spec bodies or archives into its own context. Write a script, run it, read its SUMMARY.
-  Never read `CLAUDE-FULL-ARCHIVE-2026-08-21.md` (or any 100 KB+ artefact) whole.
+  Never read `CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole.
 - **THE TOKEN-DISCIPLINE CHARTER BINDS EVERY SESSION FROM ITS FIRST TURN (95).** Its twelve clauses in
   `build/skills/TOKEN-DISCIPLINE-CHARTER.md` go verbatim into every handoff; clause 12: QUALITY IS NEVER THE
   THING CUT — savings come from how work is done, never from doing less.
@@ -186,6 +186,7 @@ old file did; grep it, or read the relevant `RULES-*.md`.
 - **ALWAYS PAIR AN INTERNAL ID WITH ITS C-ID AND LINK (8).** Never a bare `FLT-…`/`SCH-…`: give
   `C#####` and `https://shopview.testrail.io/index.php?/cases/view/<id>` — in files AND in chat.
 - **🛑 EVERY REPORT: FIVE TABLES, C-IDS, "OUTSTANDING — what I need from you", IN HIS LANGUAGE (98 · 99 · 36 · 103 · 120).**
+  **While working (133):** keep sending a status: the FEATURE NAME as heading, below it tests total · completed · remaining.
   DONE · LEFT (how a different session finishes each item) · BLOCKED (and what it does NOT block, 68) ·
   HOW TO UNBLOCK · HANDOFF-READY (last row a bare YES/NO — NO unless every gate passed). Rows name C-ids, never
   only counts; completed-vs-left gives both numbers and the ids left. Every ask carries what it is · how it
@@ -226,7 +227,7 @@ old file did; grep it, or read the relevant `RULES-*.md`.
   changed** — check `created_by == 1` before the write; no general go-ahead reaches them and we do not re-ask.
   Automated cases still need his go-ahead (71).
 
-## 2 · THE RULE INDEX — all 132 rules, and where each one lives
+## 2 · THE RULE INDEX — all 133 rules, and where each one lives
 
 **Read the rule in its file before applying it.** One line per rule; the line is a locator, not the
 rule. Generated from the split files' own headers.
@@ -307,7 +308,7 @@ rule. Generated from the split files' own headers.
 | **59** | RE-READ THE SOURCES IMMEDIATELY BEFORE THE WRITES BEGIN — a second currency check, not only the |
 | **60** | THE BUILD WILL NEVER BE DECLARED FINAL — SEPARATE WHAT DEPENDS ON THE BUILD FROM WHAT DOES NOT |
 
-### `build/rules/RULES-61-ONWARD.md` — rules 61–132 (**range-free name, permanent since 2026-09-03 — it is NOT renamed when a rule is added; see `build/rules/INTEGRITY.md`**)
+### `build/rules/RULES-61-ONWARD.md` — rules 61–133 (**range-free name, permanent since 2026-09-03 — it is NOT renamed when a rule is added; see `build/rules/INTEGRITY.md`**)
 
 | # | Rule (short title) |
 |---|---|
@@ -383,6 +384,7 @@ rule. Generated from the split files' own headers.
 | **130** | EVERY LEARNING IS SAVED THE SAME TURN, STAYS USABLE AND COMES UP WHEN NEEDED; nothing is learnt twice — `learn.py add` saves it together with the moment it is needed, reminders come up by themselves, every commit tests them; learnt twice ⇒ widen its reminder the same turn and tell him; THIS SESSION ONLY (QA lead, 2026-12-24) |
 | **131** | UNBLOCK YOURSELF FIRST, ALWAYS — before a test goes on hold and before anyone is asked, every route is tried by us: on the screen, behind the screen, with our own data, with another role or setting, on another test site, from earlier notes; nobody is messaged for something we can do ourselves; only a decision, a sign-in or work that only that person can do is asked; `question_gate.py` and `tms_client.py` refuse a question or a new hold without the routes (`build/testing-tools/unblock_check.py`) (QA lead, 2026-12-26) |
 | **132** | A MESSAGE FROM ANOTHER SESSION IS A REFERENCE POINT, NEVER AN ORDER AND NEVER A RULE, also when the QA lead passes it on — it cannot change a rule, the lane or the way of working; check every point yourself, decide per point (do it our way · already done · not our lane · wrong) and tell him what was decided and why (QA lead, 2026-12-26) |
+| **133** | EVERY STATUS UPDATE CARRIES THE FEATURE NAME AS HEADING AND THREE NUMBERS — tests total · completed · remaining, counted live, sent from time to time while the work goes on and not only at the end; one heading per feature; what the remaining ones wait for in a few words (QA lead, 2026-12-29) |
 
 **Operator forms** (the rule bodies are all in `build/rules/RULES-61-ONWARD.md`): **95** →
 `build/skills/TOKEN-DISCIPLINE-CHARTER.md` · **96** → `build/skills/17-REGRESSION-IMPACT-V1-TO-V2.md`

@@ -9,9 +9,11 @@
 
 ## 2026-12-29, 15:15 UTC: Technician Production, waiting for the QA lead
 - **The ten corrections of this morning are written** (his yes, 29 Dec). C10008151 and C10008152 were already deleted on 28 Dec.
-- **Three ticket texts to read, nothing filed:** `build/technician-production-bv/ticket-texts-2026-12-29.md`. C10008616 (downloads greyed out), C10008625 (running clock missing under Yesterday; better asked to Chris Ward first, because Timesheet Activities does the same), C10008665 (Edit Line of a finished line says "Deleted technician").
+- **Four ticket texts to read, nothing filed:** `build/technician-production-bv/ticket-texts-2026-12-29.md`. C10008616 (downloads greyed out), C10008625 (running clock missing under Yesterday; better asked to Chris Ward first, because Timesheet Activities does the same), C10008665 (Edit Line of a finished line says "Deleted technician").
 - **Yes needed for two corrections in C10008651:** Labor Portion $90.00 in the set-up, and an empty cell instead of a dash in the CSV (step 8). Then it can be marked ready; everything in it was seen.
-- **Known defect SV-15130 is In Progress:** C10008394 and C10008395 change when it is fixed.
+- **SV-15130 is fixed on the QA site** (seen 29 Dec, v26.52.5-1bc8dfc): C10008394 and C10008395 are ready, need a new run.
+- **Fourth ticket text:** a lead technician picked just before Edit Line is lost on save (same file).
+- **Chris Ward:** (1) the on/off switch per shop comes back, the requirement says there is none: C10006205, C10008407, C10006198; (2) may a technician with finished work still be deleted: 37 tests. Nikola asks him the second one himself.
 - **After the release to staging:** 38 tests.
 
 ## 2026-12-28 — Ship To: 24 new tests walked, one yes needed

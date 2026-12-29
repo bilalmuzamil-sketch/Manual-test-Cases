@@ -4703,3 +4703,23 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     TestRail is the only real production system.
     Every spawn pays the full context tax.
     Git is the only durable store; the container and `/tmp` are ephemeral. `git add -- <paths>` only — **never `git add -A` / `git add .`**.
+
+133. **EVERY STATUS UPDATE CARRIES THE FEATURE NAME AS HEADING AND THREE NUMBERS: TESTS TOTAL, COMPLETED, REMAINING
+    (all projects, permanent, QA lead, 2026-12-29). Adds to 98, 103 and 105.**
+    **Recorded, verbatim:** *"With time keep on sharing with me the status update with the number as to how many tests are total and how many completed and
+    how many remaining, but before the update always give a heading with the feature name and below that line give the status update, make it the
+    permanent rule"*
+    **THE RULE.** **(a)** While work on a feature goes on, send him a status update from time to time without being asked: when a part is finished, when
+    something changes the numbers, and whenever a long check has kept him waiting. The final report has it too.
+    **(b)** First a heading with the feature's name (Technician Production, Ship To, Bill To ...). Below it the update. Two features at once: two headings.
+    **(c)** The update gives three numbers: tests in total, completed, remaining. Completed + remaining = total. In this lane "completed" means checked
+    on the test site with nothing left for us to do in the test.
+    **(d)** Say in a few words what the remaining ones wait for, with their test numbers when they are few.
+    **(e)** Count from the live test system, never from memory (the "count from the system of record" rule). Deleted and retired tests are not counted.
+    **Shape:**
+    `## Technician Production` · Total 440 · Completed 398 · Remaining 42 (38 wait for the release to staging, ...).
+
+    **§1 text moved here on 2026-12-29, word for word, to make room for Rule 133 in §1 (checked by `build/testing-tools/core_guard.py`; nothing dropped):**
+    Everything else (staging, QA, prod test orgs, QuickBooks) is disposable — act freely there, tag throwaway data `Test-<code>`, restore what you change.
+    A V2 feature V1 never had? → the V2 documents (109 is silent; "V1 did not do it" never skips a new feature).
+    Never read `CLAUDE-FULL-ARCHIVE-2026-08-21.md` (or any 100 KB+ artefact) whole.

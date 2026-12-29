@@ -74,3 +74,23 @@ Shape when filed: Story Defect, priority Medium, under the story named, linked "
 **Environment:** https://sv13755.qa.shopview.com, build v26.52.5-1bc8dfc, Admin, South Dallas Service Center, 29 Dec 2026.
 **Source:** same PRD, version 44, S4-E5c: *"Outside this report, only Edit Line on a reopened line changes how a deleted technician appears. Edit Line on every other line, the work order page, Schedule, prints and other reports stay as they are today."*
 **Test:** [C10008665: A deleted technician reads the same in Edit Line and in print as before](https://tms.shopview.com/cases/10008665) (it runs on staging after the release and would fail there)
+
+---
+
+## Text 4 (new, found while checking the fix for SV-15130): the lead technician is lost
+**Title:** Work Order - New Lead Technician Is Dropped From an Unassigned Line When Edit Line Is Saved Right After Picking the Lead
+**Where it belongs:** the work order page, not the report. Not checked on staging yet, so it is not known whether today's version does it too.
+
+**Steps to Reproduce**
+1. Open a work order with one unfinished line that has nobody on it.
+2. Pick a technician in **Lead Technician**.
+3. Within about 4 seconds click the line's title. Under Technicians the list is empty at first, then the new lead shows.
+4. Change the **Title** and click **Save & Close**.
+5. Reload the page and open **Edit Line** again.
+
+**Actual Result:** the line has no technician, although the window showed the new lead when it was saved. When the line is finished, its hours are under "Unassigned" in Technician Production.
+**Expected Result:** the new lead stays on the line.
+
+**How often:** 6 out of 6 when Edit Line was opened within about 4 seconds; waiting 12 seconds inside the window did not help. 0 out of 2 when the page was reloaded, or 20 seconds passed, before opening Edit Line. It happens with and without a deleted technician, so it is not part of SV-15130.
+**Environment:** https://sv13755.qa.shopview.com, build v26.52.5-1bc8dfc, Admin, South Dallas Service Center, 29 Dec 2026. Work orders S13755-20943, S13755-20944, S13755-20949 to S13755-20952.
+**Seen in:** [C10008395: A new lead technician keeps an edited line of a deleted technician](https://tms.shopview.com/cases/10008395), when its steps 2 and 3 are done very fast.
