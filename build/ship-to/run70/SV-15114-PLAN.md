@@ -49,6 +49,26 @@ Each check makes its own customer "ZZAUTOTEST ST-15114 c<check> Shop <six digits
 - New jobs in 1 and 2 are made by the app's own call, then looked at on the screen. New Customer and New Asset are opened from their own pages, not from New Work Order or New Part Sale (same windows).
 - SV-15020's test site was too slow with four windows, hence 2 as the default.
 
+## Tests of run 70 to run again on Staging once it has the change
+The only difference between the old Staging version (c02580c) and the merged code is this ticket (6 screen files, 2 server files; compared on 29 Dec, 13:40 UTC). Changed are: the Save of the Add / Edit Address window (when it asks about the own address), New / Edit Customer, New / Edit Asset, the customer page's "Ship To" window, and the locked Ship To's message on the card and at the server. Printouts, lists, taxes, suggestions, reports and QuickBooks do not go through it.
+
+**List 1, run these (81 tests):**
+| Why | Tests |
+|---|---|
+| The question, still there on documents: must stay | 10005585 10008380 10008381 10008382 |
+| The invoiced message: its text is now chosen in the changed code (card and server) | 10005625 10005626 10005629 10006556 10008383 10005843 10005844 |
+| Closed No Charge / Internal jobs: the locked Ship To is clicked, or the job is reopened | 10008370 10008371 10008374 10008378 |
+| The customer page's "Ship To" window: this window was changed itself | 10005554 10005555 10005556 10005557 10005558 10005559 10005560 10006532 10005804 10005805 |
+| New / Edit Asset: address added and saved, or refused; this window was changed itself | 10005665 10005666 10005667 10005668 10005673 10005932 10005933 10005928 10007811 10007917 10007918 10005855 |
+| New / Edit Customer: address held until Save, dropped when closed; this window was changed itself | 10005532 10005533 10005534 10005536 10005537 10005538 10005539 10005543 10005649 10005650 |
+| Duplicate name or street: the same Save goes through the changed line | 10005582 10005618 10005883 10005919 10005920 10005921 10005925 10005926 10005927 10005929 10005930 10005931 10007889 10007890 10007891 10007893 10008390 10005821 |
+| Add or edit on a document, saved or one-off | 10005613 10005614 10005615 10005616 10005627 10005628 10006557 10008393 |
+| "Update it too?" from Edit Customer and from a document, both answers | 10005714 10005717 10005718 10005726 10007816 10008140 10008372 10005827 |
+
+**List 2, the rest that press Save in the address window (50 tests):** the changed line is passed, but none of them types the customer's own address, so nothing should differ. Only when time allows: 10005573 10005575 10005576 10005577 10005580 10005581 10008132 10008133 10008139 10008134 10008135 10005604 10005606 10005881 10008136 10008137 10008385 10005647 10005648 10005702 10005935 10007883 10007884 10005715 10005716 10005719 10005720 10005721 10005722 10005723 10005724 10005725 10006562 10007847 10007848 10007849 10007899 10007901 10008379 10007850 10007851 10007900 10005754 10007814 10005812 10005818 10005819 10005820 10005828 10005594
+
+**Leave out until reworded (4 tests):** 10005583 10005584 10005884 10005822. They ask for the question where it is gone now (lines below).
+
 ## Tests of run 70 that no longer fit once the change is on Staging
 Searched: all 553 tests of the run (`e2e/cases`) for the question, its buttons, "own address", the invoiced words and closed jobs. Nothing was changed in any test.
 | Test | Line that no longer fits | Why |

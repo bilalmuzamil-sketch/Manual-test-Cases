@@ -1,8 +1,8 @@
 #!/usr/bin/python3
-"""pics_15114.py — 29 Dec 2026: the before/after pictures for the comment on SV-15114, cut out of the pictures of tests/182-sv15114.spec.ts (left Staging without the change, right the ticket's own site), numbered to fit the checks of the comment, the place that matters framed. Output /tmp/claude-0/shipto/sv15114/comment/N.png. Usage: pics_15114.py [N …]"""
+"""pics_15114.py — 29 Dec 2026: the before/after pictures for the comment on SV-15114, cut out of the pictures of tests/182-sv15114.spec.ts (left Staging without the change, right the ticket's own site), numbered to fit the checks of the comment, the place that matters framed. Output /tmp/claude-0/shipto/sv15114/comment/N.png. Usage: [STG=1: both sides from Staging] pics_15114.py [N …]"""
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
-D = '/tmp/claude-0/shipto/sv15114/'; O = D + 'comment/'; os.makedirs(O, exist_ok=True); F = lambda s, b=True: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if b else ''), s)
+D = '/tmp/claude-0/shipto/sv15114/'; STG = os.environ.get('STG') == '1'; O = D + ('comment-staging/' if STG else 'comment/'); os.makedirs(O, exist_ok=True); F = lambda s, b=True: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if b else ''), s)
 RED, GRN, BLU = '#b91c1c', '#15803d', '#1d4ed8'; W = 2000; G = 30
 def front(im):
     """The front window: the largest pure white block around the middle of the darkened page (page pixels)."""
@@ -12,7 +12,7 @@ def front(im):
         else: runs.append([y, y])
     a, b = max(runs, key=lambda r: r[1] - r[0]); return (w // 2 - 606, a, w // 2 + 606, b)
 def cut(side, name, crop, boxes):
-    im = Image.open(f'{D}{side}/{name}.png').convert('RGB'); dw = front(im) if crop == 'window' or 'window' in boxes else None
+    im = Image.open(f'{D}{"staging-after" if STG and side == "after" else side}/{name}.png').convert('RGB'); dw = front(im) if crop == 'window' or 'window' in boxes else None
     c = (dw[0] - 30, max(0, dw[1] - 40), dw[2] + 30, min(im.height, dw[3] + 50)) if crop == 'window' else tuple(int(v * 2) for v in crop); d = ImageDraw.Draw(im)
     for b in boxes: b = (dw[0] - 8, dw[1] - 8, dw[2] + 8, dw[3] + 8) if b == 'window' else tuple(int(v * 2) for v in b); [d.rounded_rectangle((b[0] - k, b[1] - k, b[2] + k, b[3] + k), 14, outline=RED if side == 'before' else GRN) for k in range(6)]
     return im.crop(c)
@@ -22,7 +22,7 @@ def cut2(side, name, crop, boxes):
     A = [cut(side, name, c, boxes) for c in crop]; o = Image.new('RGB', (max(a.width for a in A), sum(a.height for a in A) + 14 * (len(A) - 1)), '#9ca3af'); y = 0
     for a in A: o.paste(a, (0, y)); y += a.height + 14
     return o
-def sheet(n, title, rows, heads=('BEFORE (Staging, without the change)', 'AFTER (sv15114, with the change)')):
+def sheet(n, title, rows, heads=('BEFORE (Staging, without the change)', 'AFTER (Staging, with the change)' if STG else 'AFTER (sv15114, with the change)')):
     cw = (W - 3 * G) // 2; parts = []
     for label, l, r in rows:
         A = [cut2(*x) if x else None for x in (l, r)]; k = min([1.0] + [cw / a.width for a in A if a]); A = [a.resize((int(a.width * k), int(a.height * k)), Image.LANCZOS) if a else None for a in A]; parts.append((label, A, max(a.height for a in A if a)))

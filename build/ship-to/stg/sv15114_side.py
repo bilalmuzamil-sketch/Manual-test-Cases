@@ -2,7 +2,7 @@
 """sv15114_side.py [before-folder after-folder] — puts the two runs of tests/182-sv15114.spec.ts side by side: every claim with what was seen on the site without the change and on the site with it, one line each, then the totals and what is still open.
 Writes side.csv and one picture pair per claim that has a picture (side/<name>.png, left before, right after) next to the two folders. Exit 0 only when every check is there and right on the site with the change, and the control ("the question still shows") was seen in that same run."""
 import csv, json, os, sys
-B = '/tmp/claude-0/shipto/sv15114/'; b, a = (sys.argv[1:3] if len(sys.argv) > 2 else (B + 'before', B + 'after')); out = os.path.dirname(a.rstrip('/')) + '/side'; os.makedirs(out, exist_ok=True); CHECKS = range(1, 35)
+B = '/tmp/claude-0/shipto/sv15114/'; b, a = (sys.argv[1:3] if len(sys.argv) > 2 else (B + 'before', B + 'after')); out = os.environ.get('SIDE_OUT') or os.path.dirname(a.rstrip('/')) + '/side'; os.makedirs(out, exist_ok=True); CHECKS = range(1, 35)
 def load(d):
     r = {}; new = {}
     if os.path.exists(d + '/claims.jsonl'):
