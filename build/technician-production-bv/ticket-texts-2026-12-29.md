@@ -1,4 +1,6 @@
-# Technician Production: ticket texts to read, 29 Dec 2026
+# Technician Production: ticket texts, 29 Dec 2026
+
+**Update, 16:30 UTC:** the requirements page is now version 45. Texts 1 and 2: the quoted rules are unchanged in it. **Text 3 is WITHDRAWN:** its rule (S4-E5c) was removed. Tickets are filed by the test-running session, not by this one (QA lead, 29 Dec).
 
 **Nothing here is filed or sent.** Each one was seen on the QA site on 29 Dec 2026, version v26.52.5-1bc8dfc, and compared with the requirements page as it reads today (version 44). Searched in Jira on 29 Dec 2026: no ticket for any of the three.
 Shape when filed: Story Defect, priority Medium, under the story named, linked "relates to" that story, one picture added.
@@ -55,7 +57,7 @@ Shape when filed: Story Defect, priority Medium, under the story named, linked "
 
 ---
 
-## Text 3 (new, found today, not asked for): Edit Line of a finished line
+## Text 3, WITHDRAWN (new, found today, not asked for): Edit Line of a finished line
 **Title:** Technician Production - Edit Line Says "Deleted technician" on a Finished Line That Was Never Reopened
 **Story:** SV-13757 (Technician Production - How a line is credited)
 

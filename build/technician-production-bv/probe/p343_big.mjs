@@ -1,0 +1,5 @@
+// Version 45, S9-N4 (at most 4,000 work orders): what the site does today for Last year at one location. Looks only.
+import { open, T } from './common.mjs'; const k = await open('p343', '/workorders'), { page, step, log, done, shot } = k, W = n => page.waitForTimeout(n);
+page.on('response', r => { if (/technician-pay|technician-production/.test(r.url()) && r.request().resourceType() !== 'document') log('answer', r.status(), r.url().split('/api/')[1]?.slice(0, 90)); });
+await step('last year', async () => { await k.report('Technician Production'); await W(3000); await page.locator('.q-page-container button:visible, .q-page-container .q-chip:visible').filter({ hasText: /^\W*(calendar_today)?\s*Date/ }).first().click(); await W(1000); await page.locator('.q-menu:visible').last().getByText('Last year', { exact: true }).first().click(); await W(9000); log('text', T(await page.locator('.q-page-container').innerText()).match(/more than 4,000.{0,120}|Totals.{0,120}/)?.[0]); await shot('ly'); });
+await done();

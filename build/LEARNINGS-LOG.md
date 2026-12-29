@@ -1293,3 +1293,6 @@ work-orders/lines/create with several assigned_techs records only the lead, so s
 
 ## L0133 — 2026-12-29 — A lead technician picked seconds before Edit Line is lost on save: walk at a person's pace, then repeat fast
 Edit Line opened within 4 s of picking the lead sends an empty technician list, though the window shows the name. My first two fast walks made the SV-15130 fix look broken; controls (20 s wait, reload, nobody deleted, no edit) showed a separate fault. Read the end state after a reload, never in the same window.
+
+## L0134 — 2026-12-29 — Read the requirements page's version again right before a handover
+On 29 Dec the page changed at 15:02 UTC, 40 minutes after my last read; 11 tests I had just marked ready no longer had a rule behind them, and one ticket text lost its quote. A summary read of the page gives the version number and the change note in one call.
