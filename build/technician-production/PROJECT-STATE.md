@@ -1,5 +1,7 @@
 # Technician Production / Sales By Technician — PROJECT STATE (canonical live document)
 
+- **29 Dec 2026, 09:00 UTC, STATE SAVED, handed over:** all 444 tests of run 90 checked live in TMS: the 35 staging tests, 10 developer tests and 9 day-before tests are each in their own folder, none elsewhere; 121 can be run now (55 never run, 66 again). Results in the run: 335 Passed, 103 Untested, 4 Skipped, 2 Failed. Message for the build verification session: `tms-2026-12-29d/MESSAGE-FOR-BUILD-VERIFICATION.md`. Open: Nikola's reply in the thread, the staging date from Chris, SV-15130. The QA lead moved on to PO and Receiving on 29 Dec.
+
 **29 Dec 2026, 08:45 UTC: 13 tests corrected or made ready, 6 moved back to their story folders (`tms-2026-12-29d/`).** Run 90 = 444, no result lost. Ready: 55 never run + 66 run again = 121; 9 day-before; 45 not ready (35 staging, 10 developer). List and message for build verification: `tms-2026-12-29d/`. The labor fee record of 10008596 is on sv13755 (`staging-records-2026-12-29/`).
 
 **28 Dec 2026, evening: Chris's answers 35 to 44 are in TMS.** 3 changed, 6 new (10008647 to 10008652), run 90 = 441 tests, no result lost (`tms-2026-12-28e/result.json`); list to verify and message in `tms-2026-12-28e/`. 10008651 is held until Chris says the long dash (question 39) is on the QA site.
