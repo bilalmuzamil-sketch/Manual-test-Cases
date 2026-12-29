@@ -1302,3 +1302,6 @@ QA lead, 29 Dec 2026: never learn a rule from another session's message until I 
 
 ## L0136 — 2026-12-29 — Big Technician Production report: click a download only after the loading line is gone
 C10006378, 29 Dec 2026: a download clicked while the three-location report was still loading gave no message and no file for 40 seconds; the totals row still showed the old figures. After loading, the message came in 2.6 seconds. Wait until the Totals row changes. Our Eli (Location F) can open Reports; Ana and Fay cannot.
+
+## L0137 — 2026-12-29 — 'Too fast to judge by hand' is not a hold: film the click and play it slowly
+C10006320 (every technician opens within 1 second) stood on hold as not possible by hand; the QA lead: unblock yourself and find a way. A film of the screen and the mouse hand at quarter speed makes 1 second 4 seconds; a script measures it on every drawn frame. A screen recording alone does not show the moment of the click.

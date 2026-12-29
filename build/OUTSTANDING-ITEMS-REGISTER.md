@@ -7,10 +7,11 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
-## 2026-12-29, 17:10 UTC: Technician Production, 390 tests ready: the QA lead wants all of them run, the 137 priority tests first
+## 2026-12-29, 17:10 UTC: Technician Production, 391 tests ready: the QA lead wants all of them run, the 138 priority tests first
 - **QA lead:** pass on the messages in `build/technician-production-bv/HANDOVER-2026-12-29.md`. C10006378 is approved to run first (29 Dec).
 - **Developer (Nikola):** switches and delete rule expected 30 Dec, the 4,000 limit after that; then this session verifies 47 tests and looks at 5 again.
 - **After the release to staging:** 40 tests.
+- **QA lead:** a standing yes to tell Nikola in his thread which shop and which switch, each time a test needs it.
 - **Closed:** the running-clock question (requirements version 47; not a fault).
 
 ## 2026-12-28 — Ship To: 24 new tests walked, one yes needed
