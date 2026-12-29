@@ -6913,6 +6913,6 @@ Helpers: `build/sv14855-portal-staff-access-2026-12-28/scripts/` (`kit.py` signs
 - **Send an estimate to the portal:** line status `authorization_required` (not "pending"), then `POST /api/work-orders/approvals/create-approval-request {workOrderId, approvalRequestLines:[{lineId,cost}]}`.
 - **New service request on screen:** the date box is a calendar (`#serviceDate`, then `.flatpickr-day`); draw the signature in the middle of the box.
 - **Is the fix on this site?** the page list `/build/manifest.json` names every page (SV-14903 = `WrongShop`).
-- **The portal has its own Team Tools:** staging.teamtools.portal.shopview.com, separate Google sign-in from staging.teamtools.shopview.com. Impersonating a portal user is only there. Ask for that sign-in at the START.
+- **The portal has its own Team Tools:** staging.teamtools.portal.shopview.com, separate Google sign-in from staging.teamtools.shopview.com. Impersonating a portal user is only there, and needs the permission "Can Impersonate" on your user (Nemanja Djuric and Viktoria Videnovic can grant it). Ask for the sign-in AND the permission at the START.
 - After a sign-out test, wait: it takes about 1.5 s after the click.
 - **Production roles page:** `/administration/roles-permissions`; staff `/administration/staff` (row pencil, Role, Save & Close). Production and Staging sign a person out at the first click after their role changes.

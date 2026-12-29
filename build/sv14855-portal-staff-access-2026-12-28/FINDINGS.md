@@ -23,3 +23,7 @@ Recall: "portal staff deactivated", "impersonate portal team tools" -> reused th
 Ready for section 5: active customer Tia TwoShops; staff ST1 (active) and ST2, ST4 (deactivated) in the shop "ZZAUTOTEST SV12577 US Shop".
 Annotation check: 2 pictures, every mark viewed full size, clean.
 Left on Staging: shop "ZZAUTOTEST Shop B", role "ZZAUTOTEST Portal role", staff ST1, ST2, ST4, customers A Fleet One/Two, B Fleet, B Other. Production test person put back to deactivated.
+
+## 29 Dec 2026, 04:55 UTC: signed in to the portal Team Tools
+Works, but the QA lead's user has Permissions "None", so there is no Impersonate action (the server returns no actions for users, contacts or clients). Holders of "Can Impersonate" + "Can Manage Permissions": Nemanja Djuric, Viktoria Videnovic (117 users read).
+Asked Stefan V. and Nemanja in comment 85121, ticket moved to Blocked. Reminder set for 3 hours later. ST1 is active on the portal role and ready.
