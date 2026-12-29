@@ -32,3 +32,6 @@ Asked Stefan V. and Nemanja in comment 85121, ticket moved to Blocked. Reminder 
 - Active ST1: ShopView opens with "Account Access Mode: Staff ST1", profile menu > Customer Portal opens the portal in the right shop (ZZAUTOTEST SV12577 US Shop) with the staff menu. PASS.
 - Deactivated ST1: twice within about 4 minutes the button could still be clicked, but there was no access mode; the admin stayed themselves, also in the portal (their own shop, not ST1's). Later "Impersonate User" was greyed out. ST2 (deactivated the day before): greyed out. PASS (refused in all 4 tries).
 - This site only lists staff. Customers can't be impersonated here, and the refusal message of part 5 step 2 belongs to the portal's Team Tools (`ImpersonationService`). So part 5 still needs "Can Impersonate" there.
+
+## 29 Dec 05:06 UTC
+Permission not granted yet. The QA lead is waiting on this ticket, so an interim results comment (what passed, one check open) is prepared; it is not an overall PASSED. Reminder every hour for the permission.
