@@ -488,3 +488,12 @@ Recall: read only after Add → SV-15160, 15164, 15254, 15204.
 - Guess answered with own words (Cummins X15): right on screen (83031). DD13 choice: my script ran out of time, not a result.
 
 Next (round 28b/29): the DD13 choice again; after Add: PM, "do the same on the trailer", a price question, a second person adding; order notes and printed estimate with hours typed by the advisor; other customers' unit with the same number. Prefixes used up to hu_; next hv_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 29 (29 December 2026; app v26.52.5, ShopCoach develop moved to af3b06e at 22:22 UTC)
+Recall: glow plugs, engine recorded → round 14 note "one-off, not filed".
+- **Filed SV-15323 (LLM, new kind):** a job the truck can't have becomes a ticked line with 0.25 to 0.5 h and no question: 9 of 16 chats (gasoline Ford and Isuzu: glow plugs, DPF, DEF, NOx; dry van: DPF; diesel: carburetor, distributor cap). Asked first in 6 of 16. "Replace the glow plugs and the horn" shows "Guessed: spark plugs instead" (83135), not counted. S2-83120 was added to its order after the picture.
+- The engine field is used, no engine guess (83101, 83102, 83108). A VIN alone stops the guess on a Freightliner and a Peterbilt (83103, 83104); on the Ford (VIN = 6.7L diesel) it still guesses (83105). VIN reading is SV-10357, in Code Review: not tested, noted only. Job names an engine that differs from the record: plans for the X15 and says so for the EGR cooler (83124), says nothing for the water pump (83113). Electric truck: asks (83112).
+- DD13 picked from the guess list: right (83093). After Add: price question refused politely (83094), "Two more batteries please." read only (83097, same as SV-15160), checks and complaints make a new plan (83096, 83098).
+- af3b06e = SV-10357 (VIN reading, line review errors). Watch when it reaches Staging: AI Analyze when the AI service fails, engine from the VIN.
+
+Next (round 30): is af3b06e on Staging; the truck's mileage and engine hours, model year 2027, make unknown; units without a year; two units with the same number; recorded engine changed after the plan; order notes. Prefixes used up to hz_; next ia_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.

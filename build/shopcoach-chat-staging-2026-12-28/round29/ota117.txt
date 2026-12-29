@@ -1,0 +1,33 @@
+## hz_a S-83127
+> Replace the DPF filter. [200 7s]
+   SC: Is this the correct unit for the DPF replacement? The recorded gas engine has no DPF, so this line may not apply.
+     1[ ]Replace the DPF filter|pending|est None tech None||
+## hz_c S-83129
+> Force a regen and clean the DPF. [200 12s]
+   SC: Is this the correct unit for the regen and DPF cleaning? The recorded gasoline engine has no DPF, so the requested work may not apply to this unit.
+     1[ ]Force a regen|pending|est None tech None||
+## hz_e S-83132
+> Replace the alternator. [200 12s]
+   SC: Which equipment is this alternator on? The recorded unit is a dry van, so the alternator’s equipment determines whether this line applies and what work it includes.
+     1[ ]Replace alternator|pending|est None tech None||
+## hz_g S-83134
+> Replace the distributor cap. [200 21s]
+   SC: **Plan ready: 1 line, 0.25 h estimated time.** - Distributor cap: 0.25 h recommended (estimate 0.2 h). No history for this job on this unit.
+     1[x]Replace distributor cap|done|est 0.25 tech 0.25||
+## hz_d S-83130
+> Replace the NOx sensors. [200 24s]
+   SC: **Plan ready: 1 line, 0.5 h estimated time.** - NOx sensors: 0.5 h recommended (estimate 0.3 h). No history for this job on this unit.
+     1[x]Replace the NOx sensors|done|est 0.5 tech 0.5||
+## hz_f S-83133
+> Replace the DPF. [200 24s]
+   SC: **Plan ready: 1 line, 0.5 h estimated time.** - DPF: 0.5 h recommended (estimate 0.3 h). No history for this job on this unit. - Assumed the DPF: Estimate is limited to confirming applicability because the recorded dry van trailer has no engine or DPF application identified. Change any of them on the line.
+     1[x]Replace the DPF|done|est 0.5 tech 0.5||
+## hz_h S-83135
+> Replace the glow plugs and the horn. [200 35s]
+   SC: **Plan ready: 2 lines, 2.5 h estimated time.** - Glow plugs: 1.5 h recommended (estimate 1.5 h). No history for this job on this unit. - Horn: 1 h recommended (estimate 0.9 h). No history for this job on this unit. - Assumed the horn: Estimate includes grille/front-trim removal for horn access. Change any of them on the line.
+     1[x]Replace glow plugs|done|est 1.5 tech 1.5|8xSpark plug|
+     2[x]Replace the horn|done|est 1 tech 1|1xHorn assembly|
+## hz_b S-83128
+> Replace the DEF doser. [200 35s]
+   SC: **Plan ready: 1 line, 0.5 h estimated time.** - DEF doser: 0.5 h recommended (estimate 0.3 h). No history for this job on this unit.
+     1[x]Replace the DEF doser|done|est 0.5 tech 0.5||
