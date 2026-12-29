@@ -1,0 +1,16 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-1bc8dfc, 29 Dec 2026, 17:56 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: The Technicians line starts with Unassigned, then Deleted technician. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 2)
+- Step 3: The Date panel opens. Seen: the panel is open. → Verified (Screenshot 3)
+- Step 4: The calendar shows December 2026. Seen: December 2026. → Verified (Screenshot 4)
+- Step 5: The start date is set. Seen: the picked day is blue in the calendar; Dec 26, 2026. → Verified (Screenshot 5)
+- Step 6: The end date is set. Seen: the panel reads "Range: 1 days". → Verified (Screenshot 6)
+- Step 7: The report shows December 26, 2026. Seen: Date: Dec 26, 2026. → Verified (Screenshot 7)
+- Step 8: The Technician panel opens with every technician selected. Seen: 6 listed, 6 ticked. → Verified (Screenshot 8)
+- Step 9: TP-S5-11k Zoe is not selected. Seen: TP-S5-11k Zoe not ticked. → Verified (Screenshot 9)
+- Step 10: The panel closes. There is no TP-S5-11k Zoe row. Seen: the panel is closed; no row "TP-S5-11k Zoe". → Verified (Screenshot 10)
+- Step 11: The menu opens. Seen: Download Summary (PDF) Download Expanded View (PDF) Download Summary (CSV) Download Expanded View (CSV). → Verified (Screenshot 11)
+- Step 12: A CSV downloads. Seen: technician-production-summary-2026-12-26_2026-12-26.csv. → Verified (Screenshot 12)
+- Step 13: A "Technicians:" line lists "Unassigned" first, then "Deleted technician", then TP-S5-11k Ana, TP-S7-17l Ana and TP-S7-17l Ben. Seen: line 5 of the file: "Technicians: Unassigned, Deleted technician, TP-S5-11k Ana, TP-S7-17l Ana, TP-S7-17l Ben". → Verified (Screenshot 13)
+- Step 13: TP-S5-11k Zoe is not named and has no row. Seen: TP-S5-11k Zoe is nowhere in the file; the rows are Unassigned, Deleted technician, TP-S5-11k Ana, TP-S7-17l Ana, TP-S7-17l Ben and Totals. → Verified (Screenshot 13)

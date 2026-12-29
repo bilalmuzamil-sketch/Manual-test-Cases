@@ -65,7 +65,9 @@ def one(d):
         r = subprocess.run(['/usr/bin/python3', f'{ROOT}/build/testing-tools/annotate_v2.py', f, out, '--title', ttl, '--scale', '2'] + marks, capture_output=True, text=True)
         if not os.path.exists(out): return ('annotate failed', cid, [r.stderr[-300:]])
     for x in XP.get(cid, []): k += 1; o = f'{PICS}/{cid}-Screenshot-{k}.png'; __import__('shutil').copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), x), o); jobs.append((x, o, '', []))   # extra evidence pictures (extra_pics.json), named in extra_notes.json
-    bld = j.get('build') or sys.exit(cid + ': no build in the result'); when = datetime.fromtimestamp(os.path.getmtime(f'{d}/result.json'), timezone.utc).strftime('%d %b %Y, %H:%M UTC'); title = re.sub(r'^SV-\d+ - ', '', cs['title'])
+    bld = j.get('build')
+    if not bld: return ('incomplete', cid, ['the test was stopped before its end: no version in the result'])
+    when = datetime.fromtimestamp(os.path.getmtime(f'{d}/result.json'), timezone.utc).strftime('%d %b %Y, %H:%M UTC'); title = re.sub(r'^SV-\d+ - ', '', cs['title'])
     body = [f'Passed - {"Staging (app.staging.shopview.com, Staging Heavy Duty - 9919)" if j.get("site") == "staging" else "Technician Production test site (sv13755.qa.shopview.com)"}, build {bld}, {when}. The steps were followed on the screen and every expected result was checked.', f'- What the test checks holds: {title}. → Passed']
     for l in L:
         o = J.get(f"{l['step']}.{l['k']}") or clean(l.get('seen'), l['exp']); body.append(f"- Step {l['step']}: {l['exp'].rstrip('.')}. {('Seen: ' + cut(o, 260).rstrip('.') + '. ') if o else ''}→ Verified (Screenshot {pic[l['step']]})")

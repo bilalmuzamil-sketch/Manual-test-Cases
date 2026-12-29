@@ -26,9 +26,9 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 587380,10006221,Report at a glance,Totals Jobs counts a work order shared by two technicians once,Not run yet,,,Test site,
 587381,10006223,Report at a glance,With nothing counted there are no rows and no Totals row,Passed,,,Test site,2026-12-29 17:32 UTC
 587382,10006224,Report at a glance,A technician with only unclocked lines shows a dash in ELR,Not run yet,,,Test site,
-742100,10008061,Report at a glance,Negative parts are taken off the Totals row,Not run yet,,,Test site,
+742100,10008061,Report at a glance,Negative parts are taken off the Totals row,"Run, being checked",,,Test site,
 771768,10006222,Report at a glance,A year of work at one location loads within 5 seconds,Not run yet,,,Test site,
-787078,10008579,Report at a glance,Jobs counts a work order once even when it has two lines,"Run, being checked",,,Test site,
+787078,10008579,Report at a glance,Jobs counts a work order once even when it has two lines,Passed,,,Test site,2026-12-29 18:15 UTC
 787079,10008580,Report at a glance,"Labor, parts and rates show without See Financial Data","Run, being checked",,,Test site,
 787080,10008581,Report at a glance,"Clocked Hrs of 1,000 or more show no thousands separator","Run, being checked",,,Test site,
 787081,10008582,Report at a glance,"Opened again from the menu, every filter is back on its default",Passed,,,Test site,2026-12-29 17:53 UTC
@@ -40,7 +40,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 587388,10006230,Invoiced and Completed tabs,"A Complete line invoiced later counts once, on its completion date",Not run yet,,,Test site,
 587389,10006231,Invoiced and Completed tabs,Money headers read Invoiced or Earned while hours and Subtotal stay,Not run yet,,,Test site,
 587390,10006232,Invoiced and Completed tabs,A shared link opens on the tab it was copied from,Not run yet,,,Test site,
-587391,10006233,Invoiced and Completed tabs,A tab in the link wins over the tab this browser remembers,Not run yet,,,Test site,
+587391,10006233,Invoiced and Completed tabs,A tab in the link wins over the tab this browser remembers,Passed,,,Test site,2026-12-29 18:15 UTC
 587392,10006234,Invoiced and Completed tabs,A link with filters but no tab opens on Completed and is remembered,Not run yet,,,Test site,
 587393,10006235,Invoiced and Completed tabs,Switching tabs is remembered in this browser at once,Not run yet,,,Test site,
 587394,10006236,Invoiced and Completed tabs,A credit memo does not change the report on either tab,Not run yet,,,Test site,
@@ -87,8 +87,8 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 786884,10008394,How a line is credited,Editing an unfinished line does not bring back a deleted technician,Passed,,SV-15130,Test site,2026-12-29 17:57 UTC
 786885,10008395,How a line is credited,A new lead technician keeps an edited line of a deleted technician,"Run, being checked",,,Test site,
 787083,10008588,How a line is credited,Negative parts split between technicians keep their minus amounts,"Run, being checked",,,Test site,
-787084,10008589,How a line is credited,A technician deleted after invoicing keeps the line on both tabs,"Run, being checked",,,Test site,
-787085,10008590,How a line is credited,"A technician who clocks a line twice gets both times, on both tabs","Run, being checked",,,Test site,
+787084,10008589,How a line is credited,A technician deleted after invoicing keeps the line on both tabs,Passed,,,Test site,2026-12-29 18:09 UTC
+787085,10008590,How a line is credited,"A technician who clocks a line twice gets both times, on both tabs",Passed,,,Test site,2026-12-29 18:15 UTC
 787086,10008591,How a line is credited,"A line clocked for a few minutes splits by the clock, not evenly",Passed,,,Test site,2026-12-29 17:52 UTC
 787089,10008594,How a line is credited,Parts Earned follows a part price changed before invoicing,"Run, being checked",,,Test site,
 787090,10008595,How a line is credited,Changing the technician on a finished line moves its credit,Passed,,,Test site,2026-12-29 17:53 UTC
@@ -140,14 +140,14 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 786652,10008169,Filters,The report loads with only one labor rate selected from a long list,Not run yet,,,Test site,
 786893,10008404,Filters,Unassigned comes in unselected when it appears in a narrowed Technician filter,Not run yet,,,Test site,
 786894,10008405,Filters,Deleted technician comes in unselected when it appears in a narrowed filter,Not run yet,,,Test site,
-787091,10008596,Filters,Each labor rate alone keeps its part of a work order's labor fee,"Run, being checked",,,Test site,
+787091,10008596,Filters,Each labor rate alone keeps its part of a work order's labor fee,Passed,,,Test site,2026-12-29 18:10 UTC
 787092,10008597,Filters,A link to another location opens for a user who has only one location,Passed,,,Test site,2026-12-29 17:53 UTC
 787093,10008598,Filters,A link with a Custom range opens on the same two dates,Passed,,,Test site,2026-12-29 17:52 UTC
 787094,10008599,Filters,A link copied with nothing selected still opens on the empty state,Passed,,,Test site,2026-12-29 17:42 UTC
 787095,10008600,Filters,"Labor Rate, Lines and Technician filters together keep the right figures",Passed,,,Test site,2026-12-29 17:52 UTC
 787096,10008601,Filters,"With every technician selected, one new to the list comes in selected","Run, being checked",,,Test site,
 787097,10008602,Filters,"A labor rate list gets its search box at nine options, not at eight","Run, being checked",,,Test site,
-787098,10008603,Filters,Deleted technician is offered only for a location that has such work,"Run, being checked",,,Test site,
+787098,10008603,Filters,Deleted technician is offered only for a location that has such work,Passed,,,Test site,2026-12-29 18:15 UTC
 787099,10008604,Filters,Week and quarter ranges cover the same dates as Sales By Customer,Passed,,,Test site,2026-12-29 17:52 UTC
 787147,10008648,Filters,A link made with no location ticked opens with No locations,Passed,,,Test site,2026-12-29 17:52 UTC
 587459,10006304,Technician lines,A technician's chevron shows and hides that technician's lines,Not run yet,,,Test site,
@@ -156,7 +156,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 587462,10006307,Technician lines,The next technician's row pushes the pinned row off,Not run yet,,,Test site,
 587463,10006308,Technician lines,The pinned row's chevron collapses that technician,Not run yet,,,Test site,
 587464,10006309,Technician lines,Lines show newest first,Not run yet,,,Test site,
-587465,10006310,Technician lines,"A line on Completed shows Date, Work Order and every shown column",Not run yet,,,Test site,
+587465,10006310,Technician lines,"A line on Completed shows Date, Work Order and every shown column","Run, being checked",,,Test site,
 587466,10006311,Technician lines,A line on Invoiced shows the invoice number in the Invoice column,Not run yet,,,Test site,
 587467,10006312,Technician lines,Completed shows the work order number on invoiced and open lines alike,Not run yet,,,Test site,
 587468,10006313,Technician lines,Labor Delta on a line nobody clocked equals its hours,Not run yet,,,Test site,
@@ -170,7 +170,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 587476,10006322,Technician lines,A line at another location shows its number as plain text,Not run yet,,,Test site,
 587477,10006323,Technician lines,Without Work Orders → View the work order number is plain text,Not run yet,,,Test site,
 587478,10006324,Technician lines,Without Customers → View the customer name is plain text,Not run yet,,,Test site,
-587479,10006325,Technician lines,A line clocked for under 36 seconds shows a dash in ELR,Not run yet,,,Test site,
+587479,10006325,Technician lines,A line clocked for under 36 seconds shows a dash in ELR,"Run, being checked",,,Test site,
 587480,10006326,Technician lines,A work order with no customer shows (No company) as plain text,Not run yet,,,Test site,
 587481,10006327,Technician lines,Changing a filter collapses every technician but sorting does not,Not run yet,,,Test site,
 587482,10006328,Technician lines,"Switching tab, Hours or Lines collapses every technician",Not run yet,,,Test site,
@@ -206,7 +206,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 587498,10006344,Columns and sorting,The report opens sorted by Technician A to Z,Not run yet,,,Test site,
 587499,10006345,Columns and sorting,Unassigned and Deleted technician stay on top whatever the sort,"Run, being checked",,,Test site,
 587500,10006346,Columns and sorting,A line column sorts lines inside each technician only,"Run, being checked",,,Test site,
-587501,10006347,Columns and sorting,A figure column sorts lines inside each technician too,Not run yet,,,Test site,
+587501,10006347,Columns and sorting,A figure column sorts lines inside each technician too,Passed,,,Test site,2026-12-29 18:09 UTC
 587502,10006348,Columns and sorting,Names sort ignoring capitals and accents,Not run yet,,,Test site,
 587503,10006349,Columns and sorting,Dates sort by the day shown,Not run yet,,,Test site,
 587504,10006350,Columns and sorting,Numbers sort by the number after the location prefix,"Run, being checked",,,Test site,
@@ -227,20 +227,20 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 787149,10008650,Columns and sorting,"(No company) sorts as text, first from A to Z in Customer","Run, being checked",,,Test site,
 587511,10006357,Exports,The three-dot menu offers four downloads,Not run yet,,,Test site,
 587512,10006358,Exports,The Summary PDF holds technician rows and Totals with the screen's figures,Not run yet,,,Test site,
-587513,10006359,Exports,The Expanded PDF holds every line under its technician,Not run yet,,,Test site,
+587513,10006359,Exports,The Expanded PDF holds every line under its technician,"Run, being checked",,,Test site,
 587514,10006360,Exports,The Expanded CSV on Invoiced shows the Invoice column,Not run yet,,,Test site,
-587515,10006361,Exports,"An export follows the screen's filters, sort and shown columns",Not run yet,,,Test site,
+587515,10006361,Exports,"An export follows the screen's filters, sort and shown columns","Run, being checked",,,Test site,
 587516,10006362,Exports,Location is in the Expanded export only when it covers several locations,Not run yet,,,Test site,
-587517,10006363,Exports,"Unassigned is the first row in an export, then Deleted technician",Not run yet,,,Test site,
+587517,10006363,Exports,"Unassigned is the first row in an export, then Deleted technician","Run, being checked",,,Test site,
 587518,10006364,Exports,"Export header lines name the range, tab, hours, lines and locations",Not run yet,,,Test site,
-587519,10006365,Exports,A narrowed Technician filter adds a Technicians line,Not run yet,,,Test site,
-587520,10006366,Exports,A narrowed Labor Rate filter adds a Labor Rates line,Not run yet,,,Test site,
+587519,10006365,Exports,A narrowed Technician filter adds a Technicians line,"Run, being checked",,,Test site,
+587520,10006366,Exports,A narrowed Labor Rate filter adds a Labor Rates line,"Run, being checked",,,Test site,
 587521,10006367,Exports,All locations in an export means every location the user can open,Not run yet,,,Test site,
 587522,10006368,Exports,The CSV repeats the PDF's header lines word for word,Not run yet,,,Test site,
 587523,10006369,Exports,"The PDF shows bold rows, coloured Labor Delta and ELR per hour",Not run yet,,,Test site,
-587524,10006370,Exports,The CSV holds plain numbers with signed Labor Delta,Not run yet,,,Test site,
+587524,10006370,Exports,The CSV holds plain numbers with signed Labor Delta,"Run, being checked",,,Test site,
 587525,10006371,Exports,In the CSV a figure with no value is an empty cell,Not run yet,,,Test site,
-587526,10006372,Exports,Exports trim spaces around text values,Not run yet,,,Test site,
+587526,10006372,Exports,Exports trim spaces around text values,"Run, being checked",,,Test site,
 587527,10006373,Exports,File names carry the preset or the custom dates,Not run yet,,,Test site,
 587528,10006374,Exports,The success toast fades after 5 seconds,Not run yet,,,Test site,
 587529,10006375,Exports,A running export shows a spinner and cannot be clicked again,Not run yet,,,Test site,
@@ -256,7 +256,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 771718,10008104,Exports,The Expanded PDF shows a number as saved when there is no Shop Id,Not run yet,,,Test site,
 786895,10008406,Exports,A download made after a change has the newer figures,Passed,,,Test site,2026-12-29 17:48 UTC
 787106,10008611,Exports,An export of clocked lines only says so and leaves the other lines out,"Run, being checked",,,Test site,
-787107,10008612,Exports,"The Technicians line starts with Unassigned, then Deleted technician","Run, being checked",,,Test site,
+787107,10008612,Exports,"The Technicians line starts with Unassigned, then Deleted technician",Passed,,,Test site,2026-12-29 18:10 UTC
 787108,10008613,Exports,The Summary leaves out Location and Billed Labor Rate shown on screen,Passed,,,Test site,2026-12-29 17:53 UTC
 787109,10008614,Exports,In the Expanded CSV lines have no Jobs and technicians no labor rate,Passed,,,Test site,2026-12-29 18:05 UTC
 787110,10008615,Exports,The Locations line names the two locations picked out of three,"Run, being checked",,,Test site,
@@ -305,7 +305,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 771698,10008084,My Timesheets summary,Totals count only the hours inside the range of a clock-in over midnight,Not run yet,,,Test site,
 771699,10008085,My Timesheets summary,A forgotten clock-out is listed as Not counted and left out of the totals,Passed,,,Test site,2026-12-29 17:36 UTC
 771700,10008086,My Timesheets summary,A clock still open after 24 hours is listed as Not counted,Not run yet,,,Test site,
-771713,10008094,My Timesheets summary,"My Timesheets counts a 26-hour entry typed in by hand, with no tag",Not run yet,,,Test site,
+771713,10008094,My Timesheets summary,"My Timesheets counts a 26-hour entry typed in by hand, with no tag","Run, being checked",,,Test site,
 771714,10008095,My Timesheets summary,My Timesheets counts a forgotten clock-out again once it is corrected,Not run yet,,,Test site,
 786648,10008161,My Timesheets summary,A clock still running past midnight stays one row until the clock-out,Not run yet,,,Test site,
 786897,10008407,My Timesheets summary,A new shop has no My Timesheets summary card until ShopView turns it on,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
@@ -317,14 +317,14 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 787122,10008627,My Timesheets summary,My Timesheets and Timesheet Activities give the same totals,Not run yet,,,Test site,
 787123,10008628,My Timesheets summary,The next user on the same computer sees only their own figures,Not run yet,,,Test site,
 787124,10008629,My Timesheets summary,A forgotten internal clock-in is left out of the Totals row,Passed,,,Test site,2026-12-29 17:42 UTC
-787150,10008649,My Timesheets summary,My Timesheets does not apply a date range over 366 days,Not run yet,,,Test site,
+787150,10008649,My Timesheets summary,My Timesheets does not apply a date range over 366 days,"Run, being checked",,,Test site,
 587567,10006415,What must not change,"Opening and exporting the report changes no work order, timesheet or pay",Not run yet,,,Test site,
 587568,10006421,What must not change,Tech time with clocked lines only matches Technician Efficiency's hours,Not run yet,,,Test site,
 587569,10006422,What must not change,ELR matches Service Advisor Analysis for the same work,Not run yet,,,Test site,
-587570,10006423,What must not change,Sales takes off credits and supplies that this report leaves out,Not run yet,,,Test site,
+587570,10006423,What must not change,Sales takes off credits and supplies that this report leaves out,"Run, being checked",,,Test site,
 587571,10006424,What must not change,Technician Utilization dates clock time by the day it was clocked,Not run yet,,,Test site,
 587572,10006425,What must not change,Estimated Hrs read the same line estimate as the other reports,Not run yet,,,Test site,
-787125,10008584,What must not change,Labor Delta matches Sales By Customer for the same work,"Run, being checked",,,Test site,
+787125,10008584,What must not change,Labor Delta matches Sales By Customer for the same work,Passed,,,Test site,2026-12-29 18:15 UTC
 587573,10006426,Design — how it looks,"Design: Technician Production sits third in Performance, highlighted when open",Not run yet,,,Test site,
 587574,10006427,Design — how it looks,Design: The report page looks as in the design on first opening,Not run yet,,,Test site,
 587575,10006428,Design — how it looks,Design: The info icon turns blue and shows a dark tooltip,Not run yet,,,Test site,

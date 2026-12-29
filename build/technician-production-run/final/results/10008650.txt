@@ -1,0 +1,8 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-1bc8dfc, 29 Dec 2026, 17:52 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: (No company) sorts as text, first from A to Z in Customer. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 2)
+- Step 3: The three lines show. "Test-SV-13755 No Company Line" shows "(No company)" in Customer. Seen: the three lines of this test show: "Test-SV-13755 No Company Line" with "(No company)", and the lines of "3 Kings TP-S7-36fa" and "Alpha TP-S7-36fa"; two lines of an earlier run of the same test are there as well. → Verified (Screenshot 3)
+- Step 4: The lines read, in order: "(No company)", "3 Kings TP-S7-36fa", "Alpha TP-S7-36fa". Seen: lines from the top: (No company) ((No company)) is number 1; 3 Kings TP-S7-36fa (3 Kings TP-S7-36fa) is number 3; Alpha TP-S7-36fa (Alpha TP-S7-36fa) is number 5. → Verified (Screenshot 4)
+- Step 5: The lines read, in order: "Alpha TP-S7-36fa", "3 Kings TP-S7-36fa", "(No company)". Seen: lines from the top: Alpha TP-S7-36fa (Alpha TP-S7-36fa) is number 1; 3 Kings TP-S7-36fa (3 Kings TP-S7-36fa) is number 3; (No company) ((No company)) is number 5. → Verified (Screenshot 5)
+- The records of this run carry the letter "fa" after the number in their names (every run makes its own records). They are at the location "Test-SV-13755 Location D", work orders S13755-21053, S13755-21054.
