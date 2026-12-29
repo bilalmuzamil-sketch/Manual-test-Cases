@@ -8,7 +8,7 @@
 > is not written yet.
 
 ## 2026-12-29, 16:45 UTC: Technician Production, handed over for testing
-- **Nothing is with the QA lead** except passing on the two messages in `build/technician-production-bv/HANDOVER-2026-12-29.md`.
+- **ON HOLD (QA lead, 29 Dec, after the handover):** more tests are coming; he passes on the message of the test-writing session. Then: build verify them, count again with `build/technician-production-bv/run_list.py`, write a new message for the test-running session (no-rule line, Rule 134).
 - **Tickets and the question to Chris Ward about C10008625:** with the test-running session (QA lead, 29 Dec); texts in `build/technician-production-bv/ticket-texts-2026-12-29.md`.
 - **Test-writing session:** 11 tests to rewrite and new tests for requirements page version 45.
 - **Developer:** the version with the switches, the delete rule and the 4,000 limit; then this session verifies again.
