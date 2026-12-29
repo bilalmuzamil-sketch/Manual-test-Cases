@@ -1,0 +1,1832 @@
+[
+ {
+  "id": 10006601,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007073,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007074,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The title promises a Try Again button but nothing presses it. Add step 6: Click \"Try Again\" once the save works. Result: \"The correction is discarded. Vendor invoice 94701 shows $8.00 and no hold.\"",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007151,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007152,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "api"
+ },
+ {
+  "id": 10007288,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007398,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007399,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007432,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"Either not shown or shown greyed out\" is out of date: the PO answered (question 107, 28 Dec) that Receive \"shows only to staff with Vendor and order management > Create & Edit\". Replace the last two sentences of step 3 with: \"There is no Receive button. There is no Add Part button.\" (10007642 in Core behaviour already says this.)",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007433,
+  "verdict": "MERGE",
+  "target": 10007357,
+  "how": "Same action by the same kind of user: receiving a placed inventory PO in full. 10007357 already receives it, finds it by search and sees 2 received. Add one last step: open \"Vendor Invoices\" and search \"PR-S15-01-INV\". (Opening Receive from PO detail is 10006923 step 4.)",
+  "proof": "10007357 step 6: \"PO detail opens and shows PR-S15-01-B with 2 received.\" Add step 7: \"PR-S15-01-INV is listed for PR-S15-01 Vendor with Total Cost $10.00 (2 x $5.00).\"",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007434,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007435,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007436,
+  "verdict": "DUPLICATE",
+  "target": 10007292,
+  "how": "",
+  "proof": "10007292 step 3, same role: \"The menu lists History and Edit Vendor Invoice. Delete Vendor Invoice is not listed.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007437,
+  "verdict": "DUPLICATE",
+  "target": 10007289,
+  "how": "",
+  "proof": "10007289 steps 3-5, same role: the menu, the dialog \"Its parts go back to Receive, and the stock they added comes off...\", and Cancel keeps the vendor invoice listed.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007438,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007439,
+  "verdict": "DUPLICATE",
+  "target": 10006877,
+  "how": "",
+  "proof": "10006877 step 1: \"The confirmation opens\"; step 2: \"Removed PR-S5-24 Spark Plug from this PO.\", by a user with the Delete permission.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007440,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007441,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007442,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007443,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007444,
+  "verdict": "DUPLICATE",
+  "target": 10006986,
+  "how": "",
+  "proof": "10006986 steps 1-2: \"Quick Receive shows in the Tasks toolbar and is disabled\"; tooltip \"Receiving needs Vendor and order management > Create & Edit.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007445,
+  "verdict": "DUPLICATE",
+  "target": 10006896,
+  "how": "",
+  "proof": "10006896 steps 1-7: a user with Order parts (even without Create & Edit) ticks the part, gives a reason, ticks \"No order was given to the vendor for these parts.\" and the part returns to Auth To Order. The ordering half is 10006576 steps 4-7: \"Order\" button, message with PO number, vendor and \"Open PO\", part moves to Receive.",
+  "fix": "If it is kept after all: it never ticks \"No order was given to the vendor for these parts.\", which S5-R16 asks staff to confirm; add the step Tick \"No order was given to the vendor for these parts.\" before \"Undo Placement\".",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007446,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007447,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007448,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007449,
+  "verdict": "DUPLICATE",
+  "target": 10006969,
+  "how": "",
+  "proof": "10006969 step 5: \"No Cost, Sell, Subtotal, Tax, vendor charge or Total shows, while Qty Received and Vendor Invoice # show\"; step 7 saves. 10007098 step 1: \"+ Add Freight and + Record Carrier Invoice do not show\"; 10007203 step 5: no \"+ Vendor charge\" link.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007450,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007451,
+  "verdict": "MERGE",
+  "target": 10007552,
+  "how": "Same role and same PO page, other button. After step 3 of 10007552 add the step: Choose \"Print\".",
+  "proof": "Add the result: \"The print view shows the PO number, both lines with $8.00 and $25.00, and the order total $41.00.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007452,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007453,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007454,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007455,
+  "verdict": "MERGE",
+  "target": 10007454,
+  "how": "Same role, same Receive tab. Add an ordered, unreceived work order part \"PR-S16-23 Hose\" to the preconditions and one last step: Click the PO number on the \"PR-S16-23 Belt\" row.",
+  "proof": "Add to step 7: \"The row shows quantity 1, PR-S16-23 Vendor and its PO number. PR-S16-23 Hose, the work order part, is not listed.\" Add step 8: \"Nothing opens: the PO number is plain text, not a link.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007456,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007457,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007458,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007459,
+  "verdict": "MERGE",
+  "target": 10007458,
+  "how": "Both use a user with Part Library View and no Create & Edit. After step 4, close the window, open \"Part Library\" and type \"PR-S16-27-OF50\" in the search.",
+  "proof": "Add last step result: \"The part PR-S16-27-OF51 is found by its other number.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007460,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007461,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007462,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007463,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007464,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007465,
+  "verdict": "DUPLICATE",
+  "target": 10007014,
+  "how": "Add to the role line of 10007014: \"and does not have Vendor and order management > Create & Edit\", so this stays visible.",
+  "proof": "10007014 steps 2-6: \"Receive Later\" shows, the part shows \"Awaiting Vendor Invoice\" and stays on the Receive tab; its role has no purchasing Create & Edit.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007466,
+  "verdict": "DUPLICATE",
+  "target": 10007587,
+  "how": "",
+  "proof": "10007587 step 1, same missing right: a plain Receive button \"with no arrow and no Receive Later choice\". On Tasks: 10007467 step 3, \"Receive\" and no \"Receive Later\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007467,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007468,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007469,
+  "verdict": "MERGE",
+  "target": 10008357,
+  "how": "Both receive a stock PO in full into a Canadian QuickBooks company with tax and open the bill; 10008357 also has freight and a charge. No new step, only two account names in the last result.",
+  "proof": "10008357 steps 14-15: \"One bill F5534-INV is found\"; \"parts $120.00, freight $15.00, Shop fee $5.00 and tax $10.00\". Change to: \"parts $120.00 on the mapped parts account ... and tax $10.00 on the mapped tax account\".",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007470,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007471,
+  "verdict": "MERGE",
+  "target": 10007178,
+  "how": "Same rule (last 21 characters), same QuickBooks check. Add one step to 10007178 after step 7: open the vendor invoice.",
+  "proof": "10007178 step 8: \"One bill for $75.00 ... bill number J-0123456789-KLMNOPQR (the last 21 characters)\". Add: \"The page shows the full 30-character number and QuickBooks reference with J-0123456789-KLMNOPQR.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007472,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007473,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007474,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007475,
+  "verdict": "MERGE",
+  "target": 10007235,
+  "how": "10007235 (Status and Export filters) already holds a vendor invoice in QB Unexported and uses the same filters. Add one step: choose \"Unpaid\" in Status with Export on \"All\".",
+  "proof": "10007235 step 6: only the held one under Needs Export Review; step 7: \"PR-S13-62-Q keeps its own status (Unpaid) with its QB Unexported badge\". Add: \"PR-S13-62-U and PR-S13-62-Q are listed; Q has no Needs Export Review badge.\" Reason and Retry on the row: 10007508 step 8.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007476,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007477,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007478,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007479,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007480,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007481,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The amounts $300.00 and $200.00 are not in the preconditions, both invoices are said to be exported already (then Retry is not offered), and \"Retry the export\" does not say which. Precondition: Have vendor invoice \"PRS1713-123\" for \"PR-S17-13 Vendor\", $300.00, sent to QuickBooks from location A, and the same number for $200.00 at location B, whose send created its bill but whose reply a developer made ShopView lose, so it is in QB Unexported. Step 1: At location B, choose \"Retry\" on \"PRS1713-123\". Result: \"QuickBooks still shows two bills numbered PRS1713-123, $300.00 and $200.00, and location B is linked to the $200.00 one.\"",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007482,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007483,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007484,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007485,
+  "verdict": "MERGE",
+  "target": 10007249,
+  "how": "Both make two receipts on one PO and open the two QuickBooks bills. No new step.",
+  "proof": "10007249 step 19: \"Two bills show: PR-S13-76-A $200.00 and PR-S13-76-B $200.00.\" Add: \"Each bill notes the same PO number.\"",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007488,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007489,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007490,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007491,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007492,
+  "verdict": "MERGE",
+  "target": 10007286,
+  "how": "Same delete of a bill paid in QuickBooks, same role. Add one last step: choose \"QB Unexported\" in the Export filter.",
+  "proof": "10007286 step 3 has the same message and \"still listed for $60.00\". Add step 4: \"PR-S13-113-INV is not listed. The filter reads QB Unexported.\"",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007493,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007494,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007495,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007496,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007497,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007498,
+  "verdict": "MERGE",
+  "target": 10007499,
+  "how": "10007499 already clicks \"Open Accounting Hub settings\" and returns by the breadcrumbs. No new step.",
+  "proof": "Add to step 3 of 10007499: \"The breadcrumbs read Vendor Invoices > Vendor Invoice PRS18-7-88607 > Accounting settings.\" Step 6 already says the vendor invoice opens again.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007499,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007500,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007501,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007502,
+  "verdict": "MERGE",
+  "target": 10007476,
+  "how": "Same Retry on the same kind of bill ($95.00 with $15.00 freight). In 10007476 replace the precondition \"Make sure an admin has now mapped the Freight account\" with \"not mapped\", and start with two steps: choose an account for the Freight account in Administration > Integrations > QuickBooks, then save the mapping.",
+  "proof": "10007476 step 3: \"was sent to QuickBooks.\"; step 5: \"Exactly one bill ... total $95.00, with freight $15.00 on the mapped Freight account\". Add to step 3: \"Status stays Unpaid.\" Add to step 5: \"The bill can be paid in QuickBooks with Pay bills.\"",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007503,
+  "verdict": "MERGE",
+  "target": 10007507,
+  "how": "10007507 already opens the same settings page. No new step.",
+  "proof": "Step 3 of 10007507: \"Accounting settings opens with the Other Vendor Charges account not set.\" Add: \"It sits next to the Freight account setting.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007504,
+  "verdict": "MERGE",
+  "target": 10007108,
+  "how": "Same three clicks to the same settings page. No new step.",
+  "proof": "Add to step 3 of 10007108: \"An Other Vendor Charges row shows directly after the Freight account row, not under Advanced mapping.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007505,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007506,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007507,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007508,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007509,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007510,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 5 clicks \"Delete Vendor Invoice\" in the row menu and expects it deleted at once, but a confirmation comes first (see 10007289). Step 5 result: \"A dialog Delete vendor invoice PRS18-18-88618? opens with Cancel and Delete Vendor Invoice.\" New step 6: Click \"Delete Vendor Invoice\" in the dialog. Result: \"The vendor invoice is deleted and no longer listed.\" The Accounting Hub step becomes step 7.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007511,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007512,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007513,
+  "verdict": "DUPLICATE",
+  "target": 10008315,
+  "how": "",
+  "proof": "10008315 step 3, same role and same closed month: \"The menu opens. Delete Vendor Invoice is not listed.\" It also has an open-month vendor invoice as the control.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007514,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007515,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007516,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007517,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007519,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "It is in the Accounting Hub folder but never looks at Accounting Hub, so it only repeats 10007488 and 10007275. Add step 6: In Accounting Hub, open the bill \"PRS18-27-88627\". Result: \"The bill reads $210.00 and keeps its own date. The customer payment of $350.00 is unchanged.\" Also give the date in the preconditions: \"dated 12/01/2026\".",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007520,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007521,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007522,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007523,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "api"
+ },
+ {
+  "id": 10007524,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "api"
+ },
+ {
+  "id": 10007525,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "api"
+ },
+ {
+  "id": 10007526,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "api"
+ },
+ {
+  "id": 10007527,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "api"
+ },
+ {
+  "id": 10007528,
+  "verdict": "MERGE",
+  "target": 10008005,
+  "how": "10008005 splits the same kind of line twice and reads the same address. No new step.",
+  "proof": "10008005 step 2: \"destinations shows work order C, quantity 1. original_source still shows work order A. The total is $200.00.\" Change to \"still shows work order A and the original PO\", and add \"The vendor invoice number is unchanged.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "api"
+ },
+ {
+  "id": 10007529,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "api"
+ },
+ {
+  "id": 10007530,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "api"
+ },
+ {
+  "id": 10007531,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "api"
+ },
+ {
+  "id": 10007533,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007617,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007647,
+  "verdict": "MERGE",
+  "target": 10007525,
+  "how": "10007525 already creates a PO through the Open API and reads it as placed. Add one step after step 2: in ShopView, open Purchase Orders and search the new PO number.",
+  "proof": "10007525 step 2: \"The new PO line reads as placed.\" Add: \"The new PO is listed with status Ordered, not Draft. Its row shows Receive.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "api"
+ },
+ {
+  "id": 10007648,
+  "verdict": "DUPLICATE",
+  "target": 10007524,
+  "how": "",
+  "proof": "10007524 step 1: purchase_order_number is returned \"and purchase_order_id belongs to it\"; step 3, a vendor invoice with one PO: \"one entry, the same PO as purchase_order_number\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "api"
+ },
+ {
+  "id": 10007794,
+  "verdict": "DUPLICATE",
+  "target": 10007995,
+  "how": "",
+  "proof": "10007995 steps 6-12: Delete is unticked on the role while the confirmation is open; then \"You do not have permission to perform this action.\" shows and \"the PO was not deleted\".",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007795,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007962,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008000,
+  "verdict": "DUPLICATE",
+  "target": 10007489,
+  "how": "",
+  "proof": "10007489 step 4: \"Receipt saved shows, with no message about QuickBooks or accounting\"; step 6: \"shows with no QB Unexported badge and no Retry\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008001,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10008003,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "api"
+ },
+ {
+  "id": 10008004,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "api"
+ },
+ {
+  "id": 10008005,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "api"
+ },
+ {
+  "id": 10008006,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "api"
+ },
+ {
+  "id": 10008007,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "api"
+ },
+ {
+  "id": 10008008,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "api"
+ },
+ {
+  "id": 10008009,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "api"
+ },
+ {
+  "id": 10008018,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008021,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "api"
+ },
+ {
+  "id": 10008036,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008037,
+  "verdict": "MERGE",
+  "target": 10008519,
+  "how": "Same role, same QB Unexported report. Add a vendor invoice \"PR-F6-3-43-B\" that failed to reach QuickBooks to the preconditions of 10008519.",
+  "proof": "Add to step 5 of 10008519: \"PR-F6-3-43-B is also listed, with neither Export nor Mark as Exported.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008121,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008122,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008225,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10008243,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008281,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "api"
+ },
+ {
+  "id": 10008333,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008334,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008335,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008339,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10008341,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008342,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008343,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "api"
+ },
+ {
+  "id": 10008357,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008358,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008359,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008360,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008361,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008362,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008363,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008477,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008478,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008479,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008481,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008508,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008509,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008510,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008511,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008514,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008515,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008516,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10008517,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008518,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008519,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008520,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008521,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008522,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008523,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008524,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008525,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008526,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008527,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008528,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008529,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008538,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008547,
+  "verdict": "MERGE",
+  "target": 10008272,
+  "how": "Same window for the same kind of user (purchasing Create & Edit, no See Financial Data). Add \"Part Library and Inventory > View\" to the role line of 10008272.",
+  "proof": "Add to step 1 of 10008272: \"A part and a quantity can be entered. There is no Core field and no Cost field.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008554,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008557,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008571,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008572,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008573,
+  "verdict": "MERGE",
+  "target": 10008575,
+  "how": "Same record state, same page; 10008575 already opens the page before pressing Retry. No new step.",
+  "proof": "Replace step 2 of 10008575 with: \"The page shows the QB Unexported badge with Freight Account Needed and Retry under it. It does not say Failed or Blocked. Its status reads Unpaid, with no Posted beside it.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008574,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008575,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008576,
+  "verdict": "MERGE",
+  "target": 10007478,
+  "how": "Same role, same record state. Add one last step to 10007478: open vendor invoice \"PRS17-10-88510\".",
+  "proof": "Add step 4: \"The page shows the QB Unexported badge. No Retry button can be used on it.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008577,
+  "verdict": "MERGE",
+  "target": 10007479,
+  "how": "Same role, same record state. Add one last step to 10007479: open vendor invoice \"PRS17-11-88511\".",
+  "proof": "Add step 4: \"The page shows the QB Unexported badge and Freight Account Needed. No Retry button can be used on it.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008578,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008657,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10008659,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008660,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "country-pair"
+ }
+]

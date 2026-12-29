@@ -1,0 +1,1992 @@
+[
+ {
+  "id": 10006569,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "10007671 (steps 1 and 2) and 10007534 check the same menu. Kept because this one signs in with View only; one of the other two can go.",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006570,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006571,
+  "verdict": "MERGE",
+  "target": 10006572,
+  "how": "Same set-up. In 10006572 step 3 also look that the other location is not listed.",
+  "proof": "Add to 10006572 step 3: \"Nothing for \"PR-S1-4 South\" is listed.\" Its step 9 already proves the other direction, and 10007457 step 3 proves it for a location the user has no access to.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006572,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006573,
+  "verdict": "DUPLICATE",
+  "target": 10007672,
+  "how": "Remove. Both other tests must stay.",
+  "proof": "10007672 step 2: \"Tasks opens. Four tabs show, left to right: \"Requested\", \"Auth To Order\", \"Inventory\", \"Receive\" ... The \"Requested\" tab is the selected tab.\" The place of the tabs is in 10007671 step 2: \"The page title \"Tasks\" is at the top of the page and the tabs sit directly under it.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006574,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006575,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006576,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006577,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006578,
+  "verdict": "MERGE",
+  "target": 10006579,
+  "how": "10006579 already has a part with no cost and no sell price on a line that is not approved. Look at its cells.",
+  "proof": "Add to 10006579 step 3: \"\"PR-S1-11-CAP\" shows an empty Cost, an empty Sell Price and a blank Margin.\" Add 'See Financial Data' and 'See Labor Details' to its sign-in line (without them the cells are blank for another reason). 10007675 step 3 shows the same blank Margin.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006579,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"PR-S1-11-RAD\" is Quoted because of its sell price. SV-14295 decides if a part with no sell price is Requested (PO answer: hold these tests until it is in). Same state as the held 10006578, but this test has no HOLD line: hold all or none.",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006580,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006581,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006582,
+  "verdict": "DUPLICATE",
+  "target": 10008426,
+  "how": "",
+  "proof": "10008426 starts from a work order that is invoiced and not paid, with 1 ordered part not received and Require Receiving off. Step 3: \"The work order group and the part sale group are listed.\" Step 4: \"\"PR-F6-1-16 Pad\" and \"PR-F6-1-16 Wiper\" show with vendor ...\". 10006583 step 18 says it again: \"The work order group is still listed: an ordered part stays here until it is received, even after the invoice.\"",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10006583,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10006584,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006585,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The set-up has a part with no sell price waiting on Requested. SV-14295 decides if a part with no sell price is Requested (PO answer: hold these tests until it is in). Same state as the held 10006578, but this test has no HOLD line: hold all or none.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006586,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The title is a question and does not say the result. Use \"An approved estimate's part goes to the Auth To Order tab\". Steps and results are right.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006587,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006588,
+  "verdict": "DUPLICATE",
+  "target": 10006634,
+  "how": "",
+  "proof": "10006634 steps 6 to 8: grouped by vendor, click the work order number on the \"PR-S1-66-BELT\" row: \"The work order opens.\" Same tab, same grouping, same link.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006589,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006590,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 5 is vague: \"with \"Vendor Missing\" (or more than one missing detail)\". A PO saved with no vendor and no part shows both (S3-R15; 10006805 step result: \"The Draft PO's row shows \"Vendor Missing\" and \"Parts Missing\".\"). Write: \"A row shows the noted PO number with \"Vendor Missing\" and \"Parts Missing\".\" After that correction this test and 10006805 check nearly the same row; 10006590 starts from the Purchase Orders page.",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006591,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006592,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006593,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "10007698 repeats steps 4 and 5; this one adds the PO number and the missing ETA.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006594,
+  "verdict": "MERGE",
+  "target": 10007687,
+  "how": "10007687 already opens all four tabs in the same order and looks at every column.",
+  "proof": "Add to 10007687: steps 2, 3 and 4 \"There is no \"Status\" column.\"; step 5 \"A \"Status\" column shows.\" (10007678 step 4 already says \"Status\" shows on this tab only.)",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006595,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006596,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006597,
+  "verdict": "MERGE",
+  "target": 10006595,
+  "how": "Two more searches on the same two parts, 8 steps in all.",
+  "proof": "Add to 10006595: step 7 Replace the search with \"27-HOS\": \"Only \"PR-S1-27-HOSE\" shows under the group.\"; step 8 Replace the search with \"27-hos\", in lower case: \"Only \"PR-S1-27-HOSE\" shows, although its part number is in capital letters.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006598,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006599,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "10007751 is fully inside this test (steps 2 and 3 here).",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006600,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006602,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006603,
+  "verdict": "MERGE",
+  "target": 10006602,
+  "how": "One more work order in the set-up, one more row to read in step 4.",
+  "proof": "Add to the 10006602 set-up a third work order \"PR-S1-34 Late\" with part \"PR-S1-34-LATE\", ordered 21 calendar days before today and not received. Add to step 4: \"\"PR-S1-34-LATE\" (21 days) shows \"Overdue 20 days\", not \"Overdue 10 days\".\" Step 3 then reads \"All the work order groups are listed.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006604,
+  "verdict": "MERGE",
+  "target": 10006602,
+  "how": "One more work order in the set-up, one more row to read in step 4.",
+  "proof": "Add to the 10006602 set-up a work order \"PR-S1-34 Approved\" with part \"PR-S1-34-APPR\", approved 12 calendar days before today, ordered 3 calendar days before today, not received, and the midday and time zone line. Add to step 4: \"\"PR-S1-34-APPR\" shows no Overdue pill: the clock started when it was ordered 3 days ago, not at approval 12 days ago.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006605,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006606,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006607,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006608,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The set-up contradicts itself: \"and not received, with 1 of the 2 received\". Write: \"ordered with its \"Order\" button 11 calendar days before today, counted in the location's time zone, with 1 of the 2 received and 1 still to come\". Add to the part (description \"PR-S1-40 Hose\"). S5-R6 puts a tick box on this confirmation. Step 5: \"A confirmation titled \"Cancel the 1 PR-S1-40 Hose not yet received?\" opens with \"The job still needs this 1\" ticked, \"Keep on Order\" and \"Cancel\".\" (10008221 step 1 uses the description in the title.) Step 7 ends: \"the part and its Overdue pill are gone from Receive; the 1 cancelled went to Auth To Order.\"",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006609,
+  "verdict": "DUPLICATE",
+  "target": 10006606,
+  "how": "",
+  "proof": "10006606 step 11: \"\"PR-S1-38-HOSE\" shows \"1 remaining\" and still shows \"Overdue 10 days\": the original order date is kept.\" 10006608 step 4 shows the same two together. Only the count differs (2 of 3 in place of 1 of 2).",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006611,
+  "verdict": "DUPLICATE",
+  "target": 10006614,
+  "how": "",
+  "proof": "10006614 has the same set-up of 51 work orders. Step 3: \"50 groups show on the first page.\" Step 4: \"One group shows on the next page.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006612,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006613,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The set-up has a part with no sell price waiting on Requested. SV-14295 decides if a part with no sell price is Requested (PO answer: hold these tests until it is in). Same state as the held 10006578, but this test has no HOLD line: hold all or none.",
+  "tier": 3,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006614,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006615,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006616,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 2 \"The Requested tab sorts by Part Number\" cannot be seen unless Requested holds parts. Write: \"The Part Number header shows the sort arrow.\"",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006617,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 2 \"The Requested tab sorts by Margin\" and step 5 cannot be seen unless Requested holds parts. Write: \"The Margin header shows the sort arrow.\"",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006618,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006619,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006620,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006622,
+  "verdict": "DUPLICATE",
+  "target": 10007692,
+  "how": "",
+  "proof": "10007692 step 2: \"The chip reads \"Group By: Work Order\"\"; step 3: \"A menu opens with \"Work Order\" then \"Vendor\".\"; step 4: \"The menu closes. The chip reads \"Group By: Vendor\" ...\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006623,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006624,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006625,
+  "verdict": "DUPLICATE",
+  "target": 10007692,
+  "how": "",
+  "proof": "10007692 step 6: \"An \"x\" shows in place of the chip's arrow.\"; step 7: \"Parts are grouped by work order again ... The chip reads \"Group By: Work Order\" in grey text on white again.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006626,
+  "verdict": "MERGE",
+  "target": 10007692,
+  "how": "One hover before the menu is opened, 8 steps in all.",
+  "proof": "Add to 10007692 after step 2, step \"Point at the \"Group By: Work Order\" chip.\": \"No \"x\" shows on the chip.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006627,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006628,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The title does not say the result. Use \"Opening Tasks from the menu again sets Group By back to Work Order\".",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006629,
+  "verdict": "DUPLICATE",
+  "target": 10007675,
+  "how": "",
+  "proof": "10007675 step 3: \"The column headers read, left to right: \"Work Order\", \"Part Number\", \"Description\", \"Qty\", \"Vendor\", \"PO\", \"Cost\", \"Sell Price\", \"Margin\" ... shows a dash in the \"PO\" column. The \"Margin\" cell ... is blank, because it has no cost and no sell price.\" Same state of the part.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006630,
+  "verdict": "DUPLICATE",
+  "target": 10007678,
+  "how": "",
+  "proof": "10007678 step 4: \"\"Description\" is directly after \"Part Number\". \"PO\" is directly after \"Vendor\". \"PO Created\" is directly after \"PO\" and shows today's date for the part's purchase order ... \"Status\" shows on this tab\". The PO number in the row is in 10006593 step 4: \"\"PR-S1-25-HOSE\" shows its original PO number.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006631,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006632,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006633,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "10007680 repeats the work order group row; its step 4 is also in 10006634 step 8.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006634,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006635,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006636,
+  "verdict": "DUPLICATE",
+  "target": 10007686,
+  "how": "",
+  "proof": "10007686 step 6: \"The row of the group listed first stays pinned directly under the column headers while its parts scroll under it.\"; step 7: \"The first group's row moves up out of view and the second group's row is now pinned directly under the column headers.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006637,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006638,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006639,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006640,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006641,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006642,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006643,
+  "verdict": "DUPLICATE",
+  "target": 10007696,
+  "how": "",
+  "proof": "10007696 step 4 points at Save on an unchanged row with no sell price: \"A tooltip reads \"Still needed: Sell Price.\"\"; step 7 says the same again after the quantity is put back.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006644,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006645,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006646,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006647,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006648,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006649,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006650,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006651,
+  "verdict": "DUPLICATE",
+  "target": 10006652,
+  "how": "",
+  "proof": "10006652 step 4: \"The work order shows quantity 4.\"; step 8 after loading Tasks again: \"The rotor shows Qty 4.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006652,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The set-up has a part with no sell price waiting on Requested. SV-14295 decides if a part with no sell price is Requested (PO answer: hold these tests until it is in). Same state as the held 10006578, but this test has no HOLD line: hold all or none.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006653,
+  "verdict": "MERGE",
+  "target": 10006656,
+  "how": "10006656 already has a part on a draft PO and reads its cost. Give that PO line a cost with five decimals.",
+  "proof": "In 10006656 set the draft PO line cost to $25.12345 and change step 4 to \"The hose shows cost $25.12345, the cost on its PO line with all five decimals.\" The later steps type 27.00 and stay as they are. 10008106 step 10 proves the five decimals again on Receive.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006654,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006655,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006656,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006657,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006658,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006659,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006660,
+  "verdict": "MERGE",
+  "target": 10006655,
+  "how": "One more action on the unchanged row, 8 steps in all.",
+  "proof": "Add to 10006655 after step 5, step \"Choose \"PR-S1-87 Vendor\" again in the Vendor cell.\": \"The cell still shows \"PR-S1-87 Vendor\", no \"Unsaved\" shows, and \"Save\" is still disabled with the tooltip \"No changes to save.\"\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006661,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006662,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006663,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006664,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006665,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006666,
+  "verdict": "DUPLICATE",
+  "target": 10007313,
+  "how": "",
+  "proof": "10007313 step 3: \"1 remaining\" on the row; step 4: \"A tooltip reads \"The part number can’t be edited once any of it is received.\"\"; step 5 (click the number): \"No field opens; the part number stays read-only\". It also checks Receive Parts and PO detail.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006667,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Three things. (1) The title is a question; use \"A new vendor on Receive moves only that part and keeps the PO number\". (2) \"Only this line moves\" cannot be judged with one part: add to the set-up \"On the same line, have a second part \"PR-S1-99-BELT\" (quantity 1, vendor \"PR-S1-99 Vendor\", cost $15.00, sell price $30.00), ordered on the same PO and not received. Note the PO number.\" (3) S1-R56 gives the amber highlight when a part moves to another group or tab; grouped by work order it stays in its group. After step 2 add: Click the \"Group By\" chip; Click \"Vendor\". Then expand the \"PR-S1-99 Vendor\" group. Last result: \"The \"PR-S1-99 Vendor Two\" group opens with \"PR-S1-99-HOSE\", which still shows the noted PO number and is highlighted in amber, fading out over about two seconds. \"PR-S1-99-BELT\" is still under \"PR-S1-99 Vendor\" with the noted PO number.\"",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006668,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006669,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006670,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006671,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006672,
+  "verdict": "MERGE",
+  "target": 10006668,
+  "how": "After Keep Editing the row is still unsaved, so leaving the page can be tried next. 8 steps in all.",
+  "proof": "Add to 10006668 step 8 Click \"Part Library\" in the left navigation: \"The prompt says \"You have unsaved changes on 1 line.\" with \"Keep Editing\" and \"Save Changes\". Tasks stays open with 26.00 and \"Unsaved\" on the row.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006673,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006674,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006675,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006676,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006677,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006678,
+  "verdict": "DUPLICATE",
+  "target": 10007700,
+  "how": "",
+  "proof": "10007700 step 7: \"there is no \"+ Add Part\" link under the vendor group\"; step 9: \"a blue \"+ Add Part\" link shows under the vendor group\" on Inventory. Same two tabs, same grouping.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006679,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "10007701 checks nearly the same row; keep one of the two.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006680,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006681,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006682,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006683,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006684,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006685,
+  "verdict": "DUPLICATE",
+  "target": 10007351,
+  "how": "",
+  "proof": "10007351 step 17 (Tasks Add Part, Destination Inventory, a number already at this location): \"The message \"PR-S14-42-33234 already exists at this location.\" shows and nothing is added.\"; step 20: \"No row reads \"PR-S14-42 Seal C\".\";",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006686,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006687,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006688,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006689,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006690,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006691,
+  "verdict": "MERGE",
+  "target": 10006700,
+  "how": "10006700 already opens the same menu and the same log after an order. No step is added.",
+  "proof": "Add to 10006700 step 11: \"The menu holds \"Audit Log\" only.\"; step 12: \"The Purchase Orders Audit Log opens with Search and the columns Event, User, PO, Details, Date and Time, newest first. The newest entry records the order of \"PR-S1-132-HOSE\" with you as the user.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006692,
+  "verdict": "MERGE",
+  "target": 10007674,
+  "how": "Same toolbar, same draft in the set-up; one line to add.",
+  "proof": "10007674 step 2: \"\"Search\" is at the left end of the toolbar. At the right, left to right: \"Group By\", \"Assignee\", \"Drafts\" with a count in brackets, \"Quick Receive\", \"Add Part\", \"⋮\".\" Add there: \"There is no \"New PO\" button in the toolbar.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006693,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 4 says \"no tab has an Assignee column\" but only one tab is open. Write: \"The hose shows; the Auth To Order tab has no Assignee column.\"",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006694,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006695,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The set-up has a part with no sell price waiting on Requested. SV-14295 decides if a part with no sell price is Requested (PO answer: hold these tests until it is in). Same state as the held 10006578, but this test has no HOLD line: hold all or none.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006696,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006697,
+  "verdict": "MERGE",
+  "target": 10006696,
+  "how": "The menu is open again in step 5; tick a second name there. 9 short steps in all.",
+  "proof": "Add a user \"PR-S1-128 Alpha\" to the 10006696 set-up and, after step 5, step \"Tick \"PR-S1-128 Alpha\".\": \"The chip reads \"Assignee: PR-S1-128 Buyer, +1\": the name ticked first stays.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006698,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"Only that user's parts show\" cannot be judged: the set-up has no part of \"PR-S1-130 Buyer\" and none of anyone else, and the Inventory and Receive steps read only the chip. Add to the set-up: a work order \"PR-S1-130 Mine\" with part \"PR-S1-130-A\" on Auth To Order and part \"PR-S1-130-B\" ordered, both last saved or ordered by \"PR-S1-130 Buyer\"; a work order \"PR-S1-130 Other\" with part \"PR-S1-130-C\" on Auth To Order and \"PR-S1-130-D\" ordered, both last saved or ordered by you. Step 4: \"The chip still reads \"Assignee: PR-S1-130 Buyer\". The \"PR-S1-130 Mine\" group is listed; \"PR-S1-130 Other\" is not.\" Step 5: \"The chip still reads \"Assignee: PR-S1-130 Buyer\".\" Step 6: \"The chip still reads \"Assignee: PR-S1-130 Buyer\". The \"PR-S1-130 Mine\" group is listed; \"PR-S1-130 Other\" is not.\"",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006699,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006700,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006702,
+  "verdict": "DUPLICATE",
+  "target": 10007682,
+  "how": "",
+  "proof": "10007682 step 6: \"every column header (\"Work Order\" to \"Cost\") is at the same left edge and the same width as in the first screenshot.\" The line between groups and the light background are in 10007681 steps 3 and 4: \"a thin line separates them\", \"The open group has a light grey background\".",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006703,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006704,
+  "verdict": "MERGE",
+  "target": 10007697,
+  "how": "Same part state and same tab; one look at the headers.",
+  "proof": "10007697 step 3: \"The amount $125.00 sits in the middle of the \"Sell Price\" column\". Add to its step 2: \"Every column header shows in full, on up to two lines; \"Work Order\" and \"Part Number\" stay on one line.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006705,
+  "verdict": "MERGE",
+  "target": 10007687,
+  "how": "Same four tabs and same two widths; one step to add.",
+  "proof": "10007687 steps 2 to 6 prove no sideways scroll on every tab at 1440 and on Receive at 1536. Add step 7 Click \"Requested\": \"Every column shows with no sideways scroll bar at 1536 pixels.\" The table scrolling in its own area is in 10007686 step 6: \"The column headers, the page title, the tabs and the toolbar stay in view.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006706,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006708,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006709,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006710,
+  "verdict": "DUPLICATE",
+  "target": 10008329,
+  "how": "",
+  "proof": "10008329 step 3: \"A group shows, labelled with the PO number and \"No Parts Yet\".\"; step 4: \"The add-part row opens with vendor \"PR-F5-4-49 Vendor\" and Destination empty.\" The word \"open\" is in 10008216 step 3: \"A group shows open, labelled with the PO number and \"No Parts Yet\".\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006711,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006712,
+  "verdict": "MERGE",
+  "target": 10006580,
+  "how": "One more part on the approved line; one more cell to read in step 4.",
+  "proof": "Add to the 10006580 approved line a part \"PR-S1-12-CLIP\" with cost $0.00 and sell price $5.00. Step 3 then counts 2 parts. Step 4: \"Only \"PR-S1-12-HOSE\" and \"PR-S1-12-CLIP\" are listed. The hose's Cost cell shows \"No cost yet\"; the clip's Cost cell shows $0.00, not \"No cost yet\".\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007784,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The test cannot fail clearly: step 4 accepts \"a window opens, or the line completes\", step 5 is a conditional step, and step 5 \"Nothing is received.\" has nothing to look at. Completing the line can also order the third hose (the Complete wizard still orders parts on approved lines, PRD Review question 11), which breaks step 6. Test the block where S8-R4 puts it, as 10007592 does. Add 'Invoicing & payments → View' and 'Invoicing & payments → Create & Edit' to the sign-in line. Steps from 3: 3 Click the \"Finance\" tab: \"The Finance tab opens.\" 4 Click \"Create Invoice\": \"A completion window opens and its own \"Create Invoice\" button is greyed out: the third hose is not received.\" 5 Click \"Cancel\" in the window: \"The window closes and no invoice was created.\" 6 Click the \"Parts\" tab: \"The hose still shows as two parts: 2 received, and 1 with a blue \"Order\" button. The work order's status is not \"Complete\".\"",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007925,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007932,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007943,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007944,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10008019,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008020,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008024,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008026,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008031,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008042,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008043,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008106,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008107,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008108,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008123,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008124,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008187,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008188,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008189,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008190,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008191,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008192,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008193,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008194,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008195,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008196,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008197,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008198,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008199,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008203,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008207,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008208,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008209,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008210,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The set-up has a part with no sell price waiting on Requested. SV-14295 decides if a part with no sell price is Requested (PO answer: hold these tests until it is in). Same state as the held 10006578, but this test has no HOLD line: hold all or none. 10007750 is fully inside this test (step 2).",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10008211,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008212,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10008216,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008217,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008218,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008221,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008273,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008322,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008323,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008324,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008325,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008326,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008327,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008329,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008366,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 9 \"a message about the cost shows\" gives nothing to compare. The PO's answer (question 104) says a negative cost \"shows today's own message\" and gives no words, so the words are not known from a source. Ask the PO for the words. Until then write: \"The part is not added and a message shows. The Add Part row stays open with the description still in it. Write the message's words in the result.\"",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008367,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008368,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Steps 9 and 10 contradict S1-R31 (\"Typing a cost on a Requested tab row fills in the sell price from the pricing matrix\") and 10006638 step 5. With a cost typed, the sell price fills in and Save can be clicked, so the expected \"Still needed: Sell Price.\" would fail a correct build. Change step 9 to: Type 2 in the Qty cell of \"PR-F5-6-04 Clip\". Result: \"The quantity shows 2 and the row shows \"Unsaved\".\" Step 10 stays: \"Save\" is greyed out and its tooltip reads \"Still needed: Sell Price.\"",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008412,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10008423,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008424,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008425,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008426,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008428,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008429,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008536,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ }
+]

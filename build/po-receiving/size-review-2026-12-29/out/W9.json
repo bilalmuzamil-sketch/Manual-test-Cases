@@ -1,0 +1,1732 @@
+[
+ {
+  "id": 10007534,
+  "verdict": "DUPLICATE",
+  "target": 10006569,
+  "how": "",
+  "proof": "10006569 step 1: A \"Supply Chain\" group is in the left navigation and holds \"Tasks\". | The parts catalog entry in the same left navigation reads \"Part Library\".",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007536,
+  "verdict": "MERGE",
+  "target": 10007382,
+  "how": "Same icon, same kind of receipt.",
+  "proof": "Add to 10007382. Step 10 result, change to: Part History opens for \"PR-S15-26-A\" and lists a \"Received\" entry for this receipt of 2.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007538,
+  "verdict": "MERGE",
+  "target": 10006784,
+  "how": "One more result on the PO row already on screen.",
+  "proof": "Add to 10006784. Step 5 result, add: Its \"Order Status\" reads \"Ordered\".",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007539,
+  "verdict": "DUPLICATE",
+  "target": 10007664,
+  "how": "Also proven by 10006784. The \"Ordered\" status before the receipt is added to 10006784 by the 10007538 merge.",
+  "proof": "10007664 step 9: The receipt saves with no question about the delivery status. | The PO stays listed with Partial Delivery and a \"Receive\" button for the other 2. || 10006784 step 5: One PO is listed for the work order | Its PO number is exactly the work order's number (same type letter, shop number, dash and sequence)",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007540,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007541,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007542,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007543,
+  "verdict": "DUPLICATE",
+  "target": 10006784,
+  "how": "",
+  "proof": "10006784 step 3: \"PR-S3-12 Radiator\" shows the status \"Awaiting\" || 10006784 step 5: One PO is listed for the work order | Its PO number is exactly the work order's number (same type letter, shop number, dash and sequence)",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007544,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007545,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007547,
+  "verdict": "DUPLICATE",
+  "target": 10006800,
+  "how": "",
+  "proof": "10006800 step 6: Its PO number is still the work order's own number",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007550,
+  "verdict": "DUPLICATE",
+  "target": 10006789,
+  "how": "Also proven by 10007451.",
+  "proof": "10006789 step 2: There is no working \"Send Email\" button (it is not shown, or it is greyed out and nothing happens when clicked) | \"Download\" and \"Print\" are shown || 10006789 step 3: A vendor copy file downloads || 10007451 step 4: The vendor copy shows the PO number, the line \"PR-S16-20 Belt\", its cost $22.50 and the order total $45.00 (2 × $22.50).",
+  "fix": "\"is not offered to this user, or shows disabled\" allows two outcomes; 10006789 step 2 has the same weakness.",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007551,
+  "verdict": "MERGE",
+  "target": 10006790,
+  "how": "Same email, same mailbox check.",
+  "proof": "Add to 10006790. Precondition, add: \"PR-S3-18 Vendor\" has one contact with that email address. Results, add: The vendor's contact is already ticked when the email window opens; the window closes after sending.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007552,
+  "verdict": "MERGE",
+  "target": 10007451,
+  "how": "Same role with no money rights; Download beside Print. The Print total in step 4 becomes $70.00 too.",
+  "proof": "Add to 10007451. Precondition, add a second line: 1 \"PR-S16-20 Hose\" at $25.00. New step: click \"Download\" and open the file. Result: It shows both lines with costs $22.50 and $25.00 and the order total $70.00 (2 × $22.50 + 1 × $25.00).",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007553,
+  "verdict": "DUPLICATE",
+  "target": 10006829,
+  "how": "",
+  "proof": "10006829 step 1: \"PR-S4-5 Radiator\" shows \"Awaiting\" | \"PR-S4-5 Thermostat\" still shows its blue \"Order\" button",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007554,
+  "verdict": "DUPLICATE",
+  "target": 10006830,
+  "how": "",
+  "proof": "10006830 step 1: \"PR-S4-6 Hose\" shows \"Awaiting\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007555,
+  "verdict": "MERGE",
+  "target": 10007663,
+  "how": "Same role, same work order, one step further.",
+  "proof": "Add to 10007663. After step 6: type \"PR-INV-73-1\" in \"Vendor Invoice #\", click \"Receive Parts (1)\". Results: The receipt saves and the work order shows again. In \"Vendor Invoices\", PR-INV-73-1 is listed for \"PR-INV-73 Vendor\".",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007556,
+  "verdict": "MERGE",
+  "target": 10008554,
+  "how": "Same role, same part sale; the receipt is already saved there.",
+  "proof": "Add to 10008554. After step 7 open \"Vendor Invoices\". Result: \"PR-F6-4-13-INV\" is listed.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007560,
+  "verdict": "DUPLICATE",
+  "target": 10006881,
+  "how": "Also proven by 10007662.",
+  "proof": "10006881 step 2: The work order is deleted || 10006881 step 3: The Purchase Orders list opens || 10006881 step 4: No PO is listed for that number | The list and its search box are shown || 10007662 step 2: A confirmation asks whether to delete the work order.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007562,
+  "verdict": "DUPLICATE",
+  "target": 10006882,
+  "how": "",
+  "proof": "10006882 step 1: A warning reads \"This part is on PO [PO number], ordered from PR-S5-29 Vendor. Deleting it removes its PO line, and the PO too if nothing else is left on it. Are you sure you want to delete this part?\" | It has \"Cancel\" and \"Delete\" || 10006882 step 2: \"PR-S5-29 Hose\" is no longer on the work order | The approved line that held it is still on the work order. || 10006882 step 3: The Purchase Orders list opens || 10006882 step 4: No PO is listed for that number | The list and its search box are shown",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007563,
+  "verdict": "DUPLICATE",
+  "target": 10006883,
+  "how": "",
+  "proof": "10006883 step 1: The warning opens || 10006883 step 2: \"PR-S5-30 Hose\" is no longer on the work order | \"PR-S5-30 Clamp\" is still on the work order. || 10006883 step 5: The PO still exists | It holds \"PR-S5-30 Clamp\" and no \"PR-S5-30 Hose\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007564,
+  "verdict": "DUPLICATE",
+  "target": 10006884,
+  "how": "Also proven by 10006882.",
+  "proof": "10006884 step 2: \"PR-S5-31 Hose\" is still on the work order with \"Awaiting\" || 10006884 step 3: The PO still holds \"PR-S5-31 Hose\" with \"Ordered\" || 10006882 step 1: A warning reads \"This part is on PO [PO number], ordered from PR-S5-29 Vendor. Deleting it removes its PO line, and the PO too if nothing else is left on it. Are you sure you want to delete this part?\" | It has \"Cancel\" and \"Delete\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007565,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007566,
+  "verdict": "DUPLICATE",
+  "target": 10006872,
+  "how": "Also proven by 10006877.",
+  "proof": "10006872 step 1: The \"PR-S5-19 Filter\" line offers \"Cancel\" | It offers no \"Remove Item\" || 10006877 step 1: The confirmation opens || 10006877 step 2: The message reads only \"Removed PR-S5-24 Spark Plug from this PO.\" | \"PR-S5-24 Spark Plug\" leaves the PO | \"PR-S5-24 Filter\" is still on the PO",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007567,
+  "verdict": "MERGE",
+  "target": 10006872,
+  "how": "Second line type on the same page.",
+  "proof": "Add to 10006872. Precondition, add: a work-order PO with one line for \"PR-S5-19 Hose\", quantity 3, 1 received. New step 2: open that PO. Result: The \"PR-S5-19 Hose\" line offers \"Cancel\" and no \"Remove Item\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007571,
+  "verdict": "DUPLICATE",
+  "target": 10006983,
+  "how": "Also proven by 10007731. Reading \"Not OK\" on an ordered core is in the look test that stays.",
+  "proof": "10006983 step 2: \"PR-S6-67 Alternator\" and \"PR-S6-67 Battery\" are both ticked, because both wait from \"PR-S6-67 Napa\". | The core row follows the \"PR-S6-67 Alternator\" line and reads \"OK · returned\"; it cannot be changed here. || 10007731 step 3: A \"Purchase Order Details\" card shows on the left with \"Work Order Number\", \"Date Ordered\", \"Vendor(s)\", \"Ordered By\" and \"Note\". | Under \"PR-D-79 Alternator\" a core row reads \"Core charge for\" and the part name, with the grey line \"Follows the part's quantity\" and \"$35.00\". | The core row shows its status \"Not OK · charged\" as plain text that cannot be changed here. | The core row's checkbox is greyed out and cannot be ticked, as in the attached design picture \"main-receive-modal-from-po-1440.png\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007572,
+  "verdict": "DUPLICATE",
+  "target": 10006983,
+  "how": "",
+  "proof": "10006983 step 3: The environmental fee row cannot be ticked on its own.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007573,
+  "verdict": "DUPLICATE",
+  "target": 10006984,
+  "how": "",
+  "proof": "10006984 step 4: The receive window shows no Due date, while \"Invoice Date\" shows. || 10006984 step 5: \"Invoice Date\" reads 12/06/2026. || 10006984 step 10: The vendor invoice page shows Due date 01/05/2027 (12/06/2026 + 30 days), read-only.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007574,
+  "verdict": "MERGE",
+  "target": 10006984,
+  "how": "The 01/09/2027 result is already in step 12; only the save is new. That test already has 13 steps.",
+  "proof": "Add to 10006984. New step 14: click \"Save Vendor Invoice\". Results: It saves. Due date still reads 12/25/2026, read-only.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007575,
+  "verdict": "MERGE",
+  "target": 10006984,
+  "how": "The Net 15 result is already in step 13; same new step as 10007574.",
+  "proof": "Add to 10006984. New step 14: click \"Save Vendor Invoice\". Results: It saves. Due date still reads 12/25/2026, read-only.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007576,
+  "verdict": "DUPLICATE",
+  "target": 10006955,
+  "how": "",
+  "proof": "10006955 step 11: \"PR-S6-39 Filter\" shows 7 units (2 + 5), all added to \"PR-S6-39 Bin A\", and \"PR-S6-39 Bin B\" still has 0. | \"PR-S6-39 New Gasket\" shows 3 units in the location's default storage bin. | \"PR-S6-39 Radiator\" is not in Inventory, while \"PR-S6-39 Filter\" is.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007577,
+  "verdict": "MERGE",
+  "target": 10008043,
+  "how": "One more look at the same new part (that test already has 12 steps, this adds one).",
+  "proof": "Add to 10008043. After the last step, open the part in Inventory. Result: All units are in the location's default storage bin.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007578,
+  "verdict": "DUPLICATE",
+  "target": 10006959,
+  "how": "",
+  "proof": "10006959 step 4: \"PR-S6-43 Old Filter\" is listed and ticked. || 10006959 step 5: \"Vendor Invoice #\" reads \"PR-S6-43-07\". || 10006959 step 6: The receipt is saved. || 10006959 step 7: The search results list a purchase order holding \"PR-S6-43 Old Filter\". || 10006959 step 8: PO detail shows \"PR-S6-43 Old Filter\" received. || 10006959 step 9: The Inventory page opens. || 10006959 step 10: There is one \"PR-S6-43 Old Filter\" and it is still retired; no second copy of the part was created.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007579,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007580,
+  "verdict": "MERGE",
+  "target": 10006939,
+  "how": "One more look; stock 36 and Avg Cost $2.00 are already in step 8.",
+  "proof": "Add to 10006939. New steps: open \"Vendor Invoices\" and click PR-S6-23-36. Result: The line shows quantity 3 at $24.00 and the total reads $72.00 (3 × $24.00).",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007586,
+  "verdict": "DUPLICATE",
+  "target": 10007014,
+  "how": "",
+  "proof": "10007014 step 2: A menu shows \"Receive Later\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007587,
+  "verdict": "DUPLICATE",
+  "target": 10007466,
+  "how": "Also proven by 10007016.",
+  "proof": "10007466 step 1: The part \"PR-S16-35 Fan Belt\" shows a \"Receive\" button. | The button has no arrow and \"Receive Later\" is not offered anywhere for the part. || 10007016 step 1: \"PR-S8-4 Filter\" shows waiting to be received and \"Receive\" shows on it. || 10007016 step 2: There is no \"Receive Later\" choice on it, while \"Receive\" itself shows.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007589,
+  "verdict": "DUPLICATE",
+  "target": 10007013,
+  "how": "Also proven by 10007667.",
+  "proof": "10007013 step 5: The job line shows as completed although \"PR-S8-1 Filter\" is still waiting to be received. || 10007013 step 6: The job line shows completed and \"PR-S8-1 Filter\" is still waiting. || 10007013 step 7: The work order cannot be completed while \"PR-S8-1 Filter\" is waiting to be received. || 10007667 step 3: A window about completing the line opens, or the line completes straight away. | \"PR-INV-93 Pump\" is not received. || 10007667 step 4: The window moves on without receiving the part, and no box asks for the VIN. || 10007667 step 5: The line is completed. | \"PR-INV-93 Pump\" is still not received. || 10007667 step 6: The work order's status at the top is not \"Complete\". | The line shows as complete and \"PR-INV-93 Pump\" still shows as not received.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007590,
+  "verdict": "MERGE",
+  "target": 10007014,
+  "how": "One more look at the end.",
+  "proof": "Add to 10007014. After step 10 open \"Purchase Orders\" and search the work order's number. Result: The work order's PO is still listed.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007593,
+  "verdict": "DUPLICATE",
+  "target": 10007018,
+  "how": "",
+  "proof": "10007018 step 3: The part sale shows status Complete. || 10007018 step 4: The customer invoice is created for $200.00 (1 × $200.00). | A message reads \"Customer invoice created. Parts still on order can be received on the PO: stock and the vendor invoice update, and the sale's customer prices do not change.\" || 10007018 step 7: \"PR-S8-6 Brake Pad\" is still listed, waiting to be received.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007594,
+  "verdict": "DUPLICATE",
+  "target": 10007055,
+  "how": "",
+  "proof": "10007055 step 5: The message \"The cost of part PR-S9-28-BP can't be changed because its work order is invoiced or paid. Reload the page and try again.\" shows. | Receive Parts stays open. || 10007055 step 10: No vendor invoice 92801 is listed; the search box shows 92801.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007595,
+  "verdict": "DUPLICATE",
+  "target": 10007043,
+  "how": "",
+  "proof": "10007043 step 5: The quantity in stock reads 8. | Avg Cost reads $9.00 ((6 × $8.00 + 2 × $12.00) ÷ 8 = $72.00 ÷ 8), not the simple average $10.00.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007596,
+  "verdict": "MERGE",
+  "target": 10008178,
+  "how": "Cost change to $6.00 on the PO line is already in step 7.",
+  "proof": "Add to 10008178. New last step: open the PO's History. Result: The line still shows as ordered at $5.00.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007597,
+  "verdict": "MERGE",
+  "target": 10007046,
+  "how": "Second line on the same receipt.",
+  "proof": "Add to 10007046. Precondition, add a second line: 4 of a part with 4 in stock at Avg Cost $10.00, no cost. Result: Quantity in stock reads 8 and Avg Cost reads $5.00 (4 × $10.00 + 4 × $0.00 = $40.00 ÷ 8).",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007598,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007602,
+  "verdict": "DUPLICATE",
+  "target": 10006969,
+  "how": "Also proven by 10007449.",
+  "proof": "10006969 step 3: \"PR-S6-53 Filter\" shows with its quantity. | No cost or sell price shows on any row. || 10006969 step 5: \"Qty Received\" shows 2. | No Cost, Sell, Subtotal, Tax, vendor charge or Total shows, while \"Qty Received\" and \"Vendor Invoice #\" show. || 10006969 step 7: Tasks shows \"Receipt saved\" and \"PR-S6-53 Filter\" is no longer listed. || 10007449 step 4: Receive Parts opens with the line \"PR-S16-18 Water Pump\" showing Part Number, Description, Qty Ordered 2 and a \"Qty Received\" box. | No Cost, Sell or Total column shows, and no Subtotal, Tax, Freight or Total amount shows below the lines. | \"+ Add Freight\", \"+ Record Carrier Invoice\" and \"+ Vendor charge\" do not appear under the parts list.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007603,
+  "verdict": "DUPLICATE",
+  "target": 10006969,
+  "how": "Also proven by 10007040.",
+  "proof": "10006969 step 3: \"PR-S6-53 Filter\" shows with its quantity. | No cost or sell price shows on any row. || 10006969 step 5: \"Qty Received\" shows 2. | No Cost, Sell, Subtotal, Tax, vendor charge or Total shows, while \"Qty Received\" and \"Vendor Invoice #\" show. || 10006969 step 10: \"PR-S6-53 Filter\" shows cost $10.00, the PO's cost, and total $20.00 (2 × $10.00). || 10006969 step 11: \"PR-S6-53 Filter\" still shows sell price $15.00. || 10007040 step 5: \"PR-S9-13 Brake Pad\" shows as received with cost $60.00 and price $90.00, the cost and price it had on the PO.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007605,
+  "verdict": "DUPLICATE",
+  "target": 10007023,
+  "how": "",
+  "proof": "10007023 step 2: \"PR-S12-1 WO Three\" shows a blue \"3 Parts Waiting\" link and \"PR-S12-1 WO One\" a blue \"1 Part Waiting\" link. | \"PR-S12-1 WO Done\", \"PR-S12-1 WO Not Ordered\" and \"PR-S12-1 WO No Parts\" show \"—\": nothing is waiting to be received.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007606,
+  "verdict": "DUPLICATE",
+  "target": 10007024,
+  "how": "",
+  "proof": "10007024 step 2: \"PR-S12-2 WO Two\" shows \"2 Parts Waiting\" as plain text, not a blue link. || 10007024 step 3: Nothing opens; the Work Orders list stays.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007608,
+  "verdict": "DUPLICATE",
+  "target": 10007026,
+  "how": "",
+  "proof": "10007026 step 1: The work order list shows \"PR-S12-4 WO One\". | There is no \"Waiting On Parts\" column, while the work order shows.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007610,
+  "verdict": "DUPLICATE",
+  "target": 10007244,
+  "how": "",
+  "proof": "10007244 step 2: One row per part line shows that line's purchase order: filters $40.00 (2 × $20.00) with tax $2.00, belt $10.00 with tax $0.50. | One Freight row shows $12.00. | One \"PR-S13-71 Fee\" row shows $6.00 with tax $0.00. | The part rows are listed together, the lowest purchase order first.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007611,
+  "verdict": "DUPLICATE",
+  "target": 10007245,
+  "how": "",
+  "proof": "10007245 step 1: The Vendor Bill Export cannot be opened; other screens the user has, such as \"Vendor Invoices\", still open.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007612,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007613,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "QuickBooks country is not named. Title: \"QuickBooks US: a $0.00 vendor payment closes the bill and its credit\". Precondition: \"Make sure this location is connected to a QuickBooks US company with bookkeeping on.\" Add the same test for Canada: \"Make sure this location is connected to a QuickBooks Canada company with bookkeeping on, and the vendor has the location's own tax.\"",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007614,
+  "verdict": "DUPLICATE",
+  "target": 10007265,
+  "how": "",
+  "proof": "10007265 step 3: The vendor field is disabled with the tooltip \"A delivery has already been paid. Delete payment before editing.\" || 10007265 step 4: The invoice number field is disabled with the tooltip \"A delivery has already been paid. Delete payment before editing.\" || 10007265 step 5: The invoice date field is disabled with the tooltip \"A delivery has already been paid. Delete payment before editing.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007615,
+  "verdict": "DUPLICATE",
+  "target": 10007266,
+  "how": "",
+  "proof": "10007266 step 3: The vendor field is disabled with the tooltip \"This transaction is in a closed accounting period.\" || 10007266 step 4: The invoice number field is disabled with the tooltip \"This transaction is in a closed accounting period.\" || 10007266 step 5: The invoice date field is disabled with the tooltip \"This transaction is in a closed accounting period.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007616,
+  "verdict": "DUPLICATE",
+  "target": 10007264,
+  "how": "",
+  "proof": "10007264 step 1: \"Edit Vendor Invoice\" shows but is disabled; the page itself opens normally. || 10007264 step 2: The tooltip reads \"A delivery has already been paid. Delete payment before editing.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007619,
+  "verdict": "DUPLICATE",
+  "target": 10007232,
+  "how": "Also proven by 10007231, 10007244.",
+  "proof": "10007232 step 8: Both \"PR-S13-59-A\" and \"PR-S13-59-B\" are listed. || 10007231 step 8: The badge shows \"Needs Export Review\" with \"Line cost missing\". || 10007244 step 2: One row per part line shows that line's purchase order: filters $40.00 (2 × $20.00) with tax $2.00, belt $10.00 with tax $0.50. | One Freight row shows $12.00. | One \"PR-S13-71 Fee\" row shows $6.00 with tax $0.00. | The part rows are listed together, the lowest purchase order first.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007620,
+  "verdict": "DUPLICATE",
+  "target": 10008242,
+  "how": "",
+  "proof": "10008242 step 3: The $100.00 credit is listed with the marker \"Unapplied\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007621,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007622,
+  "verdict": "DUPLICATE",
+  "target": 10007313,
+  "how": "",
+  "proof": "10007313 step 7: A window titled \"Receive Parts\" opens with the line, Qty Received 1. || 10007313 step 8: The part number is read-only text. | A tooltip reads \"The part number can’t be edited once any of it is received.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007623,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 5, replace \"A tooltip gives the reason it is locked.\" with: A tooltip reads \"The part number can’t be edited once the work order is invoiced or paid.\"",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007624,
+  "verdict": "MERGE",
+  "target": 10007320,
+  "how": "Same action; only the role line and one look are new (that test already has 11 steps).",
+  "proof": "Add to 10007320. Precondition, change the role to: 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Part Library and Inventory → View', not 'Part Library and Inventory → Create & Edit'. New last step: search Inventory for \"PR-S14-11-WB\". Result: \"PR-S14-11 Wiper\" is listed with part number PR-S14-11-WB.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007625,
+  "verdict": "DUPLICATE",
+  "target": 10007326,
+  "how": "",
+  "proof": "10007326 step 8: A window titled \"Receive Parts\" opens. || 10007326 step 9: A tooltip reads \"The part number can’t be edited once the work order is closed.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007626,
+  "verdict": "DUPLICATE",
+  "target": 10008558,
+  "how": "Also proven by 10007328.",
+  "proof": "10008558 step 2: The part opens for editing. || 10008558 step 3: \"Description\" reads \"PR-F6-4-16 Hose Upper\". || 10008558 step 4: The row shows \"PR-F6-4-16 Hose Upper\" and the part is still received. || 10007328 step 4: The description text is selected for typing, while the part number on the same row is read-only. || 10007328 step 5: The field shows \"PR-S14-19 Brake Pad Front\". || 10007328 step 6: The row shows description \"PR-S14-19 Brake Pad Front\". || 10007328 step 7: The work order's part line shows description \"PR-S14-19 Brake Pad Front\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007627,
+  "verdict": "DUPLICATE",
+  "target": 10007318,
+  "how": "",
+  "proof": "10007318 step 8: The description is read-only text.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007628,
+  "verdict": "MERGE",
+  "target": 10007623,
+  "how": "Same window, same invoiced work order.",
+  "proof": "Add to 10007623. New step 6: \"Hover over the description of the same line.\" Result: The description shows as read-only text, not a field.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007629,
+  "verdict": "DUPLICATE",
+  "target": 10007346,
+  "how": "",
+  "proof": "10007346 step 6: The message \"PR-S14-37-33234 already exists at this location.\" shows. | The part is not saved. || 10007346 step 8: Only one part \"PR-S14-37-33234\", \"PR-S14-37 Seal\", is listed.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007632,
+  "verdict": "DUPLICATE",
+  "target": 10007392,
+  "how": "",
+  "proof": "10007392 step 1: One row is listed for the work order's PO. | Its Vendor reads \"PR-S15-36 Napa +1\". || 10007392 step 2: A tooltip lists \"PR-S15-36 Napa\" and \"PR-S15-36 Parts Co\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007633,
+  "verdict": "DUPLICATE",
+  "target": 10007357,
+  "how": "Also proven by 10007540.",
+  "proof": "10007357 step 4: The window closes. | The PO holding \"PR-S15-01-B\" is no longer listed, while the PO holding \"PR-S15-01-A\" is still listed. || 10007357 step 5: The received PO is found. || 10007540 step 3: The PO's row shows \"Partial Delivery\". || 10007540 step 4: Receive Parts opens with \"PR-INV-4c Pad\": Qty Ordered 3, with 1 still to receive. || 10007540 step 11: The PO opens and its status reads \"Fulfilled\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007634,
+  "verdict": "DUPLICATE",
+  "target": 10007664,
+  "how": "Also proven by 10007357.",
+  "proof": "10007664 step 9: The receipt saves with no question about the delivery status. | The PO stays listed with Partial Delivery and a \"Receive\" button for the other 2. || 10007357 step 2: A window titled \"Purchase Order [that PO's number]\" opens with \"PR-S15-01-B\", Qty Received 2.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007635,
+  "verdict": "MERGE",
+  "target": 10007403,
+  "how": "Same list, same view-only role.",
+  "proof": "Add to 10007403. Step 1 result, add: There is no \"Receive Selected\" button.",
+  "fix": "10007403 step 1 expects a \"Receive\" button for this view-only role; 10007663 step 3, 10008554 step 2 and the note in the project's PO answers say Receive shows only with Vendor and order management › Create & Edit. Correct 10007403 to: Its row has no \"Receive\" button and no tick box.",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007636,
+  "verdict": "DUPLICATE",
+  "target": 10007400,
+  "how": "",
+  "proof": "10007400 step 1: Each PO row has a tick box and \"Receive Selected\" is not shown. || 10007400 step 2: \"Receive Selected\" shows.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007641,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007642,
+  "verdict": "DUPLICATE",
+  "target": 10007432,
+  "how": "",
+  "proof": "10007432 step 3: The PO page opens normally (no error page) and shows the line \"PR-S16-1 Oil Filter\" with quantity 2. | \"Receive\" cannot be used: it is either not shown or shown greyed out and does nothing when clicked. | \"Add Part\" cannot be used: it is either not shown or shown greyed out and does nothing when clicked.",
+  "fix": "10007432 step 3 allows \"not shown or greyed out\" for Receive and Add Part; keep this test's clearer wording there: No button to add a part shows, and no \"Receive\" button shows.",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007643,
+  "verdict": "DUPLICATE",
+  "target": 10007469,
+  "how": "QuickBooks US and Canada versions are 10008333 and 10008357.",
+  "proof": "10007469 step 7: The receipt saves; Vendor Invoices lists \"PRS17-1-88501\" with Total Cost $126.00 and no \"QB Unexported\" badge. || 10007469 step 8: Exactly one bill numbered \"PRS17-1-88501\" is found, for \"PR-S17-1 Vendor\". || 10007469 step 9: The bill shows the part line $120.00 on the mapped parts account, tax $6.00 on the mapped tax account and a total of $126.00.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007644,
+  "verdict": "DUPLICATE",
+  "target": 10007493,
+  "how": "",
+  "proof": "10007493 step 7: The receipt saves; Vendor Invoices shows \"PRS18-1-88601\" with Total Cost $152.25 and no \"Needs Export Review\" badge. || 10007493 step 9: Exactly one Accounting Hub bill exists with the full number \"PRS18-1-88601\", total $152.25, posted without anyone choosing to post it.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007653,
+  "verdict": "DUPLICATE",
+  "target": 10006797,
+  "how": "",
+  "proof": "10006797 step 3: The Parts section shows \"Require Ordering Parts\", \"Require Receiving Parts Before Completion\" and \"Require Picking Inventory Parts\" | The switch \"Alternate purchase order numbering\" is shown below those three switches",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007656,
+  "verdict": "MERGE",
+  "target": 10007028,
+  "how": "Same $60.00 to $66.00 example; the saved $66.00 and $99.00 are already in step 4.",
+  "proof": "Add to 10007028. Step 2 results, add: Sell changes to $99.00 ($66.00 × 1.5). The notice \"Updating the cost also updates the sell price.\" shows.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007658,
+  "verdict": "DUPLICATE",
+  "target": 10007659,
+  "how": "",
+  "proof": "10007659 step 7: Total Qty reads 2. | Avg Cost reads $12.00: the 2 filters still in stock take the new cost.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007659,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007660,
+  "verdict": "DUPLICATE",
+  "target": 10008225,
+  "how": "",
+  "proof": "10008225 step 3: \"Receipt saved. Accounting completion still needs attention.\" shows. || 10008225 step 5: The vendor invoice is listed. Its Status column shows \"The vendor invoice could not be sent to Accounting Hub.\" with \"Retry\" under it and no badge. || 10008225 step 9: \"Vendor invoice PR-F5-1-50-INV was sent to Accounting Hub.\" shows. | \"The vendor invoice could not be sent to Accounting Hub.\" no longer shows. || 10008225 step 10: Exactly one bill \"PR-F5-1-50-INV\" is there, total $8.00.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007661,
+  "verdict": "MERGE",
+  "target": 10007438,
+  "how": "Same page, same missing right; the only new thing is that the other Delete right does not open it.",
+  "proof": "Add to 10007438. Precondition, add to the role: 'Part Library and Inventory → Delete'. New step 4: open the ⋮ at the top of the PO page. Result: It shows \"Expand All Rows\" and \"Collapse All Rows\" and no \"Delete PO\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007662,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007663,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007664,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007665,
+  "verdict": "MERGE",
+  "target": 10006957,
+  "how": "One more typing form in the same search box.",
+  "proof": "Add to 10006957. Add one search with the part number typed with spaces. Results: The same PO is listed; a PO without the part is not listed. In the receive window add: There is no search box for parts.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007666,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007671,
+  "verdict": "MERGE",
+  "target": 10006569,
+  "how": "Same menu.",
+  "proof": "Add to 10006569. Result, add: \"Tasks\" is above \"Returns\", \"Purchase Orders\", \"Vendor Invoices\" and \"Vendors\", and is highlighted while it is open.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007672,
+  "verdict": "MERGE",
+  "target": 10006573,
+  "how": "Same tabs.",
+  "proof": "Add to 10006573. Result, add: Each tab name is followed by its count.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007673,
+  "verdict": "DUPLICATE",
+  "target": 10006574,
+  "how": "",
+  "proof": "10006574 step 3: Tasks opens on the \"Requested\" tab. | Three tabs show: \"Requested\", \"Inventory\", \"Receive\". | No \"Auth To Order\" tab shows.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007674,
+  "verdict": "MERGE",
+  "target": 10006692,
+  "how": "Same toolbar.",
+  "proof": "Add to 10006692. Results, add: \"Add Part\" is blue; \"Drafts\" and \"Quick Receive\" are white with a grey border. New step: click ⋮. Result: It holds one item, \"Audit Log\".",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007675,
+  "verdict": "DUPLICATE",
+  "target": 10006629,
+  "how": "",
+  "proof": "10006629 step 1: Tasks opens on the \"Requested\" tab. | Columns show in this order: Work Order, Part Number, Description, Qty, Vendor, PO, Cost, Sell Price, Margin. || 10006629 step 3: The \"PR-S1-61-ROTOR\" row shows a dash in PO and a blank Margin.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007676,
+  "verdict": "MERGE",
+  "target": 10006632,
+  "how": "One test holds the whole header row.",
+  "proof": "Add to 10006632. Result, change to the full header order: \"Work Order\", \"Part Number\", \"Description\", \"Qty\", \"Vendor\", \"PO\", \"Cost\". There is no \"Sell Price\", \"Margin\" or \"Assignee\" column.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007677,
+  "verdict": "DUPLICATE",
+  "target": 10006743,
+  "how": "",
+  "proof": "10006743 step 4: Columns show in this order: Part Number, Description, Vendor, PO, Bin Location, Total Qty, Min, Max, Cost, Order Qty. | Above the table: \"Vendor and Cost here change this order only. The Inventory part is not edited.\" | \"PR-S2-31-FILTER\" shows a dash in PO, \"PR-S2-31-BIN\" in Bin Location, and an Order button but no Save button. | No Group By chip shows.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007678,
+  "verdict": "MERGE",
+  "target": 10006630,
+  "how": "One test holds the whole header row; \"Status\" on Receive only is in 10006594.",
+  "proof": "Add to 10006630. Result, change to the full header order: \"Work Order\", \"Part Number\", \"Description\", \"Qty\", \"Vendor\", \"PO\", \"PO Created\", \"Status\", \"Cost\", \"Sell Price\"; there is no \"Margin\".",
+  "fix": "Step 4 names the Requested tab, but no step looks at it (no longer matters once merged).",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007679,
+  "verdict": "MERGE",
+  "target": 10006704,
+  "how": "Same headers.",
+  "proof": "Add to 10006704. Result, add: The headers are grey and semi-bold, first letters capital, never all capitals.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007680,
+  "verdict": "DUPLICATE",
+  "target": 10006633,
+  "how": "Also proven by 10006583.",
+  "proof": "10006633 step 3: Two collapsed groups are listed. | The work order group shows the noted work order number as a link, the vehicle and a count of 2 parts. | The part sale group shows the noted part sale number and \"PR-S1-65 Buyer\". || 10006583 step 13: The work order opens as Complete.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007681,
+  "verdict": "MERGE",
+  "target": 10006702,
+  "how": "One more look when the group opens.",
+  "proof": "Add to 10006702. Result, add: The other group stays white and the thin line between the groups is still there.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007682,
+  "verdict": "MERGE",
+  "target": 10006702,
+  "how": "One more action on the same group.",
+  "proof": "Add to 10006702. New last step: close the group. Result: Every column header is in the same place; the title, tabs and toolbar have not moved.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007683,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007684,
+  "verdict": "MERGE",
+  "target": 10006631,
+  "how": "Same two sort clicks.",
+  "proof": "Add to 10006631. Results of both sort clicks, add: Every column header stays at the same left edge and width.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007685,
+  "verdict": "MERGE",
+  "target": 10007683,
+  "how": "Same measure, one more action.",
+  "proof": "Add to 10007683. New step: type a search. Result: Every column header stays at the same left edge and width.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007686,
+  "verdict": "DUPLICATE",
+  "target": 10006636,
+  "how": "Also proven by 10006705.",
+  "proof": "10006636 step 5: The \"PR-S1-68 Long\" group row stays pinned under the table header while its parts scroll. || 10006705 step 5: The table scrolls inside its own area; the title, tabs and toolbar stay in view.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007687,
+  "verdict": "MERGE",
+  "target": 10006705,
+  "how": "Same two widths, same tabs.",
+  "proof": "Add to 10006705. Results, add: With rows that hold long values, no text box overlaps the next column. Check \"Receive\" at 1536 pixels too.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007688,
+  "verdict": "MERGE",
+  "target": 10006703,
+  "how": "Same table, one more row.",
+  "proof": "Add to 10006703. Precondition, add a second part and vendor with special characters (é, &, quotation marks). Result: Both names show exactly as typed.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007689,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007690,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007691,
+  "verdict": "MERGE",
+  "target": 10006695,
+  "how": "Same menu; \"Unassigned\" first and the menu staying open are already in steps 2, 5 and 6.",
+  "proof": "Add to 10006695. New steps: click outside the menu, then click the \"x\" on the chip. Results: The chip reads \"Assignee: Unassigned, +1\"; after the \"x\" it reads \"Assignee\" and every part shows.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007692,
+  "verdict": "MERGE",
+  "target": 10006625,
+  "how": "Same chip, same two states.",
+  "proof": "Add to 10006625. Result, add: The chip shows blue text on light blue for Vendor and grey text on white for Work Order.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007693,
+  "verdict": "MERGE",
+  "target": 10006758,
+  "how": "The hidden buttons and the X are already in steps 5 and 8; the count \"4 parts selected, 3 in collapsed groups\" is 10006765 step 6.",
+  "proof": "Add to 10006758. Step 5 result, add: The bar is black and its \"Order\" button is blue.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007694,
+  "verdict": "DUPLICATE",
+  "target": 10006762,
+  "how": "Also proven by 10006763.",
+  "proof": "10006762 step 1: Tasks opens on the \"Requested\" tab. | Checkboxes show at three levels (header, group, part), each indented one step from the level above. || 10006762 step 6: \"PR-S2-50-HOSE\" is ticked; \"PR-S2-50 Two\" stays collapsed and its belt is not ticked; select all shows a minus; no group opens or closes. || 10006763 step 6: The group checkbox shows a minus.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007695,
+  "verdict": "MERGE",
+  "target": 10006674,
+  "how": "Same row, one more look.",
+  "proof": "Add to 10006674. Result, add: The \"Unsaved\" label is amber and sits beside \"Save\".",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007696,
+  "verdict": "MERGE",
+  "target": 10006643,
+  "how": "Same row, one more action; keep the SV-14295 hold.",
+  "proof": "Add to 10006643. New step: change Qty to 9. Results: \"Unsaved\" shows. \"Save\" is still greyed out with the same tooltip.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007697,
+  "verdict": "DUPLICATE",
+  "target": 10006704,
+  "how": "On hold for SV-14295, as is the copy that stays: check 10006704 carries the same hold.",
+  "proof": "10006704 step 3: The Sell Price amount $80.00 is centred in its column.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007698,
+  "verdict": "DUPLICATE",
+  "target": 10006593,
+  "how": "",
+  "proof": "10006593 step 4: \"PR-S1-25-HOSE\" shows its original PO number. | The Status column shows \"1 remaining\" on one line with \"Cancel\" centred under it. | No ETA or expected arrival date shows anywhere on the row. || 10006593 step 5: The tooltip reads \"1 of 2 received\".",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007699,
+  "verdict": "DUPLICATE",
+  "target": 10006767,
+  "how": "",
+  "proof": "10006767 step 5: A toast at the bottom right names what was ordered, the PO number and \"PR-S2-55 Vendor\" (in the form \"Ordered 1 part on PO\", the number, then the vendor in brackets), with \"Open PO\" and the number.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007700,
+  "verdict": "MERGE",
+  "target": 10006678,
+  "how": "One more look on the same tab.",
+  "proof": "Add to 10006678. Before the Vendor grouping, add: The work-order group shows a blue \"+ Add Part\" link on a light grey strip.",
+  "fix": "Its title contradicts its own step 9 (no longer matters once merged).",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007701,
+  "verdict": "MERGE",
+  "target": 10006679,
+  "how": "Same open list; \"Destination\" focused and \"Inventory\" first are already there.",
+  "proof": "Add to 10006679. Precondition, add an open authorized part sale and add 'Part sales → Create & Edit' to the role. Result, add: The part sale is listed under \"Inventory\" too.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007702,
+  "verdict": "DUPLICATE",
+  "target": 10006804,
+  "how": "Also proven by 10006803.",
+  "proof": "10006804 step 2: The Drafts window opens with a table of the two POs | Each row shows the PO number, what is missing, the vendor, Created By and Created On, and an \"Open PO\" button | The second Draft (vendor \"PR-S3-32 Vendor\") is the top row and its missing item reads \"Parts Missing\" | The first Draft is below it, its missing item reads \"Vendor Missing\" and its vendor cell is empty | Created By shows your name and Created On shows today's date (the location's time zone) on both rows | The window has a \"Close\" button || 10006803 step 6: The toolbar shows \"Drafts (1)\" between \"Assignee\" and \"Quick Receive\" | \"Drafts (1)\" is a secondary (not blue) button",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007703,
+  "verdict": "DUPLICATE",
+  "target": 10006803,
+  "how": "",
+  "proof": "10006803 step 1: The toolbar shows \"Group By\", \"Assignee\", \"Quick Receive\" and \"Add Part\" | There is no \"Drafts\" button || 10006803 step 11: There is no \"Drafts\" button again | \"Group By\", \"Assignee\", \"Quick Receive\" and \"Add Part\" are still shown",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007704,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007705,
+  "verdict": "DUPLICATE",
+  "target": 10007731,
+  "how": "Also proven by 10006928.",
+  "proof": "10007731 step 3: A \"Purchase Order Details\" card shows on the left with \"Work Order Number\", \"Date Ordered\", \"Vendor(s)\", \"Ordered By\" and \"Note\". | Under \"PR-D-79 Alternator\" a core row reads \"Core charge for\" and the part name, with the grey line \"Follows the part's quantity\" and \"$35.00\". | The core row shows its status \"Not OK · charged\" as plain text that cannot be changed here. | The core row's checkbox is greyed out and cannot be ticked, as in the attached design picture \"main-receive-modal-from-po-1440.png\". || 10006928 step 3: The receive window opens over the Purchase Orders list with \"PR-S6-12 Filter\" ticked. | Its title reads \"Purchase Order\" followed by the PO number. | The \"Purchase Order Details\" card shows in the window.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007706,
+  "verdict": "MERGE",
+  "target": 10007704,
+  "how": "Same window.",
+  "proof": "Add to 10007704. New step: type an invoice number. Result: \"Receive Parts (1)\" goes from pale blue to strong blue.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007707,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Total $105.00 holds only when the vendor has no tax. Precondition: \"Have a vendor created for this test, \"PR-D-37 Vendor\", with no default tax.\"",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007708,
+  "verdict": "MERGE",
+  "target": 10007227,
+  "how": "Same empty Cost box; the highlight going away is 10007228 step 6.",
+  "proof": "Add to 10007227. Step 5 result, add: The Cost box has a light amber fill, and an amber warning sign shows before \"Cost missing\".",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007709,
+  "verdict": "MERGE",
+  "target": 10007112,
+  "how": "Same box.",
+  "proof": "Add to 10007112. Result when the box opens, add: The cursor is in \"Carrier\" and the box has an \"x\" to close it.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007710,
+  "verdict": "DUPLICATE",
+  "target": 10006692,
+  "how": "Also proven by 10007666. White Quick Receive look: added to 10006692 by the 10007674 merge.",
+  "proof": "10006692 step 1: Tasks opens on the \"Requested\" tab. | The toolbar sits below the tabs, with Search at the left. | At the right, in this order: Group By, Assignee, \"Drafts (N)\", \"Quick Receive\", the blue \"Add Part\" and the ⋮ menu. | There is no \"New PO\" button in the toolbar. || 10007666 step 1: The Inventory list opens with a \"Quick Receive\" button next to Search.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007711,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007712,
+  "verdict": "MERGE",
+  "target": 10006773,
+  "how": "Same window; the Cancel path is in 10006794 steps 3-4.",
+  "proof": "Add to 10006773. Result, add: The parts area shows \"Please add parts to order\".",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007713,
+  "verdict": "MERGE",
+  "target": 10006768,
+  "how": "Same page.",
+  "proof": "Add to 10006768. Result, add: The vendor name shows with its state pill. A \"History\" panel shows under the part lines.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007714,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The role cannot see \"Discard Draft\" (10006861 and 10007435: it needs Delete). Precondition: \"Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Vendor and order management › Delete\" and \"See Financial Data\" at the location.\"",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007715,
+  "verdict": "DUPLICATE",
+  "target": 10007394,
+  "how": "Also proven by 10006804.",
+  "proof": "10007394 step 1: \"New PO\" shows with a \"⋮\" menu to its right. || 10007394 step 2: The menu opens with \"Audit Log\" as its first item. || 10006804 step 3: The Purchase Orders page has the \"New PO\" button | It has no \"Drafts\" button",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007716,
+  "verdict": "MERGE",
+  "target": 10007395,
+  "how": "Same window.",
+  "proof": "Add to 10007395. Results, add: The window is titled \"Purchase Order Log\". The column headers do not move when more events load.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007717,
+  "verdict": "MERGE",
+  "target": 10007235,
+  "how": "Same list and filters.",
+  "proof": "Add to 10007235. Results, add: \"Unpaid\" shows as a grey pill. The column headers are in Title Case.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007718,
+  "verdict": "DUPLICATE",
+  "target": 10007237,
+  "how": "Also proven by 10007239.",
+  "proof": "10007237 step 2: The \"PR-S13-64-A\" row shows \"Note\" in the Note column. | The \"PR-S13-64-B\" row's Note cell is blank. || 10007237 step 3: The full note \"PR-S13-64 check box 3 dented on arrival\" shows. || 10007239 step 2: The list shows one row for vendor invoice \"PR-S13-66-INV\". The \"⋮\" sits right after the last column, not at the far edge.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007719,
+  "verdict": "MERGE",
+  "target": 10007231,
+  "how": "Same held invoice, list and page.",
+  "proof": "Add to 10007231. Step 8, before opening the invoice, add results: The row's Status reads \"Pending/Held\"; its tooltip lists \"Line cost missing\". On the page add: \"Edit Vendor Invoice\" shows as the next step.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007720,
+  "verdict": "MERGE",
+  "target": 10007390,
+  "how": "Same page; the buttons themselves are in 10007000 step 2.",
+  "proof": "Add to 10007390. Result, add: The history page has no \"Create Return\" and no \"Create Credit\" button.",
+  "fix": "Button colour here (\"white with a grey border\") differs from 10007000 (\"Grey\"); S7-R19 says grey. Keep 10007000's wording.",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007721,
+  "verdict": "MERGE",
+  "target": 10007330,
+  "how": "Same window.",
+  "proof": "Add to 10007330. Result, add: The columns read \"Number\" and \"Status\"; the \"Current\" pill is green.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007722,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007723,
+  "verdict": "DUPLICATE",
+  "target": 10006797,
+  "how": "",
+  "proof": "10006797 step 3: The Parts section shows \"Require Ordering Parts\", \"Require Receiving Parts Before Completion\" and \"Require Picking Inventory Parts\" | The switch \"Alternate purchase order numbering\" is shown below those three switches",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007724,
+  "verdict": "MERGE",
+  "target": 10006896,
+  "how": "Same dialog.",
+  "proof": "Add to 10006896. Result when the dialog opens, add: \"Undo Placement\" is pale until a reason is typed.",
+  "fix": "The confirmation \"No order was given to the vendor for these parts.\" is a box to tick in 10006854 and 10006896, plain text here and in 10007445. The PRD (S5-R16) says staff confirm it. Settle it once in all four tests: whether the button also stays pale until the box is ticked.",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007725,
+  "verdict": "MERGE",
+  "target": 10006889,
+  "how": "Same confirmation.",
+  "proof": "Add to 10006889. Result when the confirmation opens, add: Its title reads \"Delete PO\", the PO number and a question mark; \"Cancel\" is white and \"Delete PO\" is red.",
+  "fix": "This test lists \"Audit Log\" first in the PO ⋮ menu; 10006887 and 10007434 list only Expand All Rows, Collapse All Rows and Delete PO. Settle which is right before merging; do not carry \"Audit Log\" over.",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007726,
+  "verdict": "DUPLICATE",
+  "target": 10008208,
+  "how": "",
+  "proof": "10008208 step 4: \"Discard this part?\" opens with \"The details you entered will be lost.\", \"Keep Editing\" and \"Discard Part\". || 10008208 step 5: The row is still open with \"PR-F5-1-31 Clamp\". || 10008208 step 9: The row closes and no part is added.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007727,
+  "verdict": "DUPLICATE",
+  "target": 10007023,
+  "how": "",
+  "proof": "10007023 step 2: \"PR-S12-1 WO Three\" shows a blue \"3 Parts Waiting\" link and \"PR-S12-1 WO One\" a blue \"1 Part Waiting\" link. | \"PR-S12-1 WO Done\", \"PR-S12-1 WO Not Ordered\" and \"PR-S12-1 WO No Parts\" show \"—\": nothing is waiting to be received.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007728,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007729,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007731,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007740,
+  "verdict": "MERGE",
+  "target": 10006804,
+  "how": "Same window.",
+  "proof": "Add to 10006804. Step 2 result, add: The headings read \"PO\", \"Missing\", \"Vendor\", \"Created By\", \"Created On\"; there is no \"Status\" heading.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007741,
+  "verdict": "MERGE",
+  "target": 10007711,
+  "how": "Same window; \"Total Cost\" is already in 10007690 step 2. Add the same line to 10007731 step 3.",
+  "proof": "Add to 10007711. Result, add: The button reads \"Receive Parts\" with a capital P.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007742,
+  "verdict": "DUPLICATE",
+  "target": 10006938,
+  "how": "",
+  "proof": "10006938 step 6: The columns are, in this order: \"Part Number\", \"Description\", \"Destination\", \"PO\", \"Cost\", \"Sell\", \"Qty Ordered\", \"Qty Received\" and \"Total\". | There is no \"Items Per Package\" or \"Freight\" column, while the nine columns above show. | \"PR-S6-22 Radiator\" shows the work order's number under \"Destination\" and its PO's number under \"PO\". | \"PR-S6-22 Filter\" shows \"Inventory\" under \"Destination\" and the inventory PO's number under \"PO\". | No destination or PO shows under the descriptions. | \"PR-S6-22 Radiator\" shows a Sell of $600.00; \"PR-S6-22 Filter\" shows no Sell. | \"Qty Ordered\" cannot be typed in, while \"Qty Received\" and \"Cost\" can.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007743,
+  "verdict": "MERGE",
+  "target": 10006630,
+  "how": "One more look on the same row; same header line as 10007678.",
+  "proof": "Add to 10006630. Precondition, make the quantity 125. Result, add: The quantity 125 shows in full.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007744,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007745,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007748,
+  "verdict": "MERGE",
+  "target": 10008207,
+  "how": "The other tooltips and the enabled Save are already there (that test already has 12 steps).",
+  "proof": "Add to 10008207. New step after step 2: hover over \"Save\" before typing. Results: The tooltip reads \"Still needed: Destination, Description, Qty.\" No red message shows under any field.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007750,
+  "verdict": "DUPLICATE",
+  "target": 10008210,
+  "how": "",
+  "proof": "10008210 step 2: The tooltip reads \"The purchase order the part is on. A dash until the part is on a PO.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007751,
+  "verdict": "DUPLICATE",
+  "target": 10006599,
+  "how": "",
+  "proof": "10006599 step 2: \"No parts match your search.\" shows with a \"Clear Search\" button. | \"Parts could not be loaded.\" does not show.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007754,
+  "verdict": "DUPLICATE",
+  "target": 10007199,
+  "how": "",
+  "proof": "10007199 step 6: A tooltip reads \"To enter a discount, type a negative amount.\" | There is no info icon beside the link. || 10007199 step 7: A charge row appears with a name box, an amount box and a trash icon.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007756,
+  "verdict": "DUPLICATE",
+  "target": 10006990,
+  "how": "Also proven by 10007711.",
+  "proof": "10006990 step 2: The window has one part row: \"Destination\" reads \"Inventory\", \"Qty\" reads 1, and \"Cost\" and \"Sell Price\" are blank. | \"Receive Parts\" is greyed out. || 10006990 step 10: The tooltip reads \"Add at least one part.\" || 10006990 step 11: \"Qty\" reads 0. || 10006990 step 12: The tooltip reads \"Part number is required.\" || 10006990 step 13: The part number shows. || 10006990 step 14: The tooltip reads \"Description is required.\" || 10007711 step 3: The Quick Receive window opens with \"Vendor\", \"Vendor Invoice #\" and \"Invoice Date\" in one row at the top. | \"Invoice Date\" shows today's date and \"Vendor Invoice #\" is empty. | The cursor is in \"Vendor\" and the vendor list is open under it. | One blank part row already shows, with \"Destination\" reading \"Inventory\" and \"Qty\" reading 1. | \"+ Add Part\", \"+ Add Freight\" and \"+ Record Carrier Invoice\" sit in one row. | \"Receive Parts\" is pale blue and no red message banner shows.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007769,
+  "verdict": "MERGE",
+  "target": 10006679,
+  "how": "Same box.",
+  "proof": "Add to 10006679. New step: type \"no such job\" in Destination. Result: \"No work orders match.\" shows.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007770,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007771,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007772,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007773,
+  "verdict": "MERGE",
+  "target": 10007115,
+  "how": "One more look at the invoice that test saves.",
+  "proof": "Add to 10007115. New last step: open the saved carrier invoice. Result: \"This invoice has no delivery items yet.\" shows.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007774,
+  "verdict": "MERGE",
+  "target": 10007112,
+  "how": "Same box.",
+  "proof": "Add to 10007112. New step: type \"no such vendor\" in \"Carrier\". Result: \"No vendors match.\" shows.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007775,
+  "verdict": "MERGE",
+  "target": 10007722,
+  "how": "Same window.",
+  "proof": "Add to 10007722. New step: type a number no location has. Results: \"No part found for\" and the number, then \"No link is created by searching.\" No table shows.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007776,
+  "verdict": "MERGE",
+  "target": 10006682,
+  "how": "Same work order with one approved line, same message.",
+  "proof": "Add to 10006682. Step 7 result, add: The \"Auth To Order\" tab is now selected. Delete step 8. Step 2 result, add: The cursor is in \"Destination\".",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007777,
+  "verdict": "DUPLICATE",
+  "target": 10006600,
+  "how": "",
+  "proof": "10006600 step 6: A red box says \"Parts could not be loaded.\" and \"The parts below were not refreshed.\", with a \"Try Again\" button. | \"PR-S1-32-HOSE\" and \"PR-S1-32-BELT\" are still on screen, each with quantity 1 and vendor \"PR-S1-32 Vendor\", and nothing on the rows marks them as not refreshed. | The Auth To Order tab is still open and Search still shows \"PR-S1-32-HOSE\". || 10006600 step 7: The computer is back online. || 10006600 step 8: The red box is gone. | The \"PR-S1-32 Customer\" group is listed with 1 part, \"PR-S1-32-HOSE\".",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007778,
+  "verdict": "MERGE",
+  "target": 10007612,
+  "how": "Second line on the same edit form.",
+  "proof": "Add to 10007612. Precondition, add a second line with no core. Result: That line shows no \"Core Charge\" box and no way to add a core.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007780,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007781,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007782,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Steps 3 and 4 allow two outcomes. Replace both with one step: \"Click \"Complete\" on the line. If a window opens, click \"Complete Line\" in it.\" Result: The line is completed.",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007783,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ }
+]

@@ -34,6 +34,8 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - A change list is checked by an independent worker before it goes to the QA lead: roles, starting state (a Draft line is not ticked in Receive Parts) and every record type an answer names (L-42). A role with Order parts always has See Financial Data.
 - An answer about closing, permissions or a message touches tests that never name it: search every step that does that action (for example every Cancel after typing in Receive Parts), not only the held tests.
 
+- Compare "must not change" and design drafts with the story tests before the first write, and drop repeats; check every figure against the display rules (L-45) → `build/po-receiving/size-review-2026-12-29/SIZE-REVIEW.md`.
+
 ## When a design is involved
 - Its look counts, not only its words (L-01); check both directions and close every difference (L-02); exact letter case (L-04).
 - Run the whole checklist, no line unticked (L-05); long names, special characters, and layout that must not move (L-21) → `build/skills/21-DESIGN-DRIVE-PROTOCOL.md`.

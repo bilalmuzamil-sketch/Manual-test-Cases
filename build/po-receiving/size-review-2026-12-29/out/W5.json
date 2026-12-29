@@ -1,0 +1,1562 @@
+[
+ {
+  "id": 10007028,
+  "verdict": "FIX",
+  "target": null,
+  "how": "10007656 (regression folder) repeats it. If one goes, let 10007656 go: this one also reads the margin and the approval.",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $66.00000.",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007029,
+  "verdict": "DUPLICATE",
+  "target": 10008015,
+  "how": "One look at the notice under a work-order line after its cost is changed on Receive; other tests already make that change and read it.",
+  "proof": "10008015 step 2: \"The notice \"Updating the cost also updates the sell price.\" appears.\" (10007656 step 6 reads it too, on a Default-tier job.)",
+  "fix": "In 10008015 step 2 write: The notice \"Updating the cost also updates the sell price.\" appears under the line.",
+  "tier": 2,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007030,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $7.50000. / Step 3: The Cost box shows $1.00000.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007031,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $66.00000.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007032,
+  "verdict": "MERGE",
+  "target": 10007031,
+  "how": "Same receipt, same customer, one more line. Add a second part with a Fixed Sell Price of $120.00 (cost $60.00) and replace its cost with 66.00. The results stay per part.",
+  "proof": "Add to 10007031, last step: \"PR-S9-4 Fixed Pad\" shows cost $66.00. Its price still reads $120.00.",
+  "fix": "When merged, write the Cost box value with five decimals (S6-R22), for example $66.00000.",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007033,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007034,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $66.00000.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007035,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 3: The Cost box shows $12.00000.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007036,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Precondition wording: \"price no price\" should read \"no price\".",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007037,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $50.00000.",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007038,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $40.00000.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007039,
+  "verdict": "DUPLICATE",
+  "target": 10007380,
+  "how": "Same three things: a receipt reprices the part, staff type another price on the work order, the Audit Log shows it. The vague last step (\"Open the work order's history.\") goes with it.",
+  "proof": "10007380 step 5: \"The part shows cost $80.00 and sell price $120.00 ($80.00 × $90.00 ÷ $60.00)\"; step 8: \"The sell price shows $125.00.\"; step 10: \"A second \"Part price changed\" entry, for the price typed on the work order, shows $120.00 before and $125.00 after. / Each shows who and when.\" A cost that goes down is in 10008015 step 4 ($60.00 to $50.00) and 10007030 step 3 ($2.00 to $1.00).",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007040,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007603 (regression folder) repeats it for the same missing right. If one goes, let 10007603 go: this one takes the check of 10007098.",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007041,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $12.50000.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007042,
+  "verdict": "FIX",
+  "target": null,
+  "how": "10007596 only reads the PO line; this one also reads stock, Avg Cost and Sell Price.",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box takes the change and shows $8.50000.",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007043,
+  "verdict": "DUPLICATE",
+  "target": 10007595,
+  "how": "Same rule, same screen, same start: stock already on hand, more received at another cost on an inventory PO, then Avg Cost read on the part. Only the numbers differ. Cross-folder pair (regression folder): only one of the two may go.",
+  "proof": "10007595 step 9: \"Total Qty reads 10 (4 + 6). Avg Cost reads $12.40 ((4 × $10.00 + 6 × $14.00) ÷ 10 = $124.00 ÷ 10).\" The simple average there would be $12.00, so a wrong formula is caught there too.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007044,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $10.00000.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007045,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $10.00000.",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007046,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007597 has older stock at $10.00; this is the first stock ever, with a blank cost (0 on hand), which can behave differently.",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007047,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007048,
+  "verdict": "DUPLICATE",
+  "target": 10008330,
+  "how": "Same start (6 at $8.00, then 4 with a blank cost, unpaid), same edit (10.00 in the Cost box), same place read. 10008330 also has used units.",
+  "proof": "10008330 step 6: \"The vendor invoice shows cost $10.00000 for the line.\" Step 9: \"The quantity in stock reads 5. Avg Cost reads $9.60 ((1 × $8.00 + 4 × $10.00) ÷ 5)\": the older $8.00 stock is averaged with the cost entered later.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007049,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007050,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007051,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $8.50000.",
+  "tier": 2,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007052,
+  "verdict": "MERGE",
+  "target": 10007496,
+  "how": "Same double-click on the same button for an inventory PO; only the stock figure is not read there. Cross-folder pair: 10007496 is in the Accounting Hub folder.",
+  "proof": "10007496 step 4: \"The receipt saves once; Vendor Invoices lists one \"PRS18-4-88604\".\" Add two steps: Click \"Inventory\" in the Parts left navigation. Click \"PR-S18-4 Bulb\". Result: The quantity in stock reads 2, not 4. Avg Cost reads $3.00.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007053,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 3: The Cost box shows $1.23500.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007054,
+  "verdict": "FIX",
+  "target": null,
+  "how": "10008423 checks the lock on the Tasks Receive tab; this is Receive Parts and saves the receipt.",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 1: The Cost of \"PR-S9-27 Brake Pad\" shows $60.00000 and cannot be edited.",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007055,
+  "verdict": "FIX",
+  "target": null,
+  "how": "10007594 repeats it with the clicks in another order; this one proves more (closing the window, the part still Awaiting at its old cost). If one goes, let 10007594 go.",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 4: The Cost box shows $66.00000.",
+  "tier": 2,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007056,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box takes the change and shows $45.00000. / Step 3: The Cost box takes the change and shows $20.00000. Precondition wording: \"cost no cost\" should read \"no cost\".",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007057,
+  "verdict": "MERGE",
+  "target": 10007056,
+  "how": "Same invoiced job, same receipt. Add a third part with no cost and no price, type 30.00 in its Cost box, and copy the General Matrix (50%) and Default tier lines into the preconditions. The invoice still totals $100.00.",
+  "proof": "Add to 10007056, last step: \"PR-S9-29 Horn\" shows cost $30.00 and price $45.00 ($30.00 + 50%). The issued invoice still totals $100.00 ($70.00 + $30.00).",
+  "fix": "When merged, write the Cost box value with five decimals (S6-R22), for example $66.00000. Precondition wording: \"cost no cost\" should read \"no cost\" and \"price no price\" should read \"no price\".",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007058,
+  "verdict": "DUPLICATE",
+  "target": 10006868,
+  "how": "Same path: job billed, part cancelled on its PO and ordered again, received at a new cost. 10006868 does it on a paid job; 10008429 does it on an invoiced, unpaid job.",
+  "proof": "10006868 step 3: \"The cost reads $6.00000\"; step 6: \"shows the received cost $6.00 / Its sell price still reads $8.00\"; step 7: \"The invoice still reads $80.00 … and is unchanged\". For an invoiced, unpaid job 10008429 step 6: \"The cell takes the change and shows 6.00. The note \"Read-only: its work order is invoiced or paid.\" does not show.\" and step 11 (invoice total unchanged).",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007059,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $22.00000.",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007060,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007061,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $44.00000.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007062,
+  "verdict": "MERGE",
+  "target": 10007060,
+  "how": "Same rule, box and receipt. Add a No Charge work order (category chosen) with one part from the same vendor, tick all three parts, type 30.00 so each line shows $10.00 ($30.00 ÷ 3), and add the step: Open the No Charge work order. About 9 short steps. Title: Internal and No Charge work orders get no customer Freight line.",
+  "proof": "Add to 10007060: No \"Freight not added to …\" message shows for the internal or the No Charge work order. New step: The No Charge part shows as received. No Freight line is on the work order. The vendor invoice keeping its full freight is in 10007131 step 10: \"The vendor invoice keeps its original $30.00 freight.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007063,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007064,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007659 is the unpaid vendor invoice (edited in place); this is the paid one (linked additional vendor invoice).",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007065,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007275 repeats it on an invoiced, unpaid job; this one is on a paid job, the riskier state. If one goes, let 10007275 go.",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007066,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007067,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007068,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007069,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007281 and 10007520 check the hold; only this one checks that Avg Cost does not move while it waits. S13-R56 puts a rise on its own -A1 row and a held credit on the original row, so the tests agree.",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007070,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Name the row: Open the ⋮ menu on the \"94301-A1\" row (S13-R56: a held additional vendor invoice has its own row).",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007071,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Name the row: Open the ⋮ menu on the \"94401-A1\" row (S13-R56: a held additional vendor invoice has its own row).",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007072,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The country is not named. Write in the preconditions: Work at a location connected to a Canadian QuickBooks sandbox company. The US side is not covered by this test: run it once more on a US company, or record why it cannot differ (no tax on it).",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007075,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Name the row: Open the ⋮ menu on the \"94801-A1\" row (S13-R56: a held additional vendor invoice has its own row).",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007076,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Name the row: Open the ⋮ menu on the \"94901-A1\" row (S13-R56: a held additional vendor invoice has its own row).",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007082,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007083,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007084,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007086,
+  "verdict": "FIX",
+  "target": null,
+  "how": "10008118 and 10007227 check each cost alone; this one shows both on one saved vendor invoice.",
+  "proof": "",
+  "fix": "Step 3 asks to look at the Cost box after Receive Parts has closed. Move that result to step 1: The Cost boxes of \"PR-S9-59 Free Clip\" and \"PR-S9-59 Fan\" are empty, each with the amber hint \"Cost missing\". Step 3 keeps: Receive Parts closes with no error message: the blank cost of \"PR-S9-59 Fan\" does not stop the save. Precondition wording: \"cost no cost\" should read \"no cost\".",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007087,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 5: The Cost box shows $20.00000.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007088,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $0.00000. Precondition wording: \"cost no cost\" should read \"no cost\".",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007089,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007090,
+  "verdict": "DUPLICATE",
+  "target": 10007113,
+  "how": "A job receipt saved without opening the freight box is already done there, and the link is read in 10006940.",
+  "proof": "10007113 step 11: \"Vendor invoice 102501 from \"PR-S10-25 Vendor\" totals $20.00 (1 × $20.00), with no freight added.\" 10006940 step 4: \"\"+ Add Freight\" and \"+ Record Carrier Invoice\" sit side by side directly under the parts list.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007091,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007092,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007093,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007094,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007095,
+  "verdict": "MERGE",
+  "target": 10007104,
+  "how": "Same screen reached the same way (Continue Receiving on an unpaid vendor invoice with freight). Add the step: Click the $10.00 on the Freight row, before saving.",
+  "proof": "Add to 10007104 step 4: The Freight row has no trash icon. New step 5: The amount cannot be typed in and still reads $10.00.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007096,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007097,
+  "verdict": "MERGE",
+  "target": 10007089,
+  "how": "Same box, same start. After 10.00 is typed add two steps before \"Add Freight\": Choose \"Don't split\". Choose \"Split evenly\". Seven short steps at most.",
+  "proof": "Add to 10007089 step 2: \"Charge freight to customers\" is not shown. After \"Don't split\": \"Charge freight to customers\" is not shown. After \"Split evenly\": \"Charge freight to customers\" shows again.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007098,
+  "verdict": "MERGE",
+  "target": 10007040,
+  "how": "Same role (no See Financial Data), same start, same screen: one more thing to look at in step 1.",
+  "proof": "Add to 10007040 step 1: \"+ Add Freight\" and \"+ Record Carrier Invoice\" do not show under the parts list.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007099,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007100,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007101,
+  "verdict": "DUPLICATE",
+  "target": 10007103,
+  "how": "Same rule (each share rounds to the cent, the first line takes the difference), same screen, same direction: the first line ends lower.",
+  "proof": "10007103 step 4: \"\"PR-S10-15 Part 1\", the first line added, shows $0.15. The other five lines show $0.17 each. / The shares add up to $1.00\". 10008277 step 10 has the three-line one-cent case: $3.33, $3.34, $3.34.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007102,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007103,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "Two-cent difference goes wholly to the first line, not one cent each.",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007104,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007105,
+  "verdict": "DUPLICATE",
+  "target": 10008495,
+  "how": "Same rule on the same page: a line edit on an unpaid vendor invoice does not split the freight again. 10008495 changes a cost and takes a quantity to 0, the harder case.",
+  "proof": "10008495 step 6: \"Freight still reads $30.00, and \"PR-F6-3-19 Bolt\" and \"PR-F6-3-19 Nut\" still show $15.00 each in the Freight column.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007106,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007107,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007108,
+  "verdict": "MERGE",
+  "target": 10007504,
+  "how": "Same page, same three clicks, same section. Cross-folder pair: only one of the two may go.",
+  "proof": "Add to 10007504 step 3: A \"Freight account\" row shows beside \"Cost of Parts\", under the \"ShopView Accounts\" and \"QuickBooks Accounts\" headings. The section shows without opening \"Advanced mapping\".",
+  "fix": "The page is the same in both countries: name one company in 10007504.",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007109,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10008333 (US) and 10008357 (Canada) prove the freight amount on the bill; only this one names the mapped Freight account and the Cost of Parts account.",
+  "proof": "",
+  "fix": "The country is not named. Write in the preconditions: Work at a location connected to a Canadian QuickBooks sandbox company. The US side is not covered by this test: run it once more on a US company, or record why it cannot differ (no tax on it).",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007110,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The country is not named. Write in the preconditions: Work at a location connected to a Canadian QuickBooks sandbox company. The US side is not covered by this test: run it once more on a US company, or record why it cannot differ (no tax on it).",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007111,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007497 covers the hold when no account is set; 10007494 covers the posting. This one covers setting it and no hold.",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007112,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007113,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007114,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007115,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007116,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007117,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007118,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007119,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007120,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007121,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The country is not named. Write in the preconditions: Work at a location connected to a Canadian QuickBooks sandbox company. The US side is not covered by this test: run it once more on a US company, or record why it cannot differ (no tax on it).",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007122,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007123,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007124,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10006976 has the same message without freight; adding freight there would make it 17 steps.",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007125,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10006937 has the same question without freight; only this one proves the freight is cleared.",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007126,
+  "verdict": "DUPLICATE",
+  "target": 10007182,
+  "how": "Both add a second receipt with its own freight to an unpaid saved vendor invoice; the confirmation text is in 10007180.",
+  "proof": "10007182 step 15: \"The summary shows Subtotal $350.00 ($200.00 + $150.00), Tax $12.50 ($10.00 + $2.50), Freight $8.00 ($5.00 + $3.00) and Total $370.50.\" 10007180 step 7: \"It reads \"Vendor invoice PR-S13-07-INV from PR-S13-07 Vendor already exists. These parts will be added to it.\"\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007127,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007657,
+  "verdict": "MERGE",
+  "target": 10007037,
+  "how": "Same start, same action, same final price. The only extra is the Sell box changing while the cost is typed. As written, its last result reads the job's cost and price, but no step opens the work order.",
+  "proof": "Add to 10007037 step 2: Sell changes from $85.00 to $75.00 ($50.00 + 50%). Its last step already reads: \"Its price reads $75.00 ($50.00 + 50%), not the $85.00 typed before.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007965,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007967,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $40.00000. / Step 3: The Cost box shows $20.00000.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007968,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007969,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 5: Receive Parts opens with \"PR-TP-C-06 Lamp\" at Cost $40.00000. / Step 7: Cost reads $44.00000.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007970,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $44.00000. / Step 3: The Cost box shows $12.00000.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008014,
+  "verdict": "MERGE",
+  "target": 10007967,
+  "how": "Same screen, same matrix, same receipt. Add a third part to the job: cost $0.00, price $30.00; type 40.00 in its Cost box; button becomes \"Receive Parts (3)\".",
+  "proof": "Add to 10007967, last step: \"PR-TP-C-03 Cover\" shows cost $40.00 and price $60.00 ($40.00 + 50%), not the $30.00 it had before.",
+  "fix": "When merged, write the Cost box value with five decimals (S6-R22), for example $66.00000.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008015,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $50.00000.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008016,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 2: The Cost box shows $50.00000.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008017,
+  "verdict": "MERGE",
+  "target": 10008015,
+  "how": "Same tier, customer and receipt. Add a second part with no cost and no price and type 40.00 in its Cost box.",
+  "proof": "Add to 10008015, last step: \"PR-A2-01 Hose\" shows cost $40.00 and price $48.00 ($40.00 + 20%), not $60.00 from the Default column.",
+  "fix": "When merged, write the Cost box value with five decimals (S6-R22), for example $66.00000.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008114,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 6 \"Click the save button.\" does not name the button. The total does not change, so no credit or additional number field appears and the button keeps its name (S13-R16). Write: Click \"Save Vendor Invoice\".",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008275,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008276,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008277,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008330,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008331,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008332,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008340,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008344,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008345,
+  "verdict": "MERGE",
+  "target": 10008344,
+  "how": "Same report, same day, one more row to read. Add the invoiced job with the Found part ($30.00) to its preconditions.",
+  "proof": "Add to 10008344 step 4: On the row of the customer whose part has Source \"Found\" (revenue $30.00), \"Cost Pending\" does not show in Parts Cost, Parts Margin, Profit or Margin.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008346,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008347,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 3 contradicts the PO answer of 28 Dec 2026 (item 134): the row also has labor, and that part of the profit is known, so it must show. Replace the step 3 results with: \"PR-F5-5-24 Advisor\" is listed. / Parts Cost, Parts Profit and Parts Margin each show just \"Cost Pending\", with no amount. / Total Profit shows the labor profit of the row, with \"Cost Pending\" beside it. / Total Margin shows the labor only (labor profit ÷ $100.00 of labor), with \"Cost Pending\" beside it. The $200.00 of the pump is left out. / The revenue and labor columns show amounts, not \"Cost Pending\": the labor revenue is $100.00. (already drafted in the eighth list, not yet in TMS).",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008348,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 3 contradicts the PO answer of 28 Dec 2026 (item 134): the row also has labor, and that part of the profit is known, so it must show. Replace the step 3 results with: \"PR-F5-5-25 Customer\" is listed. / Parts Margin shows just \"Cost Pending\", with no amount. / Margin shows the same amount as Labor Margin on the row, with \"Cost Pending\" beside it. / Margin % shows the labor only (Labor Margin ÷ $100.00 of labor), with \"Cost Pending\" beside it. The $200.00 of the pump is left out. / The revenue and labor columns show amounts, not \"Cost Pending\": the labor revenue is $100.00. (already drafted in the eighth list, not yet in TMS).",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008349,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 3 contradicts the PO answer of 28 Dec 2026 (item 134): the row also has labor, and that part of the profit is known, so it must show. Replace the step 3 results with: \"PR-F5-5-26 Rep\" is listed. / Parts Margin shows just \"Cost Pending\", with no amount. / Margin shows the same amount as Labor Margin on the row, with \"Cost Pending\" beside it. / Margin % shows the labor only (Labor Margin ÷ $100.00 of labor), with \"Cost Pending\" beside it. The $200.00 of the pump is left out. / The revenue and labor columns show amounts, not \"Cost Pending\": the labor revenue is $100.00. (already drafted in the eighth list, not yet in TMS).",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008350,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008351,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008352,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008353,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008354,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008355,
+  "verdict": "MERGE",
+  "target": 10008344,
+  "how": "Same report, same day, one more row to read. Add the invoiced job with the uncosted stock part ($20.00) to its preconditions.",
+  "proof": "Add to 10008344 step 4: On the row of the customer whose part came from stock received with a blank cost (revenue $20.00), Parts Cost, Parts Margin, Profit and Margin each show \"Cost Pending\". Profit does not show $20.00.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008365,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The country is not named. Write in the preconditions: Work at a location connected to a Canadian QuickBooks sandbox company. The US side is not covered by this test: run it once more on a US company, or record why it cannot differ (no tax on it).",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008427,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008452,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008460,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008461,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008462,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008463,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008465,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008469,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Receive Parts shows a unit cost with all five decimals (S6-R22). Write: Step 8: Receive Parts opens with \"PR-F6-2-22 Pad\" at Cost $60.00000 and Sell $125.00.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008470,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008471,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008472,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008480,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008492,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008493,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008494,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008495,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008496,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008497,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008498,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008499,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008500,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008501,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008502,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008503,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008504,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008505,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008541,
+  "verdict": "MERGE",
+  "target": 10008653,
+  "how": "Same entry point and edit. Add a second part on the same vendor invoice with no cost and a price of $85.00 typed by hand; type 50.00 in its Cost box; the matrix precondition must mark up $20.00 and $50.00 by 50%.",
+  "proof": "Add to 10008653, last step: The second part shows cost $50.00 and sell price $75.00 ($50.00 + 50%), not the $85.00 typed before.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008549,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008550,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008551,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008552,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008553,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008653,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ }
+]

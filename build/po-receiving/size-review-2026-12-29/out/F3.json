@@ -1,0 +1,626 @@
+[
+ {
+  "id": 10008022,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Sign-in line: Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\", \"Vendor and order management → Delete\" and \"See Financial Data\" at the location.",
+  "source": "S13-R57: \"Staff without that right don’t see Delete Vendor Invoice\" and \"Delete Vendor Invoice isn’t offered on a carrier invoice.\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10008039,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Add precondition: Have a vendor created for this test, \"PR-A2-26 Vendor\". Change the title only if the merges are done: \"Delete is not offered once an invoice has a payment, a return or a checked core\".",
+  "source": "Test text: the vendor is used but never created. S13-R57: \"with no payment, credit or return recorded against it\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10008126,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Add \"Work orders → View\" to the sign-in line.",
+  "source": "The steps open the work order; house rule (Rule 117, 17th amendment): the sign-in names the exact permissions the steps need.",
+  "in_eighth": false
+ },
+ {
+  "id": 10008308,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change. The note names no fault in this test.",
+  "source": "Comment 1105920184, item 65: \"It leaves Purchase Orders, Drafts and the Receive tab. It isn't deleted. It shows Fulfilled\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10008309,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change needed. Steps 16 to 18 check a stated result for a stock PO, and length is not a fault. If they are taken out only to shorten the test, the stock side of \"opens from its vendor invoice\" is no longer checked anywhere.",
+  "source": "Comment 1105920184, item 65: \"This is for any PO, stock or job\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10008313,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Last result: In Stock reads 1 (2 − 1): only the credited filter came off, and the vendor invoice was not deleted.",
+  "source": "Comment 1105920184, item 123: \"Create Credit still takes parts out of stock, as today.\"",
+  "in_eighth": true
+ },
+ {
+  "id": 10008567,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "As in the eighth list: the empty PO shows no \"Receive\"; \"Receive\" shows once the belt is added.",
+  "source": "Comment 1105920184, item 125: \"Receive doesn't show while a PO shows Fulfilled.\"",
+  "in_eighth": true
+ },
+ {
+  "id": 10008569,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "As in the eighth list: the empty PO shows \"Add Part\" and has no \"Receive\".",
+  "source": "Comment 1105920184, item 125: \"Add Part shows when the PO has no parts, even if it shows Fulfilled.\"",
+  "in_eighth": true
+ },
+ {
+  "id": 10007316,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Add after step 4:\nStep 5: Type \"PR-S14-07-GK\". → The field shows \"PR-S14-07-GK\".\nStep 6: Click the row's \"Save\". → The row shows part number \"PR-S14-07-GK\".\nStep 7: Hover over the part number on the row. → It is read-only now. A tooltip reads \"The part number can’t be edited once the work order is invoiced or paid.\"",
+  "source": "S14-R1: \"the number can’t be edited once any of the line is received, or, when it is filled, once the work order is invoiced\"; S14-R1 tooltip in section 8.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007371,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Title: Printing, downloading or emailing a draft PO does not record Ordered",
+  "source": "S15-R12: \"Saving, emailing, printing or downloading a draft does not place it.\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10007375,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Step 5, replace \"Each vendor order shows its placement state Ordered and its delivery state.\" with: Each vendor order shows \"Ordered\". Neither shows \"Fulfilled\", because nothing has arrived yet.",
+  "source": "S15-R21: \"its placement state (S3-R10) and its delivery state (S5-R12)\"; S5-R12: \"the PO then shows Fulfilled\" once every unit has arrived or was cancelled.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007381,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 4 result: The \"Add freight\" box opens with \"Vendor Freight Amount\" and \"Split evenly\" selected.\nStep 5: Type 10.00 in \"Vendor Freight Amount\". → The box shows 10.00.\nNew step after \"Tick \"Charge freight to customers\"\": Click \"Add Freight\". → The box closes and the receipt summary shows Freight $10.00.\nReplace \"Remove the freight line from the menu.\" with two steps: Click \"Delete line\". → A confirmation reads \"Are you sure you want to delete this line? This cannot be undone. The vendor invoice keeps its freight.\" / Confirm the deletion. → The Freight line is gone. The \"PR-S15-25-BP\" part line is still listed.",
+  "source": "S10-R1: \"Its buttons are Cancel and Add Freight … After Add Freight, the receipt summary shows a Freight row.\"; S11-R25: \"the Freight row’s ⋮ offers Edit Freight and Delete line\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10007382,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 5 result: The \"Add freight\" box opens with \"Vendor Freight Amount\" and \"Split evenly\" selected.\nStep 6: Type 10.00 in \"Vendor Freight Amount\". → The box shows 10.00.\nNew step 7: Click \"Add Freight\". → The box closes and the receipt summary shows Freight $10.00.\nThen the rest as it is. Without this step a broken app passes: no freight is on the receipt at all.",
+  "source": "S10-R1: \"After Add Freight, the receipt summary shows a Freight row.\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10008038,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Replace step 4 with:\nClick \"Receive\". → The receive window opens with vendor \"PR-A2-25 Napa\" and \"PR-A2-25-A\" ticked.\nType \"PR-A2-25-INV\" in \"Vendor Invoice #\". → The number shows.\nClick \"Receive Parts (1)\". → The receipt saves.",
+  "source": "S6-R25: a PO with several vendors opens on the first vendor; S6-R3: outstanding parts \"start selected\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10007432,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Replace the last two sentences of step 3 with: There is no \"Receive\" button. There is no \"Add Part\" button.",
+  "source": "Comment 1105920184, item 100: \"only staff with Vendor and order management › Create & Edit\"; S16-R1: \"normal purchase-order actions use Vendor and order management › Create & Edit\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10007510,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 5 result: A dialog \"Delete vendor invoice PRS18-18-88618?\" opens with \"Cancel\" and \"Delete Vendor Invoice\".\nNew step 6: Click \"Delete Vendor Invoice\" in the dialog. → The vendor invoice is deleted and no longer listed. The Vendor Invoices list still shows its search box and other vendor invoices.\nThe Accounting Hub step becomes step 7.",
+  "source": "S13-R57: \"Confirmation before Delete Vendor Invoice, with Cancel and Delete Vendor Invoice.\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10007519,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Precondition: … came on vendor invoice \"PRS18-27-88627\", dated 12/01/2026, at $200.00, posted to Accounting Hub, period open.\nAdd step 6: In Accounting Hub, open the bill \"PRS18-27-88627\". → The bill reads $210.00 and is still dated 12/01/2026. The customer payment of $350.00 is unchanged.",
+  "source": "S18-R10: \"Actual-cost changes update the relevant inventory/job cost/cost of sales … while preserving the issued customer invoice and payment\"; S17-R10: \"Preserve original dates\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10007613,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wording",
+  "text": "This test: Title \"QuickBooks US: a $0.00 vendor payment closes the bill and its credit\". Precondition \"Make sure this location is connected to a QuickBooks US company with bookkeeping on.\" and give \"PR-INV-60 Vendor\" no default tax.\nThe Canada test needs its own amounts, because tax on the invoice alone would leave money owed. Preconditions: \"Make sure this location is connected to a QuickBooks Canada company with bookkeeping on.\", a vendor with the location's 5% tax, a vendor invoice of $105.00 ($100.00 + $5.00 tax) and a vendor credit of $105.00 ($100.00 + $5.00 tax). Step 4 result: the credit shows as applied for $105.00 and the payment amount reads $0.00 ($105.00 − $105.00).",
+  "source": "Rule 158 (US and Canada both covered); INV-60. No Canada test of this exists (searched text.json).",
+  "in_eighth": false
+ },
+ {
+  "id": 10007623,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Step 5, replace \"A tooltip gives the reason it is locked.\" with: A tooltip reads \"The part number can’t be edited once the work order is invoiced or paid.\"",
+  "source": "S14-R1, section 8: \"The part number can’t be edited once the work order is invoiced or paid.\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10007782,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wording",
+  "text": "Replace steps 3 and 4 with one step: Click \"Complete\" on the line. → The line is completed.\nNo \"if a window opens\" is needed: the preconditions already give the customer a contact and the unit a VIN/Serial #, so no window asks for details. The first reviewer's step still held two actions and two outcomes.",
+  "source": "Test preconditions (\"with the customer's contact set and a unit that has a VIN/Serial #\"); Rule 135: one action per step.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007678,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "If the test stays: replace the last line of step 4 with \"There is a \"Status\" column.\" and add step 5: Click the \"Requested\" tab. → The headers have no \"Status\" column. Not needed if it is merged.",
+  "source": "The result speaks of the \"Requested\" tab, but no step looks at its headers after it opens. S1-R39: \"Only the Receive tab has a Status column.\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10007700,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "If the test stays, title: Design: + Add Part sits under vendor groups only on the Inventory tab. Not needed if it is merged.",
+  "source": "S1-R44: \"Vendor groups have the link only on the Inventory tab (S1-R48).\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10007707,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Precondition: Have a vendor created for this test, \"PR-D-37 Vendor\", with no default tax.",
+  "source": "The stated Total $105.00 has no tax in it; a vendor's default tax would be added to the total.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007714,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Vendor and order management › Delete\" and \"See Financial Data\" at the location.",
+  "source": "S16-R2 / S5-R5: remove, cancel, discard and Delete PO use Vendor and order management › Delete; sibling tests 10006861 and 10007435 expect no \"Discard Draft\" without it.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007720,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change here: \"white with a grey border\" is right. The one to change is 10007000: replace \"Grey\" with \"white buttons with a grey border\". Do not carry 10007000's wording over.",
+  "source": "Comment 1105920184, item 153 (28 Dec, newest): \"Create Return and Create Credit are standard white secondary buttons, on the vendor invoice page only\". It replaces S7-R19's \"They are grey\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10007724,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wrong",
+  "text": "Title: Design: Undo Placement stays pale until a reason and the box are filled in\nStep 6 result: … It has a \"Reason\" box and an empty tick box \"No order was given to the vendor for these parts.\" Its \"Undo Placement\" button is pale blue.\nStep 7: Type \"Ordered by mistake\" as the reason. → The button is still pale blue: the box is not ticked yet.\nNew step 8: Tick \"No order was given to the vendor for these parts.\" → The button turns strong blue, as in the attached design picture \"flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png\".\nSame fault in 10007445: add a step to tick the box before \"Choose \"Undo Placement\" in the dialog\". No PO question is needed.",
+  "source": "S5-R16: \"requires a reason (S5-R2). Staff confirm “No order was given to the vendor for these parts.”\" Design boards 8.1 and 1.25 show a tick box, and the design's button is on only with both a reason and the tick.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007725,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change: keep \"Audit Log\" first, also when merging. The requirement only says where Delete PO goes, and is silent on Audit Log. 10007414 and 10007355 also open \"Audit Log\" from this menu. 10006887, 10007434 and the others name only the other items; they are not contradicted, but could say \"Audit Log\" too.",
+  "source": "Design board 17.11 (all three menus): \"Audit Log, Expand All Rows, Collapse All Rows, Delete PO\"; board 9.2: \"The ⋮ has Audit Log\". S5-R13: Delete PO is added \"to PO detail’s existing ⋮, after Expand All Rows and Collapse All Rows\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10006621,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wrong",
+  "text": "The first reviewer's fix would not work. The setting is off at the deployment for the other tests, so these two parts move to \"Receive\" then, and turning it on later does not bring them back to \"Auth To Order\".\nBefore the deployment, on staging: order \"PR-S1-53 Early Part\" (S2-48296), and at least 5 minutes later order \"PR-S1-53 Late Part\" (S2-48297). Note both times.\nDelete the line \"Make sure Settings → Work Orders → 'Require Ordering Parts' is on.\"\nPrecondition: … whose parts (vendor \"PR-S1-53 Vendor\") were ordered on staging before the feature was deployed there, \"PR-S1-53 Early\"'s first; nothing received and nothing changed since.\nStep 2: Click the \"Receive\" tab. → The Receive tab opens.\nStep 3 result stays: \"PR-S1-53 Early\" (updated earlier) is above \"PR-S1-53 Late\": the oldest-first order uses each part's last update time.",
+  "source": "S1-R15 (setting off): \"A part goes to the Receive tab once its line is approved\"; comment 1105199142, item 13: \"at release in a shop that has it off: they move to Receive\"; S1-R24: \"For parts already in a status at release, use the time the part was last updated\"; S1-R10.",
+  "in_eighth": false
+ },
+ {
+  "id": 10006701,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wording",
+  "text": "Delete the line \"Make sure Settings → Work Orders → 'Require Ordering Parts' is on.\": the ordered part is on Receive and the untouched one on Requested whatever the setting. It need not wait for the other tests.\nTitle: On staging, an open part at release takes the user who ordered it\nQuoter: nobody checks it. Before the deployment, make a third record on staging: work order for \"PR-S1-133 Quoted\" with an approved line, whose part \"PR-S1-133-BELT\" was quoted by user \"PR-S1-133 Quoter\" and not ordered. As a separate test: with the setting off at the deployment, on the \"Receive\" tab tick \"PR-S1-133 Quoter\" in \"Assignee\" → The \"PR-S1-133 Quoted\" group is listed.",
+  "source": "S1-R22: \"At release, each open part takes the last person who quoted, ordered or received it in today’s log, otherwise no assignee.\"; S1-R15; S1-R17 (a Quoted part on an unapproved line is not on Tasks, so the line must be approved).",
+  "in_eighth": false
+ },
+ {
+  "id": 10006895,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Replace the setting line with: Run this test after the tests that need 'Require Ordering Parts' off are finished (more than 11 days after the deployment), then turn 'Require Ordering Parts' on in Settings → Work Orders.",
+  "source": "S5-R14 and S1-R15: with the setting off the part goes to Receive, not Auth To Order. It is one setting for the whole staging company, and 10007792 needs it off until 11 days after the deployment. This part was already ordered before the deployment, so turning the setting on later works here.",
+  "in_eighth": false
+ },
+ {
+  "id": 10006999,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Precondition: name the record \"PO I2-1679\". Step 6: replace \"Click the save button.\" with: Click \"Receive Parts (1)\".",
+  "source": "S6-R25 / S6-R38: the button is \"Receive Parts (N)\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10007081,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Steps 1 and 2 read: \"Vendor invoice 95401 from PR-S9-54 Vendor can’t take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\"",
+  "source": "Comment 1105920184, item 135: \"It replaces the old one everywhere\".",
+  "in_eighth": true
+ },
+ {
+  "id": 10007417,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Delete the line \"Make sure Settings → Work Orders → 'Require Ordering Parts' is on.\" The part was ordered before the deployment, so it is on Receive whatever the setting. Only if 10007418 is merged into it: the PO must be at least 11 days old on the deployment day (S2-48293 was ordered 12/21/2026, so from 01/01/2027) and the test done on the deployment day; if the deployment is earlier, keep 10007418.",
+  "source": "S1-R15 / S5-R14: the setting only decides where parts not on order go. 10007792 and five others need the same company-wide setting off after the deployment. S15-R10: \"Its age before release never raises an Overdue pill.\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10007419,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Delete the line \"Make sure Settings → Work Orders → 'Require Ordering Parts' is on.\" The part was ordered before the deployment, so it is on Receive whatever the setting.",
+  "source": "S1-R15 / S5-R14: the setting only decides where parts not on order go. 10007792 and five others need the same company-wide setting off after the deployment.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007420,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change to the test. It is right as it is; the note is only about planning the days the setting is off.",
+  "source": "S1-R15 (setting off): \"A part goes to the Receive tab once … its part sale is authorized\"; S15-R32.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007421,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wrong",
+  "text": "Sign-in: add \"Work orders → View\", \"Work orders → Order parts\" and \"Vendor and order management → View\".\nPreconditions: add \"Run this test after the tests that need 'Require Ordering Parts' off are finished, with 'Require Ordering Parts' on.\" and \"Have a work order made after the deployment for this test, with one approved line holding \"PR-S15-S07-C\" (quantity 1, cost $10.00, vendor \"PR-S15-S07 Napa\"), not ordered, no PO yet.\"\nStep 2: Open that work order. → \"PR-S15-S07-C\" shows \"Order\".\nStep 3: Click \"Order\" on \"PR-S15-S07-C\". → It shows \"Awaiting\".\nStep 4: Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\"). → The new PO's number starts with \"A\". I2-1682 and I2-1683 keep their numbers.\nLast step: Turn 'Alternate purchase order numbering' off again in Settings → Work Orders. → The switch is off (it is company-wide; other tests need it off).",
+  "source": "S3-R2: \"If the client enables alternate numbering, assign that work-order PO one separate generated number\"; S3-R12: \"uses the letter A … for example A2-3001\"; S15-R6. An inventory PO keeps \"I2-…\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10007422,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Before the deployment: in the Canadian QuickBooks test company \"STAGING Canada\" (used by Staging Heavy Duty - 9919), picture bills PR-S15-S08-INV ($50.00) and PR-S15-S08-INV-1 ($25.00): number, date, amount, lines. Attach them in place of the Accounting Hub pictures. Name the location, company and user in the test. Step 4: add \"PR-S15-S08-INV-1 reads $25.00\". Title or precondition names Canada; the US side is 10007779.",
+  "source": "S15-R7: \"Existing vendor invoices already in QuickBooks … remain unchanged, including invoice-number suffixes.\" Checked: the staging folder holds only Accounting Hub bill pictures.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007424,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Delete the line \"Make sure Settings → Work Orders → 'Require Ordering Parts' is on.\" The part was ordered before the deployment, so it is on Receive whatever the setting. Keep the \"Require Receiving Parts Before Completion is on\" line.",
+  "source": "S1-R15 / S5-R14: the setting only decides where parts not on order go. 10007792 and five others need the same company-wide setting off after the deployment.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007425,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Replace the setting line with: Run this test after the tests that need 'Require Ordering Parts' off are finished (more than 11 days after the deployment), then turn 'Require Ordering Parts' on in Settings → Work Orders.",
+  "source": "S5-R14 and S1-R15: with the setting off the part goes to Receive, not Auth To Order. It is one setting for the whole staging company, and 10007792 needs it off until 11 days after the deployment. This part was already ordered before the deployment, so turning the setting on later works here.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007426,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Replace the setting line with: Run this test after the tests that need 'Require Ordering Parts' off are finished (more than 11 days after the deployment), then turn 'Require Ordering Parts' on in Settings → Work Orders.",
+  "source": "S5-R14 and S1-R15: with the setting off the part goes to Receive, not Auth To Order. It is one setting for the whole staging company, and 10007792 needs it off until 11 days after the deployment. This part was already ordered before the deployment, so turning the setting on later works here.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007427,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Delete the line \"Make sure Settings → Work Orders → 'Require Ordering Parts' is on.\" The only part is an inventory line, and the steps look only at the Receive and Inventory tabs.",
+  "source": "S1-R15: with the setting off \"work-order and part-sale parts skip Order\"; inventory lines are not affected.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007429,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Delete the line \"Make sure Settings → Work Orders → 'Require Ordering Parts' is on.\" The part was ordered before the deployment, so it is on Receive whatever the setting.",
+  "source": "S1-R15 / S5-R14: the setting only decides where parts not on order go. 10007792 and five others need the same company-wide setting off after the deployment.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007430,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Name the PO: I2-1686 (shown as I-1686 on the vendor invoice page in the \"before\" picture, received on PR-S15-S16-INV). Step 2: add \"2 received\" (needed only if 10007415 is merged into it).",
+  "source": "Checked: PR-S15-S16 picture shows vendor invoice PR-S15-S16-INV, I-1686, quantity delivered 2.00.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007431,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Use the eighth-list text (second PO made in the new build), folder \"Obtain and share the PO reference\", title \"A part ordered on the work order goes on the job's most recent PO\".",
+  "source": "staging-before MANIFEST: the before-check was blocked, today's staging can't make two open POs for one work order; S15-R22: \"Purchases recorded after release go on the work order’s most recently created PO.\"",
+  "in_eighth": true
+ },
+ {
+  "id": 10007487,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Before the deployment, picture bill PRS17-19-LEGACY ($66.00) in the QuickBooks test company \"STAGING Canada\" and attach it in place of the Accounting Hub picture. Name the location (Staging Heavy Duty - 9919), the company and the user. Step 5: add \"and the same date and lines as in the \"before\" picture\".",
+  "source": "S17-R6: \"Existing exported legacy vendor invoices remain unchanged on release.\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10007535,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Result in words: \"PR-INV-2 Low Filter\" (1 in stock, Min 4) is listed; \"PR-INV-2 Full Filter\" is not. Then the test needs no \"before\" side: drop the staging, \"before\" and comparison lines and move it to folder \"What must not change\".",
+  "source": "INV-2 (today's rule, kept); the test gives both parts' numbers, so the result can be stated.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007548,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Name the \"before\" number: I2-1716 (Staging Heavy Duty - 9919). Result: The new number starts with \"I2-\" and is higher than I2-1716.",
+  "source": "Checked: PR-INV-009/03 picture shows I2-1716. S3-R2: \"an inventory PO is numbered like I2-2001\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10007549,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Name the \"before\" number: I3-821 (Staging Lethbridge - 4310). Result: The new number starts with \"I3-\" and is higher than I3-821.",
+  "source": "Checked: PR-INV-009-2/03 picture shows I3-821. S3-R2.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007557,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wrong",
+  "text": "The first reviewer's setting fix would not work: with the setting off at the deployment, this old part moves to Receive and stays there when the setting is turned on later. Replace S2-48333 with a new record: \"Run this test after the tests that need 'Require Ordering Parts' off are finished, with 'Require Ordering Parts' on.\" and \"Have a work order made after the deployment for customer \"PR-INV-14c Customer\", with one approved line holding vendor part \"PR-INV-14c Pad\" (part number PRINV14C-PAD, vendor \"PR-INV-14c Vendor\"), not ordered.\"\nStep 2: Look at the \"PR-INV-14c Pad\" row. → It shows \"Auth To Order\" and has no \"Order\" button.\nDrop the \"before\" lines.",
+  "source": "S1-R15; comment 1105199142, item 13: \"at release in a shop that has it off: they move to Receive\". S16-R1 / S16-R4: ordering a work-order part needs Work orders › Order parts. The \"before\" picture shows the same.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007558,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wrong",
+  "text": "The first reviewer's setting fix would not work: with the setting off at the deployment, this old part moves to Receive and stays there when the setting is turned on later. Replace S2-48334 with a new record made after the deployment, once 'Require Ordering Parts' is on again: same two lines, \"PR-INV-15 Strut\" on a line not approved (with description, quantity and sell price) and \"PR-INV-15 Mount\" on an approved line, not ordered.\nStep 2: Click the \"Parts\" tab. → \"PR-INV-15 Strut\" shows \"Quoted\" and no \"Order\" button. \"PR-INV-15 Mount\" shows \"Auth To Order\" and a blue \"Order\" button.\nStep 3: Click \"⋮\" on the \"PR-INV-15 Strut\" row. → The menu has no choice to order it.\nDrop the \"before\" lines.",
+  "source": "S1-R15; comment 1105199142, item 13: \"at release in a shop that has it off: they move to Receive\". S4-R3: \"only Auth To Order parts can be ordered (S4-R15)\"; S1-R17: Quoted once it has a description, a quantity and a sell price.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007559,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Step 7 becomes the second result of step 6: \"See Financial Data\" turned on by itself. Then the test needs no \"before\" side: drop the staging, \"before\" and comparison lines and move it to folder \"Preserve page permissions and financial visibility\".",
+  "source": "INV-16; the test itself already says it \"turned on together with \"Order parts\"\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10007561,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Step 3 result: The confirmation reads \"Cannot delete a work order with staged parts. Parts would need to be returned.\" and \"Delete\" cannot be clicked.\nStep 4: Click \"Cancel\". → The window closes and work order S2-48335 is still there with its received pump.\nDrop step 5.",
+  "source": "S5-R7: \"Deleting a work order works as today\". Checked: picture PR-INV-017-2/03 has the message; MANIFEST: \"its Delete button is greyed out\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10007581,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "State the line in words: quantity 1.3, line total $15.60 (1.3 × $12.00). Then the test needs no \"before\" side: drop the staging, \"before\" and comparison lines and move it to folder \"What must not change\".",
+  "source": "INV-35; arithmetic from the test's own numbers.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007582,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wrong",
+  "text": "Delete the step \"Tick \"PR-INV-35b Coolant\".\" and end the result before it with: and \"PR-INV-35b Coolant\" is already ticked.\nVendor Invoice #: use \"PR-INV-35b-2\" everywhere (\"PR-INV-35b-1\" is already used for this vendor).\nLast step result: quantity 1.3, line total $15.60 (1.3 × $12.00), Total $15.60. Give the vendor no default tax.\nIf the test leaves the staging folder, do not name PO I2-1698: the precondition \"Have an inventory PO created for this test …\" is enough. Then the test needs no \"before\" side: drop the staging, \"before\" and comparison lines and move it to folder \"Receive actual quantities in one flow\".",
+  "source": "S6-R3: outstanding parts \"start selected\", so a \"Tick\" step would untick the part and the save button would be off (S6-R38: \"Tick the parts you received.\"). S13-R10: a used number asks \"Add to vendor invoice [number]?\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10007583,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Delete the step \"Tick \"PR-INV-36 Filter\".\" and end the result before it with: and \"PR-INV-36 Filter\" is already ticked.\nVendor Invoice #: \"PR-INV-36-2\" everywhere.\nControl PR-INV-36-C: receive it on a day before the deployment, at midday location time, and picture it; if that is not done, delete the control precondition and its result in step 14.\nThe test stays on staging.",
+  "source": "S6-R3: outstanding parts \"start selected\", so a \"Tick\" step would untick the part and the save button would be off (S6-R38: \"Tick the parts you received.\"). S13-R10. MANIFEST: \"PR-INV-36-C must be received … not possible today (cannot back-date); create it on a later day before deployment.\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10007584,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Drop the comparison step: 56,522.00 is stated in full. Then the test needs no \"before\" side: drop the staging, \"before\" and comparison lines and move it to folder \"What must not change\".",
+  "source": "INV-37; the result does not need the picture.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007585,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Delete the step \"Tick \"PR-INV-38 Bulb\".\" and end the result before it with: and \"PR-INV-38 Bulb\" is already ticked.\nDrop the comparison step; put its result on the \"Invoice Date\" step: \"Receive Parts (1)\" can be clicked. Then the test needs no \"before\" side: drop the staging, \"before\" and comparison lines and move it to folder \"Receive actual quantities in one flow\".",
+  "source": "S6-R3: outstanding parts \"start selected\", so a \"Tick\" step would untick the part and the save button would be off (S6-R38: \"Tick the parts you received.\").",
+  "in_eighth": false
+ },
+ {
+  "id": 10007588,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Step 3: Look at the \"PR-INV-40c Pump\" row. → It shows \"Awaiting\" and a plain blue \"Receive\" button, with no arrow and no \"Receive Later\". Then the test needs no \"before\" side: drop the staging, \"before\" and comparison lines and move it to folder \"Receive when a packing slip comes before the vendor invoice\".",
+  "source": "S8-R4: Receive Later is the exception used \"When on\". The \"before\" file notes in the test say \"a plain blue \"Receive\" button (no arrow, no \"Receive Later\")\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10007591,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Step 3 result: \"1 line completed.\" shows. No message or choice about the pump shows.\nStep 4: Reload the page. → The work order is \"Complete\" and \"PR-INV-41c Pump\" is still not received. Then the test needs no \"before\" side: drop the staging, \"before\" and comparison lines and move it to folder \"Receive when a packing slip comes before the vendor invoice\".",
+  "source": "S8-R4: an outstanding receipt blocks completion only \"When on\". Checked: pictures PR-INV-041-3/03 and 04.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007600,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Add to step 6: The vendor invoice shows the new invoice date. (Needed if 10007078 is merged into it.)",
+  "source": "S13-R16: the invoice date is changed with Edit Vendor Invoice.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007601,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Before the deployment: run Reports → \"Export Reports\" → \"Vendor Bill\" for 12/21/2026 to 12/21/2026 and attach the file. Step 4: Run it for 12/21/2026 to 12/21/2026. Step 5: write the two rows (number, PO, amount) from that file into the result.",
+  "source": "S9-R25: \"Vendor invoices saved before release export as today.\" Checked: the folder holds only the Reports menu picture.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007618,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Split in two tests.\n(1) Inventory Value: filters \"As of 12/21/2026\", \"All categories\", \"All vendors\"; columns in order: Part #, Description, Category, Vendor, Total Cost; a \"Totals\" row at the bottom.\n(2) Vendor Bill Export: before the deployment run Reports → \"Export Reports\" → \"Vendor Bill\" for 12/21/2026 to 12/21/2026 and attach the file; run the same range after.",
+  "source": "S13-R31: \"The Vendor Bill Export lists held vendor invoices, as today.\" Checked: picture PR-INV-063/01 shows those filters and columns; no export file exists.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007637,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Replace steps 3 and 4 with one: Type \"PR-INV-74 Vendor\" in the list's search. → The four POs are listed newest first, from the top: I2-1730, I2-1705, I2-1704, I2-1703.",
+  "source": "INV-74. Checked: SEED-MANIFEST 28 Dec \"POs I2-1730 (12/28), I2-1705, I2-1704, I2-1703 (12/21)\" and picture PR-INV-074/01.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007638,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Drop the comparison step: each search already says the PO is listed. Then the test needs no \"before\" side: drop the staging, \"before\" and comparison lines and move it to folder \"What must not change\".",
+  "source": "INV-74; results are stated in steps 3 to 5.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007639,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Drop the comparison step: the results are stated. Then the test needs no \"before\" side: drop the staging, \"before\" and comparison lines and move it to folder \"What must not change\".",
+  "source": "INV-74.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007640,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Precondition: work order S2-48350, ⋮ → \"Audit Log\". Steps: Open work order S2-48350. / Click \"⋮\". / Click \"Audit Log\". → The log lists five entries of 12/21/2026, newest first: Part ordered, Part price changed, Part requested, Line created, Created, under the columns Event, User, Line, Details, Date and Time. Delete the \"filter to the dates\" step.",
+  "source": "S15-R23: \"Other Audit Logs are unchanged.\" Checked: picture PR-INV-075/02.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007645,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Delete the step \"Tick \"PR-INV-81 Filter\".\" and end the result before it with: and \"PR-INV-81 Filter\" is already ticked.\nDelete step 9 (there is no such picture; step 8 proves the rule).\nLocation: use a location that is linked to a QuickBooks test company and is not Staging Heavy Duty - 9919, turn its bookkeeping off for this test and on again after it. Create the PO there; do not use I2-1706. Then the test needs no \"before\" side: drop the staging, \"before\" and comparison lines and move it to folder \"Keep QuickBooks bills complete and recoverable\".",
+  "source": "S6-R3: outstanding parts \"start selected\", so a \"Tick\" step would untick the part and the save button would be off (S6-R38: \"Tick the parts you received.\"). INV-81. Checked: the only picture is the PO list, \"not received; the QuickBooks side cannot be pictured\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10007649,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Drop the comparison step: each search already says the PO shows. Add the two searches of 10007650 only if that one is merged into it. Then the test needs no \"before\" side: drop the staging, \"before\" and comparison lines and move it to folder \"Find POs and trace purchasing history\".",
+  "source": "INV-85; results are stated in steps 1 to 3.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007652,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Precondition: Have two open POs for \"PR-INV-88 Vendor\", not received: I2-1713 at Staging Heavy Duty - 9919 and I3-819 at Staging Lethbridge - 4310. Keep the two vendor invoices.\nStep 3 result: I2-1713 is listed; I3-819 is not.",
+  "source": "S15-R28: \"A fully received PO leaves the list\". Checked: pictures PR-INV-088/01 (I2-1713) and PR-INV-009-2/03 (I3-819).",
+  "in_eighth": false
+ },
+ {
+  "id": 10007655,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Delete the step \"Tick \"PR-INV-90 Custom Bracket\".\" and end the result before it with: and \"PR-INV-90 Custom Bracket\" is already ticked.\nDrop the comparison step; the texts are stated in full. Then the test needs no \"before\" side: drop the staging, \"before\" and comparison lines and move it to folder \"Receive actual quantities in one flow\".",
+  "source": "S6-R3: outstanding parts \"start selected\", so a \"Tick\" step would untick the part and the save button would be off (S6-R38: \"Tick the parts you received.\").",
+  "in_eighth": false
+ },
+ {
+  "id": 10007668,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Use work order S2-48361 (made on staging before the deployment for the run after it, same set-up, not picked; if it was picked, make a new one with $350.00 labor on the line). Change \"with Total Qty 5\" to \"with at least 1 in stock\".\nStep 2 result: Line total $375 (labor $350 + wiper $25), Total $432.34.\nStep 5 result: The line total is still $375 and Total is still $432.34.",
+  "source": "S1-R50. Checked: MANIFEST names S2-48361 \"forAfterRun\"; pictures PR-INV-094/01 and 02 show $375 and $432.34 before and after Pick.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007669,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Step 3 result: Both rows show \"Received\". Then the test needs no \"before\" side: drop the staging, \"before\" and comparison lines and move it to folder \"What must not change\".",
+  "source": "S1-R17 (statuses unchanged). The \"before\" file notes in the test say both show \"Received\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10007670,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Step 6: Look at the totals. → \"Total restocking fee\" reads $15.00 and \"Total\" reads $85.00 (1 × $100.00 − $15.00); no tax is added. Then the test needs no \"before\" side: drop the staging, \"before\" and comparison lines and move it to folder \"What must not change\".",
+  "source": "S7-R8: \"opens today’s Create Return page, with the same layout and fields\". Checked: picture PR-INV-096/04 shows $15.00 and $85.00 and no tax row, although the vendor charges tax.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007787,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Result: The message reads \"PR-S14-48-AB12 already exists at this location. Please try to resolve this.\"\nAlso 10007346 and 10007629: change \"The message … shows/reads\" to: The message starts with \"[number] already exists at this location.\"",
+  "source": "S14-N3: \"still blocked, with today’s message, for example “33234 already exists at this location.”\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10007789,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Use the eighth-list text (second PO made in the new build), folder \"Obtain and share the PO reference\", title \"A second vendor's part goes on the job's most recent PO\".",
+  "source": "staging-before MANIFEST: the before-check was blocked, today's staging can't make two open POs for one work order; S15-R22: \"Purchases recorded after release go on the work order’s most recently created PO.\"",
+  "in_eighth": true
+ },
+ {
+  "id": 10007996,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wording",
+  "text": "Add to step 4: If you run this within 10 days of the deployment, the row has no \"Overdue\" pill. Simpler and better: leave the pill out here, because 10007792 already checks it; add it only if 10007792 is dropped into this test, and then add the precondition \"Do the steps within 10 days after the deployment day.\"",
+  "source": "S1-R7: a part waiting \"more than 10 calendar days after its clock starts\" gets the pill; S15-R10: \"the Overdue clock (S1-R7) starts on release day.\" Without a time limit the added line fails on a correct app from day 11.",
+  "in_eighth": false
+ },
+ {
+  "id": 10007074,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Add step 6: Click \"Try Again\" once the save works again. → The correction is discarded. Vendor invoice 94701 shows $8.00 and no hold.",
+  "source": "S9-R13: \"The correction could not be discarded.\" · \"Try Again button retries it.\"; \"the vendor invoice goes back to how it was\".",
+  "in_eighth": false
+ },
+ {
+  "id": 10007481,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "stuck",
+  "text": "Title: Retrying an export after a lost reply keeps two bills with the same number\nSign-in (missing today): Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at both locations.\nPrecondition: Have vendor invoice \"PRS1713-123\" from \"PR-S17-13 Vendor\" for $300.00 sent to QuickBooks from location A, and the same number for $200.00 at location B, where QuickBooks made the bill but a developer made ShopView lose the reply, so it is in QB Unexported.\nStep 1: At location B, open \"Vendor Invoices\" and search \"PRS1713-123\". → It shows a \"QB Unexported\" badge and a \"Retry\" button.\nStep 2: Click \"Retry\". → \"Vendor invoice PRS1713-123 was sent to QuickBooks.\" shows.\nStep 3: In QuickBooks, search the bills for \"PRS1713-123\". → Exactly two bills: $300.00 and $200.00.\nThe HOLD line stays.",
+  "source": "S17-E1: \"Retrying either export, even after a lost response, preserves both IDs and amounts. The count stays at two.\"; S17-R4: the Retry button is under the QB Unexported badge, and who can retry; S17-R5.",
+  "in_eighth": false
+ }
+]

@@ -1,0 +1,1522 @@
+[
+ {
+  "id": 10006854,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006855,
+  "verdict": "MERGE",
+  "target": 10006854,
+  "how": "Same PO and dialog: close it once after typing the reason, then open it again and go on.",
+  "proof": "Add to 10006854 after the reason is typed: Close the dialog without confirming. Result: \"The dialog closes. \"PR-S5-1 Filter\" still shows \"Ordered\" and \"Undo Placement\" is still offered.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006856,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006857,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006858,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006859,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006860,
+  "verdict": "MERGE",
+  "target": 10007434,
+  "how": "Same placed stock PO, same page and menu.",
+  "proof": "Add to 10007434 step 3: \"The page has no \"Discard Draft\" button, and \"Undo Placement\" is offered.\" Step 4 already lists the whole menu, which has no \"Discard Draft\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006861,
+  "verdict": "DUPLICATE",
+  "target": 10007435,
+  "how": "Same missing Delete right, both buttons checked in one test there.",
+  "proof": "10007435 steps 4 and 8: \"Delete PO\" does not appear; there is no \"Discard Draft\" button.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006862,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006863,
+  "verdict": "MERGE",
+  "target": 10006862,
+  "how": "Same line and confirmation: click \"Keep on Order\" first, then go on.",
+  "proof": "Add to 10006862 after step 1: Click \"Keep on Order\". Result: \"The confirmation closes. The line still shows 6 received and 4 still to come, and \"Cancel\" is still offered.\" Then click \"Cancel\" on the line again.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006864,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006865,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006866,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006867,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006868,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The 4 ordered again are their own row on the job, so one \"received cost\" for the part is ambiguous. Step 6: \"The row with quantity 4 shows cost $6.00. The row with quantity 6 still shows cost $5.00. Both sell prices still read $8.00.\"",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10006869,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 2, add: \"There is no tick box in it, because this is a stock PO.\"",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006870,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006871,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006872,
+  "verdict": "DUPLICATE",
+  "target": 10007566,
+  "how": "Same role, same kind of PO (stock), partly received line.",
+  "proof": "10007566 step 3: \"The \"PR-INV-20 Filter\" line offers \"Cancel\" and does not offer \"Remove Item\".\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006873,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006874,
+  "verdict": "DUPLICATE",
+  "target": 10006916,
+  "how": "The first seven steps of the other test are this test.",
+  "proof": "10006916 step 2: \"Removed PR-S5-63 Hose from this PO. It is back in Receive.\"; step 6: the group is listed; step 7: the hose is listed, on no PO.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006875,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006876,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006877,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006878,
+  "verdict": "MERGE",
+  "target": 10006877,
+  "how": "Same line and confirmation: click \"Keep\" first, then go on.",
+  "proof": "Add to 10006877 after step 1: Click \"Keep\". Result: \"The confirmation closes and \"PR-S5-24 Spark Plug\" is still on the PO with \"Ordered\".\" Then click \"Remove Item\" on the line again.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006879,
+  "verdict": "DUPLICATE",
+  "target": 10007438,
+  "how": "Same role (Create & Edit, no Delete), same placed stock line, nothing received.",
+  "proof": "10007438 step 3: \"\"Remove Item\" is not offered for that line anywhere on the PO page.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006880,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006881,
+  "verdict": "DUPLICATE",
+  "target": 10007560,
+  "how": "Same action: deleting a work order with an ordered part.",
+  "proof": "10007560 step 4: \"The work order is deleted…\"; step 7: \"No row is listed for the work order's number\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10006882,
+  "verdict": "DUPLICATE",
+  "target": 10007562,
+  "how": "Same role without the PO Delete right, same warning, same removal of the only part and its PO.",
+  "proof": "10007562 steps 2, 3 and 6: the same warning text; the part is gone and the line stays; \"No row is listed for that number\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006883,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006884,
+  "verdict": "DUPLICATE",
+  "target": 10007564,
+  "how": "Same click (\"Cancel\" in the delete-part warning) with the same result.",
+  "proof": "10007564 step 3: the part is \"still on the line and shows \"Awaiting\"\"; step 6: \"The work order's PO is still listed with \"Ordered\".\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006885,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006886,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The PRD says only that \"today's inspection sentence follows the PO sentence\". Copy that sentence from today's dialog on staging into the result, so the tester can compare words.",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006887,
+  "verdict": "DUPLICATE",
+  "target": 10007434,
+  "how": "One-step test. The other opens the same menu on the same kind of PO and then uses it.",
+  "proof": "10007434 step 4: \"The menu shows \"Expand All Rows\", \"Collapse All Rows\" and \"Delete PO\", in that order.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006888,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006889,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006890,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The title promises the PO history, but the PO is gone and no step opens it. New title: \"Delete PO is recorded in the list's Audit Log and the job's Audit Log\".",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006891,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006892,
+  "verdict": "MERGE",
+  "target": 10007434,
+  "how": "The other test already clicks \"Cancel\" in this confirmation. Only the line status is not stated there.",
+  "proof": "10007434 step 6: \"The confirmation closes and the PO page still shows the line \"PR-S16-3 Air Filter\"\". Add to it: \"with \"Ordered\".\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006893,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006894,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006896,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006897,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006898,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006899,
+  "verdict": "MERGE",
+  "target": 10006898,
+  "how": "Same line awaiting approval: put a second part with no cost and no sell price on it, tick both and undo once.",
+  "proof": "In 10006898 search the Requested tab for \"PR-S5-45\" and open the group. Results to add: \"The part without a price is listed; \"PR-S5-45 Mirror\" is not.\" and \"The PO lists both parts as \"Draft\".\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006900,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006901,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006902,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006903,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006904,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006905,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006906,
+  "verdict": "MERGE",
+  "target": 10006907,
+  "how": "Same ticked part, same button: one more hover before the second part is ticked.",
+  "proof": "Add to 10006907 after step 1: Hover over \"Undo Placement\". Result: \"\"Undo Placement\" is greyed out. The tooltip reads \"Parts that reached the Receive tab on approval can’t be undone.\"\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006907,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "With \"Require Ordering Parts\" off, the battery and the second work order's parts also reach Receive by approval alone, so step 6 would rightly show the approval tooltip, not the permission one. Change the set-up: \"Have the battery and the second work order's filter and clamp ordered with \"Order\" while 'Require Ordering Parts' is on. Then turn the setting off, and only then approve the line with \"PR-S5-54 Hose\".\"",
+  "tier": 3,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006908,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006909,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006910,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006911,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006912,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006913,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 2: say what shows, not what does not: \"The PO's status reads \"Partial Delivery\".\"",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006914,
+  "verdict": "DUPLICATE",
+  "target": 10008414,
+  "how": "Same action: the customer declines the line after the part was ordered. The other test also receives it.",
+  "proof": "10008414 step 1: \"shows as declined\"; step 2: still shows \"Awaiting\" with \"Receive\"; step 6: listed with the noted PO number; step 13: \"The PO still lists \"PR-F6-1-04 Hose\"\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006915,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006916,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007000,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The PO described the buttons as standard white secondary buttons (28 Dec, item 153). Step 2: \"White \"Create Return\" and \"Create Credit\" buttons with a grey border sit at the top right, beside the blue \"Edit Vendor Invoice\" button.\" The design test 10007720 already says this.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007001,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007002,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007003,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007004,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007005,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007006,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Steps 6: the Create Credit row takes a quantity and a price, not one \"credit amount\". Type 1 as its quantity and 5.00 as its price. Result: \"The credit total reads $5.00.\"",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007007,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 2 gives no clicks. Write the clicks a tester uses to return the part from the work order.",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007008,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007009,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "As written it can not pass. Create Credit opened from a vendor invoice offers only what is not yet returned or credited (PO, 28 Dec, item 112), so after 2 of 3 are returned only 1 filter can be chosen, and that credit takes the 1 out of stock (item 123). A credit for a return is recorded on that return, from Returns, and does not take stock off again. The title is also wrong: this is not a price-only credit. New title: \"A credit recorded for a return does not take the parts off stock again\". Replace steps 10-16: Click \"Returns\" under \"Supply Chain\". Open the return of 2 \"PR-S7-10 Filter\". Record the vendor credit for the return, 2 at $10.00. Save the credit. Result: \"The credit of $20.00 is recorded for the return.\" Last step stays: \"PR-S7-10 Filter\" still shows 1 unit. A lower price for parts the shop keeps is Edit Vendor Invoice (10007258 covers the money). Add to 10007258, for a stock part: \"In Stock did not change.\"",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007010,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 6: the Create Credit row takes a quantity and a price, not one \"credit amount\". Type 1 as its quantity and leave the price at 10.00. Result: \"The credit total reads $10.00.\"",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007011,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 6: name the button: Click \"Receive Parts (1)\". Before the last result, open \"Inventory\" and search for the part, because \"0 units on hand\" is judged there.",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007012,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"The same failure message … shows today\" can not be judged by a tester who does not know today's message. Step 8: \"An error message shows and nothing says the return was saved. The page keeps \"PR-S7-13 Filter\" and quantity 1.\"",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007013,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007014,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007015,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007016,
+  "verdict": "DUPLICATE",
+  "target": 10007587,
+  "how": "Same missing right on the work order. The Tasks half is true for everyone and has its own test, 10007467.",
+  "proof": "10007587 step 1: \"a plain \"Receive\" button with no arrow and no \"Receive Later\" choice\". Tasks: 10007467 step 3: \"Its row has \"Receive\" and no \"Receive Later\".\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007017,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007018,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007019,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007020,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007021,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007022,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"The same failure message Receive Later shows today\" can not be judged. Step 4: \"An error message shows. \"PR-S8-10 Filter\" does not show \"Awaiting Vendor Invoice\" and still shows waiting to be received.\" Add a last step: Reload the page. Result: \"The part still shows waiting to be received.\"",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007023,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007024,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007025,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007026,
+  "verdict": "DUPLICATE",
+  "target": 10007608,
+  "how": "Same look at the same phone screen.",
+  "proof": "10007608 step 1: \"There is no Waiting On Parts column.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007027,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007532,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007592,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007796,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "api"
+ },
+ {
+  "id": 10007798,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007799,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007800,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007945,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007946,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007947,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10008013,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008033,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008034,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008047,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 4, add: \"It shows Ordered 2, Cancelled 0 and Outstanding 2.\" With that line this test covers 10008182 of another part completely.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008050,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008051,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008111,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008230,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008231,
+  "verdict": "MERGE",
+  "target": 10006910,
+  "how": "Same Draft PO page and same rights: one look before discarding. The Draft PO there needs one Inventory line in the set-up.",
+  "proof": "Add to 10006910 as the first step: Open the PO's ⋮ menu. Result: \"The menu shows \"Expand All Rows\" and \"Collapse All Rows\" and no \"Delete PO\". \"Discard Draft\" shows on the page.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008232,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008233,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008234,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008235,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008236,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Steps 6, 8 and 9 contradict the PO. Delete PO removes the unreceived line and only the PO itself stays (S5-R14). A PO with no lines whose only vendor invoice is \"Cancelled: Not A Separate Vendor Invoice\" leaves the Purchase Orders list and shows Fulfilled (28 Dec, item 65). Step 6: \"The line is removed. The PO itself is not removed.\" Step 8: \"The PO is not listed.\" Replace step 9 with: Type the noted number in the global search box and click the PO. Result: \"The PO opens with no part lines. Its status reads \"Fulfilled\", and \"Parts Missing\" does not show.\" Steps 10-11 stay. 10008034 and 10008235 already say it this way.",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008237,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008238,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008239,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008240,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008241,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008242,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008244,
+  "verdict": "MERGE",
+  "target": 10006915,
+  "how": "Same Issue Credit window: give the paid work order a third part, quantity 3 with 1 already credited.",
+  "proof": "Add to 10006915 step 4: \"\"PR-S5-62 Hose\" is in the list with quantity 2 (3 − 1).\"",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008245,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008246,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008248,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008249,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008274,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008408,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Steps 7, 10 and 13 accept two outcomes (can not be chosen, or the app refuses it). Keep only the one the shipped screen uses once it is known, and say which.",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008411,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008414,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008415,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008416,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008417,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008418,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008419,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008420,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008421,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008422,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008435,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008436,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008437,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008438,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008442,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008443,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "19 steps. Can be shortened by moving the navigation-only steps together.",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008453,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10008454,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008455,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10008456,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10008506,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008507,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008562,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008563,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008564,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008565,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The box \"The job still needs these 2\" is ticked by default. Confirming with it ticked makes two rows (3 Received, and 2 to order again), so \"Received and Cancelled\" in step 7 would fail a correct app. Add before the last \"Cancel\": Clear the tick box \"The job still needs these 2\". Result: \"The tick box is cleared.\" Step 7: \"\"PR-F6-4-23 Hose\" shows quantity 3 and \"Received and Cancelled\".\"",
+  "tier": 2,
+  "why_exists": "permission"
+ }
+]

@@ -1,0 +1,1522 @@
+[
+ {
+  "id": "PR-S14-06",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": "PR-S15-S17",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-S15-S18",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F6-1-31",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F6-4-25",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F6-4-27",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-S1-89",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-S2-09",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": "PR-S2-61",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": "PR-S1-145",
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 4 accepts either of two outcomes and never says the line completes, while the title only says completion is blocked. Live test 10007589 says the line completes and only the work order waits. Title: \"A part still to order keeps the work order from completing\". Step 4 result: \"The line completes, or a window about completing the line opens and does not insist on receiving the part.\" Step 5 result: \"The line is completed. Nothing is received.\" Step 6 result: \"The line shows as complete. The work order's status at the top is not \"Complete\". The hose with the \"Order\" button is still not received.\"",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F5-1-10",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F6-2-13",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F6-1-29",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-1-01",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F8-1-02",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-1-03",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Check the set-up can be reached. On a work order, completing it orders every part not yet ordered (live 10007782 and 10006583). If completing a part sale does the same, the hose and the belt would be ordered and this start is impossible. No source we hold says which. Ask the PO or a developer before the test goes live. 19 steps is also long: the reversing half (steps 11-19) could be its own test.",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-1-04",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-1-05",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-1-06",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-1-07",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-1-08",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-1-09",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-1-10",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": "PR-F8-1-11",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": "PR-F8-1-12",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-1-13",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": "PR-F8-1-14",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-1-15",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-1-16",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-1-17",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F8-1-18",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-1-19",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": "PR-F8-1-20",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": "PR-F8-1-21",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F8-1-22",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-1-23",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-1-24",
+  "verdict": "MERGE",
+  "target": "PR-S1-89",
+  "how": "PR-S1-89 already ends on the work order with quantity 2 \"Awaiting\" and quantity 1 with a blue \"Order\" button. Add one last step: click that button.",
+  "proof": "Already there, step 11: \"The hose shows as two parts: quantity 2 with status Awaiting, and quantity 1 with a blue \"Order\" button.\" Line to add, step 12, Click \"Order\" in the row with quantity 1: \"Both rows show \"Awaiting\": quantity 2 and quantity 1, 3 in all.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-1-25",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-1-26",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-1-27",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The first eight steps repeat PR-F8-1-26 and PR-F6-1-29. Drop steps 7-8 (first \"Save & Close\" and \"Cancel\") and title it \"A New PO for two jobs, one with no PO, shows the usual save-later text\".",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-1-28",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-01",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F8-2-02",
+  "verdict": "MERGE",
+  "target": "PR-F8-2-01",
+  "how": "In the set-up of PR-F8-2-01 the deleted payment covers two vendor invoices: add \"PR-F8-2-01-INV2\" ($40.00, any other part) and make the payment $100.00. No step is added: the search in step 7 lists both. Paying both again needs one extra tick before \"New payment\" (steps 16-18, $160.00).",
+  "proof": "Line to add at step 7: \"\"PR-F8-2-01-INV\" reads Unpaid, $60.00, and \"PR-F8-2-01-INV2\" reads Unpaid, $40.00.\" Line to add at step 21: \"Both rows read Paid: $120.00 and $40.00.\" Adding the late part is already step 10 there: \"The receipt saves.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-03",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-04",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-05",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-06",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-07",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F8-2-08",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-2-09",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-2-10",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": "PR-F8-2-11",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-2-12",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The file says quantity 9 and the part has 5, but no result says what In Stock reads afterwards, so a tester cannot judge it. Item 114 only says no second part is created. Add to step 7: \"Its quantity is not judged in this test\", or ask the PO what the import does with the 9.",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-2-13",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "api"
+ },
+ {
+  "id": "PR-F8-2-14",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F8-2-15",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-16",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-17",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The third location's invoice came after the first location's, so it is held as well. Say so in the set-up: \"... for $75.00 received, so it is held too.\"",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-18",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-19",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": "PR-F8-2-20",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": "PR-F8-2-21",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-2-22",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "api"
+ },
+ {
+  "id": "PR-F8-2-23",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "api"
+ },
+ {
+  "id": "PR-F8-2-24",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-25",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-26",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-27",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-28",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-29",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-30",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F8-2-31",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-32",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-33",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-34",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": "PR-F8-2-35",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": "PR-F8-2-36",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "permission"
+ },
+ {
+  "id": "PR-F8-2-37",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-2-38",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-2-39",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": "PR-F8-2-40",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-2-41",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-S13-15",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": "PR-S13-16",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-S13-17",
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The step clicks \"Receive Selected\" and expects the message on the card, while PR-F8-2-39 and PR-F8-2-40 say the bulk page's buttons are disabled with the reason in a tooltip whenever a receipt can't be saved (S6-R38). No invoice date is typed either. Change to: Step 5 Type today's date in \"Invoice Date\" as MM/DD/YYYY. Result: \"Invoice Date\" shows today's date. Step 6 Hover over \"Receive Selected\" at the bottom of the page. Result: The button is disabled. The tooltip reads \"Vendor invoice PR-S13-17-INV from PR-S13-17 Vendor can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\" Keep the last three steps. If the PO wants the message on the card instead, PR-F8-2-39, -40 and -41 have to say so too: the tests must agree.",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-S6-29",
+  "verdict": "MERGE",
+  "target": "PR-S13-15",
+  "how": "Same window, same kind of paid invoice, same message and tooltip. Add one last step to PR-S13-15 that corrects the number.",
+  "proof": "Already there, steps 8-9: \"\"Vendor invoice already exists\" shows with \"Vendor invoice PR-S13-15-INV from PR-S13-15 Vendor can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\"\", \"\"Receive Parts\" is disabled\" and \"A tooltip reads ...\" the same text. Line to add, step 12, Change \"Vendor Invoice #\" to \"PR-S13-15-NEW\": \"The warning is gone and \"Receive Parts (1)\" is enabled.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": "PR-F5-3-15",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-S9-54",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": "PR-F6-2-03",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": "PR-F8-3-01",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F8-3-02",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Stock going down on Create Credit is also seen in PR-F8-3-08 step 12. Kept because this is the plain test of the PO's main rule and PR-F8-3-08 is about the filled-in figures.",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F8-3-03",
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The title says \"the reports\" but only the Sales report is opened. The PO's item 109 says the stored costs behind Sales By Customer, Sales By Representative, Sales By Tier and Sales By Category must be updated too, and no draft or live test checks any of them after a correction. Add to the set-up: \"The customer is on a pricing tier \"PR-F8-3-03 Tier\" used by no other customer, \"PR-F8-3-03 Rep\" is the sales representative on no other invoice today, and the pump is in part category \"PR-F8-3-03 Pumps\" used by no other part.\" Drop steps 1-3 (the report before the change) and add after the Sales report, for each of the four reports: Step \"Open the \"Sales By Customer\" report and set its dates to today.\" Result \"The row \"PR-F8-3-03 Customer\" shows Parts Margin $27.00 ($120.00 - $93.00), not $40.00.\" The same for the rows \"PR-F8-3-03 Rep\", \"PR-F8-3-03 Tier\" and \"PR-F8-3-03 Pumps\"; on Sales By Tier and Sales By Category also \"Parts Cost reads $93.00, not $80.00.\" If that is too long, make the four reports a second test.",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F8-3-04",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-05",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-06",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-07",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F8-3-08",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-3-09",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": "PR-F8-3-10",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-11",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-12",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-13",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": "PR-F8-3-14",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-15",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F8-3-16",
+  "verdict": "MERGE",
+  "target": "10008507",
+  "how": "Same discount, amounts and steps up to the credit total. Give the vendor in 10008507 a tax rate of 10% (its invoice then totals $20.00: $200.00 - $200.00 + $20.00 tax; correct the set-up and step 2) and make the pump an inventory part with 1 in stock.",
+  "proof": "Already there, step 5: \"The credit total reads $50.00, with no part, freight or other row filled in.\" Line to add at step 5: \"Tax reads $0.00, not $5.00 (10% x $50.00).\" Line to add, last step, open the pump in Inventory: \"In Stock still reads 1.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-17",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": "PR-F8-3-18",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F8-3-19",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Thin: live 10007613 already settles an ordinary invoice and credit with a $0.00 payment, and 10008478 pays an additional vendor invoice. Only the pair together is new. First one to drop if the list must shrink.",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-20",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-21",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-S13-86",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-22",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": "PR-F8-3-23",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-24",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-25",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-26",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-27",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-28",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": "PR-F8-3-29",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-30",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-31",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": "PR-F8-3-32",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": "PR-F8-3-33",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "permission"
+ },
+ {
+  "id": "PR-F8-3-34",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "permission"
+ },
+ {
+  "id": "PR-F8-3-35",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": "PR-F8-3-36",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": "PR-F8-3-37",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": "PR-F8-3-38",
+  "verdict": "MERGE",
+  "target": "10008363",
+  "how": "Same location, invoice and step (Tax $5.00 changed on a paid US QuickBooks invoice). Add the blue message to the existing step and one step before it that types 3.00.",
+  "proof": "Line to add before step 4, Change Tax to 3.00: \"Total reads $103.00. The blue message reads \"Saving creates vendor credit F5540-INV-C1.\" and does not mention QuickBooks.\" Line to add at step 4 (Change Tax to 7.00): \"The blue message reads \"Saving creates additional vendor invoice F5540-INV-A1.\" and does not mention QuickBooks.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": "PR-F8-3-39",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "14 steps with three back-and-forth changes. Shorter: tax to 7.00, cost to 60.00 and back, freight to 20.00 and back, \"Handling\" to 9.00. The quantity pair (steps 8-10) can go if one pair must be dropped, but then quantity is not covered.",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-40",
+  "verdict": "MERGE",
+  "target": "10008479",
+  "how": "Same location, invoice and step (Tax $5.00 changed on a paid Canadian QuickBooks invoice). Add the blue message to the existing step and one step before it that types 3.00. Canada stays its own test beside the US one.",
+  "proof": "Line to add before step 4, Change Tax to 3.00: \"Total reads $103.00. The blue message reads \"Saving creates vendor credit PR-F6-3-03-INV-C1 and sends it to QuickBooks.\"\" Line to add at step 4 (Change Tax to 7.00): \"The blue message reads \"Saving creates additional vendor invoice PR-F6-3-03-INV-A1 and sends it to QuickBooks.\"\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": "PR-F8-3-41",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-3-42",
+  "verdict": "MERGE",
+  "target": "PR-F5-5-25",
+  "how": "Same report, same three steps. Add this draft's record to the other test's set-up as a second row (a $200.00-cost part sold for $300.00 and a part with no cost sold for $200.00, invoiced today) and check both rows in step 3. Take over the \"around midday\" line of this draft too.",
+  "proof": "Today the other test only covers a row where no part cost is known. Line to add at step 3 as its own bullet: \"The row \"PR-F5-5-25 Customer B\" shows revenue of $500.00. Parts Margin and Margin each read $100.00 with \"Cost Pending\" beside it. Margin % reads 33.3% with \"Cost Pending\" beside it, not 60% or 20%.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-3-43",
+  "verdict": "MERGE",
+  "target": "PR-F5-5-26",
+  "how": "Same report, same three steps. Add this draft's record to the other test's set-up as a second row (a $200.00-cost part sold for $300.00 and a part with no cost sold for $200.00, invoiced today) and check both rows in step 3. Take over the \"around midday\" line of this draft too.",
+  "proof": "Today the other test only covers a row where no part cost is known. Line to add at step 3 as its own bullet: \"The row \"PR-F5-5-26 Rep B\" shows revenue of $500.00. Parts Margin and Margin each read $100.00 with \"Cost Pending\" beside it. Margin % reads 33.3% with \"Cost Pending\" beside it, not 60% or 20%.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-3-44",
+  "verdict": "MERGE",
+  "target": "10008350",
+  "how": "Same report, same three steps. Add this draft's record to the other test's set-up as a second row (a $200.00-cost part sold for $300.00 and a part with no cost sold for $200.00, invoiced today) and check both rows in step 3. Take over the \"around midday\" line of this draft too.",
+  "proof": "Today the other test only covers a row where no part cost is known. Line to add at step 3 as its own bullet: \"The row \"PR-F5-5-27 Tier B\" shows revenue of $500.00. Parts Cost reads $200.00 and Parts Margin $100.00, each with \"Cost Pending\" beside it. Parts Margin % reads 33.3% with \"Cost Pending\" beside it, not 60% or 20%.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-3-45",
+  "verdict": "MERGE",
+  "target": "10008351",
+  "how": "Same report, same three steps. Add this draft's record to the other test's set-up as a second row (a $200.00-cost part sold for $300.00 and a part with no cost sold for $200.00, invoiced today) and check both rows in step 3. Take over the \"around midday\" line of this draft too.",
+  "proof": "Today the other test only covers a row where no part cost is known. Line to add at step 3 as its own bullet: \"The row \"PR-F5-5-28 Engine\" shows revenue of $500.00. Parts Cost reads $200.00 and Parts Margin $100.00, each with \"Cost Pending\" beside it. Parts Margin % reads 33.3% with \"Cost Pending\" beside it, not 60% or 20%.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-3-46",
+  "verdict": "MERGE",
+  "target": "PR-F5-5-24",
+  "how": "Same report, same three steps. Add this draft's record to the other test's set-up as a second row (a $200.00-cost part sold for $300.00 and a part with no cost sold for $200.00, invoiced today) and check both rows in step 3. Take over the \"around midday\" line of this draft too.",
+  "proof": "Today the other test only covers a row where no part cost is known. Line to add at step 3 as its own bullet: \"The row \"PR-F5-5-24 Advisor B\" shows revenue of $500.00. Parts Cost reads $200.00, Parts Profit and Total Profit each $100.00, and Parts Margin and Total Margin each 33.3%, all with \"Cost Pending\" beside them, not 60% or 20%.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F8-3-47",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F8-3-48",
+  "verdict": "MERGE",
+  "target": "10008480",
+  "how": "Same report, same tab, same steps. Add a second comeback work order with its own technician, holding a $200.00 part and a part with no cost.",
+  "proof": "Already there, step 4: \"Its Redo parts cost shows \"Cost Pending\", not $0.00.\" Lines to add. Step 3: \"On the row of the second comeback work order, Parts cost reads $200.00 with \"Cost Pending\" beside it.\" Step 4: \"\"PR-F6-3-04 Tech B\" is listed with Redo parts cost $200.00 and \"Cost Pending\" beside it.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F5-5-25",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The test depends on \"today\" but, unlike the new report drafts, has no time line. Add to the set-up: \"Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.\"",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F5-5-26",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The test depends on \"today\" but, unlike the new report drafts, has no time line. Add to the set-up: \"Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.\"",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-F5-5-24",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The test depends on \"today\" but, unlike the new report drafts, has no time line. Add to the set-up: \"Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.\"",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": "PR-S7-07",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-S7-11",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-S7-10",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F5-4-31",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": "PR-F6-3-57",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-3-49",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-S13-99",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": "PR-F8-4-01",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": "PR-F8-4-02",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-4-03",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": "PR-F8-4-04",
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ }
+]

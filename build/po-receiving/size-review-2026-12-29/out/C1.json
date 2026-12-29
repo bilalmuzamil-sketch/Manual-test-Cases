@@ -1,0 +1,513 @@
+[
+ {
+  "id": 10007534,
+  "target": 10006569,
+  "verdict": "LOOK",
+  "add": "Precondition 1, replace: Sign in as a user whose role has 'Part Library and Inventory → View' and 'Vendor and order management → View'.",
+  "reason": "Both results are in step 1 of the kept test, but its user has no Part Library right, and S16-R11 shows only what existing permissions allow, so the \"Part Library\" entry may not show at all without this line."
+ },
+ {
+  "id": 10006571,
+  "target": 10006572,
+  "verdict": "LOOK",
+  "add": "step 3: Nothing for \"PR-S1-4 South\" is listed.",
+  "reason": "Same set-up and tab; only the look at the other location in the first direction is missing."
+ },
+ {
+  "id": 10007673,
+  "target": 10006574,
+  "verdict": "LOOK",
+  "add": "step 3: The three tabs show in this order, left to right: \"Requested\", \"Inventory\", \"Receive\", with no gap where \"Auth To Order\" would be.",
+  "reason": "Tabs and the missing tab are in step 3; the order and the \"no gap\" look are not."
+ },
+ {
+  "id": 10006578,
+  "target": 10006579,
+  "verdict": "LOOK",
+  "add": "precondition 1: add 'See Financial Data' and 'See Labor Details' to the role. step 3: \"PR-S1-11-CAP\" shows an empty Cost, an empty Sell Price and a blank Margin.",
+  "reason": "The kept test already has a part with no cost and no sell price on an unapproved line. Without the two rights the cells are blank for another reason (comment of 27 Dec, item 28)."
+ },
+ {
+  "id": 10006712,
+  "target": 10006580,
+  "verdict": "LOOK",
+  "add": "precondition 6: the approved line also holds part \"PR-S1-12-CLIP\" (description \"PR-S1-12 Clip\", quantity 1, vendor \"PR-S1-12 Vendor\", cost $0.00, sell price $5.00), not ordered. step 3, replace: The work order group is listed with a count of 2 parts. step 4, replace the first line: Only \"PR-S1-12-HOSE\" and \"PR-S1-12-CLIP\" are listed. The Cost cell of the hose shows \"No cost yet\"; the Cost cell of the clip shows $0.00, not \"No cost yet\".",
+  "reason": "One more record and one more cell to read; steps 5 to 8 touch only the hose."
+ },
+ {
+  "id": 10007698,
+  "target": 10006593,
+  "verdict": "LOOK",
+  "add": "step 4: Every other cell on the row stays on one line (browser window 1440 pixels wide, 100% zoom).",
+  "reason": "Remaining count, Cancel under it and the tooltip are there; the one-line rule for the other cells (S1-R39) is not."
+ },
+ {
+  "id": 10006597,
+  "target": 10006595,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Part of a number and lower case each need a new search step. (Only other way: change what step 3 types, which is not a line added to a step.)"
+ },
+ {
+  "id": 10007751,
+  "target": 10006599,
+  "verdict": "LOOK",
+  "add": "step 2: The message is in an information box, in place of the groups.",
+  "reason": "Text and button are there on the same tab; the box and its place are not."
+ },
+ {
+  "id": 10007777,
+  "target": 10006600,
+  "verdict": "LOST",
+  "add": "",
+  "reason": "The dropped test checks the failed refresh on the Requested tab, the kept one on Auth To Order. S1-R12 sets the rule for each list, and no other test checks it on Requested. \"Same text colours\" is not in the kept test either."
+ },
+ {
+  "id": 10006603,
+  "target": 10006602,
+  "verdict": "LOOK",
+  "add": "precondition: Have a third work order for customer \"PR-S1-34 Late\" with one approved line holding part \"PR-S1-34-LATE\" (quantity 1, vendor \"PR-S1-34 Vendor\", cost $10.00, sell price $20.00), ordered with its \"Order\" button 21 calendar days before today, counted in the location's time zone, and not received. step 3, replace: All the work order groups are listed. step 4: \"PR-S1-34-LATE\" (21 days) shows \"Overdue 20 days\", not \"Overdue 10 days\".",
+  "reason": "One more record and one more row to read after the same clicks."
+ },
+ {
+  "id": 10006604,
+  "target": 10006602,
+  "verdict": "LOOK",
+  "add": "preconditions: Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone. Have a work order for customer \"PR-S1-34 Approved\" with one line holding part \"PR-S1-34-APPR\" (quantity 1, vendor \"PR-S1-34 Vendor\", cost $10.00, sell price $20.00), approved 12 calendar days before today and ordered with its \"Order\" button 3 calendar days before today, not received. step 3, replace: All the work order groups are listed. step 4: \"PR-S1-34-APPR\" shows no Overdue pill: the clock started when it was ordered 3 days ago, not at approval 12 days ago.",
+  "reason": "One more record and one more row to read after the same clicks."
+ },
+ {
+  "id": 10006609,
+  "target": 10006606,
+  "verdict": "LOOK",
+  "add": "precondition 5: quantity 3 in place of quantity 2. step 11, replace: \"PR-S1-38-HOSE\" shows \"2 remaining\" and still shows \"Overdue 10 days\": the original order date is kept.",
+  "reason": "With 1 of 2 received, received and remaining are both 1, so the kept test passes an app that shows the wrong one next to Overdue. 1 of 3 tells them apart. No new click."
+ },
+ {
+  "id": 10006611,
+  "target": 10006614,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same 51 work orders: 50 groups on the first page (step 3), one group on the next (step 4)."
+ },
+ {
+  "id": 10007680,
+  "target": 10006633,
+  "verdict": "LOOK",
+  "add": "precondition 5: part \"PR-S1-65-BELT\" has quantity 2. step 3, replace the work order group line: The work order group row reads the noted work order number, a dot, the vehicle, a dot and \"2 parts\", in that order. The number is a blue link.",
+  "reason": "Order of the row, blue link and \"2 parts\" counting lines and not units are missing. Opening the work order from the group's number is in 10006580 step 8 and 10006700 step 8, which both stay."
+ },
+ {
+  "id": 10006588,
+  "target": 10006634,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 1 to 6 and 8 make the same clicks in the vendor grouping and the work order opens; the link depends on Work orders → View, which both roles have."
+ },
+ {
+  "id": 10006651,
+  "target": 10006652,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Saved quantity 4 on the work order (step 4), then a fresh load of Tasks shows Qty 4 (step 8); in both tests the list loads after the save (comment of 27 Dec, item 29)."
+ },
+ {
+  "id": 10006660,
+  "target": 10006655,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Choosing the same vendor again is a new click."
+ },
+ {
+  "id": 10006653,
+  "target": 10006656,
+  "verdict": "LOOK",
+  "add": "precondition 5: the draft PO line cost is $25.12345 (the work order part cost stays $25.00). step 4, replace: The hose shows cost $25.12345, the cost on its PO line with all five decimals, not the work order's $25.00.",
+  "reason": "Same cell, same tab, same draft PO; only the value changes. Later steps type 27.00 and are not touched."
+ },
+ {
+  "id": 10006672,
+  "target": 10006668,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Leaving the page is a new click, and leaving Tasks is a different exit from switching tabs."
+ },
+ {
+  "id": 10006697,
+  "target": 10006696,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Ticking a second name is a new click."
+ },
+ {
+  "id": 10006691,
+  "target": 10006700,
+  "verdict": "LOOK",
+  "add": "step 11, replace: The menu holds \"Audit Log\" only. step 12, replace: The Purchase Orders Audit Log opens with Search and the columns Event, User, PO, Details, Date and Time, newest first. The newest entry records the order of \"PR-S1-132-HOSE\" with you and the date and time.",
+  "reason": "Same menu and log after the same order; only more to look at."
+ },
+ {
+  "id": 10007577,
+  "target": 10008043,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "The bin shows only after the part is opened in Inventory, a new click. 10006955 covers a part already in Inventory and 10008467 Quick Receive, not a new part received from a PO."
+ },
+ {
+  "id": 10007726,
+  "target": 10008208,
+  "verdict": "LOOK",
+  "add": "step 9: Tasks still shows the \"Requested\" tab, with its toolbar.",
+  "reason": "Question, both buttons, Keep Editing and Discard Part are there; the state of Tasks after discarding is not."
+ },
+ {
+  "id": 10007750,
+  "target": 10008210,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 2 reads the same tooltip, word for word, on the same tab."
+ },
+ {
+  "id": 10006710,
+  "target": 10008329,
+  "verdict": "LOOK",
+  "add": "step 2, replace: The Receive tab opens; its groups are closed, except a \"No Parts Yet\" group. step 3, replace: A group shows open, labelled with the PO number and \"No Parts Yet\". step 4, replace: The add-part row opens for that PO, with vendor \"PR-F5-4-49 Vendor\" and Destination empty.",
+  "reason": "The word \"open\" is missing, and kept step 2 \"with its groups closed\" goes against S1-R18 and S1-R49, which keep this group open."
+ },
+ {
+  "id": 10006582,
+  "target": 10008426,
+  "verdict": "LOOK",
+  "add": "precondition: Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+  "reason": "Steps 3 and 4 show the ordered part of an invoiced, unpaid work order on Receive; only the setting is not named. 10006583 step 18 shows it again after Create invoice."
+ },
+ {
+  "id": 10006767,
+  "target": 10006713,
+  "verdict": "LOOK",
+  "add": "step 5, replace: The toast shows at the bottom right and reads \"Ordered 1 part on PO [noted PO number] (PR-S2-1 Vendor).\", with \"Open PO [noted PO number]\". It is the noted PO number, not a new one.",
+  "reason": "Same one-part order from its row; only the words and place of the toast are missing."
+ },
+ {
+  "id": 10007699,
+  "target": 10006713,
+  "verdict": "LOOK",
+  "add": "step 5, beside the line for 10006767: The toast is at the bottom right corner of the page, not at the top and not in the middle. \"PR-S2-1-BELT\" leaves the \"Auth To Order\" tab. Also in 10006715 step 7: The message shows at the bottom right of the page.",
+  "reason": "The dropped test orders from the bar, the kept one from the row, so the place of the message is also looked at in 10006715, which orders from the bar. Leaving the tab after a bar order is in 10006833 step 3."
+ },
+ {
+  "id": 10006716,
+  "target": 10006715,
+  "verdict": "LOOK",
+  "add": "step 7, replace: One message names what was ordered on each PO, with an \"Open PO\" link for each of the two POs.",
+  "reason": "Same two work orders of one vendor ordered with the same clicks."
+ },
+ {
+  "id": 10006717,
+  "target": 10006718,
+  "verdict": "LOOK",
+  "add": "No line in 10006718. In 10006742 (stays) step 10, replace: The PO lists only \"PR-S2-30-FILTER\" Ordered 5 and \"PR-S2-30-HOSE\" Ordered 4, each with Destination \"Inventory\".",
+  "reason": "10006718 step 15 proves the job part and the stock part are on different POs. What the stock PO holds and its Destination are never looked at there. The row's own Order on the Inventory tab stays in 10006744 and 10006745."
+ },
+ {
+  "id": 10006813,
+  "target": 10006726,
+  "verdict": "LOOK",
+  "add": "step 5: The \"PR-S2-14-HOSE\" line shows Destination \"Inventory\".",
+  "reason": "Window start (step 1) and Draft state (step 5) are there; the saved line's Destination is not."
+ },
+ {
+  "id": 10007677,
+  "target": 10006743,
+  "verdict": "LOOK",
+  "add": "step 4: \"PR-S2-31-FILTER\" shows 2 under \"Total Qty\", 4 under \"Min\" and 10 under \"Max\".",
+  "reason": "Column order and the missing Group By are there; that each number is under its own header is not."
+ },
+ {
+  "id": 10006755,
+  "target": 10006754,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Typing 0 and clicking Order again are new steps, and the dropped test orders from the row, not from the bar."
+ },
+ {
+  "id": 10007694,
+  "target": 10006762,
+  "verdict": "LOOK",
+  "add": "step 4: The header's checkbox is in its own cell left of \"Work Order\"; the group row's checkbox is one step to the right of it, and the part's checkbox one step to the right of the group row's. Also in 10006763 (stays) step 6: The header checkbox shows a minus too.",
+  "reason": "Kept groups hold one part each, so a partly ticked group never shows there; 10006763 has it. Kept step 1 asks for the part level while all groups are still closed, where it can't be seen."
+ },
+ {
+  "id": 10006765,
+  "target": 10006763,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "All ticked parts in a closed group: step 4. Closed and open groups mixed: 10007693 step 6, \"5 parts selected, 3 in collapsed groups\". 10007693 must stay."
+ },
+ {
+  "id": 10007930,
+  "target": 10007931,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Going back to the first page and changing tab are new clicks, and the kept test orders the ticked parts first."
+ },
+ {
+  "id": 10007596,
+  "target": 10008178,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Opening the PO's History to see the order still at the old cost is a new click."
+ },
+ {
+  "id": 10007937,
+  "target": 10008180,
+  "verdict": "LOOK",
+  "add": "step 6: The number starts with \"I\" and is not this PO's number. This PO still lists only \"PR-F5-1-02 Radiator\". step 14, replace: The first new PO is listed as a Draft with vendor \"PR-F5-1-02 Vendor\". step 15, replace: It has one line, \"PR-F5-1-02 Filter\", Ordered 4, Destination \"Inventory\", State \"Draft\".",
+  "reason": "Same clicks up to opening the new PO; only looks are missing."
+ },
+ {
+  "id": 10006783,
+  "target": 10006781,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "\"No inventory PO was made beside it\" needs a search of the Purchase Orders list, which the kept test never opens after saving. The PO number equal to the work order number is not in it either."
+ },
+ {
+  "id": 10008023,
+  "target": 10006781,
+  "verdict": "LOOK",
+  "add": "precondition 1, add: The role does not have 'Work order lines → Create & Edit'.",
+  "reason": "Same clicks and results; without this line the kept test does not prove the change in item 90 of the 28 Dec comment (that right is no longer needed)."
+ },
+ {
+  "id": 10006784,
+  "target": 10006786,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "First order from the row gives \"Awaiting\" (step 3) and the one PO has the work order's number (step 6), with alternate numbering off in both."
+ },
+ {
+  "id": 10007538,
+  "target": 10006786,
+  "verdict": "LOOK",
+  "add": "step 2, replace: Both parts show \"Auth To Order\" with a blue \"Order\" button. step 6: Its \"Order Status\" reads \"Ordered\".",
+  "reason": "The status before the order and the PO's Order Status are missing; both are on screens already open."
+ },
+ {
+  "id": 10007543,
+  "target": 10006786,
+  "verdict": "LOOK",
+  "add": "step 1: Its number starts with \"S\", then the location's shop number, a dash and a sequence number. step 6, replace the second line: Its PO number is exactly the work order's number.",
+  "reason": "The format of the number is only in the dropped test."
+ },
+ {
+  "id": 10006770,
+  "target": 10006788,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Reloading the page and opening the History (\"no Ordered entry\") are new steps."
+ },
+ {
+  "id": 10007550,
+  "target": 10006789,
+  "verdict": "LOOK",
+  "add": "No line in 10006789. In 10007451 (stays) precondition 1, add: The role does not have 'Vendor and order management → Create & Edit' or 'Part sales → Create & Edit'.",
+  "reason": "Buttons shown and the download are in 10006789, but Print is never clicked. 10007451 clicks Print with the same two rights, but does not rule out the others that also allow it (28 Dec comment, item 108)."
+ },
+ {
+  "id": 10007551,
+  "target": 10006790,
+  "verdict": "LOOK",
+  "add": "precondition 3, replace: Have a vendor created for this test, \"PR-S3-18 Vendor\", with one contact whose email address you can read. step 3: The vendor's contact is already ticked. step 4: The email window closes.",
+  "reason": "Same right and same clicks; the ticked contact and the closing window are missing."
+ },
+ {
+  "id": 10007547,
+  "target": 10006800,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 6: the existing PO still has the work order's own number after the switch is on (and saved, which the dropped test forgets)."
+ },
+ {
+  "id": 10007703,
+  "target": 10006803,
+  "verdict": "LOOK",
+  "add": "step 1, replace: The toolbar shows \"Group By\", \"Assignee\", \"Quick Receive\", \"Add Part\" and \"⋮\". There is no \"Drafts\" button and no empty gap between \"Assignee\" and \"Quick Receive\". Use the browser at 1440 pixels wide, 100% zoom.",
+  "reason": "The missing button is there; ⋮ and the \"no gap\" look are not."
+ },
+ {
+  "id": 10006812,
+  "target": 10006804,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "\"No Order Details Complete\" and \"Add Part\" are on the PO's own page, which the kept test never opens."
+ },
+ {
+  "id": 10007702,
+  "target": 10006804,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Clicking \"Close\" and coming back to Tasks is a new click, and no other test closes the Drafts window. The kept test goes from the open window straight to \"Purchase Orders\", so it needs that Close step anyway."
+ },
+ {
+  "id": 10008105,
+  "target": 10006806,
+  "verdict": "LOOK",
+  "add": "step 2, replace: The Receive tab is shown with its groups closed. step 6: The group that holds \"PR-S3-34 Belt\" is open, and its row is highlighted in amber, fading out over about two seconds.",
+  "reason": "Same clicks on the same kind of Draft; only the highlight is missing."
+ },
+ {
+  "id": 10006771,
+  "target": 10006808,
+  "verdict": "LOOK",
+  "add": "step 3, replace: The \"New Purchase Order\" window opens with the PO's number and the \"PR-S3-36 Belt\" line, quantity 2.",
+  "reason": "Same clicks; only the line kept in the reopened window is missing."
+ },
+ {
+  "id": 10008044,
+  "target": 10006814,
+  "verdict": "LOOK",
+  "add": "precondition 6, replace: Have a work order created for this test for customer \"PR-S3-42 Customer\", with two approved lines, \"PR-S3-42 Line A\" and \"PR-S3-42 Line B\", a line \"PR-S3-42 Line C\" waiting for approval, a line \"PR-S3-42 Line D\" declined, a line \"PR-S3-42 Line E\" completed, and no PO yet. Note its number. step 6: It lists \"PR-S3-42 Line A\" and \"PR-S3-42 Line B\". It does not list \"PR-S3-42 Line C\", \"PR-S3-42 Line D\" or \"PR-S3-42 Line E\".",
+  "reason": "Same window and question; \"has 2 lines\" then also proves that only approved lines are counted. The title should say two approved lines."
+ },
+ {
+  "id": 10006816,
+  "target": 10006817,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same set-up and clicks; step 7 (saved on the work order's PO), step 10 (found by the work order's number) and step 11 (both parts listed)."
+ },
+ {
+  "id": 10006733,
+  "target": 10006819,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "The second job part in a second save and \"the order time has not changed\" (History) need new steps. 10006838 proves them only for stock parts, and here the first job part makes this PO the job's PO."
+ },
+ {
+  "id": 10006785,
+  "target": 10006820,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 7: one PO, numbered with the part sale's number, alternate numbering off in both. If the first order had given it another number, this step fails."
+ },
+ {
+  "id": 10006805,
+  "target": 10008228,
+  "verdict": "LOOK",
+  "add": "precondition: Have a fourth Draft PO saved for this test with no vendor and no lines. Note its number as the fourth PO. step 1: The toolbar shows the \"Drafts\" button with a count. step 2: The fourth PO's Missing column reads \"Vendor Missing\" and \"Parts Missing\".",
+  "reason": "One more record in the same window; no new click."
+ },
+ {
+  "id": 10007797,
+  "target": 10008228,
+  "verdict": "LOOK",
+  "add": "precondition: Have a third Draft PO saved for this test for \"PR-F5-2-03 Vendor\" with one line \"PR-F5-2-03 Hose\" (quantity 1), whose Destination box was cleared before it was saved with \"Save as Draft\". Note its number as the third PO. step 2: The third PO's Missing column reads \"Destination Missing\", and neither \"Vendor Missing\" nor \"Parts Missing\".",
+  "reason": "One more record in the same window; no new click."
+ },
+ {
+  "id": 10006777,
+  "target": 10008320,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "The authorized part sale being offered needs a new search, and the empty list with \"Inventory\" at the top needs a click in the box before typing. The kept test shows only what is not offered for part sales."
+ },
+ {
+  "id": 10006736,
+  "target": 10008321,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Searching for the invoiced work order is a new step."
+ },
+ {
+  "id": 10007553,
+  "target": 10006829,
+  "verdict": "LOOK",
+  "add": "step 1, replace the second line: \"PR-S4-5 Thermostat\" still shows \"Auth To Order\" with its blue \"Order\" button.",
+  "reason": "Same click; only the status word of the other part is missing."
+ },
+ {
+  "id": 10007554,
+  "target": 10006830,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 1 clicks \"Order\" on a part with no vendor and it shows \"Awaiting\"."
+ },
+ {
+  "id": 10006714,
+  "target": 10006833,
+  "verdict": "LOOK",
+  "add": "step 3: The order is recorded at once, with no review screen, and a message confirms it.",
+  "reason": "Ticked against not ticked is there. Several ticked parts of one job in one order, with the rest left, is in 10006772 steps 5 to 7, which must stay."
+ },
+ {
+  "id": 10006842,
+  "target": 10006841,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Clicking the \"Open PO\" link, then \"Add Part\" on the PO's page, are new clicks."
+ },
+ {
+  "id": 10006840,
+  "target": 10006853,
+  "verdict": "LOST",
+  "add": "",
+  "reason": "S4-R14: \"merely opening the PO does not clear it\". The dropped test opens the PO's own page, leaves without saving and looks at Drafts again. The kept test opens the Add Part window and saves; no other test opens the page, saves nothing and checks the flag afterwards."
+ },
+ {
+  "id": 10006843,
+  "target": 10006853,
+  "verdict": "LOOK",
+  "add": "step 10: The PO is not counted on the \"Drafts\" button (or there is no \"Drafts\" button). The toolbar shows its other buttons, including \"Quick Receive\". step 11, replace the first line: The PO holds \"PR-S4-29 Radiator\", quantity 1, as \"Ordered\".",
+  "reason": "Same clicks to the end; only the toolbar and the state are missing."
+ },
+ {
+  "id": 10007920,
+  "target": 10007921,
+  "verdict": "LOOK",
+  "add": "step 3: The confirmation is titled \"Turn off Require Ordering Parts?\". It says \"Approved work-order parts and authorized part-sale parts that haven't been ordered move to the Receive tab, keeping their quantities. Their Overdue clock starts today.\" It does not say \"Parts already on a work order keep the state they are in.\"",
+  "reason": "Same clicks and same confirmation; the title and the text are missing."
+ },
+ {
+  "id": 10007926,
+  "target": 10007923,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "The reviewer's merge puts the part with no vendor on a work order that already gets a PO through its other part, so \"a PO is made even with no vendor\" (S4-R1) would be lost. It needs its own work order, and then a new click to open that PO (Ordered 2, no vendor)."
+ },
+ {
+  "id": 10006855,
+  "target": 10006854,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Closing the window and opening it again are new clicks."
+ },
+ {
+  "id": 10006863,
+  "target": 10006862,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "\"Keep on Order\" and a second \"Cancel\" are new clicks."
+ },
+ {
+  "id": 10007058,
+  "target": 10006868,
+  "verdict": "LOST",
+  "add": "",
+  "reason": "The dropped test receives a reordered part at a new cost on an invoiced, unpaid work order, with the whole part cancelled first. 10006868 does it on a paid one with 6 of 10 already received; 10008429 only edits the cost on the Tasks Receive tab and never receives. No other test receives a reorder on an invoiced, unpaid job, where S9-R30 normally locks the cost."
+ },
+ {
+  "id": 10007566,
+  "target": 10006872,
+  "verdict": "LOOK",
+  "add": "precondition 4: the PO has a second line, \"PR-S5-19 Belt\" (quantity 1, cost $25.00), nothing received. step 1: The \"PR-S5-19 Belt\" line offers \"Remove Item\".",
+  "reason": "The partly received line is there; the untouched line beside it on the same PO is not (10006877 has a PO with nothing received at all)."
+ },
+ {
+  "id": 10007567,
+  "target": 10006872,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Opening a second PO (the work order's) is a new step. No other test looks for \"Remove Item\" on a partly received job line."
+ }
+]

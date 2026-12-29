@@ -1,0 +1,520 @@
+[
+ {
+  "id": 10007642,
+  "target": 10007432,
+  "verdict": "LOOK",
+  "add": "precondition 1, add to the role: 'Part Library and Inventory → View'",
+  "reason": "Step 3 proves no usable Receive and Add Part; only the dropped test's role has Part Library View, the right S16-E2 says must not be enough for a stock PO."
+ },
+ {
+  "id": 10006860,
+  "target": 10007434,
+  "verdict": "LOOK",
+  "add": "step 3: The page has no \"Discard Draft\" button, and \"Undo Placement\" is offered.",
+  "reason": "Step 4 lists the whole menu (no Discard Draft in it); the page-level Discard Draft and Undo Placement are not stated in the kept test."
+ },
+ {
+  "id": 10006887,
+  "target": 10007434,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 4: \"Expand All Rows\", \"Collapse All Rows\" and \"Delete PO\", in that order; same rights, same kind of PO."
+ },
+ {
+  "id": 10006892,
+  "target": 10007434,
+  "verdict": "LOOK",
+  "add": "step 6: The line \"PR-S16-3 Air Filter\" still shows \"Ordered\".",
+  "reason": "Steps 5-6 already open the confirmation and cancel it; only the line status is missing."
+ },
+ {
+  "id": 10007428,
+  "target": 10007434,
+  "verdict": "LOST",
+  "add": "",
+  "reason": "Cancel on a PO made before the release with one received and one waiting line. The kept test uses a new PO with nothing received; 10006895 proves the menu and message on a release-day PO but goes on to delete it. No other test cancels on such a PO. Low risk, but not covered."
+ },
+ {
+  "id": 10006861,
+  "target": 10007435,
+  "verdict": "LOOK",
+  "add": "step 6: \"Add Part\" is shown on the Draft PO page.",
+  "reason": "Both missing buttons are proven (steps 4, 7, 8). The dropped draft had no vendor and no lines, but S5-N3/S16-R2 depend only on the right; \"Choose a vendor\" on such a draft is in 10006822 step 2."
+ },
+ {
+  "id": 10006879,
+  "target": 10007438,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 3: \"Remove Item\" is not offered on a placed, unreceived stock line without the Delete right; \"Ordered\" is only the starting state (placed PO)."
+ },
+ {
+  "id": 10007661,
+  "target": 10007438,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Needs a new click (the PO's ⋮ menu) in 10007438. Keep: it is the only test where the user has 'Part Library and Inventory → Delete' but not purchasing Delete, the mix-up INV-77 warns about."
+ },
+ {
+  "id": 10007552,
+  "target": 10007451,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Download and opening the file are new actions; the kept test only prints. Download and Print can fail separately (S3-R7)."
+ },
+ {
+  "id": 10007455,
+  "target": 10007454,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Clicking the PO number is a new action. The two-line stock/work order check could be a look, but the plain-text PO number could not."
+ },
+ {
+  "id": 10007459,
+  "target": 10007458,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Opening Part Library and searching the alternate number are new actions on another screen, not in the Part Numbers window."
+ },
+ {
+  "id": 10007365,
+  "target": 10007462,
+  "verdict": "LOOK",
+  "add": "precondition 1, add to the role: 'Vendor and order management → Create & Edit'. step 2: The PO is listed with no Total cost value shown. step 4: The cost-change event shows who made it and when.",
+  "reason": "The dropped test's user can edit POs and still must see no money. Adding that right to the kept role is safe: the view-only user is in 10007374."
+ },
+ {
+  "id": 10007016,
+  "target": 10007466,
+  "verdict": "LOOK",
+  "add": "precondition 1, add to the role: 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit' and 'Work order lines → Create & Edit'",
+  "reason": "The kept user has few rights, so the missing Receive Later proves less there: with the other rights added, only Receive later is missing. The Tasks half (no Receive Later on the row) is in 10007467 step 3, which stays."
+ },
+ {
+  "id": 10007587,
+  "target": 10007466,
+  "verdict": "LOOK",
+  "add": "precondition 1, add to the role: 'Work orders → Create & Edit' and 'Work order lines → Create & Edit' (same line as for 10007016)",
+  "reason": "Step 1 already proves a plain Receive with no arrow and no Receive Later; only the stronger role is missing."
+ },
+ {
+  "id": 10007556,
+  "target": 10008554,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Opening Vendor Invoices to see the saved invoice is a new action; the kept test ends on the part sale."
+ },
+ {
+  "id": 10007502,
+  "target": 10007476,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Setting the Freight account and saving it are new actions, and the kept precondition (already mapped) would have to be reversed."
+ },
+ {
+  "id": 10008576,
+  "target": 10007478,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Needs a new click to open the vendor invoice page; the kept test looks only at the list row."
+ },
+ {
+  "id": 10008577,
+  "target": 10007479,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Needs a new click to open the vendor invoice page; the kept test looks only at the list row."
+ },
+ {
+  "id": 10007250,
+  "target": 10007484,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "\"Multiple orders\" together with \"Posted\" on the list row is in no other test and needs Vendor Invoices opened, a new action after step 12. The two bill lines alone would have been a look in step 14."
+ },
+ {
+  "id": 10008000,
+  "target": 10007489,
+  "verdict": "LOOK",
+  "add": "precondition 2, add: \"and not connected to Accounting Hub\". step 6: It shows as Unpaid, $9.00.",
+  "reason": "Steps 4 and 6 prove no QuickBooks message, badge or Retry; the kept precondition rules out only QuickBooks."
+ },
+ {
+  "id": 10007469,
+  "target": 10008357,
+  "verdict": "LOOK",
+  "add": "step 13: The Vendor Invoices list shows \"F5534-INV\" with Total Cost $150.00 and no \"QB Unexported\" badge. step 14: It is the only bill with that number and is for \"PR-F5-5-34 Vendor\". step 15: The parts $120.00 are on the mapped parts account and the tax $10.00 is on the mapped tax account.",
+  "reason": "Same Canadian company and same flow; the kept bill also has freight and a charge. The accounts, the list row and the vendor are missing."
+ },
+ {
+  "id": 10007643,
+  "target": 10008357,
+  "verdict": "LOOK",
+  "add": "step 13: There is no \"Needs Export Review\" badge either. step 14: The bill is there without anyone exporting it by hand.",
+  "reason": "The dropped bill has no tax; a no-tax bill is in 10008358 (Canada) and 10007779 (US), which both stay."
+ },
+ {
+  "id": 10008037,
+  "target": 10008519,
+  "verdict": "LOOK",
+  "add": "precondition, add: Have a second vendor invoice from \"PR-F6-3-43 Vendor\", \"PR-F6-3-43-B\", unpaid, that could not be sent to QuickBooks because the Freight account was not mapped. step 5: \"PR-F6-3-43-B\" is also listed, with neither \"Export\" nor \"Mark as Exported\".",
+  "reason": "Same role and same report. The kept test is on the Vendors tab, where the PO says these rows are listed."
+ },
+ {
+  "id": 10008573,
+  "target": 10008575,
+  "verdict": "LOOK",
+  "add": "step 1: The \"PR-F6-4-33-INV\" row shows the \"QB Unexported\" badge, with \"Freight Account Needed\" and \"Retry\" under it. step 2: The page shows \"Freight Account Needed\" under the badge. It does not say \"Failed\" or \"Blocked\". Its status reads Unpaid, with no \"Posted\" beside it.",
+  "reason": "Same record state; the kept test already opens the list and the page before Retry. The reviewer left out the list-row line."
+ },
+ {
+  "id": 10007644,
+  "target": 10007493,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 7 and 9: no hold badge, exactly one Accounting Hub bill, posted without anyone choosing to post it."
+ },
+ {
+  "id": 10007052,
+  "target": 10007496,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "The stock and Avg Cost check needs two new clicks (Inventory, the part). The double-click must not double the stock, so it stays."
+ },
+ {
+  "id": 10007498,
+  "target": 10007499,
+  "verdict": "LOOK",
+  "add": "step 3: The breadcrumbs read \"Vendor Invoices › Vendor Invoice PRS18-7-88607 › Accounting settings\".",
+  "reason": "The kept test already clicks the button and returns through the breadcrumb (steps 3 and 6)."
+ },
+ {
+  "id": 10007503,
+  "target": 10007507,
+  "verdict": "LOOK",
+  "add": "step 3: The Other Vendor Charges account setting is next to the Freight account setting.",
+  "reason": "The kept test already opens the same settings page."
+ },
+ {
+  "id": 10007285,
+  "target": 10007510,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 1: closing is refused and the vendor invoice held with \"Line cost missing\" is in the blocking list; same Accounting Hub location set-up."
+ },
+ {
+  "id": 10007660,
+  "target": 10008225,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 3, 5, 9 and 10 prove the message, the kept receipt, the resend and exactly one bill of $8.00, with the exact words the dropped test lacks."
+ },
+ {
+  "id": 10007778,
+  "target": 10007612,
+  "verdict": "LOOK",
+  "add": "precondition 3, add a second line with no core: \"PR-INV-58 Filter\" (quantity 1, cost $20.00). step 3: \"PR-INV-58 Filter\" shows no \"Core Charge\" box and no way to add a core.",
+  "reason": "One more line on the same edit form; the kept totals are compared with the noted total, so they stay right."
+ },
+ {
+  "id": 10007628,
+  "target": 10007623,
+  "verdict": "LOOK",
+  "add": "step 4: The description \"PR-INV-65b Hose\" shows as read-only text, not a field.",
+  "reason": "Only a look when Receive Parts opens; the hover step the first reviewer proposed is not needed."
+ },
+ {
+  "id": 10007658,
+  "target": 10007659,
+  "verdict": "LOST",
+  "add": "",
+  "reason": "The plain case: all 4 received units still in stock when the cost is edited on an unpaid vendor invoice. The kept test has 2 of 4 already used, and no other test covers it with nothing used (the others are paid, closed period, missing cost or below zero). Money and stock, so keep it."
+ },
+ {
+  "id": 10007555,
+  "target": 10007663,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "The receipt itself (typing the number, Receive Parts, opening Vendor Invoices) is all new actions; the kept test stops when Receive Parts opens."
+ },
+ {
+  "id": 10007539,
+  "target": 10007664,
+  "verdict": "LOOK",
+  "add": "step 3: Its \"Order Status\" reads \"Ordered\".",
+  "reason": "Step 9 proves Partial Delivery after a short receipt on the same kind of PO; only the status before it is missing."
+ },
+ {
+  "id": 10007634,
+  "target": 10007664,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Work order PO: steps 4 and 9. Stock PO: 10008261 steps 4 and 8, which stays, click Receive on the row of an ordered and of a partly received stock PO."
+ },
+ {
+  "id": 10006573,
+  "target": 10007672,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 2 has the four tabs, their order and Requested selected. The tabs directly under the title are in 10007671 step 2, and a View-only user opens the four tabs in 10006709; both stay."
+ },
+ {
+  "id": 10006692,
+  "target": 10007674,
+  "verdict": "LOOK",
+  "add": "step 2: There is no \"New PO\" button in the toolbar.",
+  "reason": "Everything else is in step 2, including the blue Add Part and the Drafts count."
+ },
+ {
+  "id": 10007710,
+  "target": 10007674,
+  "verdict": "LOOK",
+  "add": "Add to 10007728 (design test that already opens Inventory), step 6: A \"Quick Receive\" button sits next to \"Search\", as in the design picture \"flow20-20-10-inventory-a-quick-receive-button-next-to-search.png\" (attach it). Nothing to add to 10007674.",
+  "reason": "The Tasks half is in 10007674 step 2. The Inventory look is not in it; 10007666 step 1 only says where the button is, outside the design folder."
+ },
+ {
+  "id": 10006629,
+  "target": 10007675,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 3 has the same columns in the same order, the dash in PO and the blank Margin for a part with no cost and no sell price."
+ },
+ {
+  "id": 10006630,
+  "target": 10007678,
+  "verdict": "LOOK",
+  "add": "step 4: The \"PO\" cell of \"PR-D-08 Hose\" shows its purchase order's number.",
+  "reason": "Column order, PO Created and Status are in step 4; the PO number shown in the row is not."
+ },
+ {
+  "id": 10006702,
+  "target": 10007682,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 5-7 prove no column moves. The line between groups and the light background are in 10007681 steps 3-4, which stays."
+ },
+ {
+  "id": 10007685,
+  "target": 10007683,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Typing a search is a new action; the kept test changes Group By."
+ },
+ {
+  "id": 10006636,
+  "target": 10007686,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 6 and 7: the open group row stays pinned under the headers and the next group row takes its place."
+ },
+ {
+  "id": 10006594,
+  "target": 10007687,
+  "verdict": "LOOK",
+  "add": "steps 2, 3 and 4: There is no \"Status\" column. step 5: A \"Status\" column shows.",
+  "reason": "The kept test already opens the four tabs in this order."
+ },
+ {
+  "id": 10006705,
+  "target": 10007687,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Going back to Requested at 1536 pixels is a new click; the kept test checks 1536 on Receive only."
+ },
+ {
+  "id": 10006622,
+  "target": 10007692,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 2-4: the chip reads Work Order, the menu offers Work Order then Vendor, and the chip then reads Vendor."
+ },
+ {
+  "id": 10006625,
+  "target": 10007692,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 6-7: the x shows on hover, and clicking it groups by work order again."
+ },
+ {
+  "id": 10006626,
+  "target": 10007692,
+  "verdict": "LOOK",
+  "add": "step 7: With the pointer still on the chip, no \"x\" shows on it.",
+  "reason": "After the x is clicked the pointer is already on the chip and the chip reads Work Order, so no extra hover step is needed."
+ },
+ {
+  "id": 10006766,
+  "target": 10007693,
+  "verdict": "LOOK",
+  "add": "Add to 10007931 step 5: The bar reads \"1 part selected\" and does not mention collapsed groups. Nothing to add to 10007693.",
+  "reason": "Kept step 5 proves \"2 parts selected\" with no mention of collapsed groups; the wording for one part is only loosely in 10007931, which stays."
+ },
+ {
+  "id": 10006643,
+  "target": 10007696,
+  "verdict": "LOOK",
+  "add": "precondition, change the part to: \"with no cost and no sell price entered\" (now: cost $10.00, no sell price). No step or result changes.",
+  "reason": "The dropped part has no cost either and the tooltip names only Sell Price, which proves a missing cost is not asked for (S1-R21). 10006641 keeps the case with a cost."
+ },
+ {
+  "id": 10006704,
+  "target": 10007697,
+  "verdict": "LOOK",
+  "add": "step 2: Every column header shows in full, on up to two lines; \"Work Order\" and \"Part Number\" stay on one line.",
+  "reason": "The centred Sell Price is in step 3; the headers are on the same screen. Both tests wait for SV-14295."
+ },
+ {
+  "id": 10006678,
+  "target": 10007700,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 7 and 9: no + Add Part under the vendor group on Auth To Order, and one under the vendor group on Inventory."
+ },
+ {
+  "id": 10007706,
+  "target": 10007704,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Pointing at the button and typing the invoice number are new actions; the kept test only looks at the open window."
+ },
+ {
+  "id": 10007741,
+  "target": 10007711,
+  "verdict": "LOOK",
+  "add": "step 3: Above the part row, the heading reads \"Receive Parts\", with a capital \"P\". Also add to 10007731 step 3: Above the parts table, the heading reads \"Receive Parts\", with a capital \"P\".",
+  "reason": "The first reviewer's line is about the button; the check is about the heading, in two windows. \"Total Cost\" on Purchase Orders is in 10007690 step 2, which stays."
+ },
+ {
+  "id": 10007775,
+  "target": 10007722,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Typing an unknown number is a new action with its own message."
+ },
+ {
+  "id": 10006797,
+  "target": 10007723,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 4: the three switches and Alternate purchase order numbering directly below them."
+ },
+ {
+  "id": 10007653,
+  "target": 10007723,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 4: the same three names and Alternate purchase order numbering below them."
+ },
+ {
+  "id": 10007654,
+  "target": 10007723,
+  "verdict": "LOST",
+  "add": "",
+  "reason": "The descriptions of the three switches, unchanged from before the release. The kept test checks only names and place, and no other test reads the descriptions. The before picture shows one switch only, so this test needs a fuller picture, not removal."
+ },
+ {
+  "id": 10007705,
+  "target": 10007731,
+  "verdict": "LOOK",
+  "add": "step 3: The window is titled \"Purchase Order\" followed by the purchase order number. The receiving fields and parts sit to the right of the card, as in the design picture \"flow3-3-6-receive-from-a-po-the-purchase-order-details-card-stays.png\".",
+  "reason": "The card and its fields are in step 3; the title and the layout are not. The reviewer named 10006928 for the title, but that one is proposed for removal too."
+ },
+ {
+  "id": 10007418,
+  "target": 10007417,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "The pill shows on the part row, so the group must be opened, a new click; it would also tie the kept test to the deployment day and to an order at least 11 days old. 10006610 also leans on this test for day 0."
+ },
+ {
+  "id": 10007546,
+  "target": 10007417,
+  "verdict": "LOOK",
+  "add": "step 2: The PO number is still the work order's number, S2-48293.",
+  "reason": "Step 2 proves the noted number stays. The stock PO half is in 10007421 step 1, which stays."
+ },
+ {
+  "id": 10006610,
+  "target": 10007419,
+  "verdict": "LOST",
+  "add": "",
+  "reason": "S1-E2: searching for an ordered PO that was open on release day does not raise an Overdue pill. The kept test never searches, and the tests the reviewer named (10007792, 10007793) use a part that was never ordered. Day 0 is in 10007418, itself proposed for removal. The two-answer result needs rewriting."
+ },
+ {
+  "id": 10007486,
+  "target": 10007422,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Opening the vendor invoice page (its line, invoice date and no QB Unexported badge) is a new click; the kept test compares only the list rows and the bills."
+ },
+ {
+  "id": 10007415,
+  "target": 10007430,
+  "verdict": "LOOK",
+  "add": "step 2: \"PR-S15-S16-A\" shows 2 received.",
+  "reason": "Same global search by the noted number on the same kind of old PO; only the received count is missing."
+ },
+ {
+  "id": 10007423,
+  "target": 10007518,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 2 and 3: the Accounting Hub bill matches the before picture in number, date, line and total, and there is only one."
+ },
+ {
+  "id": 10007077,
+  "target": 10007599,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 2 and 3: two rows with the same number, each with its own PO, nothing merged."
+ },
+ {
+  "id": 10007078,
+  "target": 10007600,
+  "verdict": "LOOK",
+  "add": "step 6: The vendor invoice shows the new invoice date.",
+  "reason": "Same date edit on the same kind of old record; the kept test proves the save and that no duplicate-number message shows."
+ },
+ {
+  "id": 10007650,
+  "target": 10007649,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Two more searches in the global search are new actions; part description and ordered-by name are separate search fields."
+ },
+ {
+  "id": 10007792,
+  "target": 10007996,
+  "verdict": "LOOK",
+  "add": "precondition 1, add: Do the steps on the deployment day. step 4: Its row shows no \"Overdue\" pill (its clock starts on the deployment day).",
+  "reason": "Same setting, same kind of part, same tab and group already open."
+ },
+ {
+  "id": 10007307,
+  "target": 10008113,
+  "verdict": "LOOK",
+  "add": "step 5: Three rows for vendor invoice 96202 still show.",
+  "reason": "Steps 2, 6 and 8 prove the same rule with a harder record (one more, paid). Receiving from Tasks with this question is in 10007180, which stays."
+ },
+ {
+  "id": 10007648,
+  "target": 10007524,
+  "verdict": "LOOK",
+  "add": "step 3: \"purchase_order_number\" is the PO's number as ShopView shows it, and \"purchase_order_id\" belongs to it.",
+  "reason": "For a vendor invoice with one PO, the kept test does not check purchase_order_id or the number's value."
+ },
+ {
+  "id": 10007647,
+  "target": 10007525,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Opening Purchase Orders in ShopView and searching the new PO are new actions; the kept test reads it only through the API."
+ },
+ {
+  "id": 10007528,
+  "target": 10008005,
+  "verdict": "LOOK",
+  "add": "step 2: \"original_source\" also still shows the original PO. The vendor invoice number is unchanged.",
+  "reason": "Same split and same address; the kept line is split twice, so keeping its original is the harder case."
+ }
+]

@@ -1,0 +1,513 @@
+[
+ {
+  "id": 10006878,
+  "target": 10006877,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Needs two new clicks in the kept test (\"Keep\", then \"Remove Item\" again)."
+ },
+ {
+  "id": 10007439,
+  "target": 10006877,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Remove Item offered with the Delete right, confirmed, line leaves the PO: steps 1-2 of the kept test. The one difference (it is the only line on the PO) is in 10008230 steps 1-2, which must stay."
+ },
+ {
+  "id": 10007560,
+  "target": 10006881,
+  "verdict": "LOOK",
+  "add": "step 2: \"Delete\" is in the work order's ⋮ menu. A plain confirmation asks whether to delete the work order.\nstep 2: After confirming, the work order no longer shows in the Work Orders list.",
+  "reason": "Kept test only says \"Delete the work order\"; it does not state the menu, the plain confirmation or the Work Orders list."
+ },
+ {
+  "id": 10007562,
+  "target": 10006882,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same warning text, same role without the Delete right, part gone, line stays, no PO listed: kept steps 1, 2 and 4."
+ },
+ {
+  "id": 10007563,
+  "target": 10006883,
+  "verdict": "LOOK",
+  "add": "precondition: \"PR-S5-30 Clamp\" has quantity 4 and \"PR-S5-30 Hose\" quantity 1.\nstep 5: \"PR-S5-30 Clamp\" still shows quantity 4.",
+  "reason": "All there except the untouched part's quantity (4) on the PO."
+ },
+ {
+  "id": 10007564,
+  "target": 10006884,
+  "verdict": "LOOK",
+  "add": "step 2: The warning closes.\nstep 3: The PO is still listed in Purchase Orders with \"Ordered\".",
+  "reason": "Part and PO line unchanged after Cancel are there; the PO row's own \"Ordered\" status in the list is not. The warning text is in 10006882."
+ },
+ {
+  "id": 10007445,
+  "target": 10006896,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Two halves, each in a test that stays: the undo in 10006896 steps 1-7 (same Order parts right, one right fewer), the ordering in 10006576 steps 4-7 (same role). Undoing a lone part is in 10006897. Both 10006576 and 10006897 must stay."
+ },
+ {
+  "id": 10006899,
+  "target": 10006898,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Needs a second part to be ticked and a different search or an opened group on Requested."
+ },
+ {
+  "id": 10006906,
+  "target": 10006907,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "The tooltip with only the approval part ticked needs its own hover before the second part is ticked."
+ },
+ {
+  "id": 10008231,
+  "target": 10006910,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Opening the ⋮ menu is a new click."
+ },
+ {
+  "id": 10008244,
+  "target": 10006915,
+  "verdict": "LOOK",
+  "add": "precondition: The paid work order also has \"PR-S5-62 Hose\" (quantity 3) from \"PR-S5-62 Vendor\", received. 1 of the 3 was already credited to the customer with \"Issue Credit\".\nstep 4: \"PR-S5-62 Hose\" is in the list with quantity 2 (3 − 1).",
+  "reason": "Same list in the same window; only one more part on the paid work order."
+ },
+ {
+  "id": 10006874,
+  "target": 10006916,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Kept steps 1, 2, 5, 6 and 7 are the same confirmation, message and Receive tab listing, with ordering off."
+ },
+ {
+  "id": 10006914,
+  "target": 10008414,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Before any receipt the kept test never looks at Purchase Orders or the PO: it opens the PO only after receiving it (\"Received 1\"). \"Still listed\" and \"Ordered\" need new steps."
+ },
+ {
+  "id": 10007284,
+  "target": 10006922,
+  "verdict": "LOOK",
+  "add": "step 8 (first line becomes): \"This can't be saved because November 2026 is closed in Accounting. Choose a date in an open period, or ask your accounting administrator to reopen November 2026.\" shows.\nstep 8: Nothing saves.",
+  "reason": "Same closed month and refusal; the kept test gives only the first half of the message. That nothing was saved shows in its steps 8-10."
+ },
+ {
+  "id": 10008049,
+  "target": 10006923,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Closing with \"Cancel\" needs two new clicks on PO detail."
+ },
+ {
+  "id": 10007742,
+  "target": 10006938,
+  "verdict": "LOOK",
+  "add": "precondition: Use a desktop browser window 1440 pixels wide, at 100% browser zoom.\nattachment: add main-receive-modal-from-po-1440.png",
+  "reason": "Every column and row result is in kept step 6; only the 1440 px window and the design picture are missing."
+ },
+ {
+  "id": 10007580,
+  "target": 10006939,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "The vendor invoice billed in packages (2 at $30.00) needs the vendor invoice opened: new clicks."
+ },
+ {
+  "id": 10008252,
+  "target": 10006949,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "The hover and the click on \"Vendor\" are new actions."
+ },
+ {
+  "id": 10008253,
+  "target": 10006952,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "The hover and the click on \"Vendor\" are new actions."
+ },
+ {
+  "id": 10007576,
+  "target": 10007043,
+  "verdict": "LOOK",
+  "add": "precondition: The only bin of \"PR-S9-16 Spark Plug\" at this location is its default bin \"PR-S9-16 Bin A\", holding the 6.\nstep 5: Bin \"PR-S9-16 Bin A\" holds 8 (6 + 2): the 2 were added once.",
+  "reason": "CHANGE THE KEPT TEST to 10007043. 10006955 has a part with two bins and one with none, never the usual part with a single bin and stock in it. 10007043 receives exactly that from the same screen and only lacks the bin."
+ },
+ {
+  "id": 10007665,
+  "target": 10006957,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "A part number typed with a space (\"prinv32 of51\") is a new search. I found no other test that types one in the Purchase Orders search."
+ },
+ {
+  "id": 10007578,
+  "target": 10006959,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Retired after ordering, received, still retired, one copy only: kept steps 4, 6 and 10."
+ },
+ {
+  "id": 10006926,
+  "target": 10006960,
+  "verdict": "LOOK",
+  "add": "step 6: \"Cancel\" is offered on the \"PR-S6-44 Filter\" line for the 1 not received.\nstep 8: Its Status column reads \"1 remaining\" with \"Cancel\" under it.",
+  "reason": "Same short receipt. The \"1 of 2 received\" tooltip is in 10006593 step 5, which must stay."
+ },
+ {
+  "id": 10007651,
+  "target": 10006961,
+  "verdict": "LOOK",
+  "add": "step 10: The line shows Ordered 3, Received 4 and Outstanding 0.",
+  "reason": "Only the three PO detail figures are missing. The message with \"0 already received\" on a stock PO is in 10007950 step 4, which must stay."
+ },
+ {
+  "id": 10007413,
+  "target": 10006967,
+  "verdict": "LOOK",
+  "add": "precondition: Have another inventory PO created for this test for vendor \"PR-S6-51 Vendor\" with one line \"PR-S6-51 Belt\" (quantity 1), ordered.\nstep 2: The PO for \"PR-S6-51 Vendor\" shows an enabled \"Receive\" button.",
+  "reason": "Disabled button and tooltip are there; the enabled button on a stock PO that has a vendor is not."
+ },
+ {
+  "id": 10007203,
+  "target": 10006969,
+  "verdict": "LOOK",
+  "add": "step 5: \"+ Add Freight\", \"+ Record Carrier Invoice\" and \"+ Vendor charge\" do not show under the parts list.",
+  "reason": "Money rows and columns are in kept step 5; the \"+ Vendor charge\" link is not named there."
+ },
+ {
+  "id": 10007449,
+  "target": 10006969,
+  "verdict": "LOOK",
+  "add": "step 5: The line shows Part Number, Description and Qty Ordered 2.\nstep 5: No Freight amount shows. \"+ Add Freight\", \"+ Record Carrier Invoice\" and \"+ Vendor charge\" do not show under the parts list.",
+  "reason": "Same role and receipt; the three links, the freight amount and the visible columns are not named in the kept test."
+ },
+ {
+  "id": 10007602,
+  "target": 10007603,
+  "verdict": "LOOK",
+  "add": "step 6: No cost, sell price, tax, subtotal or total shows anywhere in it. Qty Ordered 2 and Qty Received show for \"PR-INV-51b Pad\".",
+  "reason": "CHANGE THE KEPT TEST to 10007603: same role (no Work orders → View), same path and same receipt. 10006969's user has Work orders → View."
+ },
+ {
+  "id": 10007603,
+  "target": 10006969,
+  "verdict": "LOST",
+  "add": "",
+  "reason": "Its receiver has only the two purchasing rights and no Work orders → View; the kept test's receiver has it. Tasks behaves differently without that right (10006589), so a work-order group on Receive could be missing for this user."
+ },
+ {
+  "id": 10006964,
+  "target": 10006971,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Typing the cost 2 (shown as $2.00000) is a new action."
+ },
+ {
+  "id": 10008028,
+  "target": 10006976,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "It changes an action: the single \"Try Again\" click becomes a double-click, and the plain click is lost there."
+ },
+ {
+  "id": 10007571,
+  "target": 10006983,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "\"OK · returned\" read-only is kept step 2; \"Not OK · charged\" read-only is 10007731 step 3, on a Receive window opened from Purchase Orders. 10007731 must stay."
+ },
+ {
+  "id": 10007572,
+  "target": 10006983,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Kept step 3 is the same try on the same row; the part itself being tickable shows in its step 2."
+ },
+ {
+  "id": 10007573,
+  "target": 10006984,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same Net 30, same 12/06/2026, no Due date on Receive, 01/05/2027 read-only: kept steps 4, 5 and 10."
+ },
+ {
+  "id": 10007574,
+  "target": 10007263,
+  "verdict": "LOOK",
+  "add": "step 1: The due date reads 12/31/2026.\nstep 5: The due date is still read-only.",
+  "reason": "CHANGE THE KEPT TEST to 10007263, which changes the date, saves and reads the new due date with the same rights (no See Financial Data). 10006984 never saves."
+ },
+ {
+  "id": 10007575,
+  "target": 10007274,
+  "verdict": "LOOK",
+  "add": "precondition: \"PR-S13-101 Napa\" has credit terms Net 30 and \"PR-S13-101 Fleet\" Net 15. The vendor invoice is dated 12/06/2026, in an open accounting period.\nstep 1: The due date reads 01/05/2027 (12/06/2026 + 30 days).\nstep 4: The due date reads 12/21/2026 (12/06/2026 + 15 days).",
+  "reason": "CHANGE THE KEPT TEST to 10007274, which changes only the vendor on an unpaid vendor invoice and saves. 10006984 changes date and vendor together and never saves."
+ },
+ {
+  "id": 10008223,
+  "target": 10006985,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "\"Cancel\" on an empty Quick Receive is a new click."
+ },
+ {
+  "id": 10007444,
+  "target": 10006986,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same greyed-out button, same tooltip, same missing right: kept steps 1-2."
+ },
+ {
+  "id": 10007756,
+  "target": 10006990,
+  "verdict": "LOST",
+  "add": "",
+  "reason": "Description typed first, with Qty still 1, then \"Part number is required.\": the kept test reaches that message only by setting Qty to 0 with the description empty. No other test types the description first on a stock row."
+ },
+ {
+  "id": 10007228,
+  "target": 10007963,
+  "verdict": "LOOK",
+  "add": "step 3: The empty Cost box of \"PR-TP-B-17 Hose\" has an amber outline.\nstep 4: The amber outline goes away too.",
+  "reason": "Same box and same clearing; the amber outline is not named in the kept test."
+ },
+ {
+  "id": 10006928,
+  "target": 10008261,
+  "verdict": "LOOK",
+  "add": "step 4: The window opens over the Purchase Orders list with \"PR-F5-3-12 Filter\" ticked.",
+  "reason": "Same entry point. Closing with \"Cancel\" from a row is in 10007412 step 5 and 10008263 step 8, which must stay."
+ },
+ {
+  "id": 10008547,
+  "target": 10008272,
+  "verdict": "LOOK",
+  "add": "precondition: add 'Part Library and Inventory → View' to the role.\nstep 1: A part and a quantity can be entered. There is no \"Core\" field and no \"Cost\" field.",
+  "reason": "Same window for the same kind of user; needs one more right in the role line so a part can be picked."
+ },
+ {
+  "id": 10007620,
+  "target": 10008242,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "An unused credit listed on Credits with \"Unapplied\": kept step 3."
+ },
+ {
+  "id": 10007589,
+  "target": 10007667,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "CHANGE THE KEPT TEST to 10007667 (steps 3-6: same rights, \"Complete\" on the line, window does not insist, after a reload the line is complete and the work order is not). In 10007013 a technician completes the line, not this office user. Safe only while 10007667 stays."
+ },
+ {
+  "id": 10007667,
+  "target": 10007013,
+  "verdict": "LOST",
+  "add": "",
+  "reason": "The only test that compares these screens with the \"before\" pictures from staging, including the window \"Create Invoice\" opens from the Lines tab. 10007013 has neither."
+ },
+ {
+  "id": 10007465,
+  "target": 10007014,
+  "verdict": "LOST",
+  "add": "",
+  "reason": "Its user has only Work orders → View besides Receive later. The kept test's user can edit work orders, and 10006592's user has purchasing Create & Edit, so an app that wrongly needs one of the two would pass both."
+ },
+ {
+  "id": 10007586,
+  "target": 10007014,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "The arrow beside \"Receive\" and the menu with \"Receive Later\": kept steps 1-2."
+ },
+ {
+  "id": 10007590,
+  "target": 10007014,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Completing the line after Receive Later and searching Purchase Orders are new steps."
+ },
+ {
+  "id": 10007593,
+  "target": 10007018,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "\"Receive\" still showing on the part sale itself after it is invoiced needs its Parts tab opened: a new click. The kept test looks only at Tasks."
+ },
+ {
+  "id": 10007656,
+  "target": 10007028,
+  "verdict": "LOOK",
+  "add": "step 2: Sell changes from $90.00 to $99.00 ($66.00 × 1.5).\nstep 2: The notice \"Updating the cost also updates the sell price.\" shows under the line.",
+  "reason": "Same $60.00 to $66.00 receipt; the price change and notice inside the window are missing."
+ },
+ {
+  "id": 10007032,
+  "target": 10007031,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "A second part needs its own cost typed: a new action."
+ },
+ {
+  "id": 10007657,
+  "target": 10007037,
+  "verdict": "LOOK",
+  "add": "step 2: Sell changes from $85.00 to $75.00 ($50.00 + 50%).",
+  "reason": "Same record and same cost; only the Sell box changing at once is missing."
+ },
+ {
+  "id": 10007098,
+  "target": 10007040,
+  "verdict": "LOOK",
+  "add": "step 1: \"+ Add Freight\" and \"+ Record Carrier Invoice\" do not show under the parts list, while \"PR-S9-13 Brake Pad\" and \"Receive Parts (1)\" do.",
+  "reason": "Same role, same way in, same screen."
+ },
+ {
+  "id": 10007595,
+  "target": 10007043,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same weighted average on the same kind of receipt with other numbers: kept step 5."
+ },
+ {
+  "id": 10007597,
+  "target": 10007046,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "The second stock part has to be opened in Inventory: a new click."
+ },
+ {
+  "id": 10007594,
+  "target": 10007055,
+  "verdict": "LOOK",
+  "add": "step 5: Receive Parts stays open with 92801 and the cost $66.00 still entered.",
+  "reason": "Same refusal when the job is invoiced while Receive Parts is open; only \"with the entries\" is missing."
+ },
+ {
+  "id": 10007057,
+  "target": 10007056,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "A third part needs its own cost typed: a new action."
+ },
+ {
+  "id": 10007062,
+  "target": 10007060,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "The No Charge work order has to be opened: a new step."
+ },
+ {
+  "id": 10007261,
+  "target": 10007067,
+  "verdict": "LOOK",
+  "add": "step 6: \"Vendor Invoice 94001 saved.\" shows.\nstep 9: The stock went down once by 2 (10 − 2), not twice to 6.",
+  "reason": "10 lowered to 8 proves the single stock movement; only the saved message is missing."
+ },
+ {
+  "id": 10008290,
+  "target": 10007083,
+  "verdict": "LOOK",
+  "add": "precondition: Make sure the \"Adjustments\" column is shown on the report.",
+  "reason": "Same column, same Freight line. The kept test does not say the column must be shown."
+ },
+ {
+  "id": 10008014,
+  "target": 10007967,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "A third part needs its own cost typed: a new action."
+ },
+ {
+  "id": 10007029,
+  "target": 10007028,
+  "verdict": "LOOK",
+  "add": "step 2: The notice \"Updating the cost also updates the sell price.\" shows under the line.",
+  "reason": "CHANGE THE KEPT TEST to 10007028: same $60.00 to $66.00 on an ordinary customer. 10008015 lowers a cost for a tier customer and does not say where the notice shows. Same line as for 10007656, add it once."
+ },
+ {
+  "id": 10008017,
+  "target": 10008015,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "A second part needs its own cost typed: a new action."
+ },
+ {
+  "id": 10007048,
+  "target": 10008330,
+  "verdict": "LOST",
+  "add": "",
+  "reason": "Nothing used yet: all 10 units are in stock and Avg Cost becomes $8.80. In the kept test 5 were already used, which is worked out differently ($9.60). No other test enters a missing cost with older stock and nothing used."
+ },
+ {
+  "id": 10008345,
+  "target": 10008344,
+  "verdict": "LOOK",
+  "add": "precondition: Have a work order for \"PR-F5-5-21 Found Customer\" with one part, \"PR-F5-5-21 Bracket\" (quantity 1, Source \"Found\", price $30.00), no labor, no shop supplies and no tax, invoiced today for $30.00.\nstep 3: The work order for \"PR-F5-5-21 Found Customer\" is listed with revenue $30.00.\nstep 4: On that row \"Cost Pending\" does not show in Parts Cost, Parts Margin, Profit or Margin.",
+  "reason": "Same report and day: one more invoiced job and its row to read."
+ },
+ {
+  "id": 10008355,
+  "target": 10008344,
+  "verdict": "LOOK",
+  "add": "precondition: Have an inventory part \"PR-F5-5-21 Bulb\" with 2 in stock, both received with a blank cost, and no other stock.\nprecondition: Have a work order for \"PR-F5-5-21 Stock Customer\" with 1 \"PR-F5-5-21 Bulb\" picked from that stock at $0.00 (price $20.00), no labor, no shop supplies and no tax, invoiced today for $20.00.\nstep 3: The work order for \"PR-F5-5-21 Stock Customer\" is listed with revenue $20.00.\nstep 4: On that row Parts Cost, Parts Margin, Profit and Margin each show \"Cost Pending\". Profit does not show $20.00.",
+  "reason": "Same report and day: one more invoiced job and its row to read."
+ },
+ {
+  "id": 10008541,
+  "target": 10008653,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "A second part needs its own cost typed: a new action."
+ },
+ {
+  "id": 10007097,
+  "target": 10007089,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Choosing \"Don't split\" and \"Split evenly\" are new actions."
+ },
+ {
+  "id": 10007101,
+  "target": 10007103,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same rounding, same direction (first line lower), same screen: kept step 4 is the harder case. The one-cent case is also in 10008277 step 10."
+ },
+ {
+  "id": 10007095,
+  "target": 10007104,
+  "verdict": "ACTION",
+  "add": "",
+  "reason": "Clicking the saved freight amount is a new action."
+ },
+ {
+  "id": 10007504,
+  "target": 10007108,
+  "verdict": "LOOK",
+  "add": "step 3: An \"Other Vendor Charges\" row shows directly after the \"Freight account\" row, not under \"Advanced mapping\".",
+  "reason": "Same three clicks to the same section."
+ },
+ {
+  "id": 10007090,
+  "target": 10007113,
+  "verdict": "LOOK",
+  "add": "step 1: \"+ Add Freight\" shows under the parts list.",
+  "reason": "The kept test saves a job receipt without freight and reads its total in the list. The vendor invoice page with no Freight row is in 10007204 step 1, which must stay."
+ },
+ {
+  "id": 10007105,
+  "target": 10008495,
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Kept step 6 is the same rule and stricter: there a wrong new split would show ($30.00 and $0.00), while with $5.00 and $5.00 it would look the same."
+ }
+]

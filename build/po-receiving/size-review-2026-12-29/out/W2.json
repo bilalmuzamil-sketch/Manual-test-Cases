@@ -1,0 +1,2102 @@
+[
+ {
+  "id": 10006713,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006714,
+  "verdict": "MERGE",
+  "target": 10006833,
+  "how": "The same Order click from Tasks, with the direct recording as the result.",
+  "proof": "Add to 10006833 step 3: \"The order is recorded at once, with no review screen, and a message confirms it.\" Several ticked parts in one order: 10006715 and 10006772.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006715,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006716,
+  "verdict": "MERGE",
+  "target": 10006715,
+  "how": "The same two work orders of one vendor, ordered together; only the message is extra.",
+  "proof": "Add to 10006715 step 7: \"One message names what was ordered on each PO, with an \"Open PO\" link for each of the two POs.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006717,
+  "verdict": "DUPLICATE",
+  "target": 10006718,
+  "how": "Both place a work order part, a part sale part and an inventory part of one vendor and check that each goes on its own PO.",
+  "proof": "10006718 step 15: \"The radiator shows the work order's PO, the brake pads the part sale's PO and the filters a third PO: three different PO numbers.\" What the inventory PO holds: 10006742 step 10; add there \"each with Destination \"Inventory\"\".",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006718,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006719,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006720,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006721,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006722,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006723,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The click has to land before the save ends, which is hard by hand. Add to the preconditions: \"Slow the connection down (for example a phone hotspot with a weak signal) so the save takes a few seconds.\"",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006724,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006725,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006726,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006727,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006728,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006729,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006731,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006732,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006733,
+  "verdict": "MERGE",
+  "target": 10006819,
+  "how": "Two saves, the flag and the unchanged time are in 10006838 steps 5, 10 and 11; only the work order destination is different, and 10006819 has it.",
+  "proof": "Add to 10006819 step 7: \"\"PR-S3-47 Radiator\" shows \"Ordered\" with no Order step. \"Parts Missing\" still shows.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006734,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006735,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006736,
+  "verdict": "MERGE",
+  "target": 10008321,
+  "how": "One more search in the same Destination box.",
+  "proof": "Add an invoiced work order to 10008321's preconditions and a step \"Replace it with the number of the invoiced work order\". Result: \"It is not offered. \"Inventory\" still shows at the top.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006737,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006738,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006739,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006740,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006741,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006742,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006743,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006744,
+  "verdict": "FIX",
+  "target": null,
+  "how": "The named role cannot do the test.",
+  "proof": "",
+  "fix": "Sign-in line: add \"'Part Library and Inventory → Create & Edit'\". Steps 10 and 11 change and save Min in Edit Inventory Part, and S2-R20 says that needs Create & Edit; with View only the test stops there.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006745,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006746,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006747,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006748,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10006749,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006750,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Preconditions read \"cost no cost\". Write: \"no cost\".",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006751,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006752,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006753,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006754,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006755,
+  "verdict": "MERGE",
+  "target": 10006754,
+  "how": "One more value in the same box on the same screen.",
+  "proof": "Add to 10006754 after step 8: \"Type 0 in the Order Qty of the filter. Click \"Order\" on the bar.\" Result: \"The same message \"Enter an order quantity for PR-S2-42-FILTER.\" shows and nothing is ordered.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006756,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006757,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006758,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006759,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006760,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006761,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006762,
+  "verdict": "FIX",
+  "target": null,
+  "how": "A result stands under the wrong step.",
+  "proof": "",
+  "fix": "Move \"Checkboxes show at three levels (header, group, part), each indented one step from the level above.\" from step 1 to step 4. In step 1 the Requested tab opens and no group is open, so it cannot be seen.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006763,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006764,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006765,
+  "verdict": "DUPLICATE",
+  "target": 10006763,
+  "how": "Ticked parts in closed groups are already counted, all closed and mixed.",
+  "proof": "10006763 step 4: \"The group stays collapsed and the bar shows \"2 parts selected, 2 in collapsed groups\"\". Mixed: 10007693 step 6 \"The bar reads \"5 parts selected, 3 in collapsed groups\" (2 + 3 = 5).\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006766,
+  "verdict": "DUPLICATE",
+  "target": 10007693,
+  "how": "The bar's wording with every ticked part visible is one state of the design test.",
+  "proof": "10007693 step 5: \"A black bar reads \"2 parts selected\"\" with no collapsed part named. One part: 10007931 step 5 \"The bar shows with 1 part selected.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006767,
+  "verdict": "MERGE",
+  "target": 10006713,
+  "how": "The same single order; only the message's words and place are extra.",
+  "proof": "Add to 10006713 step 5: \"The message shows at the bottom right and reads \"Ordered 1 part on PO [number] (PR-S2-1 Vendor).\" with \"Open PO [number]\".\" Step 6 already opens the PO from it.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006768,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006769,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006770,
+  "verdict": "MERGE",
+  "target": 10006788,
+  "how": "10006788 ends with the line still Draft after Download and Print; the history look is one step more.",
+  "proof": "Add to 10006788 a step 6 \"Reload the page and open the PO's History.\" Result: \"The line still shows \"Draft\" and no \"Ordered\" entry is listed.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10006771,
+  "verdict": "DUPLICATE",
+  "target": 10006808,
+  "how": "The same clicks on the same kind of Draft with no vendor.",
+  "proof": "10006808 step 4 \"The confirmation \"Save now and add the details later?\" opens with the same PO number\", step 5 \"The message \"Saved PO [number] as a Draft.\" shows with the same number\", step 6 \"The Draft PO is listed once, with the same number and \"Vendor Missing\"\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10006772,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006773,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006774,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006775,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006776,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006777,
+  "verdict": "MERGE",
+  "target": 10008320,
+  "how": "The same Destination box on the same window.",
+  "proof": "Add to 10008320: \"The Destination box sits below \"Description\" and next to \"Quantity\". The list opens with \"Inventory\" at the top and it stays there while searching.\" and one step for an authorized part sale: \"That part sale is offered.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006778,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006779,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006780,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006781,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Needed before 10008023 goes: add to the preconditions \"The role does not have 'Work order lines → Create & Edit'.\"",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006782,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006783,
+  "verdict": "MERGE",
+  "target": 10006781,
+  "how": "The same first eight steps: one New PO for a work order with no PO yet.",
+  "proof": "Add to 10006781: precondition \"'Alternate purchase order numbering' is off\"; step 8 \"The PO number in the message is the work order's own number.\"; last step \"Search the Purchase Orders list for the vendor.\" with \"One PO is listed: no inventory PO was made beside it.\"",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006784,
+  "verdict": "DUPLICATE",
+  "target": 10006786,
+  "how": "A work order keeps one PO when a second part is ordered.",
+  "proof": "10006786 step 6: \"Only one PO is listed for the work order\", \"Its PO number is the work order's number\".",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006785,
+  "verdict": "DUPLICATE",
+  "target": 10006820,
+  "how": "A part sale keeps one PO, numbered with the part sale's number.",
+  "proof": "10006820 step 7: \"Only one PO is listed for the part sale, numbered with the part sale's number\". First PO of a part sale: 10007933 step 16 \"with the part sale's number\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006786,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006787,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006788,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006789,
+  "verdict": "DUPLICATE",
+  "target": 10007550,
+  "how": "The same role and the same three buttons, one in each folder.",
+  "proof": "10007550 step 3: \"\"Download\" and \"Print\" are offered for the vendor.\" and \"\"Send Email\" is not offered to this user, or shows disabled.\"; step 4 \"A vendor copy PDF of the PO downloads.\"",
+  "fix": "Its title is also no longer true: since the PO's answer t11 other rights allow email too.",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006790,
+  "verdict": "FIX",
+  "target": null,
+  "how": "As written it checks a state in which the mistake cannot show; 10007551 covers emailing an ordered PO.",
+  "proof": "",
+  "fix": "S3-N1 says emailing does not mark an order placed. On an already ordered PO this can never fail, and no other test emails a Draft. Change the preconditions to \"Have a Draft inventory PO … one Draft line\". Step 1: \"The \"PR-S3-18 Oil Filter\" line shows \"Draft\".\" Step 5: \"The line still shows \"Draft\", \"Order\" still shows beside the vendor order's name and the PO is still a Draft.\" Title: \"Emailing a Draft vendor copy does not place the order\".",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10006791,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006792,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006793,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006794,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006795,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006796,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006797,
+  "verdict": "DUPLICATE",
+  "target": 10007723,
+  "how": "Where the switch stands is checked in the design test (10007653, in another part, says it a third time).",
+  "proof": "10007723 step 4: \"The \"Alternate purchase order numbering\" switch sits directly below those three\".",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006798,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006799,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006800,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10006801,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10006802,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006803,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006804,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006805,
+  "verdict": "MERGE",
+  "target": 10008228,
+  "how": "One more Draft in the same Drafts window.",
+  "proof": "Add a fourth Draft (no vendor, no lines) to 10008228's preconditions. Step 2: \"The fourth Draft reads \"Vendor Missing\" and \"Parts Missing\".\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006806,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006807,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10006808,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10006809,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006810,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10006811,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006812,
+  "verdict": "MERGE",
+  "target": 10006804,
+  "how": "The Draft with a vendor and no lines is already in 10006804, with \"Parts Missing\" in step 2.",
+  "proof": "Add to 10006804 a step 4 \"Open the second Draft from the list.\" Result: \"It shows the vendor, no lines and \"Add Part\". There is no \"Order Details Complete\" button.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006813,
+  "verdict": "MERGE",
+  "target": 10006726,
+  "how": "10006726 opens the same window and saves the same kind of line.",
+  "proof": "10006726 step 1 shows Destination \"Inventory\" at the start, step 5 the Draft line. Add to step 5: \"with Destination \"Inventory\"\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006814,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006815,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006816,
+  "verdict": "DUPLICATE",
+  "target": 10006817,
+  "how": "A Draft that holds a work order part joins that work order's PO; 10006817 checks the same with a second part beside it.",
+  "proof": "10006817 step 7: \"\"PR-S3-45 Radiator\" is saved on the work order's PO\", step 10 \"The work order's one PO is listed.\", step 11 \"It lists \"PR-S3-45 Filter\" and \"PR-S3-45 Radiator\".\"",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006817,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006818,
+  "verdict": "FIX",
+  "target": null,
+  "how": "The title is an unfinished phrase.",
+  "proof": "",
+  "fix": "Title: \"With alternate numbering, a reserved Draft gets an A number for the job\" (72 characters).",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006819,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006820,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006821,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006822,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006823,
+  "verdict": "FIX",
+  "target": null,
+  "how": "A copied result.",
+  "proof": "",
+  "fix": "Step 2 result \"The Tasks page opens\" is a copy of step 1. Write: \"You have the number of drafts before the test (0 if there is no button).\"",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006824,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006825,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006826,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006827,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006828,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006829,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006830,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006831,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006832,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006833,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006834,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006835,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006836,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006837,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006838,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006839,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Preconditions: say that the saved line \"PR-S4-15 Radiator\" has the destination Inventory, so the tester knows the PO is an inventory PO and the clamp added later (destination Inventory) goes on the same PO.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006840,
+  "verdict": "DUPLICATE",
+  "target": 10006853,
+  "how": "Opening the PO does not clear Parts Missing; 10006853 opens it and even saves a part first.",
+  "proof": "10006853 step 8: \"The Drafts window still lists the PO with \"Parts Missing\".\" PO detail: 10006838 steps 5 and 10 \"\"Parts Missing\" still shows\".",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10006841,
+  "verdict": "FIX",
+  "target": null,
+  "how": "The set-up contradicts the requirement; a correct build would fail.",
+  "proof": "",
+  "fix": "S3-R25: \"Order Details Complete (S4-R14) is offered only once the PO has at least one line.\" The PO here has no lines, yet step 2 expects the button. Change the precondition to \"with vendor \"PR-S4-17 Vendor\" and one saved line \"PR-S4-17 Radiator\" (quantity 1, destination Inventory), marked ordered …, so it shows \"Parts Missing\"\". Keep the rest.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006842,
+  "verdict": "MERGE",
+  "target": 10006841,
+  "how": "The same set-up and the same window; two clicks more, about seven steps together.",
+  "proof": "Add to 10006841 after closing: \"Open the window again and click \"Open PO [number]\".\" Result: \"PO detail opens with \"Parts Missing\".\" Then \"Click \"Add Part\".\" Result: \"The window has \"Order Details Complete\" and \"Save & Close\" and no \"Open PO\" link.\"",
+  "fix": "Same correction as 10006841: the PO needs a saved line.",
+  "tier": 3,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006843,
+  "verdict": "MERGE",
+  "target": 10006853,
+  "how": "10006853 already does Order Details Complete from the Tasks window.",
+  "proof": "Add to 10006853 step 10: \"The PO is not counted on the \"Drafts\" button (or there is no \"Drafts\" button), and the toolbar still shows its other buttons.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006844,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006845,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10006846,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006847,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006848,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006849,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006850,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006851,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006852,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006853,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007797,
+  "verdict": "MERGE",
+  "target": 10008228,
+  "how": "One more Draft in the same Drafts window.",
+  "proof": "Add a third Draft (vendor, one line, destination cleared) to 10008228's preconditions. Step 2: \"The third Draft reads \"Destination Missing\" and neither \"Vendor Missing\" nor \"Parts Missing\".\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007920,
+  "verdict": "MERGE",
+  "target": 10007921,
+  "how": "The same confirmation, opened the same way and cancelled.",
+  "proof": "Add to 10007921 step 3: title \"Turn off Require Ordering Parts?\" and the text \"Approved work-order parts and authorized part-sale parts that haven't been ordered move to the Receive tab, keeping their quantities. Their Overdue clock starts today.\", and that \"Parts already on a work order keep the state they are in.\" does not show.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007921,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007922,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007923,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007924,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007926,
+  "verdict": "MERGE",
+  "target": 10007923,
+  "how": "The same switch-off, with one part that has no vendor added.",
+  "proof": "Add a part with no vendor to 10007923's work order. Step 9: \"It shows \"Vendor Missing\", a PO number and \"Receive\".\" Step 10: \"The PO lists it with its Ordered quantity and no vendor.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007927,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007928,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007929,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007930,
+  "verdict": "MERGE",
+  "target": 10007931,
+  "how": "Both need 51 work orders; one set-up is enough.",
+  "proof": "Add to 10007931 before \"Order\": \"Go back to the first page.\" Result: \"The bar still counts 2 parts and the first part is still ticked.\" Ticks cleared on a tab change: 10006757 steps 9 and 10.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007931,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007933,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007934,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007935,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007936,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007937,
+  "verdict": "MERGE",
+  "target": 10008180,
+  "how": "10008180 already adds stock on a work order's PO and opens the new PO; only a few looks are missing.",
+  "proof": "Add to 10008180 step 6: \"The number starts with \"I\" and is not this PO's number. This PO still lists only \"PR-F5-1-02 Radiator\".\" Step 15: \"It shows vendor \"PR-F5-1-02 Vendor\", Destination \"Inventory\" and State \"Draft\".\"",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007938,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007939,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007940,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007941,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007942,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10008023,
+  "verdict": "DUPLICATE",
+  "target": 10006781,
+  "how": "10006781's user already has no right to edit work order lines and does the same New PO.",
+  "proof": "10006781 step 7 (no \"Which line is this part for?\" question), step 8 \"The message \"Saved PO [number] as ordered with PR-S3-9 Vendor.\" shows straight away\", step 10 (listed under Line A, \"Awaiting\"). Add to 10006781's preconditions: \"The role does not have 'Work order lines → Create & Edit'.\"",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008044,
+  "verdict": "MERGE",
+  "target": 10006814,
+  "how": "The same \"Which line is this part for?\" question, with more lines on the work order.",
+  "proof": "Add to 10006814's work order a line C waiting for approval, D declined and E completed. Step 6: \"It lists Line A and Line B and not Line C, D or E.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008045,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008105,
+  "verdict": "MERGE",
+  "target": 10006806,
+  "how": "The highlight shows on the screen where 10006806 ends.",
+  "proof": "Add to 10006806 step 6: \"The group that holds \"PR-S3-34 Belt\" is open and its row is highlighted in amber, fading out over about two seconds.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10008109,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10008174,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008178,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008179,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008180,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008181,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008182,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008183,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008184,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008185,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008186,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008200,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008201,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008202,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008204,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10008205,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10008206,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008213,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10008214,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10008215,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008219,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Wrong folder: it checks the Inventory page, not ordering. Move it to \"Gather and follow parts needs\". The colours follow a saved PO answer (today's Inventory list rule).",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10008220,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008224,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008226,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008227,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008228,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008229,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008247,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008320,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008321,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008364,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008431,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008432,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008433,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008434,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008439,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008440,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008441,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008446,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008546,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008548,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008654,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The PO's answer t11 (28 Dec 2026) gives this right download and print only. Add to step 3: \"\"Send Email\" is not offered to this user, or shows disabled.\"",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008655,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008658,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ }
+]

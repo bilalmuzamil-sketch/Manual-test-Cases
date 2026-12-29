@@ -1,0 +1,626 @@
+[
+ {
+  "id": 10006569,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change. The note only names similar tests; it reports no fault in this one.",
+  "source": "S1-R1, S16-R11",
+  "in_eighth": false
+ },
+ {
+  "id": 10006579,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change and no hold. The set-up gives the part the same tab with today's rule and with SV-14295 (no cost and no sell price = Requested; cost and sell price = Quoted), so it can run now.",
+  "source": "PO Q135: hold only \"where a part is Requested or Quoted because of its sell price\"; sixth-list NOTES-1: \"The part is now Requested or Quoted both with today's rule and with SV-14295, so these tests can run now.\" (test PR-S1-11)",
+  "in_eighth": false
+ },
+ {
+  "id": 10006585,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change and no hold. The set-up gives the part the same tab with today's rule and with SV-14295 (no cost and no sell price = Requested; cost and sell price = Quoted), so it can run now.",
+  "source": "PO Q135: hold only \"where a part is Requested or Quoted because of its sell price\"; sixth-list NOTES-1: \"The part is now Requested or Quoted both with today's rule and with SV-14295, so these tests can run now.\" (test PR-S1-17)",
+  "in_eighth": false
+ },
+ {
+  "id": 10006586,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Title: An approved estimate's part goes to the Auth To Order tab",
+  "source": "S1-R29: \"Auth To Order: a part on an approved work-order line\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10006590,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 5 result: The Drafts modal opens. A row shows the noted PO number with \"Vendor Missing\" and \"Parts Missing\".",
+  "source": "S3-R15: \"what is missing (Vendor Missing, Parts Missing\"; S3-R25: a PO with no lines always needs attention as Parts Missing",
+  "in_eighth": false
+ },
+ {
+  "id": 10006593,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change. The note only names a similar test.",
+  "source": "S1-R6",
+  "in_eighth": false
+ },
+ {
+  "id": 10006599,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change. The note only names a similar test.",
+  "source": "S1-N2",
+  "in_eighth": false
+ },
+ {
+  "id": 10006608,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "stuck",
+  "text": "Precondition: Have a work order for customer \"PR-S1-40 Customer\" with one approved line holding part \"PR-S1-40-HOSE\" (description \"PR-S1-40 Hose\", quantity 2, vendor \"PR-S1-40 Vendor\", cost $25.00, sell price $40.00), ordered with its \"Order\" button 11 calendar days before today, counted in the location's time zone, with 1 of the 2 received and 1 still to come. Place this order ahead of the test day.\nStep 5 result: A confirmation titled \"Cancel the 1 PR-S1-40 Hose not yet received?\" opens with \"The job still needs this 1\" ticked, \"Keep on Order\" and \"Cancel\".\nStep 7 stays as it is. Do not add \"the 1 cancelled went to Auth To Order\": it cannot be seen on the Receive tab.",
+  "source": "S5-R5, S5-R6: \"The job still needs this 1\" when [N] is 1, ticked by default; S1-R7",
+  "in_eighth": false
+ },
+ {
+  "id": 10006613,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change and no hold. The 48 lines are not approved, so they can never be on Auth To Order. If they are Requested or Quoted does not change the result.",
+  "source": "S1-R29: \"Auth To Order: a part on an approved work-order line\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10006616,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "stuck",
+  "text": "Precondition, add: On the \"PR-S1-48 Alpha\" work order, have a second line that is not approved holding part \"PR-S1-48-REQ\" (quantity 1, no cost and no sell price), so the Requested tab is not empty.\nStep 2 result: The \"Part Number\" header shows the sort arrow: the tab is sorted by Part Number.",
+  "source": "S1-R10 (sortable column headers; the sort is kept between tabs)",
+  "in_eighth": false
+ },
+ {
+  "id": 10006617,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "stuck",
+  "text": "Precondition, add: On the \"PR-S1-49 Alpha\" work order, have a second line that is not approved holding part \"PR-S1-49-REQ\" (quantity 1, no cost and no sell price), so the Requested tab is not empty.\nStep 2 result: The \"Margin\" header shows the sort arrow: the tab is sorted by Margin.\nStep 5 result: The \"Margin\" header shows the sort arrow again: the Requested tab is sorted by Margin again.",
+  "source": "S1-R10; 28 Dec comment, item 150: \"If the next tab doesn't have the sorted column, it shows oldest first\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10006628,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Title: Opening Tasks from the menu again sets Group By back to Work Order",
+  "source": "S1-R45: Tasks opens grouped by work order",
+  "in_eighth": false
+ },
+ {
+  "id": 10006633,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change. The note only names similar tests.",
+  "source": "S1-R18",
+  "in_eighth": false
+ },
+ {
+  "id": 10006652,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change and no hold. The set-up gives the part the same tab with today's rule and with SV-14295 (no cost and no sell price = Requested; cost and sell price = Quoted), so it can run now.",
+  "source": "PO Q135: hold only \"where a part is Requested or Quoted because of its sell price\"; sixth-list NOTES-1: \"The part is now Requested or Quoted both with today's rule and with SV-14295, so these tests can run now.\" (test PR-S1-84)",
+  "in_eighth": false
+ },
+ {
+  "id": 10006667,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Title: A new vendor on Receive moves only that part and keeps the PO number\nPrecondition, add: On the same line, have a second part \"PR-S1-99-BELT\" (quantity 1, vendor \"PR-S1-99 Vendor\", cost $15.00, sell price $30.00), ordered on the same PO and not received. Note the PO number.\nSteps:\n1. Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation. -> Tasks opens on the \"Requested\" tab.\n2. Click the \"Receive\" tab. -> The tab opens.\n3. Click the \"Group By\" chip. -> The Group By choices open.\n4. Click \"Vendor\". -> The chip reads \"Group By: Vendor\".\n5. Type \"PR-S1-99\" in Search. -> The \"PR-S1-99 Vendor\" group is listed.\n6. Expand the \"PR-S1-99 Vendor\" group. -> \"PR-S1-99-HOSE\" and \"PR-S1-99-BELT\" show, both with the noted PO number.\n7. Choose \"PR-S1-99 Vendor Two\" in the Vendor of \"PR-S1-99-HOSE\". -> The new vendor shows.\n8. Click \"Save\" on the row. -> The \"PR-S1-99 Vendor Two\" group opens with \"PR-S1-99-HOSE\", which still shows the noted PO number and is highlighted in amber, fading out over about two seconds. \"PR-S1-99-BELT\" is still under \"PR-S1-99 Vendor\" with the noted PO number.",
+  "source": "S1-R43: \"A vendor change moves only that line\"; S1-R56: the amber highlight is for a part that moves to another group or tab",
+  "in_eighth": false
+ },
+ {
+  "id": 10006679,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change. The note only names a similar test.",
+  "source": "S1-R48",
+  "in_eighth": false
+ },
+ {
+  "id": 10006693,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wording",
+  "text": "Step 4 result: The hose shows; the Auth To Order tab has no Assignee column.\nStep 6 result: The Receive tab opens. It has no Assignee column.",
+  "source": "S1-R22: \"no Tasks tab shows it as a column\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10006695,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wording",
+  "text": "No hold. In the precondition change \"(quantity 1, no sell price)\" to \"(quantity 1, no cost and no sell price)\", so the hose is Requested with today's rule and with SV-14295.",
+  "source": "PO Q135: hold only \"where a part is Requested or Quoted because of its sell price\"; sixth-list NOTES-1: \"The part is now Requested or Quoted both with today's rule and with SV-14295, so these tests can run now.\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10006698,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wrong",
+  "text": "Precondition 1: Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'Work orders → View'.\nPrecondition 2: Have a user \"PR-S1-130 Buyer\" at this location whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.\nAdd: Make sure Settings → Work Orders → 'Require Ordering Parts' is on.\nAdd: Have a vendor named \"PR-S1-130 Vendor\".\nAdd: Have a work order for customer \"PR-S1-130 Mine\" with one approved line holding \"PR-S1-130-A\" (not ordered) and \"PR-S1-130-B\" (ordered, not received). Both were added and ordered by \"PR-S1-130 Buyer\".\nAdd: Have a work order for customer \"PR-S1-130 Other\" with one approved line holding \"PR-S1-130-C\" (not ordered) and \"PR-S1-130-D\" (ordered, not received). Both were added and ordered by a different user.\nEach part: quantity 1, vendor \"PR-S1-130 Vendor\", cost $5.00, sell price $10.00.\nStep 4 result: The chip still reads \"Assignee: PR-S1-130 Buyer\". The \"PR-S1-130 Mine\" group is listed; \"PR-S1-130 Other\" is not.\nStep 5 result: The chip still reads \"Assignee: PR-S1-130 Buyer\".\nStep 6 result: The chip still reads \"Assignee: PR-S1-130 Buyer\". The \"PR-S1-130 Mine\" group is listed; \"PR-S1-130 Other\" is not.",
+  "source": "S1-R33: \"The filter applies on every tab and stays while staff switch tabs\"; S1-R22: \"the staff member who last acted on the part\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10007784,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Keep the eighth list's set-up change (\"Save\" on the row before \"Order\"). Its steps still have the fault, so also:\nPrecondition 1: add 'Invoicing & payments → View' and 'Invoicing & payments → Create & Edit'.\nStep 3: Click the \"Finance\" tab. -> The Finance tab opens.\nStep 4: Click \"Create Invoice\". -> A completion window opens and its own \"Create Invoice\" button is greyed out: the third hose is not received.\nStep 5: Click \"Cancel\" in the window. -> The window closes and no invoice was created.\nStep 6: Click the \"Parts\" tab. -> The hose still shows as two parts: 2 received, and 1 with a blue \"Order\" button. The work order's status is not \"Complete\".",
+  "source": "S8-R4: \"an outstanding vendor receipt blocks work-order completion, review and customer invoicing\"; 27 Dec comment, items 11 and 23 (the row \"counts as not received\"; the Complete wizard can still order parts)",
+  "in_eighth": false
+ },
+ {
+  "id": 10008210,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wording",
+  "text": "No hold. In the precondition change \"PR-F5-1-33 Lamp\" to \"(quantity 1, no cost and no sell price)\", so it is Requested with today's rule and with SV-14295.",
+  "source": "PO Q135: hold only \"where a part is Requested or Quoted because of its sell price\"; sixth-list NOTES-1: \"The part is now Requested or Quoted both with today's rule and with SV-14295, so these tests can run now.\"; tooltip words: 27 Dec comment, item 58",
+  "in_eighth": false
+ },
+ {
+  "id": 10008366,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change. Step 9 already asks for a message about the cost. The proposed text (\"a message shows\") would accept any message. The PO said it is today's own message, so it needs no new PO question.",
+  "source": "PO Q104: \"A negative cost isn't accepted and shows today's own message\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10008368,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 9: Type 2 in the Qty cell of \"PR-F5-6-04 Clip\". -> The quantity shows 2 and the row shows \"Unsaved\".\nStep 10 stays: \"Save\" is greyed out and its tooltip reads \"Still needed: Sell Price.\"",
+  "source": "S1-R31: \"Typing a cost on a Requested tab row fills in the sell price from the pricing matrix\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10006723,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Precondition, add: Slow the connection down (for example a phone hotspot with a weak signal) so the save takes a few seconds.",
+  "source": "S2-R14; 28 Dec comment, item 143: Order and the bar's Save lock the whole table until they finish",
+  "in_eighth": false
+ },
+ {
+  "id": 10006744,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Precondition 1, add: 'Part Library and Inventory → Create & Edit'",
+  "source": "S2-R20: Edit Inventory Part dialog (Part Library and Inventory › Create & Edit)",
+  "in_eighth": false
+ },
+ {
+  "id": 10006750,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "In the preconditions change \"cost no cost\" to \"no cost\".",
+  "source": "S2-R23",
+  "in_eighth": false
+ },
+ {
+  "id": 10006762,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Move \"Checkboxes show at three levels (header, group, part), each indented one step from the level above.\" from the result of step 1 to the result of step 4.",
+  "source": "S2-R19 (groups are closed when the tab opens)",
+  "in_eighth": false
+ },
+ {
+  "id": 10008219,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Text is right. Move the test to the folder \"Gather and follow parts needs\" (section 10000235; it is in 10000236 now).",
+  "source": "Its own reference is story 1 (SV-13715, S1-R1); colours agree with the 28 Dec comment, item 94",
+  "in_eighth": false
+ },
+ {
+  "id": 10006781,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No fault in this test on its own. Only if 10008023 is removed, add: \"The role does not have 'Work order lines → Create & Edit'.\"",
+  "source": "28 Dec comment, item 90: \"They don't need Work order lines › Create & Edit\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10006789,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wording",
+  "text": "Title: Part Library and Inventory View alone allows Download and Print, not email",
+  "source": "PO t11 / 28 Dec comment, item 108: \"Vendor and order management › Create & Edit and See Financial Data each also allow all three\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10006790,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change. The note says no other test emails a Draft; 10007371 step 5 does (\"The email is sent, and PO detail still shows Draft.\"). This test checks an ordered PO and that the email arrives with the right copy.",
+  "source": "S3-N1, S4-N1, S3-R6",
+  "in_eighth": false
+ },
+ {
+  "id": 10006818,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Title: With alternate numbering, a reserved Draft gets an A number for the job",
+  "source": "S3-R12, S3-R17",
+  "in_eighth": false
+ },
+ {
+  "id": 10006823,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Step 2 result: You have the number of drafts before the test (0 if there is no button).",
+  "source": "Step 7 compares with \"the number written down\"; S3-R1, S3-R8",
+  "in_eighth": false
+ },
+ {
+  "id": 10008654,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 3 result, add: \"Send Email\" is not offered to this user, or shows disabled.",
+  "source": "PO t11 / 28 Dec comment, item 108: \"Part sales › Create & Edit also allows download and print\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10006839,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Precondition: ... with one saved line \"PR-S4-15 Radiator\" (quantity 1, destination Inventory).",
+  "source": "S4-R14, S2-R4 (a line added to an inventory PO is Draft)",
+  "in_eighth": false
+ },
+ {
+  "id": 10006841,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Precondition: Have a reserved PO created for this test with vendor \"PR-S4-17 Vendor\" and one saved line \"PR-S4-17 Radiator\" (quantity 1, destination Inventory), marked ordered with \"Order\" after a phone order phoned in at 09:00, so it shows \"Parts Missing\".",
+  "source": "S3-R25: \"Order Details Complete (S4-R14) is offered only once the PO has at least one line.\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10006868,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Step 6 result: The row with quantity 4 shows cost $6.00. The row with quantity 6 still shows cost $5.00. Both sell prices still read $8.00.",
+  "source": "27 Dec comment, item 11 (the part ordered again is its own row); S9-R33, S5-E3",
+  "in_eighth": false
+ },
+ {
+  "id": 10006869,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Step 2 result, add: There is no tick box in it, because this is a stock PO.",
+  "source": "S5-R6: \"An inventory PO line shows no tick box\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10006886,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change. The PRD gives no words for the inspection sentence, only its place, and the test checks that. Copying the words from today's screen would take the expected result from the app.",
+  "source": "PRD section 8, S5-R20: \"On a line with inspections, today’s inspection sentence follows the PO sentence.\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10006890,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Title: Delete PO is recorded in the list's Audit Log and the job's Audit Log",
+  "source": "S5-R15; S5-R14 (a PO with no receipts is removed, so its history cannot be opened)",
+  "in_eighth": false
+ },
+ {
+  "id": 10006907,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Replace the precondition on the setting and add the order of set-up:\nSet up in this order. 1) Turn Settings → Work Orders → 'Require Ordering Parts' on. 2) Order the battery (\"PR-S5-54 Battery\") and the second work order's filter and clamp with \"Order\", and receive 1 of the 2 filters. 3) Turn 'Require Ordering Parts' off. 4) Only then approve the line with \"PR-S5-54 Hose\", so it goes to the Receive tab on approval.\nSteps and results stay.",
+  "source": "S1-R15, S4-R1 (setting off: approval or authorization moves parts to Receive); PRD section 8, S5-N6: show only the first: S5-N6, then S5-R19, then S5-N5",
+  "in_eighth": false
+ },
+ {
+  "id": 10006913,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Step 2 result: The PO's status reads \"Partial Delivery\".",
+  "source": "PRD: \"its PO shows Ordered or Partial Delivery, as today\"; 27 Dec comment, item 15; S5-R12",
+  "in_eighth": false
+ },
+ {
+  "id": 10008047,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Step 4 result, add: It shows Ordered 2, Cancelled 0 and Outstanding 2.",
+  "source": "27 Dec comment, item 19: \"Ordered and Outstanding on the same PO line change with it\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10008236,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "wrong",
+  "text": "Step 6 result: The confirmation closes and \"PR-F5-2-11 Filter\" is no longer on the PO. The PO itself is not removed.\nStep 8 result: The PO is not listed.\nStep 9: Type the noted PO number in the search box at the top of the page. -> The search results list the PO: it was not removed.\nStep 10: Click the PO in the search results. -> The PO opens with no part lines. Its status reads \"Fulfilled\", and \"Parts Missing\" does not show.\nSteps 11 and 12: today's steps 10 and 11, unchanged.",
+  "source": "28 Dec comment, item 65 (a PO with no lines whose only vendor invoice is Cancelled: Not A Separate Vendor Invoice leaves the list and shows Fulfilled); S5-R14: \"Only the unreceived lines are removed\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10008443,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change. Each step is one action, as our standard asks; the note reports no fault.",
+  "source": "Test standard: one action per step",
+  "in_eighth": false
+ },
+ {
+  "id": 10008565,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 5 result: A confirmation titled \"Cancel the 2 PR-F6-4-23 Hose not yet received?\" opens with \"The job still needs these 2\" ticked.\nNew step 6: Clear the tick box \"The job still needs these 2\". -> The tick box is cleared.\nStep 7: Click \"Cancel\" in the confirmation. -> The \"PR-F6-4-23 Hose\" row leaves the Receive tab.\nStep 8: Open the part sale for \"PR-F6-4-23 Customer\". -> \"PR-F6-4-23 Hose\" shows quantity 3 and \"Received and Cancelled\".",
+  "source": "S5-R6: one tick box, \"The job still needs these [N]\", ticked by default; 27 Dec comment, item 11 (left ticked, the rest becomes its own row to order again)",
+  "in_eighth": false
+ },
+ {
+  "id": 10006918,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 3 result: Both parts are listed under the work order: \"PR-S6-2 Hose\" shows \"Vendor Missing\" and \"PR-S6-2 Belt\" shows the vendor \"PR-S6-2 Napa\".",
+  "source": "S1-R16: \"Group by work order is the default view (S1-R45)\"; S1-R3",
+  "in_eighth": false
+ },
+ {
+  "id": 10006921,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 3 result: \"PR-S6-5 Filter\" is listed in the Inventory group and \"PR-S6-5 Brake Pad\" under its work order, each with the vendor \"PR-S6-5 Napa\" and its own PO number.",
+  "source": "S1-R16: \"Group by work order is the default view (S1-R45)\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10006922,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Step 8 result, first line: A message reads \"This can't be saved because November 2026 is closed in Accounting. Choose a date in an open period, or ask your accounting administrator to reopen November 2026.\"",
+  "source": "S13-R32 (same sentence)",
+  "in_eighth": false
+ },
+ {
+  "id": 10006924,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Rename every record from \"PR-S6-8 ...\" to \"PR-S6-08 ...\" (\"PR-S6-08 Napa\", \"PR-S6-08 Valley\", \"PR-S6-08 Filter A\", \"PR-S6-08 Filter B\", \"PR-S6-08 Belt\"), type \"PR-S6-08\" in step 3 and \"PR-S6-08-55\" in step 9, and use the same names in every result. No other test uses \"PR-S6-08\".",
+  "source": "S1-N2, S6-R10; \"PR-S6-8\" also finds the records of tests PR-S6-80 and up, so \"Only the three parts\" fails in a correct app",
+  "in_eighth": false
+ },
+ {
+  "id": 10006932,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Write the button as \"Receive This PO (1)\" in every step and result.",
+  "source": "Design board Flow9-5; 28 Dec comment, item 91: \"Where they say nothing, follow the prototype\"; S6-R25",
+  "in_eighth": false
+ },
+ {
+  "id": 10006933,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Write the button as \"Receive This PO (1)\" in every step and result.",
+  "source": "Design board Flow9-5; 28 Dec comment, item 91: \"Where they say nothing, follow the prototype\"; S6-R25",
+  "in_eighth": false
+ },
+ {
+  "id": 10006934,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Write the button as \"Receive This PO (1)\" in every step and result.",
+  "source": "Design board Flow9-5; 28 Dec comment, item 91: \"Where they say nothing, follow the prototype\"; S6-R25",
+  "in_eighth": false
+ },
+ {
+  "id": 10006935,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Write the button as \"Receive This PO (1)\" in every step and result.",
+  "source": "Design board Flow9-5; 28 Dec comment, item 91: \"Where they say nothing, follow the prototype\"; S6-R25",
+  "in_eighth": false
+ },
+ {
+  "id": 10006945,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 6 result, second line: Below it, \"Vendor invoice PR-S6-29-800 from PR-S6-29 Napa can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\" shows.\nStep 7 result: The tooltip reads \"Vendor invoice PR-S6-29-800 from PR-S6-29 Napa can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\"",
+  "source": "28 Dec comment, item 135 (PO t12): \"or use Edit Vendor Invoice if more of a part already on it arrived\"",
+  "in_eighth": true
+ },
+ {
+  "id": 10006953,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Step 7: Make sure \"PR-S6-37 Belt\" is ticked. -> Both lines are ticked.",
+  "source": "Test standard: one plain action per step",
+  "in_eighth": false
+ },
+ {
+  "id": 10006959,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "stuck",
+  "text": "Title: An inactive part on an order line can still be received\nPrecondition: After the PO was placed, \"PR-S6-43 Old Filter\" was made inactive in Inventory.\nStep 10: Type \"PR-S6-43 Old Filter\" in \"Search\" with inactive parts included. -> There is one \"PR-S6-43 Old Filter\" and it is still inactive; no second copy of the part was created.",
+  "source": "S6-R7; screen words as in tests 10007348 and 10007578",
+  "in_eighth": false
+ },
+ {
+  "id": 10006968,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 2 result, third line: \"Subtotal\", \"Tax\" and \"Total\" line up in one right-aligned column below the part lines.",
+  "source": "S10-R1: \"After Add Freight, the receipt summary shows a Freight row\" (this receipt has no freight); S6-R49",
+  "in_eighth": false
+ },
+ {
+  "id": 10006972,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 3: Open the group of the work order. -> \"PR-S6-56 Radiator\" is listed.\nStep 4: Tick \"PR-S6-56 Radiator\". -> It is ticked.\nStep 5: Click \"Receive\". -> Receive Parts opens with \"PR-S6-56 Radiator\" ticked and \"PR-S6-56 Oil Filter\" listed and not ticked.\nStep 6: Tick \"PR-S6-56 Oil Filter\". -> \"Subtotal\" reads $460.00 ($400.00 + 6 × $10.00).\nSteps 7 to 13 stay.",
+  "source": "S1-R29 (the Receive tab holds ordered parts; the six filters are Draft lines); S2-R4 (Draft lines show unticked on Receive; receiving one places it); S6-E6",
+  "in_eighth": false
+ },
+ {
+  "id": 10006987,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "New step 8: Click the first row's \"Part Number\". -> The cursor is in it.\nStep 9: Press Tab repeatedly. -> The cursor goes through the first row's fields in order and its delete icon, then to the second row's \"Part Number\".\nStep 10: today's step 9, unchanged.",
+  "source": "S6-R44: + Add Part puts the cursor in the new line’s Part Number",
+  "in_eighth": false
+ },
+ {
+  "id": 10008264,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 5 result: The tooltip reads \"Vendor invoice PR-F5-3-15-PAID from PR-F5-3-15 Napa can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\", although no part has been entered yet.",
+  "source": "28 Dec comment, item 135 (PO t12): \"or use Edit Vendor Invoice if more of a part already on it arrived\"",
+  "in_eighth": true
+ },
+ {
+  "id": 10007000,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 2 result: White \"Create Return\" and \"Create Credit\" buttons with a grey border sit at the top right, beside the blue \"Edit Vendor Invoice\" button.",
+  "source": "28 Dec comment, item 153: \"Create Return and Create Credit are standard white secondary buttons\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10007006,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "stuck",
+  "text": "Use the eighth list's text. Step 5 result: \"PR-S7-7 Filter\" is chosen, filled in with quantity 2 at $10.00. Step 6: Type 1 in \"Quantity\". -> The credit reads $10.00 (1 × $10.00). Step 15 result: The page lists the linked credit \"PR-S7-7-CM\", $10.00.",
+  "source": "28 Dec comment, item 112 (PO R104): \"Price: the cost billed on that line\"; the quantity can be lowered. The note's \"5.00 as its price\" is not needed",
+  "in_eighth": true
+ },
+ {
+  "id": 10007007,
+  "verdict": "VALID-OTHER-TEXT",
+  "severity": "stuck",
+  "text": "Replace step 2 with:\nStep 2: Click the \"Parts\" tab. -> \"PR-S7-8 Alternator\" shows quantity 1, Received, with its core row.\nStep 3: Click the return icon (\"Return\") on the row of \"PR-S7-8 Alternator\". -> The \"Add new part return request\" window opens with \"Return reason\" and \"Quantity\".\nStep 4: Type \"Wrong part\" in \"Return reason\". -> \"Return reason\" reads \"Wrong part\".\nStep 5: Type 1 in \"Quantity\". -> \"Quantity\" reads 1.\nStep 6: Click \"Save & Close\". -> The return of \"PR-S7-8 Alternator\" is recorded.\nStep 1 result becomes: The work order opens. Today's steps 3 to 6 follow as 7 to 10.",
+  "source": "S7-R17, S7-R8 (job lines are returned from their work order, as today); clicks as in test 10008461, steps 4 to 7",
+  "in_eighth": false
+ },
+ {
+  "id": 10007009,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Use the eighth list's text in full (title \"The credit received for a return does not take the parts off stock again\"; Returns, \"Receive Credit\", \"Post Credit\"; In Stock still reads 1).",
+  "source": "28 Dec comment, items 112 and 123 (PO R104, R96): \"A credit recorded on an existing return, from Returns, doesn't take stock off again\"; S7-R13",
+  "in_eighth": true
+ },
+ {
+  "id": 10007010,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Use the eighth list's text. Step 5 result: \"PR-S7-11 Filter\" is chosen, filled in with quantity 2 at $10.00. Step 6: Type 1 in \"Quantity\". -> The credit reads $10.00 (1 × $10.00).",
+  "source": "28 Dec comment, item 112 (PO R104): \"Quantity: what isn't returned or credited yet on that line\"",
+  "in_eighth": true
+ },
+ {
+  "id": 10007011,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Step 6: Click \"Receive Parts (1)\". -> \"PR-S7-12 Mirror\" is received.\nStep 13 result: The return is recorded.\nNew step 14: Click \"Inventory\" in the Parts left navigation (top menu \"Parts\"). -> The Inventory page opens.\nNew step 15: Type \"PR-S7-12 Mirror\" in \"Search\". -> \"PR-S7-12 Mirror\" shows 0 units on hand.",
+  "source": "S6-R38 (button name), S7-R16",
+  "in_eighth": false
+ },
+ {
+  "id": 10007012,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Step 8 result: An error message shows and nothing says the return was saved. The page keeps \"PR-S7-13 Filter\" and quantity 1.",
+  "source": "PRD section 8, story 7: \"A failed return or credit save shows the existing Returns flow’s message, as today.\" (the PRD gives no words)",
+  "in_eighth": false
+ },
+ {
+  "id": 10008408,
+  "verdict": "INVALID",
+  "severity": "",
+  "text": "No change. The PO said only that it can't be split, as today; no source says how the app refuses. Keeping only what the shipped screen does would take the expected result from the app.",
+  "source": "PO Q134 / 28 Dec comment, item 61: \"can’t be split, as today\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10007022,
+  "verdict": "VALID",
+  "severity": "stuck",
+  "text": "Step 4 result: An error message shows. \"PR-S8-10 Filter\" does not show \"Awaiting Vendor Invoice\" and still shows waiting to be received.\nNew step 6: Reload the page. -> \"PR-S8-10 Filter\" still shows waiting to be received.",
+  "source": "PRD section 8, story 8: \"Receive Later and Create Invoice keep their existing messages.\" (the PRD gives no words); S8-R4",
+  "in_eighth": false
+ },
+ {
+  "id": 10007028,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 2 result: The Cost box shows $66.00000.",
+  "source": "S6-R22: unit costs display all five decimals (\"a unit cost of $2 displays as $2.00000\")",
+  "in_eighth": false
+ },
+ {
+  "id": 10007030,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 2 result: The Cost box shows $7.50000.\nStep 3 result: The Cost box shows $1.00000.",
+  "source": "S6-R22: unit costs display all five decimals (\"a unit cost of $2 displays as $2.00000\")",
+  "in_eighth": false
+ },
+ {
+  "id": 10007031,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 2 result: The Cost box shows $66.00000.",
+  "source": "S6-R22: unit costs display all five decimals (\"a unit cost of $2 displays as $2.00000\")",
+  "in_eighth": false
+ },
+ {
+  "id": 10007034,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 2 result: The Cost box shows $66.00000.",
+  "source": "S6-R22: unit costs display all five decimals (\"a unit cost of $2 displays as $2.00000\")",
+  "in_eighth": false
+ },
+ {
+  "id": 10007035,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 3 result: The Cost box shows $12.00000.",
+  "source": "S6-R22: unit costs display all five decimals (\"a unit cost of $2 displays as $2.00000\")",
+  "in_eighth": false
+ },
+ {
+  "id": 10007036,
+  "verdict": "VALID",
+  "severity": "wording",
+  "text": "Precondition: (quantity 1, cost $100.00, no price yet)",
+  "source": "Typing fault only: \"price no price\"",
+  "in_eighth": false
+ },
+ {
+  "id": 10007037,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 2 result: The Cost box shows $50.00000.",
+  "source": "S6-R22: unit costs display all five decimals (\"a unit cost of $2 displays as $2.00000\")",
+  "in_eighth": false
+ },
+ {
+  "id": 10007038,
+  "verdict": "VALID",
+  "severity": "wrong",
+  "text": "Step 2 result: The Cost box shows $40.00000.",
+  "source": "S6-R22: unit costs display all five decimals (\"a unit cost of $2 displays as $2.00000\")",
+  "in_eighth": false
+ }
+]

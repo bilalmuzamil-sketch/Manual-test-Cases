@@ -1,0 +1,2082 @@
+[
+ {
+  "id": 10007174,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007175,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007176,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007177,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The QuickBooks country is not named and I found no twin for the other country by title. Say \"a US location connected to a US QuickBooks company\" and add a Canada twin, or write down why the country cannot change this result.",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007178,
+  "verdict": "DUPLICATE",
+  "target": 10007471,
+  "how": "",
+  "proof": "10007471 step 7: 'The vendor invoice page shows the full number \"PRS17-3-ABCDEFGHIJKLMNOPQ\". It also shows \"QuickBooks reference\" with \"7-3-ABCDEFGHIJKLMNOPQ\" (its last 21 characters).' Step 8: 'One bill is found with the number \"7-3-ABCDEFGHIJKLMNOPQ\".' Step 9 gives the bill total.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007179,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007180,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007181,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007182,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007183,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007184,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007185,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007186,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007187,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007188,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Old message in Steps 8 and 9. The PO changed it on 28 Dec (item 135). Both become: \"Vendor invoice PR-S13-15-INV from PR-S13-15 Vendor can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\" Already drafted in the eighth list, not yet in TMS.",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007189,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Old message in Step 7. It becomes: \"Vendor invoice PR-S13-16-INV from PR-S13-16 Vendor can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\" (PO, 28 Dec, item 135). Already drafted in the eighth list, not yet in TMS.",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007190,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Old message in Step 5. It becomes: \"Vendor invoice PR-S13-17-INV from PR-S13-17 Vendor can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\" (PO, 28 Dec, item 135). Already drafted in the eighth list, not yet in TMS.",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007191,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007192,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007193,
+  "verdict": "MERGE",
+  "target": 10007195,
+  "how": "One read-only test of the row menu, \"Continue Receiving is offered only while parts can still be received\". Add the paid vendor invoice \"PR-S13-22-PAID\" (1 of 2 received, paid in full) to the preconditions, search \"PR-S13-22\", and open its \"⋮\".",
+  "proof": "Line to add to 10007195: 'Click the \"⋮\" on the \"PR-S13-22-PAID\" row.' Result: 'The menu lists \"History\". \"Continue Receiving\" and \"Delete Vendor Invoice\" are not in the menu.'",
+  "fix": "The sign-in has no \"Vendor and order management → Delete\", so \"Delete Vendor Invoice is not in the menu\" passes for the wrong reason. The merged test needs that permission.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007194,
+  "verdict": "MERGE",
+  "target": 10007195,
+  "how": "Same row-menu check. Add the unpaid vendor invoice \"PR-S13-22-FULL\" (both parts received) to the preconditions of 10007195 and open its \"⋮\".",
+  "proof": "Line to add to 10007195: 'Click the \"⋮\" on the \"PR-S13-22-FULL\" row.' Result: 'The menu lists \"History\" and \"Edit Vendor Invoice\". \"Continue Receiving\" is not in the menu.'",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007195,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Add \"Vendor and order management → Delete\" to the sign-in. Without it \"Delete Vendor Invoice\" is hidden for every invoice, so its absence on the carrier invoice proves nothing. Add to Step 4: 'and \"Delete Vendor Invoice\"' as the control. Title after the merge: \"Continue Receiving is offered only while parts can still be received\".",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007196,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007197,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007198,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007199,
+  "verdict": "MERGE",
+  "target": 10007202,
+  "how": "Same set-up (work order radiator, $100.00) and the same clicks up to \"+ Vendor charge\". No step is added: widen two results of 10007202. The tooltip and the missing info icon are already in 10007754 steps 5 and 6.",
+  "proof": "10007202 Step 5 becomes: 'Receive Parts opens with a \"Tax\" row, a \"+ Vendor charge\" link and Total $100.00.' Step 6 becomes: 'A charge row appears with a name box, an amount box and a trash icon.'",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007200,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007201,
+  "verdict": "DUPLICATE",
+  "target": 10007170,
+  "how": "",
+  "proof": "10007170 (vendor with no default tax, part $60.00, charge $5.00): step 4 \"The charge shows Handling $5.00\", step 8 \"Receive Parts closes with no error message\", step 11 \"The vendor invoice shows Handling $5.00 as its own line ... The total reads $75.00 ($60.00 + $5.00 + $10.00)\", so no tax was needed.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007202,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007203,
+  "verdict": "DUPLICATE",
+  "target": 10007449,
+  "how": "",
+  "proof": "10007449 step 4: 'Receive Parts opens with the line ... showing Part Number, Description, Qty Ordered 2 and a \"Qty Received\" box. No Cost, Sell or Total column shows, and no Subtotal, Tax, Freight or Total amount shows below the lines. \"+ Add Freight\", \"+ Record Carrier Invoice\" and \"+ Vendor charge\" do not appear under the parts list.' Same role, same screen, same kind of line.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007204,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007205,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"Click the confirm button in the confirmation\" names no button. Use its exact label from the design.",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007206,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007207,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007208,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"Click the confirm button in the confirmation\" names no button. Use its exact label from the design.",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007209,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007210,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"Click the confirm button in the confirmation\" names no button. Use its exact label from the design.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007211,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007212,
+  "verdict": "DUPLICATE",
+  "target": 10008025,
+  "how": "10008025 adds the date of the held document, so it is the one to keep.",
+  "proof": "10008025 has the same two shares ($340.00 paid, $160.00, printed total $500.00) and the same edit (300 to 350). Its step 6: 'The original \"PR-A2-11-123\" row still reads Paid, $340.00. A row \"PR-A2-11-123-A1\" for $50.00 ($350.00 − $300.00) shows the \"Needs Export Review\" badge with \"Over the printed total\" ($340.00 + $50.00 + $160.00 = $550.00).' Steps 3 and 4 give the same -A1 field and message.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007213,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"Click the confirm button in the confirmation\" names no button. Use its exact label from the design.",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007214,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007215,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007216,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007217,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007218,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007219,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007220,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007221,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007222,
+  "verdict": "MERGE",
+  "target": 10007221,
+  "how": "Same box, same held invoice. Put Cancel first, so a wrong refusal cannot stop it: after Step 3 click \"Cancel\", then \"Correct Number\" again, type the number again and save. 7 steps.",
+  "proof": "Lines to add to 10007221 after Step 3: 'Click \"Cancel\".' Result: 'The box closes. The invoice still reads \"PR-S13-48-88\" and the badge still shows the duplicate reason.' Then 'Click \"Correct Number\" again.' and 'Type \"PR-S13-48-77\" in \"New invoice number\".'",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007223,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007224,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007225,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "A step opens the work order, but the sign-in does not name the right for it. Add \"Work orders → View\" to the sign-in line.",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007226,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007227,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007228,
+  "verdict": "MERGE",
+  "target": 10007963,
+  "how": "Same screen (Receive Parts), same action (a cost typed in an empty Cost box). 10007963 already checks \"Cost missing\" and the total before and after; only the amber outline is added. 10007227 step 5 also checks the amber outline on a work order line.",
+  "proof": "10007963 Step 3 becomes: 'The empty Cost box of \"PR-TP-B-17 Hose\" has an amber outline and \"Cost missing\" under it.' Step 4 becomes: 'The amber outline and \"Cost missing\" go away.' The total check stays.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007229,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007230,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007231,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007232,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007233,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"can record vendor payments\" does not name the right. Our own notes disagree: the setup file says \"Vendor and order management → Create & Edit\", 10007613 uses \"Invoicing & payments → Create & Edit\". Settle it once and name it. Step 1 does not say where to start: use 'Go to \"Vendor Invoices\", click the \"⋮\" on the \"PR-S13-60-A\" row and click the vendor payment action.' (the path 10007613 uses).",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007234,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007235,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007236,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007237,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007238,
+  "verdict": "MERGE",
+  "target": 10007237,
+  "how": "Same list, same search, one more column to read on the same row. No step is added.",
+  "proof": "Line to add to Step 2 of 10007237: 'The \"Received By\" cell of the \"PR-S13-64-A\" row shows your full name as plain text, with no initials circle.' Precondition: \"PR-S13-64-A\" is saved by you.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007239,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007240,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007241,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007242,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007243,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007244,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007245,
+  "verdict": "DUPLICATE",
+  "target": 10007611,
+  "how": "10007611 has a real step; this one only says \"Look for the Vendor Bill Export in the reports\".",
+  "proof": "10007611 step 2: \"The top menu shows Parts, but no Reports: the Vendor Bill Export is not offered to this user.\" Step 1 shows Vendor Invoices still opens.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007246,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007247,
+  "verdict": "DUPLICATE",
+  "target": 10007475,
+  "how": "",
+  "proof": "10007475 step 2: the row \"shows \"QB Unexported\"\", and step 6 with the Status filter on Unpaid: '\"PRS17-7-88507\" is listed, with Status \"Unpaid\" and no \"Needs Export Review\" badge.' 10007235 step 7 in this folder also says '\"PR-S13-62-Q\" keeps its own status (Unpaid) with its \"QB Unexported\" badge.'",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007248,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The QuickBooks country is not named and I found no twin for the other country by title. Say \"a US location connected to a US QuickBooks company\" and add a Canada twin, or write down why the country cannot change this result.",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007249,
+  "verdict": "MERGE",
+  "target": 10007485,
+  "how": "Same rule and same result (one PO, two vendor invoices, two bills). 10007485 starts with the first receipt already sent, which is shorter.",
+  "proof": "10007485 step 4 \"saves as a second vendor invoice\" and step 5 \"Two bills exist, \"PRS17-17-A\" for $20.00 and \"PRS17-17-B\" for $20.00\". Lines to add to Step 4: 'No \"Add to vendor invoice\" question shows. Vendor Invoices lists both numbers for the same purchase order.'",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007250,
+  "verdict": "MERGE",
+  "target": 10007484,
+  "how": "Same flow: one work order PO and one inventory PO received on one number, then the bill in QuickBooks. Add the bill lines and the list row. The ShopView part is also in 10007174 (one row, \"Multiple orders\", $340.00).",
+  "proof": "10007484 step 13 has \"There is one bill\" and step 14 the total and both PO numbers. Lines to add: Step 12 'Its row reads \"Multiple orders\" with \"Posted\" beside the status.' Step 14 'It has the radiator line $250.00 and the coolant line $24.00.'",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007252,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"can record vendor payments\" does not name the right. Our own notes disagree: the setup file says \"Vendor and order management → Create & Edit\", 10007613 uses \"Invoicing & payments → Create & Edit\". Settle it once and name it.",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007253,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007254,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007255,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007256,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007257,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007258,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007259,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Wrong amount: a second correction starts from the corrected figures, not the original $100.00 (PO, 28 Dec, item 130). Precondition: 'Then have its cost corrected to $105.00 with Edit Vendor Invoice, which saved the linked additional vendor invoice \"PR-S13-86-INV-A1\" for $5.00.' Step 2: \"the cost at $105.00, the corrected figure, not $100.00\". Change the cost to 115.00. Last result: '\"PR-S13-86-VEND-77\" is listed at $10.00 ($115.00 − $105.00), not $15.00.' Already drafted in the eighth list.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007260,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 5 \"Click the save button\" should name it: 'Click \"Save Vendor Invoice\".' No linked number field shows, so the button keeps that name (S13-R16).",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007261,
+  "verdict": "DUPLICATE",
+  "target": 10007067,
+  "how": "",
+  "proof": "10007067 (10 received, lowered to 8 on an unpaid vendor invoice): step 5 \"The line Total reads $40.00 (8 × $5.00)\", step 6 \"The vendor invoice totals $40.00\", step 9 \"The quantity in stock reads 8.\" That is one stock movement of 2. The \"saved.\" message is in 10007254 step 4.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007262,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "A step opens the work order, but the sign-in does not name the right for it. Add \"Work orders → View\" to the sign-in line. Make the title say what it tests: \"Lowering a work-order line to 0 sends all of it to Receive\".",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007263,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007264,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007265,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007266,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007267,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007268,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007269,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007270,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007271,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007272,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The full credit needs the freight and the charge set to 0 too, or it is not $230.00. Add after Step 3: \"Change Freight to 0.00 (leave it if it already reads 0.00).\" and 'Change \"PR-S13-99 Fee\" to 0.00 (leave it if it already reads 0.00).' Then \"Tax and Total read $0.00.\" Already drafted in the eighth list.",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007273,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "A step opens the work order's purchase order. Say how: 'Go to \"Purchase Orders\" and open the PO that holds \"PR-S13-100 Radiator\"', which needs no work order right.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007274,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The QuickBooks country is not named and I found no twin for the other country by title. Say \"a US location connected to a US QuickBooks company\" and add a Canada twin, or write down why the country cannot change this result.",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007275,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "A step opens the work order, but the sign-in does not name the right for it. Add \"Work orders → View\" to the sign-in line.",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007276,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007277,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007278,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007279,
+  "verdict": "MERGE",
+  "target": 10007254,
+  "how": "Same set-up (unpaid, neither QuickBooks nor Accounting Hub) and the same two first steps.",
+  "proof": "Line to add to Step 2 of 10007254: \"No blue alert about QuickBooks or Accounting Hub shows.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007280,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007281,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007282,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007283,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 5 expects the invoice and credit to be \"settled with a $0.00 vendor payment, leaving $90.00 owed\", but no step makes a payment and a $10.00 credit cannot settle a $100.00 invoice. Make it the full credit: 'with a correction \"PR-S13-110-INV-C1\" of $100.00 (Qty Received 0) waiting for confirmation'; name the right to record vendor payments in the sign-in line; Step 4 credit reads $100.00. Replace Step 5 with: 'Start a vendor payment for \"PR-S13-110-INV\".' / 'Apply credit \"PR-S13-110-INV-C1\" to the payment.' (Result: \"The payment amount reads $0.00 ($100.00 − $100.00).\") / \"Save the payment.\" (Result: '\"PR-S13-110-INV\" reads Paid.')",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007284,
+  "verdict": "MERGE",
+  "target": 10006922,
+  "how": "Same screen, same closed November 2026, same refusal. 10006922 also corrects the date and saves. It only needs the full message.",
+  "proof": "10006922 Step 8 becomes: '\"This can't be saved because November 2026 is closed in Accounting. Choose a date in an open period, or ask your accounting administrator to reopen November 2026.\" shows.' It already checks that the window stays open and that the part is still ticked.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007285,
+  "verdict": "DUPLICATE",
+  "target": 10007510,
+  "how": "",
+  "proof": "10007510 step 1: \"Closing is refused and \"PRS18-18-88618\" is listed among the blocking transactions.\" Same hold (Line cost missing), same Accounting Hub location.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007286,
+  "verdict": "DUPLICATE",
+  "target": 10007492,
+  "how": "",
+  "proof": "10007492 step 5: 'The message \"This vendor invoice is paid in QuickBooks. Remove the payment in QuickBooks first, then try again.\" shows. Vendor invoice \"PRS17-24-88524\" is still listed with Total Cost $45.00.' Same set-up: sent to QuickBooks, then paid in QuickBooks.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007287,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The QuickBooks country is not named and I found no twin for the other country by title. Say \"a US location connected to a US QuickBooks company\" and add a Canada twin, or write down why the country cannot change this result.",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007289,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007290,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007291,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "A step opens the work order, but the sign-in does not name the right for it. Add \"Work orders → View\" to the sign-in line.",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007292,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007293,
+  "verdict": "MERGE",
+  "target": 10008039,
+  "how": "Same role, same list, same row menu, read only. Add vendor invoice \"PR-A2-26-PART\" for $120.00 with a vendor payment of $50.00 (Partial). 10008039 already has the control row.",
+  "proof": "Line to add to 10008039: 'Close the menu and click the \"⋮\" on the \"PR-A2-26-PART\" row.' Result: 'The row reads Partial. The menu lists \"History\"; \"Delete Vendor Invoice\" is not listed.'",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007294,
+  "verdict": "MERGE",
+  "target": 10008039,
+  "how": "Add unpaid vendor invoice \"PR-A2-26-RET\" for 2 inventory filters, with 1 returned with \"Create Return\" on it.",
+  "proof": "Line to add to 10008039: 'Close the menu and click the \"⋮\" on the \"PR-A2-26-RET\" row.' Result: 'The menu lists \"Edit Vendor Invoice\"; \"Delete Vendor Invoice\" is not listed.'",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007295,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The QuickBooks country is not named and I found no twin for the other country by title. Say \"a US location connected to a US QuickBooks company\" and add a Canada twin, or write down why the country cannot change this result.",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007296,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "A step opens the work order, but the sign-in does not name the right for it. Add \"Work orders → View\" to the sign-in line.",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007297,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "A step opens the work order, but the sign-in does not name the right for it. Add \"Work orders → View\" to the sign-in line.",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007298,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "A step opens the work order, but the sign-in does not name the right for it. Add \"Work orders → View\" to the sign-in line.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007299,
+  "verdict": "MERGE",
+  "target": 10008039,
+  "how": "Add unpaid vendor invoice \"PR-A2-26-CORE\" for an alternator with its core on an open work order, the core marked Ok on the work order.",
+  "proof": "Line to add to 10008039: 'Close the menu and click the \"⋮\" on the \"PR-A2-26-CORE\" row.' Result: 'The menu lists \"Edit Vendor Invoice\"; \"Delete Vendor Invoice\" is not listed.'",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007300,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "A step opens the work order, but the sign-in does not name the right for it. Add \"Work orders → View\" to the sign-in line.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007301,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007302,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "A step opens the work order, but the sign-in does not name the right for it. Add \"Work orders → View\" to the sign-in line. Also add \"Invoicing & payments → Create & Edit\": Step 4 expects \"Create Invoice\" to be available (10007301 already names it).",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007303,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "A step opens the work order, but the sign-in does not name the right for it. Add \"Work orders → View\" to the sign-in line.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007304,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007305,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007306,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007308,
+  "verdict": "DUPLICATE",
+  "target": 10007175,
+  "how": "",
+  "proof": "10007175 step 10: \"The vendor invoice page lists all three POs. The radiator line shows the work order, the pads line shows the part sale, and the filter line shows \"Inventory\". Total reads $560.00.\" The \"Qty Received\" column is in 10007174 step 11: 'The column heading reads \"Qty Received\".'",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007309,
+  "verdict": "MERGE",
+  "target": 10007263,
+  "how": "Same role (no See Financial Data), same form. Make the part on \"PR-S13-90-INV\" an alternator at $150.00 with its core at $40.00.",
+  "proof": "Line to add to Step 2 of 10007263: 'The alternator and its core row show with no money amounts, and there is no \"Core Charge\" box.' 10007263 already says \"No vendor, quantity, cost or tax box and no cost or total amounts show.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007785,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The QuickBooks country is not named and I found no twin for the other country by title. Say \"a US location connected to a US QuickBooks company\" and add a Canada twin, or write down why the country cannot change this result.",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007786,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The QuickBooks country is not named and I found no twin for the other country by title. Say \"a US location connected to a US QuickBooks company\" and add a Canada twin, or write down why the country cannot change this result.",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007955,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007956,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007971,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007972,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007973,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007974,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007975,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007976,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007977,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007978,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007981,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "A step opens the work order, but the sign-in does not name the right for it. Add \"Work orders → View\" to the sign-in line.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007982,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007985,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007986,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"can record vendor payments\" does not name the right. Our own notes disagree: the setup file says \"Vendor and order management → Create & Edit\", 10007613 uses \"Invoicing & payments → Create & Edit\". Settle it once and name it.",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007987,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"can record vendor payments\" does not name the right. Our own notes disagree: the setup file says \"Vendor and order management → Create & Edit\", 10007613 uses \"Invoicing & payments → Create & Edit\". Settle it once and name it.",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007988,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007989,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007990,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007991,
+  "verdict": "MERGE",
+  "target": 10007230,
+  "how": "Same screen and same action. Add a radiator line at $100.00 to \"PR-S13-57-INV\", so the total is checked with one cost missing and again once it is typed. No step is added.",
+  "proof": "10007230: precondition becomes 'for 1 \"PR-S13-57 Radiator\" at $100.00 and 2 of part \"PR-S13-57 Filter\" with a blank cost'. Step 1 add \"Total reads $100.00, the one cost that is known.\" Step 2 add 'The filter's empty Cost box shows \"Cost missing\".' Step 3 becomes '\"Cost missing\" goes away. Total reads $130.00 ($100.00 + 2 × $15.00).' Step 6 total $130.00.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008022,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The sign-in has no \"Vendor and order management → Delete\", so \"does not list Delete Vendor Invoice\" in Step 3 passes for the wrong reason. Add that permission to the sign-in line.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008025,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008029,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008030,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008039,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The preconditions use \"PR-A2-26 Vendor\" but never create it. Add: Have a vendor created for this test, \"PR-A2-26 Vendor\". Title after the merges: \"Delete is not offered once an invoice has a payment, a return or a checked core\".",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008118,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008126,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "A step opens the work order, but the sign-in does not name the right for it. Add \"Work orders → View\" to the sign-in line.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008296,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008297,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008298,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008299,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008300,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008301,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008302,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008303,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008304,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008305,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008306,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008307,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008308,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "18 steps, far above the usual 8. Keep Steps 16 to 18 here and take them out of 10008309, where they repeat.",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008309,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "18 steps, far above the usual 8. Steps 16 to 18 (the cancelled invoice keeps its PO number and link) are the same in 10008308 and 10008309: keep them in 10008308 only.",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008310,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008311,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008312,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008313,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Wrong stock figure: Create Credit takes the credited part off stock (PO, 28 Dec, item 123). Last result becomes: \"In Stock reads 1 (2 − 1): only the credited filter came off, and the vendor invoice was not deleted.\" Already drafted in the eighth list.",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10008314,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008315,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008316,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008317,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008318,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008319,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008328,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008430,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008444,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008445,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008473,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008474,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008475,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008476,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008512,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008513,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008530,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008531,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008532,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008533,
+  "verdict": "MERGE",
+  "target": 10008532,
+  "how": "Same screens, same message, same buttons; only the kind of credit differs. Give 10008532 a second held vendor invoice \"PR-F6-3-56-89\" with 1 filter credited with \"Create Credit\" and no return, and repeat the page check and the \"⋮\" check on it (8 steps).",
+  "proof": "Lines to add to 10008532: 'Open vendor invoice \"PR-F6-3-56-89\".' Result: '\"This vendor invoice has a return or credit. Correct the invoice number, or cancel the return if its credit isn't posted yet.\" shows. There is no \"Not A Separate Vendor Invoice\" button, while \"Correct Number\" shows.' and 'Click the \"⋮\" on the \"PR-F6-3-56-89\" row.' Result: '\"Delete Vendor Invoice\" is not listed.'",
+  "fix": "Wrong set-up: a $5.00 price credit for a $20.00 filter. Already drafted in the eighth list: 'Have 1 \"PR-F6-3-57 Filter\" credited for $20.00 with \"Create Credit\" on that vendor invoice, with no return made for it first. In Stock now reads 3.' Use that wording in the merged test.",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008534,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008535,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008539,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008540,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008566,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008567,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Small gap, already drafted in the eighth list: also check that the empty PO has no \"Receive\", and that \"Receive\" shows once the belt is added.",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008568,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008569,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Small gap, already drafted in the eighth list: the empty PO \"shows \"Add Part\" and has no \"Receive\"\".",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008570,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ }
+]

@@ -1,0 +1,1432 @@
+[
+ {
+  "id": 10006917,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006918,
+  "verdict": "FIX",
+  "target": null,
+  "how": "Tasks opens grouped by work order (S1-R1, S1-R45), so no part is listed under a vendor.",
+  "proof": "",
+  "fix": "Step 3 must read: Both parts are listed under the work order: \"PR-S6-2 Hose\" shows \"Vendor Missing\" and \"PR-S6-2 Belt\" shows the vendor \"PR-S6-2 Napa\".",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006919,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "The design test 10007704 repeats the title and the missing card.",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006920,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007052 double-clicks too, on a stock PO, and checks the stock is not doubled; this one checks an unticked part stays.",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006921,
+  "verdict": "FIX",
+  "target": null,
+  "how": "Tasks opens grouped by work order (S1-R1, S1-R45), so the two parts are in two groups, not under the vendor.",
+  "proof": "",
+  "fix": "Step 3 must read: \"PR-S6-5 Filter\" is listed in the Inventory group and \"PR-S6-5 Brake Pad\" under its work order, each with the vendor \"PR-S6-5 Napa\" and its own PO number.",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006922,
+  "verdict": "FIX",
+  "target": null,
+  "how": "10007284 is a shorter version of this test (its steps 1 to 8 only) and is the one to drop if one goes; this one also saves with an open date.",
+  "proof": "",
+  "fix": "Step 8, first line, must read: A message reads \"This can't be saved because November 2026 is closed in Accounting. Choose a date in an open period, or ask your accounting administrator to reopen November 2026.\"",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006923,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "The design test 10007705 repeats the title and the card.",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006924,
+  "verdict": "FIX",
+  "target": null,
+  "how": "The search text also matches parts of other tests in this folder (PR-S6-80 to PR-S6-86, for example \"PR-S6-82 Filter\" and \"PR-S6-86 Hose\"), so step 3 can fail although the app is right.",
+  "proof": "",
+  "fix": "Rename every record of this test from \"PR-S6-8 ...\" to \"PR-S6-08 ...\" (vendors, parts), type \"PR-S6-08\" in step 3 and \"PR-S6-08-55\" as the invoice number, and use the same names in every expected result.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006925,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006926,
+  "verdict": "MERGE",
+  "target": 10006960,
+  "how": "10006960 makes the same short receipt (3 of 4) and goes further. Add one line to its step 6, no new step.",
+  "proof": "Add to 10006960 step 6: \"\"Cancel\" is offered on the \"PR-S6-44 Filter\" line for the 1 not received.\" Its step 8 already reads \"still listed with \"1 remaining\"\". The Status column look and the tooltip are in 10006593 step 4 (\"1 remaining\" on one line with \"Cancel\" centred under it) and step 5 (\"1 of 2 received\").",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006927,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006928,
+  "verdict": "DUPLICATE",
+  "target": 10008261,
+  "how": "Both open Receive from a Purchase Orders row on a stock PO. 10008261 also saves twice; closing without saving is in 10008263.",
+  "proof": "10008261 step 4: \"A window titled \"Purchase Order\" followed by the PO's number opens, with the \"Purchase Order Details\" card.\" Step 7: \"The Purchase Orders list shows again.\" 10008263 step 3: \"The receive window opens with one part ticked.\" Step 8 (after Cancel): \"The window closes at once, with no question.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006929,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007781 is the same path with a part that was never ordered.",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006930,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007556 and 10008554 are the same path for a role without Create & Edit.",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006931,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006932,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007958 adds the same number typed differently; joining them would let that failure hide the tax sum.",
+  "proof": "",
+  "fix": "Small fix: the button is written \"Receive this PO\" here and \"Receive This PO (1)\" (as in the design) in 10007948, 10007949, 10007954, 10007957, 10007958 and 10008449. Use \"Receive This PO (1)\".",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006933,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Small fix: the button is written \"Receive this PO\" here and \"Receive This PO (1)\" (as in the design) in 10007948, 10007949, 10007954, 10007957, 10007958 and 10008449. Use \"Receive This PO (1)\".",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006934,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007186 uses the other button (\"Receive Selected\") and has no Cancel and no message text.",
+  "proof": "",
+  "fix": "Small fix: the button is written \"Receive this PO\" here and \"Receive This PO (1)\" (as in the design) in 10007948, 10007949, 10007954, 10007957, 10007958 and 10008449. Use \"Receive This PO (1)\".",
+  "tier": 1,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006935,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Small fix: the button is written \"Receive this PO\" here and \"Receive This PO (1)\" (as in the design) in 10007948, 10007949, 10007954, 10007957, 10007958 and 10008449. Use \"Receive This PO (1)\".",
+  "tier": 1,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006936,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006937,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006938,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "The design test 10007742 repeats the same columns.",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006939,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007580 is the same rule with 6 per package instead of 12; it adds only the vendor invoice total.",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006940,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006941,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007311 is the same for a part sale, part number only; this one is a work order and also the description.",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006942,
+  "verdict": "DUPLICATE",
+  "target": 10007320,
+  "how": "Filling an empty stock part number in the receive window is already tested from Tasks (10007320) and from a PO (10007624). Remove this one only if both of those stay.",
+  "proof": "10007624 step 3: \"Receive Parts opens; \"PR-INV-66 Bracket\" shows an empty part-number field that can be typed in.\" Step 8: \"The receipt saves.\" 10007320 step 10: the PO is found by the new number. Step 11: \"PO detail shows the line with part number \"PR-S14-11-WB\".\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006943,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006944,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006945,
+  "verdict": "FIX",
+  "target": null,
+  "how": "The PO replaced this message on 28 Dec (item 135). The corrected text is already in the eighth list, which is on hold.",
+  "proof": "",
+  "fix": "Step 6, second line, and step 7 must read: \"Vendor invoice PR-S6-29-800 from PR-S6-29 Napa can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\"",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006946,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007192 starts from the row menu with the rest of the same line; this one from the invoice page with another part.",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006947,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006948,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006949,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006950,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006951,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006952,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006953,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 7 must be one plain action: Make sure \"PR-S6-37 Belt\" is ticked -> Both lines are ticked.",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006954,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006955,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007576 and 10007577 each repeat one half of this test (default bin; no bin chosen).",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006956,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006957,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007665 repeats the same rule with a space, capitals and a PO that must not match; this one adds a dot in the saved number.",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006958,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006959,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007578 checks the same (part made inactive after ordering) with fewer looks; drop that one if one goes.",
+  "proof": "",
+  "fix": "Precondition: say \"was made inactive in Inventory\". Step 10: search \"with inactive parts included\", otherwise the part may not show and the result cannot be judged.",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006960,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006961,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006962,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006963,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006964,
+  "verdict": "MERGE",
+  "target": 10006971,
+  "how": "Same receive window from a stock PO, about how money is written. The part there already costs $1,234.50 (5 steps).",
+  "proof": "Add to 10006971 step 4: \"The cost reads $1,234.50000 and the line \"Total\" reads $1,234.50.\" Add step 5: Change the cost to 2 -> \"The cost reads $2.00000 and the line \"Total\" reads $2.00.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006965,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10006966,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006967,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007413 is a shorter version (the list row only).",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006968,
+  "verdict": "FIX",
+  "target": null,
+  "how": "No freight is added in this test, so no Freight row can be asked for: 10006980 step 6, 10007090 step 5 and 10008275 step 7 all expect no Freight row without freight, and the requirement shows it \"After Add Freight\" (S10-R1).",
+  "proof": "",
+  "fix": "Step 2, third line, must read: \"Subtotal\", \"Tax\" and \"Total\" line up in one right-aligned column below the part lines.",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006969,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "Four tests elsewhere repeat this one: 10007602, 10007603, 10007449 and 10007040. This one holds all of it (no amounts, saved, PO cost and sell price kept); keep it and drop those. From 10007449 take over the line that \"+ Add Freight\" and \"+ Record Carrier Invoice\" do not show.",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006970,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006971,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006972,
+  "verdict": "FIX",
+  "target": null,
+  "how": "The stock PO is a saved draft. The Receive tab lists ordered parts (S1-R29), so the oil filter may never show there and steps 3 and 5 cannot be done. S2-R4 only says a Draft line shows \"unticked on Receive\", and the PRD example (S6-E6) receives both POs together \"in Receive Parts\". The same doubt is in 10006727 (other part). If the window does not list it either, that is a PO question.",
+  "proof": "",
+  "fix": "Step 3: Open the group of the work order -> \"PR-S6-56 Radiator\" is listed. Step 4: Tick \"PR-S6-56 Radiator\" -> it is ticked. Step 5: Click \"Receive\" -> Receive Parts opens with \"PR-S6-56 Radiator\" ticked and \"PR-S6-56 Oil Filter\" listed and not ticked. Step 6: Tick \"PR-S6-56 Oil Filter\" -> \"Subtotal\" reads $460.00 ($400.00 + 6 × $10.00). The rest stays.",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006973,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006974,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006975,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006976,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006977,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006978,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006979,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006980,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007709 repeats the Carrier cursor; this one adds the freight box and closing both without adding anything.",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10006981,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006982,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007028 and 10007656 change only the cost; this one types the sell price.",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006983,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007571, 10007572 and 10007731 repeat the core and fee rows; only this one checks that they take no freight share.",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006984,
+  "verdict": "DUPLICATE",
+  "target": 10007573,
+  "how": "The same three checks (Net 30, new date, vendor with Net 15) are three separate tests: 10007573, 10007574, 10007575. Never remove both sides: either drop this one, or keep this one (with a Save step added) and drop those three.",
+  "proof": "10007573 step 3: \"Receive Parts has no Due date field.\" Step 9: \"Due date reads 01/05/2027 ... shown as read-only text, not a field.\" 10007574 step 5: \"Due date reads 01/09/2027 (12/10/2026 plus 30 days)\". 10007575 step 5: \"Due date reads 12/21/2026 (12/06/2026 plus 15 days)\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006985,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "The design tests 10007711 and 10007756 repeat the opening state.",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006986,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10007444 is a shorter version (Tasks only).",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006987,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Before step 8 add a step: Click the first row's \"Part Number\" -> The cursor is in it. After step 7 the cursor is in the second row, so step 8 cannot start as written.",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006988,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006989,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "The tooltips in steps 4, 8 and 18 are also in 10006990 (their order). 18 steps is long but each step is one change of the same form.",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006990,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10006991,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006992,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10006993,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10006995,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10006996,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10006997,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10006998,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10007651,
+  "verdict": "MERGE",
+  "target": 10006961,
+  "how": "Same action (receive one more than ordered on a stock PO); only the three numbers on PO detail are extra. No new step.",
+  "proof": "10006961 step 5 already shows \"More than ordered: 3 ordered originally, 1 already received.\", step 7 \"Receive more than is on the order?\", step 8 \"The receipt is saved.\" Add to its step 10: \"It shows Ordered 3, Received 4 and Outstanding 0.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007948,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007949,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "The desk version of 10006961 on the bulk page; the bulk page has its own save.",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007950,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007951,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007952,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007953,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007954,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007957,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10007958,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007959,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007960,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10007963,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007964,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008027,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "two-users-or-timing"
+ },
+ {
+  "id": 10008028,
+  "verdict": "MERGE",
+  "target": 10006976,
+  "how": "Same failed save and same Try Again. Replace the single click there by a double-click; the single click stays in 10007124 step 8 (Receive Parts) and 10006997 step 11 (Quick Receive).",
+  "proof": "10006976 step 11 becomes: Double-click \"Try Again\" -> \"The first click starts the retry and \"Try Again\" is off while it runs. The receipt is saved and Tasks shows \"PR-S6-60 Filter\" with \"1 remaining\".\" Its step 14 already reads \"Exactly one vendor invoice is listed, holding 2 \"PR-S6-60 Filter\", total $20.00\".",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10008032,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008041,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008046,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10008184 is the job-part side: there the quantity still to come can be changed.",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008048,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008049,
+  "verdict": "MERGE",
+  "target": 10006923,
+  "how": "Same stock PO, same PO detail page, nothing saved. The X half is already there; add the Cancel half (7 steps).",
+  "proof": "10006923 step 5 (Click \"X\") already reads \"The window closes and PO detail shows again.\"; make it \"The window closes at once, with no question, and PO detail shows again.\" Add step 6: Click \"Receive\" -> \"The window opens again.\" Step 7: Click \"Cancel\" -> \"The window closes at once, with no question. PO detail still shows 3 remaining.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008110,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008112,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008223,
+  "verdict": "MERGE",
+  "target": 10006985,
+  "how": "Quick Receive opened and closed empty; the X half is already there, add Cancel on the Inventory window (6 steps).",
+  "proof": "10006985 step 3 already reads \"The window closes at once, with no question, and Tasks shows again.\" Add step 6: Click \"Cancel\" -> \"Quick Receive closes at once and Inventory shows. \"Discard entered details?\" does not show.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008250,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008251,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008252,
+  "verdict": "MERGE",
+  "target": 10006949,
+  "how": "Same role without Create & Edit, same work order window; two more things to look at after step 2 (10 steps).",
+  "proof": "Add after 10006949 step 2: Hover over \"Vendor\" -> \"The tooltip reads \"Needs Vendor and order management › Create & Edit to set the vendor.\"\" Then Click \"Vendor\" -> \"It still reads \"PR-S6-33 Napa\": no list of vendors opens and nothing can be typed.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008253,
+  "verdict": "MERGE",
+  "target": 10006952,
+  "how": "Same role, same part sale window; two more things to look at after step 2 (7 steps).",
+  "proof": "Add after 10006952 step 2: Hover over \"Vendor\" -> \"The tooltip reads \"Needs Vendor and order management › Create & Edit to set the vendor.\"\" Then Click \"Vendor\" -> \"It still reads \"PR-S6-36 Napa\": no list of vendors opens and nothing can be typed.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008254,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "Close to 10006954 but needs a part with a vendor, so it cannot share the set-up.",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008255,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008256,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008257,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008258,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008259,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008260,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008261,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008262,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008263,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008264,
+  "verdict": "FIX",
+  "target": null,
+  "how": "Same new message as 10006945; already corrected in the eighth list, which is on hold.",
+  "proof": "",
+  "fix": "Step 5 must read: The tooltip reads \"Vendor invoice PR-F5-3-15-PAID from PR-F5-3-15 Napa can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\", although no part has been entered yet.",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008265,
+  "verdict": "DUPLICATE",
+  "target": 10007253,
+  "how": "Same window, same Destination search, same three kinds of job; 10007253 has more kinds.",
+  "proof": "10007253 step 4: the approved work order is offered; \"The work orders for \"PR-S13-80 Waiting\" and \"PR-S13-80 Complete\" are not offered. The part sales for \"PR-S13-80 Quote\" and \"PR-S13-80 Invoiced\" are not offered.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008266,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10008546 also changes a stock PO quantity; this one checks when Save is on and that the change stays.",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008267,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008268,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10008269,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008270,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008271,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008272,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "10008441 is the same window on a job's PO for a role that has See Financial Data.",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10008369,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008447,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008448,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008449,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "The eighth list (on hold) already improves it: a part number is typed in the box on the bulk page.",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008450,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008451,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10008457,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008458,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008459,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "The eighth list (on hold) already adds PO detail and the vendor copy.",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10008464,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "main-rule"
+ },
+ {
+  "id": 10008466,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008467,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008468,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008537,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "other-screen"
+ },
+ {
+  "id": 10008561,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "other-screen"
+ }
+]

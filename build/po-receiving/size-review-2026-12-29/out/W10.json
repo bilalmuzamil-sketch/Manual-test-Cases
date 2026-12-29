@@ -1,0 +1,902 @@
+[
+ {
+  "id": 10006610,
+  "verdict": "DUPLICATE",
+  "target": 10007419,
+  "how": "Day 0 and day 11 of the Overdue clock are each tested on their own (10007418 / 10007417 with the added line on day 0, 10007419 on day 11), same kind of record. This one is a single test with two possible answers.",
+  "proof": "10007419 step 3: The row \"PR-S15-S05-BP\" shows the pill \"Overdue 10 days\". 10007418 step 3: The row \"PR-S15-S04-BP\" shows no \"Overdue\" pill. Searching: 10007792 step 3-4 and 10007793 look at the pill after a search. Its own text is also wrong after day 11: the pill counts up, so \"If more than 10 days have passed: Overdue 10 days\" is true on one day only.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10006621,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Setting clash: this test needs 'Require Ordering Parts' ON, while 10007420, 10007792, 10007793, 10007996, 10007997 and 10007998 need the same company-wide setting OFF from just before the deployment until at least 11 days after it. Change the line to: \"Run this test after the tests that need 'Require Ordering Parts' off are finished (more than 11 days after the deployment), then turn 'Require Ordering Parts' on in Settings → Work Orders.\"",
+  "tier": 3,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10006701,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Title promises quoter, orderer and receiver, but only an orderer and an untouched part are checked (the receiver is in 10007999). Nobody checks the quoter. New title: \"On staging, an open part at release takes the user who ordered it\". Before the deployment also make a third record: a part quoted by user \"PR-S1-133 Quoter\" and not ordered, with the result \"The group is listed when 'PR-S1-133 Quoter' is ticked in Assignee\". This record can only be made before the deployment. Setting clash: this test needs 'Require Ordering Parts' ON, while 10007420, 10007792, 10007793, 10007996, 10007997 and 10007998 need the same company-wide setting OFF from just before the deployment until at least 11 days after it. Change the line to: \"Run this test after the tests that need 'Require Ordering Parts' off are finished (more than 11 days after the deployment), then turn 'Require Ordering Parts' on in Settings → Work Orders.\"",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10006707,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10006895,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Setting clash: this test needs 'Require Ordering Parts' ON, while 10007420, 10007792, 10007793, 10007996, 10007997 and 10007998 need the same company-wide setting OFF from just before the deployment until at least 11 days after it. Change the line to: \"Run this test after the tests that need 'Require Ordering Parts' off are finished (more than 11 days after the deployment), then turn 'Require Ordering Parts' on in Settings → Work Orders.\"",
+  "tier": 1,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10006999,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Name the record in the precondition: \"PO I2-1679\". Step 6: replace \"Click the save button.\" with \"Click 'Receive Parts (1)'.\"",
+  "tier": 1,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007077,
+  "verdict": "DUPLICATE",
+  "target": 10007599,
+  "how": "Same set-up: two work orders' POs, one vendor, one number, two receipts before the release; same list, same search, different names only.",
+  "proof": "10007599 step 2: Two rows are listed with vendor invoice number PR-INV-49-1. Step 3: Each row still shows its own PO in \"Order number\" and its own total. Nothing was merged into one vendor invoice.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007078,
+  "verdict": "MERGE",
+  "target": 10007600,
+  "how": "Same pre-release pair of same-number vendor invoices, same screen, same action (invoice date one day back, Save). Add one look to 10007600 step 6.",
+  "proof": "10007600 step 6 already has: \"Vendor Invoice PR-INV-49b-1 saved.\" shows. No duplicate-number question or block appears. Line to add there: \"The vendor invoice shows the new invoice date.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007079,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007081,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The message changed with the later answer (eighth list, drafted 28 Dec, not yet in TMS). Steps 1 and 2 should read: \"Vendor invoice 95401 from PR-S9-54 Vendor can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\"",
+  "tier": 1,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007307,
+  "verdict": "DUPLICATE",
+  "target": 10008113,
+  "how": "Same rule on the same kind of record (first saved last wins, not edited last). 10008113 is stronger: it also has a paid one and a later invoice date. The entry from Tasks is covered by 10007180.",
+  "proof": "10008113 step 2: \"Add to vendor invoice 96202?\" opens, with the PO number noted for Customer G; it does not name the PO of F (first saved earlier, although edited last). Step 6: shows \"PR-S9-62b Belt\" and \"PR-S9-62b Hose\" at $15.00. Step 8: F still has only \"PR-S9-62b Pad\". 10007180 steps 1-8 do the same from Tasks → Receive.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007415,
+  "verdict": "MERGE",
+  "target": 10007430,
+  "how": "Same set-up (inventory PO fully received before the release), same search, same page.",
+  "proof": "10007430 step 1: The PO is found. Step 2: PO detail shows the noted number, \"PR-S15-S16 Vendor\", \"PR-S15-S16-A\" quantity 2, and vendor invoice \"PR-S15-S16-INV\". Line to add to step 2: \"PR-S15-S16-A shows 2 received.\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007416,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007417,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "To take over 10007418: the PO must be at least 11 days old on the deployment day and the test done on the deployment day (S2-48293 was ordered 21 Dec 2026, so from 1 Jan 2027). Setting clash: delete the line \"Make sure Settings → Work Orders → 'Require Ordering Parts' is on\". The part is already ordered, so the result does not depend on it, and 6 other tests in this folder (10007420, 10007792, 10007793, 10007996, 10007997, 10007998) need this company-wide setting OFF from just before the deployment until at least 11 days after it.",
+  "tier": 1,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007418,
+  "verdict": "MERGE",
+  "target": 10007417,
+  "how": "Same kind of record (work-order PO ordered 21 Dec 2026, nothing received), same three screens, only the pill is looked at. Combined test stays at 6 steps.",
+  "proof": "Lines to add to 10007417: step 1 \"The PO has no Overdue flag.\"; step 2 \"The PR-S15-S03-BP line shows no 'Overdue' pill.\"; step 6 \"Its row shows no 'Overdue' pill, although it was ordered at least 11 days ago.\" Precondition to add: \"Do the steps on the deployment day (location time zone).\"",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007419,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Setting clash: delete the line \"Make sure Settings → Work Orders → 'Require Ordering Parts' is on\". The part is already ordered, so the result does not depend on it, and 6 other tests in this folder (10007420, 10007792, 10007793, 10007996, 10007997, 10007998) need this company-wide setting OFF from just before the deployment until at least 11 days after it.",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007420,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "This test needs 'Require Ordering Parts' OFF for the whole staging company at deployment; 16 other tests in this folder say ON. Plan the off window first (see the notes on those tests).",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007421,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Steps 2-4 are wrong. With alternate numbering on, only a work order's PO gets the \"A\" number (S3-R2, S3-R12); an inventory Draft made with New PO keeps the \"I\" series, as 10006818 itself expects. The \"Save & Close\" click before \"Save as Draft\" is also missing. New steps 2-4: \"Open the work order made for this test after the deployment (one approved part, no PO yet).\" / \"Click 'Order' on its part.\" → it shows \"Awaiting\" / \"Go back to Purchase Orders.\" → \"The new PO's number starts with 'A'; I2-1682 and I2-1683 keep their numbers.\" Add: \"Afterwards turn 'Alternate purchase order numbering' off again\" (company-wide setting, other tests need it off).",
+  "tier": 1,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007422,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The before side is not recorded: the attached pictures are Accounting Hub bills, not QuickBooks bills. Before the deployment, open the Canadian QuickBooks test company \"STAGING Canada\" (used by Staging Heavy Duty - 9919) and picture bills PR-S15-S08-INV ($50.00) and PR-S15-S08-INV-1 ($25.00): number, date, amount, lines. Name the location, company and user in the test. Step 4: also say \"PR-S15-S08-INV-1 reads $25.00\". Take in the lines of 10007486. The US side is 10007779.",
+  "tier": 1,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10007423,
+  "verdict": "DUPLICATE",
+  "target": 10007518,
+  "how": "Same action and same record type: a bill posted to Accounting Hub before the release, opened after it.",
+  "proof": "10007518 step 2: The bill shows the same full number, date and total ($88.00) as the before screenshot, and there is only one. Step 3: Both screens match their \"before\" screenshots in number, date, line and total.",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007424,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Setting clash: delete the line \"Make sure Settings → Work Orders → 'Require Ordering Parts' is on\". The part is already ordered, so the result does not depend on it, and 6 other tests in this folder (10007420, 10007792, 10007793, 10007996, 10007997, 10007998) need this company-wide setting OFF from just before the deployment until at least 11 days after it.",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007425,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Setting clash: this test needs 'Require Ordering Parts' ON, while 10007420, 10007792, 10007793, 10007996, 10007997 and 10007998 need the same company-wide setting OFF from just before the deployment until at least 11 days after it. Change the line to: \"Run this test after the tests that need 'Require Ordering Parts' off are finished (more than 11 days after the deployment), then turn 'Require Ordering Parts' on in Settings → Work Orders.\"",
+  "tier": 1,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007426,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Setting clash: this test needs 'Require Ordering Parts' ON, while 10007420, 10007792, 10007793, 10007996, 10007997 and 10007998 need the same company-wide setting OFF from just before the deployment until at least 11 days after it. Change the line to: \"Run this test after the tests that need 'Require Ordering Parts' off are finished (more than 11 days after the deployment), then turn 'Require Ordering Parts' on in Settings → Work Orders.\"",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007427,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Setting clash: delete the line \"Make sure Settings → Work Orders → 'Require Ordering Parts' is on\". The part is already ordered, so the result does not depend on it, and 6 other tests in this folder (10007420, 10007792, 10007793, 10007996, 10007997, 10007998) need this company-wide setting OFF from just before the deployment until at least 11 days after it.",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007428,
+  "verdict": "DUPLICATE",
+  "target": 10006892,
+  "how": "Delete PO on a release-day PO follows the normal Delete PO rule (PRD Validation Q3), and the confirmation text on a release-day PO is in 10006895.",
+  "proof": "10006892 step 3: The confirmation closes. The PO is still shown with \"PR-S5-39 Filter\" and \"Ordered\". 10006895 step 2 (release-day PO, one received and one waiting line): \"1 unreceived line will be removed. Received lines and their vendor invoices stay.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007429,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Setting clash: delete the line \"Make sure Settings → Work Orders → 'Require Ordering Parts' is on\". The part is already ordered, so the result does not depend on it, and 6 other tests in this folder (10007420, 10007792, 10007793, 10007996, 10007997, 10007998) need this company-wide setting OFF from just before the deployment until at least 11 days after it.",
+  "tier": 1,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007430,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Name the PO: I2-1686 (shown as I-1686 in the before picture, received on PR-S15-S16-INV). Add \"2 received\" to step 2, which takes over 10007415.",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007431,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The precondition cannot be met: today's staging cannot make two open POs for one work order (before-check S15-S17/S15-S18: blocked), and no record or picture is named. Use the rewrite already drafted in the eighth list (second PO made in the new build) and move it to \"Obtain and share the PO reference\" with the title \"A part ordered on the work order goes on the job's most recent PO\".",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007486,
+  "verdict": "MERGE",
+  "target": 10007422,
+  "how": "Same check on the same kind of record (vendor invoice sent to the same Canadian QuickBooks company before the release). Both also lack a QuickBooks before picture, so only one set has to be made.",
+  "proof": "10007422 step 2: Both bills show the same numbers, suffix included, amounts and lines. Step 4: both vendor invoices show the same numbers and amounts. Lines to add there: step 2 \"There is exactly one bill for each number and its date has not changed.\"; step 4 \"The invoice dates have not changed and neither row shows a 'QB Unexported' badge.\"",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007487,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The before side is an Accounting Hub bill, but the test compares a QuickBooks bill. Before the deployment, picture bill PRS17-19-LEGACY ($66.00) in the QuickBooks test company \"STAGING Canada\". Name the location (Staging Heavy Duty - 9919), the company and the user. Step 5: add \"and the same date and lines as in the before picture\".",
+  "tier": 1,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007518,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007535,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "State it in words: \"PR-INV-2 Low Filter (1 in stock, Min 4) is listed; PR-INV-2 Full Filter is not.\" Does not need staging: every result can be stated in words and the record can be made after the release. Move to folder \"What must not change\".",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007537,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007546,
+  "verdict": "DUPLICATE",
+  "target": 10007417,
+  "how": "Work-order PO number: 10007417. Inventory PO numbers: 10007421 step 1. Both are still-open POs from before the release.",
+  "proof": "10007417 step 2: PO detail shows the noted PO number (S2-48293, the work order's number). 10007421 step 1: Both noted PO numbers (I2-1682, I2-1683) are listed separately, with the same vendors, lines and quantities.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007548,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Name the before number: I2-1716 (Staging Heavy Duty - 9919). Result in words: \"The new number starts with I2- and is higher than I2-1716.\"",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007549,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Name the before number: I3-821 (Staging Lethbridge - 4310). Result in words: \"The new number starts with I3- and is higher than I3-821.\"",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007557,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"Exactly as in the before screenshot\" gives the tester no answer. The picture (S2-48333, Lines tab) shows it: step 2 should read \"The PR-INV-14c Pad row shows 'Auth To Order' and no 'Order' button.\" Setting clash: this test needs 'Require Ordering Parts' ON, while 10007420, 10007792, 10007793, 10007996, 10007997 and 10007998 need the same company-wide setting OFF from just before the deployment until at least 11 days after it. Change the line to: \"Run this test after the tests that need 'Require Ordering Parts' off are finished (more than 11 days after the deployment), then turn 'Require Ordering Parts' on in Settings → Work Orders.\"",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007558,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "State it in words: \"The PR-INV-15 Strut row shows 'Quoted' and no 'Order' button, also not in its ⋮ menu. The PR-INV-15 Mount row shows 'Auth To Order' and a blue 'Order' button.\" Setting clash: this test needs 'Require Ordering Parts' ON, while 10007420, 10007792, 10007793, 10007996, 10007997 and 10007998 need the same company-wide setting OFF from just before the deployment until at least 11 days after it. Change the line to: \"Run this test after the tests that need 'Require Ordering Parts' off are finished (more than 11 days after the deployment), then turn 'Require Ordering Parts' on in Settings → Work Orders.\"",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007559,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 7 in words: \"'See Financial Data' turned on by itself.\" Does not need staging: every result can be stated in words and the record can be made after the release. Move to folder \"Preserve page permissions and financial visibility\".",
+  "tier": 2,
+  "why_exists": "permission"
+ },
+ {
+  "id": 10007561,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Step 4 cannot be done: in the before picture the confirmation has a disabled \"Delete\". Step 3 result: 'The confirmation reads \"Cannot delete a work order with staged parts. Parts would need to be returned.\" and \"Delete\" cannot be clicked.' Step 4: \"Click 'Cancel'.\" → \"The window closes and work order S2-48335 is still there with its received pump.\"",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007568,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007569,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007570,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007581,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Does not need staging: every result can be stated in words and the record can be made after the release. Move to folder \"What must not change\".",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007582,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Outstanding parts start ticked when Receive opens from a PO (S6-R3; 10006999 step 4 expects it too), so the step \"Tick \"PR-INV-35b Coolant\"\" would untick the part. Delete that step and end the step before it with \"and \"PR-INV-35b Coolant\" is already ticked\". The number PR-INV-35b-1 was already used for the before receipt from this vendor, so the new build would ask \"Add to vendor invoice…?\". Use PO I2-1698 and number \"PR-INV-35b-2\". Last step in words: \"Quantity 1.3, line total $15.60 (1.3 × $12.00), Total $15.60.\" Does not need staging: every result can be stated in words and the record can be made after the release. Move to folder \"Receive actual quantities in one flow\".",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007583,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Outstanding parts start ticked when Receive opens from a PO (S6-R3; 10006999 step 4 expects it too), so the step \"Tick \"PR-INV-36 Filter\"\" would untick the part. Delete that step and end the step before it with \"and \"PR-INV-36 Filter\" is already ticked\". The number PR-INV-36-1 is already on a pre-release invoice (I2-1718) from this vendor, so the new receipt would be offered to join it: use \"PR-INV-36-2\". The control invoice PR-INV-36-C does not exist and must be made on a day before the deployment, or the control line must go.",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007584,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Drop the comparison step: 56,522.00 is stated in full. Does not need staging: every result can be stated in words and the record can be made after the release. Move to folder \"What must not change\".",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007585,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Outstanding parts start ticked when Receive opens from a PO (S6-R3; 10006999 step 4 expects it too), so the step \"Tick \"PR-INV-38 Bulb\"\" would untick the part. Delete that step and end the step before it with \"and \"PR-INV-38 Bulb\" is already ticked\". Drop the comparison step. Results are stated in full. Does not need staging: every result can be stated in words and the record can be made after the release. Move to folder \"Receive actual quantities in one flow\".",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007588,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"Matches the before screenshot\" gives no answer. Step 3 in words: \"The PR-INV-40c Pump row shows 'Awaiting' and a plain blue 'Receive' button with no arrow and no 'Receive Later'.\" Does not need staging: every result can be stated in words and the record can be made after the release. Move to folder \"Receive when a packing slip comes before the vendor invoice\".",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007591,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "\"Whether the work order completes\" gives no answer. Step 3-4 in words: \"'1 line completed.' shows. No message or choice about the pump shows. After a reload the work order is 'Complete' and the pump is still not received.\" Does not need staging: every result can be stated in words and the record can be made after the release. Move to folder \"Receive when a packing slip comes before the vendor invoice\".",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007599,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007600,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Add to step 6: \"The vendor invoice shows the new invoice date.\" (takes over 10007078).",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007601,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "No before picture of the export rows exists (only of the Reports menu) and the date range is not named. Before the deployment run Reports → Export Reports → \"Vendor Bill\" for 12/21/2026 to 12/21/2026, attach the file, and write the two rows (number, PO, amount) into step 5.",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007604,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007607,
+  "verdict": "MERGE",
+  "target": 10007023,
+  "how": "10007023 already opens both views with default columns and looks at this column.",
+  "proof": "10007023 step 1: opens with its default columns; \"Waiting On Parts\" is not one of them. Step 4: The \"Waiting On Parts\" column shows by default. Line to add to step 4: \"It is the second column, right after Status.\"",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007609,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007618,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "No before picture of the Vendor Bill export exists: the attached picture is the Reports menu. Before the deployment download Reports → Export Reports → \"Vendor Bill\" for a named date range (for example 12/21/2026 to 12/21/2026) and attach the file; use the same range after. For Inventory Value name the filter: \"As of 12/21/2026, All categories, All vendors\". These are two reports: split in two tests, so a failure in one does not hide the other.",
+  "tier": 2,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007630,
+  "verdict": "DUPLICATE",
+  "target": 10007348,
+  "how": "Same screen, same action, same message. The before picture shows only the empty dialog, not the message, so the comparison here cannot be made anyway.",
+  "proof": "10007348 step 6: The message \"PR-S14-39-33234 already exists at this location and is inactive. Activate it from the Inactive tab.\" shows. The part is not saved.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007631,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007637,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Result in words: \"Order from top: I2-1730, I2-1705, I2-1704, I2-1703.\"",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007638,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The results are stated; the comparison step can go. Does not need staging: every result can be stated in words and the record can be made after the release. Move to folder \"What must not change\".",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007639,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The results are stated; the comparison step can go. Does not need staging: every result can be stated in words and the record can be made after the release. Move to folder \"What must not change\".",
+  "tier": 3,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007640,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Name the record and path in the preconditions: \"work order S2-48350, ⋮ → Audit Log\", and list the five entries of 21 Dec 2026: Part ordered, Part price changed, Part requested, Line created, Created.",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007645,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Outstanding parts start ticked when Receive opens from a PO (S6-R3; 10006999 step 4 expects it too), so the step \"Tick \"PR-INV-81 Filter\"\" would untick the part. Delete that step and end the step before it with \"and \"PR-INV-81 Filter\" is already ticked\". Step 9 compares with a picture that does not exist (I2-1706 was never received before the release, and no bookkeeping-off picture was possible). Delete step 9: step 8 proves the rule. Do not turn bookkeeping off at Staging Heavy Duty - 9919, which the QuickBooks and Accounting Hub tests use: use another connected location. Does not need staging: every result can be stated in words and the record can be made after the release. Move to folder \"Keep QuickBooks bills complete and recoverable\".",
+  "tier": 1,
+  "why_exists": "connection-failure"
+ },
+ {
+  "id": 10007646,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007649,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Add the two searches of 10007650. Does not need staging: every result can be stated in words and the record can be made after the release. Move to folder \"Find POs and trace purchasing history\".",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007650,
+  "verdict": "MERGE",
+  "target": 10007649,
+  "how": "Same box, same kind of PO, two more independent searches; result 5-6 steps.",
+  "proof": "Lines to add to 10007649: type \"PR-INV-85b Wiper Blade\" → \"PO I2-1708 shows in the results.\"; type \"PR-INV-85b Tester\" → \"PO I2-1708 shows in the results.\" (I2-1708 is at the same location, made by PR-INV-85b Tester).",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007652,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The PO received as PR-INV-88-1 has left the Purchase Orders list (S15-R28), so step 3 cannot show it. Name the open POs: \"I2-1713 for PR-INV-88 Vendor at Staging Heavy Duty - 9919 and I3-819 for the same vendor at Staging Lethbridge - 4310, both not received\". Step 3: \"I2-1713 is listed; I3-819 is not.\"",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007654,
+  "verdict": "MERGE",
+  "target": 10007653,
+  "how": "Same page, one more look. The before picture shows only one of the three switches (\"Require Ordering Parts\"), so this comparison cannot be made as written.",
+  "proof": "10007653 step 4 lists the three names in order. Line to add: '\"Require Ordering Parts\" reads \"When on, you click Order on each part to record that you've ordered it. When off, parts are marked as ordered automatically.\"', and the same for the other two after a before picture of the lower part of the page is taken.",
+  "fix": "",
+  "tier": 3,
+  "why_exists": "look"
+ },
+ {
+  "id": 10007655,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Outstanding parts start ticked when Receive opens from a PO (S6-R3; 10006999 step 4 expects it too), so the step \"Tick \"PR-INV-90 Custom Bracket\"\" would untick the part. Delete that step and end the step before it with \"and \"PR-INV-90 Custom Bracket\" is already ticked\". Drop the comparison step: texts are stated in full. Does not need staging: every result can be stated in words and the record can be made after the release. Move to folder \"Receive actual quantities in one flow\".",
+  "tier": 2,
+  "why_exists": "error-or-limit"
+ },
+ {
+  "id": 10007667,
+  "verdict": "DUPLICATE",
+  "target": 10007589,
+  "how": "10007589 proves the line completes and the work order waits; 10007592 proves the stop at Create Invoice. Same setting, same kind of record.",
+  "proof": "10007589 step 5: The line shows as complete. \"PR-INV-41 Pump\" still shows \"Awaiting\". The work order's status at the top is not \"Complete\". 10007592 step 3: Need to \"Receive Parts\" first in order to complete the work order; the window's own \"Create Invoice\" button is greyed out; step 5: no invoice was created.",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007668,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "A new work order cannot match the before amounts: the $350 labor is not in the preconditions. Use S2-48361 (made before the release, same set-up, not picked; if it was picked, make a new one) and state: \"Line total $375 (labor $350 + wiper $25), Total $432.34, both before and after Pick.\" Total Qty is 4 before Pick in the record, not 5.",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007669,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "State it in words: \"Both rows show 'Received'.\" Does not need staging: every result can be stated in words and the record can be made after the release. Move to folder \"What must not change\".",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007670,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "State the amounts of the before picture: \"Total restocking fee $15.00, Total $85.00 (1 × $100.00 − $15.00).\" Does not need staging: every result can be stated in words and the record can be made after the release. Move to folder \"What must not change\".",
+  "tier": 1,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007779,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "country-pair"
+ },
+ {
+  "id": 10007787,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "State it: \"PR-S14-48-AB12 already exists at this location. Please try to resolve this.\" Note: 10007346 and 10007629 expect the message to end at \"location.\" (the requirement's example); today's real message has a second sentence and the requirement says \"today's message\", so those two need \"The message starts with …\".",
+  "tier": 3,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10007789,
+  "verdict": "FIX",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "The precondition cannot be met: today's staging cannot make two open POs for one work order (before-check S15-S17/S15-S18: blocked), and no record or picture is named. Use the rewrite already drafted in the eighth list (second PO made in the new build) and move it to \"Obtain and share the PO reference\" with the title \"A second vendor's part goes on the job's most recent PO\".",
+  "tier": 2,
+  "why_exists": "other-value"
+ },
+ {
+  "id": 10007790,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007792,
+  "verdict": "MERGE",
+  "target": 10007996,
+  "how": "Same set-up (ordering off at release, approved unordered part), same tab, same search and group. One more look.",
+  "proof": "10007996 step 4: \"PR-TP-D-05-A\" is listed with quantity 3. Line to add: \"Its row has no 'Overdue' pill (its clock starts on the deployment day).\" with the precondition \"Do this on the deployment day\".",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007793,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007996,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "Add the line from 10007792: \"Its row has no 'Overdue' pill (its clock starts on the deployment day).\"",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007997,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007998,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10007999,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10008002,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "must-not-change"
+ },
+ {
+  "id": 10008040,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10008113,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10008279,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 2,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10008280,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "before-after-staging"
+ },
+ {
+  "id": 10008356,
+  "verdict": "KEEP",
+  "target": null,
+  "how": "",
+  "proof": "",
+  "fix": "",
+  "tier": 1,
+  "why_exists": "before-after-staging"
+ }
+]
