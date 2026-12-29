@@ -299,3 +299,5 @@ Run 90 read live: 443 tests (QA site sv13755, v26.52.3-6efa9de). Work list: `to-
 **29 Dec 2026, 17:25 UTC.** The QA lead wants the tester session to run ALL 390 ready tests, the 137 priority tests first. The handover message says so and lists the other 253.
 
 **29 Dec 2026, 17:25 UTC.** C10006320 is ready (see `findings-2026-12-29.md`): 391 of 478 verified, 138 priority tests + 253 others. A check every 2 hours in this session reads Nikola's thread (`build/testing-tools/slack_thread.py`) and starts the 47 tests when a change is there.
+
+**29 Dec 2026, 17:35 UTC.** Asking Nikola to change a switch is the tester session's job (QA lead). This session looks at the screens in both states (main QA shop on, our own shop off) and says what was not seen: the change itself in C10008802, C10008803, C10008808, C10008809, C10008810, and one switch only in C10008804, C10008805.

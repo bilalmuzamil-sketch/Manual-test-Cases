@@ -11,7 +11,7 @@
 - **QA lead:** pass on the messages in `build/technician-production-bv/HANDOVER-2026-12-29.md`. C10006378 is approved to run first (29 Dec).
 - **Developer (Nikola):** switches and delete rule expected 30 Dec, the 4,000 limit after that; then this session verifies 47 tests and looks at 5 again.
 - **After the release to staging:** 40 tests.
-- **QA lead:** a standing yes to tell Nikola in his thread which shop and which switch, each time a test needs it.
+- **Tester session, when the switches are there:** asks Nikola in his thread for the switch changes in C10008802, C10008803, C10008804, C10008805, C10008808, C10008809, C10008810 (QA lead, 29 Dec: the test runner's job, not this session's).
 - **Closed:** the running-clock question (requirements version 47; not a fault).
 
 ## 2026-12-28 — Ship To: 24 new tests walked, one yes needed
