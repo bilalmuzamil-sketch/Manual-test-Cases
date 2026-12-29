@@ -396,3 +396,11 @@ Recall: shopcoach past job, history → SV-15188 (other fault), FR-10 (Tech hour
 - Known: "Fix all of it" after a DOT list gives diagnoses (82498, SV-15215).
 
 Next (round 20): changes after a history plan (split, combine, other side, new number of parts, customer brings the part) with part numbers; a past PM or oil change against "PM and oil change"; parts picked from stock by number; a past job made by ShopCoach itself. Prefixes used up to fq_a; next fr_.
+
+## Round 20 (29 December 2026; same versions)
+Recall: past job, history, part number, inactive → SV-15301; inactive number "may be omitted" (admin guide) = intended, not a bug (S2-82546).
+- **SV-15301 widened** (title, description, picture): the same name check also leaves the main part OUT when the past job's part has a longer name: starter (S2-82540), water pump (82538), oil change (82537), PM (82543, and after ShopCoach's own PM 82521, 82527, 82529). 7 plans. "Just 3 of them, we supply" gives 3 + 3 batteries (82505, same cause). Annotation check: 2 marks, viewed, clean.
+- Right: left only / both again / other side / combine / split after a history plan (82503, 82504, 82509, 82510); a past job made by ShopCoach is not doubled for 7 of 8 jobs (82519, 82520, 82522 to 82526), only the PM lost its oil; stock parts by number get stock name, cost and price, also in lower case and with 0 in stock (82545, 82546); PM after oil change and the other way (82553, 82554).
+- Watch: splitting pads and rotors raises the total (4 to 6.75 h, 4.5 to 7 h, 4 to 5.25 h; S2-82509, 82555, 82551). LLM hours, both new hours are shown in the reply; not filed.
+
+Next (round 21): split totals on more job pairs; parts picked from stock and then changed by message; past jobs with several lines and shared parts. Prefixes used up to fx_f; next fy_.

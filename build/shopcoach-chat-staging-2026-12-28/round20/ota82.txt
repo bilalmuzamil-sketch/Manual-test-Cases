@@ -1,0 +1,44 @@
+## fx_c S-82553
+> PM service with oil change. [200 26s]
+   SC: **Plan ready: 1 line, 1.5 h estimated time.** - PM service: 1.5 h recommended (estimate 1.5 h). No history for this job on this unit. - Recommended, not ticked: engine oil. Tick them if the tech uses them.
+     1[x]PM service|done|est 1.5 tech 1.5|1xOil filter#ZZ-Oilfilt; -40xEngine oil#ZZ-Engineo|
+## fx_d S-82554
+> PM and oil change. [200 26s]
+   SC: **Plan ready: 1 line, 3 h estimated time.** - PM: 3 h from your shop's history on this unit (WO S-82547 3 h). Recommended 3 h. - Recommended, not ticked: engine oil. Tick them if the tech uses them.
+     1[x]PM|done|est 3 tech 3|-40xEngine oil#ZZ-Engineo; 2xFuel filter#ZZ-Fuelfil; 1xOil filter#ZZ-Oilfilt|
+## fx_b S-82552
+> Replace the starter and alternator as one job. [200 35s]
+   SC: **Plan ready: 2 lines, 4 h estimated time.** - Starter: 2 h recommended (estimate 2 h). No history for this job on this unit. - Alternator: 2 h recommended (estimate 2 h). No history for this job on this unit.
+     1[x]Replace starter|done|est 2 tech 2|1xStarter#ZZ-Starter|
+     2[x]Alternator|done|est 2 tech 2|1xAlternator#ZZ-Alternat|
+> Split the alternator into its own job. [200 10s]
+   SC: The alternator is already its own job, separate from the starter.
+     1[x]Replace starter|done|est 2 tech 2|1xStarter#ZZ-Starter|
+     2[x]Alternator|done|est 2 tech 2|1xAlternator#ZZ-Alternat|
+## fx_f S-82556
+> Replace the starter and alternator as one job. [200 28s]
+   SC: **Plan ready: 1 line, 3.25 h estimated time.** - Starter and alternator: 3.25 h recommended (estimate 3.1 h). No history for this job on this unit.
+     1[x]Replace starter and alternator|done|est 3.25 tech 3.25|1xStarter assembly; 1xAlternator assembly|
+> Split the alternator into its own job. [200 21s]
+   SC: **Changed the plan.** The plan is 2 lines, 3.75 h selected. - Split the starter and alternator into the starter (1.75 h) and the alternator (2 h). Changed only what your note asked for: “Split the alternator into its own job.”
+     1[ ]Replace starter and alternator|removed|est None tech None||
+     2[x]Replace starter|done|est 1.75 tech 1.75|1xStarter assembly|
+     3[x]Replace alternator|done|est 2 tech 2|1xAlternator assembly|
+## fx_e S-82555
+> Replace the front brake pads and rotors as one job. [200 22s]
+   SC: **Plan ready: 1 line, 4.5 h estimated time.** - Front brake pads and rotors: 4.5 h recommended (estimate 4.5 h). No history for this job on this unit. - Assumed the front brake pads and rotors: Hardware kit quantity is estimated as one per front wheel end because pad-kit contents are not recorded. Change any of them on the line.
+     1[x]Replace front brake pads and rotors|done|est 4.5 tech 4.5|2xFront brake pad set; 2xFront brake rotor; -2xBrake pad hardware kit; 1xBrake cleaner; 1xHigh-temperature brake lubricant|
+> Split the rotors into their own job. [200 30s]
+   SC: **Changed the plan.** The plan is 2 lines, 7 h selected. - Split the front brake pads and rotors into the front brake pads (3.5 h) and the front brake rotors (3.5 h). Changed only what your note asked for: “Split the rotors into their own job.”
+     1[ ]Replace front brake pads and rotors|removed|est None tech None||
+     2[x]Replace front brake pads|done|est 3.5 tech 3.5|1xFront brake pad set; -2xFront brake pad hardware kit; 1xBrake cleaner; 1xHigh-temperature brake lubricant|
+     3[x]Replace front brake rotors|done|est 3.5 tech 3.5|2xFront brake rotor; 1xBrake cleaner|
+## fx_a S-82551
+> Replace the front brake pads and rotors. [200 40s]
+   SC: **Plan ready: 1 line, 4 h estimated time.** - Front brakes: 4 h from your shop's history on this unit (WO S-82548 4 h). Recommended 4 h. - Assumed the front brakes: Brake type is not recorded; estimate assumes the heavy-truck air-brake configuration. Change any of them on the line. - Listed but not ticked: front brake pad hardwa
+     1[x]Replace front brake pads and rotors|done|est 4 tech 4|2xBrake rotor#ZZ-Brakero; 2xBrake pad set#ZZ-Brakepa; 1xBrake cleaner; -2xFront brake pad hardware kit|
+> Split the rotors into their own job. [200 29s]
+   SC: **Changed the plan.** The plan is 2 lines, 5.25 h selected. - Split the front brakes into the front brake pads (2.5 h) and the front brake rotors (2.75 h). Changed only what your note asked for: “Split the rotors into their own job.”
+     1[ ]Replace front brake pads and rotors|removed|est None tech None||
+     2[x]Replace front brake pads|done|est 2.5 tech 2.5|2xFront brake pad set#ZZ-Brakepa; 1xBrake cleaner; -2xFront brake pad hardware kit|
+     3[x]Replace front brake rotors|done|est 2.75 tech 2.75|2xBrake rotor#ZZ-Brakero; 1xBrake cleaner|

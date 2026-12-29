@@ -1,0 +1,22 @@
+## fw_b S-82546
+> Oil change. [200 20s]
+   SC: **Plan ready: 1 line, 1.5 h estimated time.** - Oil: 1.5 h recommended (estimate 1.5 h). No history for this job on this unit. - Recommended, not ticked: engine oil. Tick them if the tech uses them.
+     1[x]Oil change|done|est 1.5 tech 1.5|-47xEngine oil; 1xDD15 oil filter service kit|
+* tap 1 {'action': 'add_part', 'name': 'Cored filter', 'quantity': 2, 'part_number': 'P550848'} -> 200
+     1[x]Oil change|done|est 1.5 tech 1.5|-47xEngine oil; 1xDD15 oil filter service kit; 2xCored filter#P550848|
+* tap 1 {'action': 'add_part', 'name': 'Inactive part', 'quantity': 1, 'part_number': 'RGINACT-1228'} -> 200
+     1[x]Oil change|done|est 1.5 tech 1.5|-47xEngine oil; 1xDD15 oil filter service kit; 2xCored filter#P550848; 1xInactive part#RGINACT-1228|
+* tap 1 {'action': 'add_part', 'name': 'More than stock', 'quantity': 9, 'part_number': 'N63550-08-12'} -> 200
+     1[x]Oil change|done|est 1.5 tech 1.5|-47xEngine oil; 1xDD15 oil filter service kit; 2xCored filter#P550848; 1xInactive part#RGINACT-1228; 9xMore than stock#N63550-08-12|
+* Add -> 200 {'data': {'plan': {'id': '01a2c35b-7e9b-7053-a6e5-c67c2f2dcff0', 'thread_id': '01a2c35b-6f1c-71ba-b5c1-7218f404e1f7', 'work_order_id': 'adc62a1f-4375-4d10-a1af-
+## fw_a S-82545
+> Replace the horn. [200 20s]
+   SC: **Plan ready: 1 line, 0.75 h estimated time.** - Horn: 0.75 h recommended (estimate 0.7 h). No history for this job on this unit. - Assumed the horn: Assume one electric horn assembly; the asset does not record horn type. Change any of them on the line.
+     1[x]Replace horn|done|est 0.75 tech 0.75|1xElectric horn assembly|
+* tap 1 {'action': 'add_part', 'name': 'Hose clamp', 'quantity': 2, 'part_number': '4--PET-40'} -> 200
+     1[x]Replace horn|done|est 0.75 tech 0.75|1xElectric horn assembly; 2xHose clamp#4--PET-40|
+* tap 1 {'action': 'add_part', 'name': 'Zero stock elbow', 'quantity': 1, 'part_number': '1465-8'} -> 200
+     1[x]Replace horn|done|est 0.75 tech 0.75|1xElectric horn assembly; 2xHose clamp#4--PET-40; 1xZero stock elbow#1465-8|
+* tap 1 {'action': 'add_part', 'name': 'Lowercase clamp', 'quantity': 1, 'part_number': 'nl245-04'} -> 200
+     1[x]Replace horn|done|est 0.75 tech 0.75|1xElectric horn assembly; 2xHose clamp#4--PET-40; 1xZero stock elbow#1465-8; 1xLowercase clamp#nl245-04|
+* Add -> 200 {'data': {'plan': {'id': '01a2c35b-86d9-7252-a9c3-4553c1ecc276', 'thread_id': '01a2c35b-7062-70c1-b9ec-efdc31dff769', 'work_order_id': 'baf9aa4e-95dc-4075-b3d3-
