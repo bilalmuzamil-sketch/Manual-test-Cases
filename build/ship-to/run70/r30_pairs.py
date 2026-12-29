@@ -1,10 +1,10 @@
 """r30_pairs.py — second whole Staging run (28 Dec 2026): before/now pictures of the release-day tests (tonight's picture beside the one kept from before Ship To), into /tmp/claude-0/shipto/rd/c30/."""
-import os
+import os, time
 from PIL import Image, ImageDraw, ImageFont
 D = '/tmp/claude-0/shipto/rd/'; os.makedirs(D + 'c30', exist_ok=True); F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 26)
 def pair(a, b, out, w=1600, h=1000):
     o = Image.new('RGB', (2 * w + 20, h + 50), 'white'); d = ImageDraw.Draw(o)
-    for x, p, t in ((0, a, 'BEFORE SHIP TO (picture kept from before)'), (w + 20, b, 'NOW (Staging, 28 Dec 2026)')):
+    for x, p, t in ((0, a, 'BEFORE SHIP TO (picture kept from before)'), (w + 20, b, time.strftime('NOW (Staging, %-d %b %Y)', time.gmtime(os.path.getmtime(D + b))))):
         m = Image.open(D + p).convert('RGB'); m = m.resize((w, int(m.height * w / m.width))).crop((0, 0, w, h)); o.paste(m, (x, 50)); d.text((x + 10, 10), t, fill='#111', font=F)
     o.save(f'{D}c30/{out}.png')
 if __name__ == '__main__':
