@@ -14,6 +14,16 @@
     "setting": "speed between picking the lead and opening the line",
     "value": "0.1 to 4 s measured, plus a control with the page loaded again",
     "why_it_could_cause_this": "the page needs a moment to read the line again after the lead is saved"
+   },
+   {
+    "setting": "how the line was made",
+    "value": "in the New Line window (S2-82206) and behind the screen (S2-82179 and others): same result",
+    "why_it_could_cause_this": "a line made behind the screen could hold its technician in an unusual way"
+   },
+   {
+    "setting": "connection",
+    "value": "normal: lost when the line is opened within about half a second; Chrome's 3G setting: lost at 2.4 s and 2.9 s, a person's speed",
+    "why_it_could_cause_this": "the slower the answer, the longer the old line stays in the page"
    }
   ],
   "what_would_make_this_my_fault": "the lead not being saved at all, my script clicking another field, or the technician never having been on the line",
@@ -48,10 +58,10 @@
   "only_styling_differs": false
  },
  "C5_reproduced": {
-  "times": 7,
+  "times": 10,
   "build": "v26.52.5-15cfb97",
-  "last_reproduced_at": "2026-12-29T17:47:00+00:00",
-  "evidence": "tests/110-lead-lost.spec.ts: Staging 3 of 3, test site sv13755 4 of 4 when opened within about 2 seconds"
+  "last_reproduced_at": "2026-12-29T17:59:00+00:00",
+  "evidence": "Staging S2-82098, S2-82108, S2-82113, S2-82179 (at once), S2-82198 and S2-82206 (3G, 2.4 and 2.9 s); test site sv13755 4 of 4 within 2 s; kept 9 of 9 when more time passed or the page was loaded again"
  },
  "C6_duplicate": {
   "jql": "project=SV AND summary ~ \"lead tech*\"; project=SV AND text ~ \"lead technician\" AND text ~ \"Edit Line\"",

@@ -1,0 +1,83 @@
+{
+ "claim": "In Technician Production, when every technician, labor rate or location is deselected, the four downloads are greyed out, so the required \"Empty export\" message never shows.",
+ "title": "Technician Production - Downloads Are Greyed Out Instead of Showing \"Empty export\" When Nothing Is Selected in a Filter",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "filters",
+    "value": "This month, Completed tab, 77 technicians listed, then Clear selection / Select all",
+    "why_it_could_cause_this": "a location without any work could grey the downloads for another reason"
+   },
+   {
+    "setting": "role",
+    "value": "Admin with Page Access > Reports",
+    "why_it_could_cause_this": "a missing right could grey the downloads"
+   }
+  ],
+  "what_would_make_this_my_fault": "the menu opened while the report was still loading (downloads are greyed then), or a role without the right to export",
+  "how_ruled_out": "the table already said \"No record matches these filters\" and stayed so for more than 2 seconds; the same user can download when technicians are ticked and in a year without work",
+  "finding_gate": "n/a: the items' state, the click and the missing message were read on the screen, with a control"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-29",
+  "result": "not_on_production",
+  "evidence": "Technician Production is a new report",
+  "not_on_production_reason": "Technician Production is a new report that is only on the test site sv13755 so far"
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Technician Production Report PRD, Confluence page 1042710552",
+   "version": "47",
+   "section": "Story 8, S8-N1; Story 5, S5-N5",
+   "read_on": "2026-12-29",
+   "quote": "With no rows on screen, no file is made; a warning toast shows \"Empty export\" with \"Export didn't yield any results\" and fades after 5 seconds."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "the developer thread of 29 Dec and the defects thread read: nothing about it",
+  "jira_search": "text ~ \"Empty export\" (20 read) and text ~ \"Technician Production\" AND text ~ download (25 read): SV-9434 and SV-9436 are other reports with other rules",
+  "newest_po_statements": "PRD version 47 of 29 Dec 2026 keeps S8-N1 unchanged; no other word found",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "the same report in a year without work: a download can be clicked and \"Empty export\" shows",
+   "Sales By Customer with no customer selected shows the \"Empty export\" message (SV-9434)"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 4,
+  "build": "v26.52.5-1bc8dfc",
+  "last_reproduced_at": "2026-12-29T17:54:00+00:00",
+  "evidence": "test 10008616 (run of 17:50 UTC) and tests/113-greyed-downloads: Technician, Labor Rate and Location"
+ },
+ "C6_duplicate": {
+  "jql": "project=SV AND text ~ \"\\\"Empty export\\\"\"; project=SV AND text ~ \"Technician Production\" AND text ~ \"download\"",
+  "results_read": 45,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13761",
+  "priority": "Medium",
+  "other_type_reason": ""
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the requirement asks for a message, the product blocks the click and says nothing"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "Technician chip, Select all or Clear selection, three-dot menu"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "in the same version the message shows for a year without work"
+ },
+ "C12_passed_on_qa_before": {
+  "passed_before": false,
+  "which_result": "test 10008616 is new (never run before 29 Dec); the build verification session saw the same on two versions"
+ }
+}

@@ -1,0 +1,15 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-1bc8dfc, 29 Dec 2026, 17:53 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Editing an unfinished line does not bring back a deleted technician. → Passed
+- Step 1: The work order opens with one line, "TP-S4-44fc Line 1". Seen: 1 line(s): 1 TP-S4-44fc Line 1 0.00 / 2.00 0% Approved Complete $0 100% $200. → Verified (Screenshot 1)
+- Step 2: The Edit Line window opens. Seen: Edit Line is open; Technicians: nobody listed; Estimated time 2.00, Fixed Labor 200.00. → Verified (Screenshot 2)
+- Step 3: Title reads "TP-S4-44fc Line 1 edited". Seen: Title "TP-S4-44fc Line 1 edited". → Verified (Screenshot 3)
+- Step 4: The window closes and the line is now called "TP-S4-44fc Line 1 edited". Seen: the window is closed; the line: expand_less 1 TP-S4-44fc Line 1 edited 0.00 / 2.00 0% Approved Complete $0 100% $200. → Verified (Screenshot 4)
+- Step 5: The "Tech stories" window opens. Seen: the window: Tech stories close SFZN0Q-21041 · TP Contact TP-S4-44fc Line 1 edited Tech Story 0 Cancel Complete All Lines. → Verified (Screenshot 5)
+- Step 6: The text shows. Seen: "Checked and finished". → Verified (Screenshot 6)
+- Step 7: The window closes and the line reads Complete. Seen: the window is closed; the line: expand_less 1 TP-S4-44fc Line 1 edited 0.00 / 2.00 Complete Closed Dec 29, 2026 $0 100% $200. → Verified (Screenshot 7)
+- Step 8: 30 seconds have passed. Seen: waited. → Verified (Screenshot 8)
+- Step 9: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 9)
+- Step 10: The first row is "Unassigned". Seen: the first row is "Unassigned". → Verified (Screenshot 10)
+- Step 11: "TP-S4-44fc Line 1 edited" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag. Seen: "TP-S4-44fc Line 1 edited" Estimated Hrs 2.00; tag "Not clocked"; "TP-S4-44fc Line 1 edited" Labor Earned $200.00. → Verified (Screenshot 11)
+- Step 12: "TP-S4-44fc Line 1 edited" is not listed under it. Seen: there is no "Deleted technician" row; the rows are: Unassigned. → Verified (Screenshot 12)
+- The records of this run carry the letter "fc" after the number in their names (every run makes its own records). They are at the location "TP F8394fc", work order SFZN0Q-21041.

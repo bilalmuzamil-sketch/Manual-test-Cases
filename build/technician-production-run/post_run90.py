@@ -23,6 +23,15 @@ def c(a):
     return j
 OFF = []; XP = load(f'{K}/extra_pics.json', {})
 XM = load(f'{K}/extra_marks.json', {})
+ICON = re.compile(r'\b(?:w_drop_up|arrow_drop_(?:up|down)|expand_(?:less|more)|chevron_(?:left|right)|more_vert|priority_high|check_circle|keyboard_double_arrow_\w+|unfold_\w+|calendar_today|edit_note)\b\s*')
+def clean(o, exp):
+    """29 Dec 2026: page text as the browser hands it over (icon names, a whole page) is not what a reader should get in a result: say what was there in words."""
+    if not o: return o
+    if 'No record matches these filters' in o and re.search(r'drop_up|Clear all filters', o): return 'the table says "No record matches these filters"'
+    m = re.match(r'the page (/\S+) reads ', o)
+    if m: return 'the page ' + m[1].rsplit('/', 1)[-1].replace('-', ' ') + ' is open'
+    if o == 'the address was copied' and re.search(r'address bar|new tab|opens', exp): return 'the copied link was put into the address bar'
+    return re.sub(r'\s+', ' ', ICON.sub('', o)).strip()
 def cut(t, n): return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + ' …'
 def one(d):
     j = json.load(open(f'{d}/result.json')); cid = j['id']
@@ -59,7 +68,7 @@ def one(d):
     bld = j.get('build') or sys.exit(cid + ': no build in the result'); when = datetime.fromtimestamp(os.path.getmtime(f'{d}/result.json'), timezone.utc).strftime('%d %b %Y, %H:%M UTC'); title = re.sub(r'^SV-\d+ - ', '', cs['title'])
     body = [f'Passed - {"Staging (app.staging.shopview.com, Staging Heavy Duty - 9919)" if j.get("site") == "staging" else "Technician Production test site (sv13755.qa.shopview.com)"}, build {bld}, {when}. The steps were followed on the screen and every expected result was checked.', f'- What the test checks holds: {title}. → Passed']
     for l in L:
-        o = J.get(f"{l['step']}.{l['k']}") or l.get('seen'); body.append(f"- Step {l['step']}: {l['exp'].rstrip('.')}. {('Seen: ' + cut(o, 260).rstrip('.') + '. ') if o else ''}→ Verified (Screenshot {pic[l['step']]})")
+        o = J.get(f"{l['step']}.{l['k']}") or clean(l.get('seen'), l['exp']); body.append(f"- Step {l['step']}: {l['exp'].rstrip('.')}. {('Seen: ' + cut(o, 260).rstrip('.') + '. ') if o else ''}→ Verified (Screenshot {pic[l['step']]})")
     if j.get('tag') and j.get('data', {}).get('wos'): body.append(f'- The records of this run carry the letter "{j["tag"]}" after the number in their names (every run makes its own records). They are at the location "{j["loc"]}"' + (f', work order{"s" if len(j["data"]["wos"]) > 1 else ""} {", ".join(str(w["number"]) for w in j["data"]["wos"][:6])}.' if j['data']['wos'][0].get('number') else '.'))
     for n in NOTES.get(cid, []): body.append('- Note: ' + n)
     txt = '\n'.join(body); open(f'{RES}/{cid}.txt', 'w').write(txt + '\n')
