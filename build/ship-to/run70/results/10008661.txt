@@ -1,0 +1,11 @@
+Passed - Staging (app.staging.shopview.com), build v26.52.5-5537b2e, 29 Dec 2026, 14:28 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: A legacy invoice's Ship To banner keeps the phone number in one piece. → Passed
+- Step 1: The invoice shows. → Verified (Screenshot 1)
+- Step 2: The address row prints Customer, Bill To and Remit Payment To, and the Ship To banner prints under it. → Verified (Screenshot 2)
+- Step 2: In the banner the phone number "(250) 555-0131" prints whole on one line. "0131" never stands alone at the start of the next line. → Verified (Screenshot 2)
+- Step 3: The invoice shows. → Verified (Screenshot 3)
+- Step 4: The address row prints Customer, Bill To and Remit Payment To, and the Ship To banner prints under it. → Verified (Screenshot 4)
+- Step 4: In the banner the phone number "(250) 555-0132" prints whole on one line. "0132" never stands alone at the start of the next line. → Verified (Screenshot 4)
+- Step 4: The whole name, both address lines, the city line and the phone show. Nothing is cut off. → Verified (Screenshot 4)
+- Names on the screenshots carry "x485185" after the number, because every run makes its own records.
+- Note: "Legacy invoice layout" was switched on for this test and off again right after it.
