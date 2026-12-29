@@ -1,0 +1,2 @@
+from draw import *
+shot('ala',(868,440,2560,2180),'"Keep them separate" brings back a declined job (S2-78027)','Before this: the horn was removed, then the two brake jobs were put on one line.',[('m',1)],[('r',2,{'badge_side':'bottom'}),('a',3,{'badge_side':'right'}),('b',4,{'badge_side':'right'})],['1: the advisor wants the two brake jobs separate again.','2 and 3: ShopCoach puts the declined horn back instead, ticked.','4: the two brake jobs are still one line.'],'keep.png','rv/kp')
