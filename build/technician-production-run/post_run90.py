@@ -6,8 +6,11 @@ import glob, json, os, re, subprocess, sys, collections, fcntl
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f'{H}/../..'); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'; DRY = '--dry' in sys.argv; FORCE = '--force' in sys.argv
-ONLY = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else None; RES = f'{H}/results'; os.makedirs(RES, exist_ok=True); PICS = '/tmp/claude-0/tp-pics'; os.makedirs(PICS, exist_ok=True); LED = f'{RES}/posted.json'
-load = lambda f, d: json.load(open(f)) if os.path.exists(f) else d; posted = load(LED, {}); judged = load(f'{H}/judged.json', {}); HOLD = load(f'{H}/hold.json', {}); NOTES = load(f'{H}/extra_notes.json', {}); CASES = {c['id']: c for c in json.load(open(f'{H}/cases.json'))}
+RD = os.environ.get('TP_ROUND', ''); K = f'{H}/final' if RD else H   # TP_ROUND=final1: the final round has its own words, judged.json, hold.json and ledger in final/, its results come from /tmp/claude-0/tp/final/<round>/out
+ONLY = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else None; RES = f'{K}/results'; os.makedirs(RES, exist_ok=True); PICS = f'/tmp/claude-0/tp/final/{RD}/pics' if RD else '/tmp/claude-0/tp-pics'; os.makedirs(PICS, exist_ok=True); LED = f'{RES}/posted.json'
+load = lambda f, d: json.load(open(f)) if os.path.exists(f) else d; posted = load(LED, {}); judged = load(f'{K}/judged.json', {}); HOLD = load(f'{K}/hold.json', {}); NOTES = load(f'{K}/extra_notes.json', {}); CASES = {c['id']: c for c in json.load(open(f'{K}/cases.json'))}
+if RD:   # held: words changed after the scripts were made (hold_changed.json, start.sh), and first runs of new scripts until somebody looked at the pictures once (final/cleared.json)
+    HOLD = {**load(f'/tmp/claude-0/tp/final/{RD}/hold_changed.json', {}), **{i: 'first run of a new script: look at its pictures once, then add the id to final/cleared.json' for i in load(f'{K}/firstrun.json', []) if i not in load(f'{K}/cleared.json', [])}, **HOLD}
 sys.path.insert(0, f'{ROOT}/build/testing-tools')
 def c(a):
     for _ in range(5):
@@ -17,8 +20,8 @@ def c(a):
         if 'many requests' in str(j).lower(): __import__('time').sleep(8); continue
         return j
     return j
-OFF = []; XP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra_pics.json')))
-XM = load(f'{H}/extra_marks.json', {})
+OFF = []; XP = load(f'{K}/extra_pics.json', {})
+XM = load(f'{K}/extra_marks.json', {})
 def cut(t, n): return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + ' …'
 def one(d):
     j = json.load(open(f'{d}/result.json')); cid = j['id']
@@ -68,7 +71,7 @@ def one(d):
     with open(LED + '.lock', 'w') as lk: fcntl.flock(lk, fcntl.LOCK_EX); now = load(LED, {}); now[cid] = rec; json.dump(now, open(LED, 'w'), indent=1)
     return ('posted', cid, [len(att), rec['missing_att']])
 best = {}
-for f in glob.glob('/tmp/claude-0/out/tp-*/*/result.json'):
+for f in glob.glob(f'/tmp/claude-0/tp/final/{RD}/out/*/*/result.json' if RD else '/tmp/claude-0/out/tp-*/*/result.json'):
     try: i = json.load(open(f))
     except Exception: continue
     if not i.get('lines') and not i.get('stopped'): continue
