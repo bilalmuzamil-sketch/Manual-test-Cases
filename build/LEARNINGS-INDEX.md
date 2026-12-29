@@ -50,6 +50,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - Deleting a question's row: find the row again right before, read back after (L-23).
 
 ## Before a TMS write
+- Which Passed tests need another run? Compare the version that was live when the result was given (`GET /cases/{id}/versions/{n}`) with today's text; the list call `/versions` has no text → `build/technician-production/tms-2026-12-29/compare_versions.py`
 - Right before writing, another session may just have edited the same tests (28 Dec 2026, 10 of 339): the version check stops the write; take its text as the base, put only our own part on top (`technician-production/source-check-2026-12-28d/stage2.py`), use its facts in the new tests too.
 - `tms_snapshot_fast.py` with 341 tests takes about 5 minutes: start it in the background, and read the run's own items again just before the write. Five writers side by side update 338 tests in 40 seconds.
 - PO and Receiving: a draft made this month has no TMS number inside it; take it from `build/po-receiving/TMS-ID-MAP.json`, or lists print "CNone".
