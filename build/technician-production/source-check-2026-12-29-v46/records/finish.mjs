@@ -1,0 +1,5 @@
+import { open } from './look.mjs'; import fs from 'fs'; const S='/tmp/claude-0/s/009377708766/scratchpad/', R=JSON.parse(fs.readFileSync('RECORDS-S4-79.json')); const L=R.lines['Line 1'];
+const {page:p,browser}=await open(`/workorders/${R.wo}/lines`);
+try{ await p.click(`[data-test-id=button_action_complete_line_${L}]`); await p.waitForTimeout(2500); await p.screenshot({path:S+'f1.png'}); console.log((await p.evaluate(()=>[...document.querySelectorAll('.q-dialog')].map(x=>x.innerText).join('|').replace(/\n+/g,' | '))));
+ const d=p.locator('.q-dialog').last(); const ed=d.locator('textarea,[contenteditable=true],.ProseMirror').first(); await ed.click(); await p.keyboard.type('Done'); await p.waitForTimeout(500); await d.locator('button',{hasText:'Complete Line'}).click(); await p.waitForTimeout(3500); console.log((await p.evaluate(()=>document.querySelector('main').innerText.replace(/\s+/g,' '))).slice(0,700)); await p.screenshot({path:S+'f2.png'});
+}catch(e){console.log(String(e).slice(0,400)); await p.screenshot({path:S+'ferr.png'});} await browser.close();

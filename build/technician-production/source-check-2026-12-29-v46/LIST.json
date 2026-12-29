@@ -1,0 +1,256 @@
+{
+ "new": [
+  {
+   "key": "S4-79",
+   "folder": "S4",
+   "title": "A technician put on a finished line from the Schedule cannot be deleted",
+   "refs": "SV-13757, S4-E5",
+   "pre": [
+    "Sign in as a user whose role has 'Settings → App Settings', 'Schedule → View', 'Schedule → Create & Edit', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S4-79 Ben\": active staff member at this location with Time Clock on, in a department that has \"Display on schedule\" on (Settings → Departments).",
+    "Have a customer named \"TP-S4-79 Customer\".",
+    "Have work order 1 for \"TP-S4-79 Customer\" at this location with two approved lines, \"TP-S4-79 Line 1\" and \"TP-S4-79 Line 2\", both assigned to nobody. Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
+    "Put TP-S4-79 Ben on \"TP-S4-79 Line 1\" from the Schedule only, never in Edit Line: click Schedule in the top menu, click \"Day\", type TP-S4-79 Customer in \"Search work orders\", drag the work order card onto the TP-S4-79 Ben row, click \"Choose lines\", tick \"TP-S4-79 Line 1\" only and click \"Create shift · 1 line · 2h\".",
+    "After that, \"TP-S4-79 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\". \"TP-S4-79 Line 2\" is not complete, so the work order stays open. Nobody clocks into the lines."
+   ],
+   "steps": [
+    "Click your initials at the top right.",
+    "Click Settings.",
+    "Click Staff.",
+    "Click Search at the top.",
+    "Type TP-S4-79 Ben.",
+    "Click the pencil icon on the TP-S4-79 Ben row.",
+    "Point at Delete."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "The Settings pages open."
+    ],
+    [
+     "The Staff page opens on the Active tab."
+    ],
+    [
+     "You can type in Search."
+    ],
+    [
+     "TP-S4-79 Ben is listed."
+    ],
+    [
+     "The \"Edit Staff Member\" window opens."
+    ],
+    [
+     "Delete is greyed out and cannot be clicked.",
+     "A tooltip reads \"This person can't be deleted because they have work history. Deactivate the account instead.\"",
+     "The Deactivate Account button is beside it and can be clicked."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026"
+   ],
+   "pics": [],
+   "why": "Chris, question 45: a shift on the Schedule puts the technician on the line, the same as picking them in Edit Line.",
+   "area": "No delete with finished work"
+  },
+  {
+   "key": "S4-80",
+   "folder": "S4",
+   "title": "Removing the shift lets a technician on a finished line be deleted",
+   "refs": "SV-13757, S4-E5, S4-R3",
+   "pre": [
+    "Sign in as a user whose role has 'Settings → App Settings', 'Schedule → View', 'Schedule → Create & Edit', 'Schedule → Delete', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit', 'Work order lines → Create & Edit' and 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have a technician \"TP-S4-80 Ben\": active staff member at this location with Time Clock on, in a department that has \"Display on schedule\" on (Settings → Departments).",
+    "Have a customer named \"TP-S4-80 Customer\".",
+    "Have work order 1 for \"TP-S4-80 Customer\" at this location with two approved lines, \"TP-S4-80 Line 1\" and \"TP-S4-80 Line 2\", both assigned to nobody. Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
+    "Put TP-S4-80 Ben on \"TP-S4-80 Line 1\" from the Schedule only, never in Edit Line: click Schedule in the top menu, click \"Day\", type TP-S4-80 Customer in \"Search work orders\", drag the work order card onto the TP-S4-80 Ben row, click \"Choose lines\", tick \"TP-S4-80 Line 1\" only and click \"Create shift · 1 line · 2h\".",
+    "After that, \"TP-S4-80 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\". \"TP-S4-80 Line 2\" is not complete, so the work order stays open. Nobody clocks into the lines.",
+    "TP-S4-80 Ben has no other work and no other shift."
+   ],
+   "steps": [
+    "Click Schedule in the top menu.",
+    "Click \"Day\" at the top right.",
+    "Click the TP-S4-80 Customer shift in the TP-S4-80 Ben row.",
+    "Click the trash icon (\"Delete shift\") at the top right of the window.",
+    "Click your initials at the top right.",
+    "Click Settings.",
+    "Click Staff.",
+    "Click Search at the top.",
+    "Type TP-S4-80 Ben.",
+    "Click the pencil icon on the TP-S4-80 Ben row.",
+    "Point at Delete.",
+    "Click Delete.",
+    "Click Delete in the confirmation.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the \"Unassigned\" row.",
+    "If there is a \"Deleted technician\" row, click its chevron."
+   ],
+   "exp": [
+    [
+     "The Schedule opens."
+    ],
+    [
+     "The Schedule shows today."
+    ],
+    [
+     "A window opens with \"TP-S4-80 Line 1\", marked Complete."
+    ],
+    [
+     "The shift is gone from the TP-S4-80 Ben row and a message reads \"Shift deleted.\"."
+    ],
+    [
+     "The profile menu opens."
+    ],
+    [
+     "The Settings pages open."
+    ],
+    [
+     "The Staff page opens on the Active tab."
+    ],
+    [
+     "You can type in Search."
+    ],
+    [
+     "TP-S4-80 Ben is listed."
+    ],
+    [
+     "The \"Edit Staff Member\" window opens."
+    ],
+    [
+     "Delete is not greyed out and has no tooltip."
+    ],
+    [
+     "A confirmation asks \"Are you sure you want to delete this staff member?\"."
+    ],
+    [
+     "The window closes and TP-S4-80 Ben is no longer on the Staff page."
+    ],
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-80 Line 1\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+    ],
+    [
+     "\"TP-S4-80 Line 1\" is not listed under it."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026"
+   ],
+   "pics": [],
+   "why": "Chris, question 45: if removing the shift takes the technician off the line, it no longer counts. The finished line then has nobody, so it goes to Unassigned.",
+   "area": "No delete with finished work"
+  },
+  {
+   "key": "S4-81",
+   "folder": "S4",
+   "title": "A technician with only an unfinished line from the Schedule can be deleted",
+   "refs": "SV-13757, S4-E5, S4-E5a, S4-R3",
+   "pre": [
+    "Sign in as a user whose role has 'Settings → App Settings', 'Schedule → View', 'Schedule → Create & Edit', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit', 'Work order lines → Create & Edit' and 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have a technician \"TP-S4-81 Ben\": active staff member at this location with Time Clock on, in a department that has \"Display on schedule\" on (Settings → Departments).",
+    "Have a customer named \"TP-S4-81 Customer\".",
+    "Have work order 1 for \"TP-S4-81 Customer\" at this location with two approved lines, \"TP-S4-81 Line 1\" and \"TP-S4-81 Line 2\", both assigned to nobody. Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
+    "Put TP-S4-81 Ben on \"TP-S4-81 Line 1\" from the Schedule only, never in Edit Line: click Schedule in the top menu, click \"Day\", type TP-S4-81 Customer in \"Search work orders\", drag the work order card onto the TP-S4-81 Ben row, click \"Choose lines\", tick \"TP-S4-81 Line 1\" only and click \"Create shift · 1 line · 2h\".",
+    "Neither line is complete and nobody clocks into them. TP-S4-81 Ben has no other work.",
+    "Have work order 1 open in a second browser tab."
+   ],
+   "steps": [
+    "Click your initials at the top right.",
+    "Click Settings.",
+    "Click Staff.",
+    "Click Search at the top.",
+    "Type TP-S4-81 Ben.",
+    "Click the pencil icon on the TP-S4-81 Ben row.",
+    "Point at Delete.",
+    "Click Delete.",
+    "Click Delete in the confirmation.",
+    "In the second browser tab, reload the page.",
+    "Click Complete on \"TP-S4-81 Line 1\".",
+    "Type a short text in Tech Story.",
+    "Click \"Complete Line\".",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the \"Unassigned\" row.",
+    "If there is a \"Deleted technician\" row, click its chevron."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "The Settings pages open."
+    ],
+    [
+     "The Staff page opens on the Active tab."
+    ],
+    [
+     "You can type in Search."
+    ],
+    [
+     "TP-S4-81 Ben is listed."
+    ],
+    [
+     "The \"Edit Staff Member\" window opens."
+    ],
+    [
+     "Delete is not greyed out and has no tooltip."
+    ],
+    [
+     "A confirmation asks \"Are you sure you want to delete this staff member?\"."
+    ],
+    [
+     "The window closes and TP-S4-81 Ben is no longer on the Staff page."
+    ],
+    [
+     "Work order 1 shows."
+    ],
+    [
+     "The \"Tech stories\" window opens."
+    ],
+    [
+     "The text shows."
+    ],
+    [
+     "The line reads Complete."
+    ],
+    [
+     "30 seconds have passed."
+    ],
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-81 Line 1\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+    ],
+    [
+     "\"TP-S4-81 Line 1\" is not listed under it."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026"
+   ],
+   "pics": [],
+   "why": "A shift alone must not block the delete: only a finished line does. The line then goes to whoever is left, here nobody.",
+   "area": "No delete with finished work"
+  }
+ ]
+}

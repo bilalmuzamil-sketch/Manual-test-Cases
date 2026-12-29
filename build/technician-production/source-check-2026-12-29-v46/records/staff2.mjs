@@ -1,0 +1,5 @@
+// Technicians in the Service department, the one shown on the Schedule at TP S4.
+import {call,login,coll,must} from './qalib.mjs'; import fs from 'fs'; const F='RECORDS-S4-79.json',R=JSON.parse(fs.readFileSync(F));
+await login(); const w=JSON.parse(fs.readFileSync('qa-loc.json')).w.find(y=>y.name==='TP S4'); await call('POST','/api/iam/change-location',{workplace_id:w.id,workplace_timezone:w.timezone});
+const email='tp.s4.79x.ben.zzautotest@qa.shopview.local', list=async()=>coll(await call('GET','/api/staff?limit=100&search=TP-S4-79x')); let h=(await list()).find(s=>s.email===email);
+if(!h){ must(await call('POST','/api/iam/create',{first_name:'TP-S4-79x',last_name:'Ben',email,role_id:'af8d02b5-ecd1-4205-a82f-32a4d5bb1015',workplace_id:w.id,billable:0,clockable:true,is_sales_rep:false,is_technician:false,departments:['df9116f6-496b-43e3-a140-8d3af7a8b5f4']}),'staff'); h=(await list()).find(s=>s.email===email);} R.ben=h.staff_id; fs.writeFileSync(F,JSON.stringify(R,null,1)); console.log(R.ben);

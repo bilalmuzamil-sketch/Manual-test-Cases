@@ -1,0 +1,12 @@
+import { open } from './look.mjs'; const S='/tmp/claude-0/s/009377708766/scratchpad/';
+const {page,browser}=await open('/schedule');
+try{ await page.getByText('Day',{exact:true}).first().click(); await page.waitForTimeout(1500);
+ await page.getByPlaceholder('Search work orders').fill('TP-S4-79x'); await page.waitForTimeout(3500);
+ const lane=page.getByText('TP-S4-79x Ben').last(); console.log('lanes',await page.getByText('TP-S4-79x Ben').count());
+ await lane.scrollIntoViewIfNeeded(); await page.waitForTimeout(600); await page.screenshot({path:S+'d0.png'});
+ const a=await page.getByText('TP-S4-79x Customer').first().boundingBox(), l=await lane.boundingBox(); console.log(a,l);
+ await page.mouse.move(a.x+20,a.y+6); await page.mouse.down(); await page.mouse.move(a.x+60,a.y+20,{steps:5}); await page.mouse.move(1100,l.y+10,{steps:15}); await page.waitForTimeout(500); await page.screenshot({path:S+'d1.png'}); await page.mouse.up(); await page.waitForTimeout(2500); await page.screenshot({path:S+'d2.png'});
+ console.log(await page.evaluate(()=>[...document.querySelectorAll('.q-dialog')].map(x=>x.innerText).join('\n---\n')));
+ await page.getByText('Choose lines',{exact:true}).click(); await page.waitForTimeout(1000); const D=()=>page.evaluate(()=>[...document.querySelectorAll('.q-dialog')].map(x=>x.innerText).join('\n---\n').replace(/\n+/g,' | ')); console.log('LINES',await D()); await page.screenshot({path:S+'d3.png'});
+ await page.locator('.q-dialog').getByText('TP-S4-79x Line 1').click(); await page.waitForTimeout(700); await page.getByRole('button',{name:/Create shift/}).click(); await page.waitForTimeout(3000); console.log('AFTER',(await page.evaluate(()=>document.body.innerText)).split('TP-S4-79x Ben').slice(1).join('##').slice(0,400)); await page.screenshot({path:S+'d5.png'});
+}catch(e){console.log(String(e).slice(0,400)); await page.screenshot({path:S+'derr.png'});} await browser.close();

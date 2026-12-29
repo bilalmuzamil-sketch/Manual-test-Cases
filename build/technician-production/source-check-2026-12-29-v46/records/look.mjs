@@ -1,0 +1,3 @@
+import { bootOrigin } from '/home/user/Manual-test-Cases/build/testing-tools/qa-branch-boot.mjs';
+export async function open(route){ const b=await bootOrigin({app:'https://sv13755.qa.shopview.com',apiHost:'sv13755api.qa.shopview.com',ssoFile:'/tmp/qa-cookies/staging-2026-12-29-sso.txt',route}); await b.page.setViewportSize({width:1700,height:1000}); await b.page.waitForTimeout(5000); b.page.setDefaultTimeout(8000); return b; }
+if(process.argv[1].endsWith('look.mjs')){ const b=await open('/schedule'); const {page}=b; console.log(page.url(),(await page.evaluate(()=>document.body.innerText)).slice(0,1500)); await page.screenshot({path:'/tmp/claude-0/s/009377708766/scratchpad/s1.png'}); await b.browser.close(); }

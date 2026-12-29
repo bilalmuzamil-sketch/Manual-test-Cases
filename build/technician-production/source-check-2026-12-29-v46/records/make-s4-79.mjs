@@ -1,0 +1,13 @@
+// Set-up check for the new Schedule tests on sv13755 (TP S4): shift only -> on the line; line completed; shift deleted -> off the line? Throwaway data, tagged.
+import {call,login,coll,must} from './qalib.mjs'; import fs from 'fs';
+const F='RECORDS-S4-79.json',R=fs.existsSync(F)?JSON.parse(fs.readFileSync(F)):{site:'sv13755',location:'TP S4'}; const save=()=>fs.writeFileSync(F,JSON.stringify(R,null,1));
+await login(); const w=JSON.parse(fs.readFileSync('qa-loc.json')).w.find(y=>y.name==='TP S4'), WP=w.id; must(await call('POST','/api/iam/change-location',{workplace_id:WP,workplace_timezone:w.timezone}),'loc');
+const K='TP-S4-79x';
+if(!R.staff){ const email='tp.s4.79x.ana.zzautotest@qa.shopview.local'; const list=async()=>coll(await call('GET','/api/staff?limit=100&search='+K)); let h=(await list()).find(s=>s.email===email);
+ if(!h){ must(await call('POST','/api/iam/create',{first_name:K,last_name:'Ana',email,role_id:'af8d02b5-ecd1-4205-a82f-32a4d5bb1015',workplace_id:WP,billable:0,clockable:true,is_sales_rep:false,is_technician:false,departments:['70d5d069-83cf-4c94-9b13-41b967c4afe9']}),'staff'); h=(await list()).find(s=>s.email===email);} R.staff=h.staff_id; save(); }
+if(!R.wo){ const cn=K+' Customer'; const c=(b=>b.data.id||b.data.company_id)(must(await call('POST','/api/customers/create',{name:cn,notes:'ZZAUTOTEST',credit_term:'Net 30'}),'customer'));
+ const ct=must(await call('POST','/api/contacts/create',{company_id:c,first_name:'ZZAUTOTEST',last_name:K}),'contact').data; const vb=must(await call('POST','/api/vehicles/create',{company_id:c,customer_id:ct.id||ct.contact_id||ct.customer_id,unit:'ZZAUTOTEST '+K,vin:'TPS479ZZAUTO00001'}),'vehicle').data;
+ const veh=vb.id||vb.vehicle_id||coll(await call('GET',`/api/vehicles?search=${encodeURIComponent('ZZAUTOTEST '+K)}&limit=50`))[0]?.id;
+ const b=must(await call('POST','/api/work-orders/create',{company_id:c,vehicle_id:veh,workplace_id:WP,start_date:'2026-12-29',is_vehicle_here:true,type:'service'}),'wo').data; R.wo=b.work_order_id||b.id; save(); }
+R.lines??={}; for(const n of ['Line 1','Line 2']) if(!R.lines[n]){ const b=must(await call('POST','/api/work-orders/lines/create',{work_order_id:R.wo,line_name:`${K} ${n}`,description:'',status:'authorized',is_authorized_to_repair:true,is_diagnosis:false,is_parts_required_are_authorized:true,time_estimate:'120',tech_time:'0',fixed_price:'200',tech_assigned_id:null,assigned_techs:[]}),n); R.lines[n]=b.data.line_id; save(); }
+const v=(await call('GET','/api/work-orders/view/'+R.wo)).body.data.work_order; R.number=v.display_number; save(); console.log(R.number,JSON.stringify((await call('GET',`/api/work-orders/${R.wo}/line-technicians`)).body.data));
