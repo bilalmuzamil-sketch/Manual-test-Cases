@@ -5,6 +5,8 @@ Location Staging Heavy Duty - 9919, computer time zone America/Edmonton, user Ad
 - Only difference: the "days" column of Parts Velocity counts up by one each day. It is off the right edge of the attached pictures, so the test is not affected.
 - So the attached pictures stay; nothing to replace.
 - New: Part Sales list, lowest number first (all, Approved, Completed, Invoiced), used by https://tms.shopview.com/cases/10008667.
-- My Timesheets has no page for this user there (404 page).
+- My Timesheets: the page is /timesheets (profile menu → My Timesheets). The earlier 404 was a wrong address.
 - The Part Sales list remembers sort and filter for the shared login; it was left with no filter, newest first.
 Retake: `STAGING_SSO=<file> bash run_all.sh`, then `node shoot7.mjs`.
+
+- 29 Dec, 15:00 UTC (v26.52.5-c960de8, feature still not there): My Timesheets of Admin Shopview taken for November 2026 (166.58 / 166.53 / 0.05) and July to September 2026 (191.2 / 189.65 / 1.55 with the first rows; 191.21 / 189.66 with all 39 records), `shoot8.mjs`, `shoot9.mjs`. For two new tests right after the release.

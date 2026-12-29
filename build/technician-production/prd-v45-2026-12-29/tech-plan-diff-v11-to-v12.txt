@@ -1,0 +1,192 @@
+@@ -2 +2 @@
+-PRD: Technician Production Report , Confluence page version 43
++PRD: Technician Production Report , Confluence page version 45
+@@ -8,2 +8,2 @@
+-Status: Phases 1 to 6 are built and develop is merged in. The 10-second limits of Expand all are still to be checked on staging (FR-131c; Section 9). That check, the pull request with its permission review, CI, code review and QA remain.
+-Branch: SV-13755-technician-production , head bf6f0e9150ef . One branch for the API and the app.
++Status: Phases 1 to 6 are built. Three changes agreed on 2026-12-29 are not built yet: the two switches (Story 0), the 4,000 work order limit (S9-N4) and no delete for a technician who has finished work (S4-E5). The 10-second limits of Expand all are still to be checked on staging (FR-131c; Section 9).
++Branch: SV-13755-technician-production-hardening , head c041e23f936f on 2026-12-29. One branch for the API and the app, pull request #5336.
+@@ -11 +11 @@
+-Not done yet: this branch has no pull request yet, so CI has not run on it. Develop was merged in on 2026-12-27.
++Not done yet: the three changes above, the permission review, code review and QA.
+@@ -15 +15 @@
+-Confluence page version 43 , published 2026-12-28
++Confluence page version 45, published 2026-12-29
+@@ -17 +17 @@
+-Page version 43
++Page version 45
+@@ -19 +19 @@
+-Page version 43, 2026-12-28. Every numbered rule is listed in Section 1 and mapped in Section 10.
++Page version 45, 2026-12-29. Every numbered rule is listed in Section 1 and mapped in Section 10.
+@@ -63,0 +64,3 @@
++14
++2026-12-29
++Brought to PRD version 45. Three new rules need a build change: two switches per shop (S0-R1 to S0-R5, D32), at most 4,000 work orders in a report or export (S9-N4, D33), and no delete for a technician who has finished work (S4-E5, D31). The rules for deleted technicians on reopened lines are gone (S4-E5c, S4-E6). The dash for lines with no hourly rate and the busy message on My Timesheets are built. Other rules brought to the PRD’s current wording.
+@@ -66,0 +70,6 @@
++Story 0: Switches for the report and the My Timesheets card (SV-13754, SV-14146)
++FR-000a (SV-13754; S0-R1): There are two switches, set per shop: one for the Technician Production report and one for the My Timesheets card. Both are off for every shop at release. Each works on its own. ShopView turns them on and off; shops have no setting for them.
++FR-000b (SV-13754; S0-R2): With the report's switch off, Technician Production is not in the Reports menu, the other reports keep their order from before this release, the report's link opens the app's error page, and its data and exports are refused.
++FR-000c (SV-14146; S0-R3): With the card's switch off, My Timesheets has no summary card, does not mark forgotten clock-outs (S11-E1a), and its Totals row adds up only the rows loaded so far, as before this release. The card's data is refused too. The rest of the page is the same with the switch on or off.
++FR-000d (SV-13754; S0-R4): Turning a switch on or off needs no new release and changes no data.
++FR-000e (SV-13754; S0-R5): A few pilot shops have both switches on for one pay period before every shop gets them. The switches are removed once both are on for every shop.
+@@ -118 +127 @@
+-FR-048 (SV-13757; S4-R6): Hours "Tech time" reads the line's current Tech time, on both tabs.
++FR-048 (SV-13757; S4-R6): Hours "Tech time" reads the line's current Tech time, on both tabs. A blank Tech time counts as 0.00, never as the Estimated time.
+@@ -139,5 +148,3 @@
+-FR-069 (SV-13757; S4-E5): A line nobody clocked that is assigned to a technician deleted while the line was finished goes to "Deleted technician", not Unassigned, until a manager takes them off (S4-E5c). For these deletion rules, a line is finished when it is Complete, or its work order is Complete, Invoiced or Paid.
+-FR-069a (SV-13757; S4-E5a): Deleting a technician takes them off every line that is not finished. If nobody clocks such a line, the technicians still assigned share it evenly (S4-R2); with nobody left, it goes to Unassigned (S4-R3).
+-FR-069b (SV-13757; S4-E5b): S4-E5, S4-E5a, S4-E5c and S4-E6 apply to technicians deleted once this report is released. For a technician deleted before then, a line nobody clocked goes to the technicians still assigned, shared evenly (S4-R2), finished or not. If only the deleted technician is still recorded on the line, it goes to "Deleted technician"; if nobody is, it goes to Unassigned. Clocked time always follows S4-R1 and S4-E4.
+-FR-069c (SV-13757; S4-E5c): Reopening a finished line does not take its deleted technicians off. While it is reopened, Edit Line shows each one as "Deleted technician" with an X. Selecting the X and saving takes that technician off the line and its even split; with nobody left, a line nobody clocked goes to Unassigned (S4-R3). Clocked time always follows S4-R1 and S4-E4.
+-FR-070 (SV-13757; S4-E6): On a line nobody clocked, each deleted technician still on it counts as one technician in the even split, and their shares then add up on the "Deleted technician" row. A 3.00-hour line nobody clocked, assigned to Ana and two technicians deleted after it was finished, gives Ana 1.00 and Deleted technician 2.00.
++FR-069 (SV-13757; S4-E5): A technician who has finished work cannot be deleted, at any shop, whatever its switches (Story 0). Finished work is a line the technician is assigned to right now that is Complete, or whose work order is Complete, Invoiced or Paid. A line they are taken off, or one that is reopened, does not count until it is finished again with them on it. A technician with any clock record on a line, even one still running, cannot be deleted either, as today. In both cases Delete is greyed out in the staff window, with the tooltip "This person can't be deleted because they have work history. Deactivate the account instead." It replaces today's tooltip. The "Deactivate account" button stays beside it, as today. If either becomes true after the window was opened, the delete is refused with the same text in an error toast.
++FR-069a (SV-13757; S4-E5a): A technician who can still be deleted (S4-E5) is taken off every line they are assigned to. If nobody clocks such a line, the technicians still assigned share it evenly (S4-R2); with nobody left, it goes to Unassigned (S4-R3).
++FR-069b (SV-13757; S4-E5b): For a technician deleted before this report was released, a line nobody clocked goes to the other technicians still assigned, shared evenly (S4-R2), finished or not. If only the deleted technician is still recorded on the line, it goes to "Deleted technician"; if nobody is, it goes to Unassigned. Clocked time always follows S4-R1 and S4-E4.
+@@ -173 +180 @@
+-FR-099 (SV-13758; S5-R21): Every filter value is part of the page link, so a shared link opens the same view, except as S5-N2, S5-N6 and S5-E2 say. The link always names the locations, also when the Location filter is at its default.
++FR-099 (SV-13758; S5-R21): Every filter value is part of the page link, so a shared link opens the same view, except as S5-N2, S5-N6 and S5-E2 say. The link always names the locations, also when the Location filter is at its default. With every location deselected, the link opens the same empty view (S5-N5).
+@@ -190 +197 @@
+-FR-112b (SV-13759; S6-R2b): Up to 10,000 lines in all, Expand all loads every line together. Above that, it loads the technicians at the top of the report first and the others as they come on screen, with no message. A line shared by two technicians counts twice.
++FR-112b (SV-13759; S6-R2b): When the technician rows have up to 10,000 lines in all under the current filters (a line shared by two technicians counts twice), Expand all loads every line together. Above that, it loads the technicians at the top of the report first and the others as they come on screen, with no message.
+@@ -201 +208 @@
+-FR-123 (SV-13759; S6-R12): Billed Labor Rate is the line's labor rate per hour, as money.
++FR-123 (SV-13759; S6-R12): Billed Labor Rate is the line's labor rate per hour, as money. A line with no hourly rate shows the empty-value dash: a fixed-price line, or a line with neither a labor rate nor a rate amount. A labor rate of $0.00 shows $0.00.
+@@ -204 +211 @@
+-FR-126 (SV-13759; S6-R14a): A line with a clock-in flagged as a forgotten clock-out (S4-E2) shows the "Forgotten" tag in its Technician cell, styled as on Timesheet Activities. Its tooltip reads "Forgotten clock-out: open more than 24 hours, counted in full. Edit the timesheet to fix it."
++FR-126 (SV-13759; S6-R14a): A line with a clock-in flagged as a forgotten clock-out (S4-E2) shows the "Forgotten" tag in its Technician cell, styled as on Timesheet Activities. On a shared line, only a technician with such a clock-in has the tag. Its tooltip reads "Forgotten clock-out: open more than 24 hours, counted in full. Edit the timesheet to fix it."
+@@ -209 +216 @@
+-FR-131 (SV-13759; S6-R18): Expand all on a year at one location opens every technician within 1 second of the click, with a loading indicator under each until its lines arrive.
++FR-131 (SV-13759; S6-R18): Expand all on a year at one location opens every technician within 1 second of the click. A loading indicator shows under a technician until their lines arrive.
+@@ -211 +218 @@
+-FR-131b (SV-13759; S6-R18b): Above 10,000 lines, each technician row on screen right after the click shows its first 500 lines, or all of them if fewer, within 10 seconds.
++FR-131b (SV-13759; S6-R18b): With more than 10,000 lines, each technician row on screen right after the click, before any lines arrive, shows its first 500 lines, or all of them if fewer, within 10 seconds of the click. A technician over 50,000 lines shows the message under Error handling instead.
+@@ -243 +250 @@
+-FR-160 (SV-13760; S7-R21): Empty values sort last in both directions. Ties fall back to technician name, or for lines to the invoice number (Invoiced) or work order number (Completed), then the default line order.
++FR-160 (SV-13760; S7-R21): Empty values sort last in both directions. "(No company)" is not an empty value: it sorts as its text (S7-R19). Ties fall back to technician name, or for lines to the invoice number (Invoiced) or work order number (Completed), then the default line order.
+@@ -253 +260 @@
+-FR-169 (SV-13761; S8-R4): Export columns use the screen's order, headers and rules, except as S8-R4a to S8-R6 say. Expanded's number column is "Work Order" with the location-prefixed work order number on Completed, and "Invoice" with the location-prefixed invoice number on Invoiced.
++FR-169 (SV-13761; S8-R4): Export columns use the screen's order, headers and rules, except as S8-R4a to S8-R6 say. Expanded's number column is "Work Order" with the location-prefixed work order number on Completed, and "Invoice" with the location-prefixed invoice number on Invoiced. In the CSV, text that starts with =, +, - or @ once trimmed (S8-R17) has an apostrophe in front, as in ShopView's other report exports. Numbers, money and the PDF are not changed.
+@@ -274,0 +282 @@
++FR-190a (SV-13761; S8 error handling): If the export covers more than 4,000 work orders (S9-N4), an error toast shows "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." and fades after 5 seconds. This message wins over "Empty export" (S8-N1) and the row limits (S8-N2, S8-N3).
+@@ -282 +290 @@
+-FR-197 (SV-13762; S9-R7): While the report loads, the previous rows stay on screen until the new ones arrive.
++FR-197 (SV-13762; S9-R7): While the report loads, the previous rows stay on screen until the new ones arrive. If the load fails, see Error handling.
+@@ -285,0 +294 @@
++FR-199b (SV-13762; S9-N4): A report covers at most 4,000 work orders. The count is every work order with a counted line on the open tab for the chosen dates and locations, before the Lines, Technician and Labor Rate filters. When every technician or every labor rate is deselected, the empty state shows instead (S5-N5). Over 4,000, the report and its exports are refused with "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." The My Timesheets card does not have this limit.
+@@ -288,0 +298 @@
++FR-202a (SV-13762; S9 error handling): If the report is refused under S9-N4, that message shows above the table with the "Retry" button. The table is empty, without the empty state (S9-R1). Changing the dates or locations loads the report again.
+@@ -315 +325 @@
+-FR-226 (SV-14146; S11-N3): With only one date picked on the calendar, nothing is applied: the card and the table keep showing the last applied range.
++FR-226 (SV-14146; S11-N3): With only one date picked on the calendar, nothing is applied: the card and the table keep showing the last applied range. A range over 366 days cannot be applied either: the panel shows "Range: N days (max 366)" and Apply is disabled.
+@@ -332 +342 @@
+-NFR-007 (PRD section 2, Rollout): no feature flag, read only, nothing sent to AccountingHub or QuickBooks.
++NFR-007 (PRD Story 0; section 2): two switches per shop, both off at release (S0-R1); read only, nothing sent to AccountingHub or QuickBooks.
+@@ -451 +461 @@
+-A deleted technician stays assigned on finished lines and is taken off open ones, in the same transaction as the delete. Being the lead technician of an open line is cleared too.
++A technician who has finished work, or any clock record on a line, cannot be deleted. The server refuses the delete as well as the staff window. A technician who can still be deleted is taken off the lines they are assigned to, in the same transaction as the delete; being the lead technician of a line is cleared too.
+@@ -452,0 +463,6 @@
++D32
++The report and the My Timesheets card have separate switches, set per shop and off by default. The server refuses the data too when a switch is off, not only the screen.
++Product, S0-R1 to S0-R5. An earlier single switch was removed on 2026-12-28.
++D33
++The 4,000 work order limit is checked before anything is priced. The My Timesheets card is not limited.
++Product, S9-N4.
+@@ -714,0 +731,3 @@
++Each switch on and off, on its own: the report’s menu entry, link and exports, and the My Timesheets card, marks and Totals row (Story 0).
++Over 4,000 work orders, the report and all four downloads are refused with the message in S9-N4; at exactly 4,000 they work.
++A technician assigned to a finished line nobody clocked: Delete is greyed out with the reason, and "Deactivate account" works. After deactivating, their name stays on the report.
+@@ -717 +736,2 @@
+-Redeploy the previous release of the API and the app together. There is no data to undo, and the migration stays in place (Section 4).
++For one shop, turn the report’s switch or the card’s switch off (S0-R4). Nothing needs to be redeployed.
++For every shop, redeploy the previous release of the API and the app together. There is no data to undo, and the migration stays in place (Section 4).
+@@ -763,0 +784,35 @@
++FR-000a
++S0-R1
++Phase 6
++API; App
++Not chosen yet
++Not written yet
++Not built yet
++FR-000b
++S0-R2
++Phase 6
++API; App
++Not chosen yet
++Not written yet
++Not built yet
++FR-000c
++S0-R3
++Phase 6
++API; App
++Not chosen yet
++Not written yet
++Not built yet
++FR-000d
++S0-R4
++Phase 6
++API; App
++Not chosen yet
++Not written yet
++Not built yet
++FR-000e
++S0-R5
++Phase 6
++Rollout
++Not chosen yet
++Not written yet
++After release
+@@ -1243,4 +1298,4 @@
+-API
+-TechnicianProductionReportAssembler , TechnicianProductionMetricsCalculator
+-TechnicianProductionGroupedReportQueryHandlerTest , TechnicianProductionMetricsCalculatorTest
+-Built
++API; App
++Not chosen yet
++Not written yet
++Not built yet: today only a clock record blocks the delete
+@@ -1253 +1308 @@
+-Built, except for a lead technician
++Built for the earlier rule; check again with FR-069
+@@ -1260,14 +1314,0 @@
+-Built
+-FR-069c
+-S4-E5c
+-Phase 1
+-API; App
+-Not chosen yet
+-Not written yet
+-Not built: the report still keeps the share after a manager takes the technician off
+-FR-070
+-S4-E6
+-Phase 1
+-API
+-TechnicianProductionReportAssembler , TechnicianProductionMetricsCalculator
+-TechnicianProductionGroupedReportQueryHandlerTest , TechnicianProductionMetricsCalculatorTest
+@@ -2163,0 +2205,7 @@
++FR-190a
++S8 error handling
++Phase 3
++API; App
++Not chosen yet
++Not written yet
++Not built yet
+@@ -2233,0 +2282,7 @@
++FR-199b
++S9-N4
++Phase 2
++API; App
++Not chosen yet
++Not written yet
++Not built yet
+@@ -2254,0 +2310,7 @@
++FR-202a
++S9 error handling
++Phase 4
++App
++Not chosen yet
++Not written yet
++Not built yet
+@@ -2491,2 +2553,2 @@
+-Not written yet
+-Not built: the card still shows the general message
++See pull request #5336
++Built

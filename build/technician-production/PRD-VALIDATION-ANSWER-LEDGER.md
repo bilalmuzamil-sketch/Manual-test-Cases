@@ -55,3 +55,10 @@ New test numbers, 25 Dec 2026: S4-33 = C10008090, S6-35 = C10008091, S6-36 = C10
 | T14 | C10008403 (staging, record S2-69830) |
 | T16 | C10008404, C10008405 |
 | 13 | C10008397 to C10008402 (HOLD until the change is on the QA site) |
+
+## 29 Dec 2026, question 13 changed again (PRD version 45)
+| Question | Answer in force | Tests |
+|---|---|---|
+| 13 | note of 29 Dec: a technician with finished work can only be deactivated; the rules for reopened lines are gone (S4-E5c, S4-E6). It replaces both answers of 28 Dec. | 10008397 to 10008402, 10008592, 10008593, 10006271, 10008153 to be removed; new S4-63 to S4-78 (drafts, ask first) |
+
+Questions page, answers changed 29 Dec: 27 (two switches, both off: new S0-01 to S0-13, 10006205 and 10008407 rewritten), 30 (example unchanged; rest only for technicians deleted before the release: 10008165 to 10008168), 39 (dash is on the QA site: 10008651 ready), 44 (Edit Line exception gone: 10008652, 10008665, 10008666 lose the reference). Word for word: `po-answers-2026-12-29/`.
