@@ -53,6 +53,8 @@ export const SPEC = {
   S1132: { finish: ['Line 1'], home: 'C', techs: { FAY: ['C'] }, enrol: 1, wos: [{ n: 1, loc: 'C', lines: [l('Line 1', 2, 200, [], [['FAY', 8, 0, 135, 0]], { open: 1 })] }, { n: 2, loc: 'C', lines: [l('Line 2', 1, 100, ['FAY'])] }] },
   S736: { home: 'D', techs: {}, person: { NC: 'No Company Tech' }, cust: { K: '3 Kings Test-SV-13755 S736', A: 'Alpha Test-SV-13755 S736' }, wos: [{ n: 1, loc: 'D', cust: 'K', lines: [l('Line 1', 1, 100, [], [['NC', 8, 0, 60]])] }, { n: 2, loc: 'D', cust: 'A', lines: [l('Line 2', 1, 100, [], [['NC', 10, 0, 60]])] }] },
   S462: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 2, 200, [], [['Ana', 8, 0, 60]], { tt: 0 })] }] },
+  S693: { techs: { FAY: ['F'], ANA: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 2, 200, ['FAY'], [['ANA', 3, 0, 120]])] }] },
+  S691: { finish: ['Line A', 'Line B', 'Line C'], techs: { ELI: ['F'], FAY: ['F'], ANA: ['F'] }, wos: [{ n: 1, lines: [l('Line A', 3, 300, [], [], { open: 1 }), l('Line B', 3, 300, [], [], { open: 1 }), l('Line C', 3, 300, [], [], { open: 1 })] }] },
   S1133E: { home: 'I', techs: { ANA: ['I'] }, enrol: 1, wos: [{ n: 1, loc: 'I', lines: [l('Line 1', 2, 200, ['ANA'])] }] },
   S1133F: { home: 'I', techs: { ANA: ['I'], Ben: ['I'] }, wos: [{ n: 1, loc: 'I', lines: [l('Line 2', 3, 300, ['ANA', 'Ben'])] }] },
   S1133: { techs: { ANA: ['F'], Ben: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 2, 200, ['ANA'])] }, { n: 2, lines: [l('Line 2', 3, 300, ['ANA', 'Ben'])] }] },
