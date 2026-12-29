@@ -103,6 +103,7 @@
 >   A tool flag NEVER justifies HOLD — only a genuinely unobtainable thing (a real physical device, an
 >   external account we do not have) does.**
 > - **SHOPCOACH BUGS (QA lead, 28 Dec 2026): check for duplicates first (Jira AND the Slack thread) · title starts "Shop Coach: " · Bug, Medium, assigned to Stefan Mitrovic (`557058:17189c93-b223-4b4c-8efe-c508356d0492`) · then post the ticket link in Slack thread C09C14ESM6Z / 1798456546.825439 with the QA lead's own Slack key (plain `curl https://slack.com/api/...`, key added by the network), NEVER the Slack connector.**
+> - **NEVER TEST A TICKET THAT IS IN CODE REVIEW. IF THE QA LEAD HANDS ME ONE, FIRST ASK: "This ticket is in Code Review. Do you really want to test it as an exception?" AND WAIT FOR HIS YES (Standing Rule 134).**
 > - **EVERY PROGRESS UPDATE STARTS WITH THE FEATURE/ARTIFACT NAME, THEN A DASH, THEN THE UPDATE (Standing Rule 133).**
 > - **BEFORE "CAN'T BE REACHED" OR "NOT REPRODUCED", TRY EVERY SCREEN THAT EDITS OR SHOWS THE SAME VALUE — quick row AND full dialog, edit dialog, receive, inventory, portal (Standing Rule 132).**
 > - **SCREENSHOT ANNOTATIONS: ZERO MARGIN OF ERROR — boxes only from measured element positions (`mark_rects.mjs`), drawn by `annotate_exact.py` (refuses to save if a line touches content), every mark viewed full size before posting (Standing Rule 131).**
@@ -5907,6 +5908,15 @@ deliver the 7-tab management report.
     USER DIRECTIVE (2026-12-22, verbatim): *"You are keeping me updated but the updates must be appended by the feature/artifact name you are keeping me updated for just like this "{{Feature/artifact name -The canned-lines list gives part counts but not prices, so I'll add each site's saved canned line to a work order and check the part price it brings. }}" Make it the rule"*.
     **THE RULE:** every progress line, status note and mid-task update I send opens with the feature, ticket or artifact name, then a dash, then the update — e.g. *"Tiered Pricing watch list - item 3: the canned-lines list gives part counts but not prices, so I'll add each site's saved canned line to a work order and check the part price it brings."* or *"Bill To PRD review - card 7: Production still saves a long Customer PO cut to 255."* When work switches between features in one session, the name switches with it, so the QA lead (often reading on a phone while travelling) always knows which piece of work a line belongs to. Final reports keep the same habit for each section. Ties to Rules 7, 85(b) and 116(e).
 
+134. **A TICKET IN CODE REVIEW IS NOT TESTED — AND IF THE QA LEAD HANDS ME ONE, I ASK FIRST (all projects).**
+    USER DIRECTIVE (2026-12-29, verbatim): *"Note and make it a rule: ANy ticket which is in CODE review you will not test it in code review unless you are being specifically asked to do that. … Even If I give you a ticket to test in code review you must give me a prompt telling me that the ticket is in Code Review status Do I really want to test it as an exception. make it the permanent rule."*
+    **(a) READ THE STATUS LIVE BEFORE STARTING ANY TICKET**, on every environment and in every kind of work: a ticket he hands me, a queue or filter check, a re-check of my own open bugs, a fix that is already on someone else's QA site. If it says **Code Review**, do not test it, do not try the fix, and do not post a result on it.
+    **(b) IF HE GAVE ME THE TICKET, ASK BEFORE ANYTHING ELSE**, naming the ticket: *"SV-xxxx is in Code Review. Do you really want to test it as an exception?"* Test only after his yes. Being handed the ticket is not the yes.
+    **(c) A YES IS FOR THAT TICKET ONLY.** A general request ("re-check my open bugs", "test these five") is never a yes for the ones in Code Review: list them, ask about them, and carry on with the others.
+    **(d) READ THE STATUS AGAIN JUST BEFORE POSTING** (Rule 59): if the ticket went back to Code Review meanwhile, ask before posting.
+    **(e) OTHERWISE WAIT** until it reaches a testing status (Testing QA, Ready for QA, Testing Stage), and list it as waiting in the outstanding section.
+    **RATIONALE (2026-12-29, my mistake):** asked to re-check my open ShopCoach bugs, I tested SV-15096, SV-15105 and SV-15106 on a QA site and posted results on them while all three were in Code Review. I had seen the status and only avoided moving it. Ties to Rules 61, 72, 91 and 103.
+
 ## Project purpose (Custom Roles project)
 Manual test-case authoring + live staging (Verify-in-UI) verification + TestRail
 management for ShopView **"Custom Roles and Permissions"**, plus related
@@ -6070,7 +6080,7 @@ regression / bug-fix re-testing.
 - **BEFORE TESTING ANY TICKET HANDED TO ME, CHECK ITS LABELS AND ITS QA ASSIGNEE — AND ASK IF EITHER FLAGS IT (QA-lead
   ruling 2026-10-27, verbatim: *"Note that any ticket which I give you to test and it has the label "accounting" or if it
   assigned to someone else as a QA assignee ask me to confirm if I really want that ticket to be tested."*).** Read the
-  ticket live first (labels + the QA Assignee field). If it carries the label **`accounting`**, OR its **QA assignee is
+  ticket live first (**status**, labels + the QA Assignee field; a ticket in Code Review is asked about first, Rule 134). If it carries the label **`accounting`**, OR its **QA assignee is
   anyone other than Bilal Muzamil**, STOP and ask the QA lead to confirm he really wants it tested — naming which of the two
   applies and who the QA assignee is. Test only after his yes. A yes on one ticket is never a yes on the next.
 - **⏸️ PAUSED 2026-11-10 (QA lead, verbatim: *"OK after completing the current ticket/tickets which are already in your queue, you should PAUSE the Scheduled Check-in and testing any further tickets until my further notice."*):** the 3-hourly check (trigger trig_01EsLdL3mCnVrvz7sjC5K5bp) is DISABLED and no new tickets are picked up until he says to resume. Last ticket finished: SV-12405 (QA Complete, 10 Nov).
