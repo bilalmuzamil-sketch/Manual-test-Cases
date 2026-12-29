@@ -35,5 +35,10 @@ print(len(rows), 'tests', dict(collections.Counter(r['state'] for r in rows)), '
 r = subprocess.run([sys.executable, '../../testing-tools/feature_defects.py', '--epic', 'SV-12778', '--name', 'Technician Production', '--since', '2026-11-01', '--out', 'all-defects.csv'], capture_output=True, text=True)
 if r.returncode: sys.exit(r.stdout + r.stderr + ' do NOT stamp the page as checked now')
 A = list(csv.DictReader(open('all-defects.csv'))); T = [{k: a[k] for k in ('ticket', 'summary', 'status', 'link')} for a in A if START and a['reported'] >= str(START)[:10]]
+# defects filed during this run that the report did not cause (final/defects.json): in this run's list, with a note, not in the feature's own list
+import sys as _s; _s.path.insert(0, '../../testing-tools'); import jira_comment_as_him as _J
+for k, t in json.load(open('defects.json')).get('filed', {}).items():
+    if any(a['ticket'] == k for a in A): continue
+    s_, j_ = _J.call('GET', f'/issue/{k}?fields=status'); T.append({'ticket': k, 'summary': t + ' (found on the way, not caused by this report)', 'status': j_['fields']['status']['name'] if s_ == 200 else 'not read', 'link': f'https://shopview.atlassian.net/browse/{k}'})
 with open('tickets.csv', 'w', newline='') as f: w = csv.DictWriter(f, ['ticket', 'summary', 'status', 'link'], lineterminator='\n'); w.writeheader(); w.writerows(T)
 print('defects of this run', len(T), '| all so far:', r.stdout.strip().split('\n')[-1])
