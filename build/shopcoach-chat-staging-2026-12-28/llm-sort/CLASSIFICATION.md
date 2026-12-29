@@ -1,5 +1,7 @@
 # ShopCoach defect classification (the QA lead's rules, 29 December 2026)
 
+**SCOPE (QA lead, 29 Dec 2026): ShopCoach and ShopChat tickets only. Every other ticket is tested exactly as before; nothing here applies to them.**
+
 The QA lead sent a full set of classification rules and asked if they help. They do. What changes for us:
 
 **Three classes, not two.** A = LLM input/output. B = functional. C = needs investigation (we can't yet show which part went wrong). Never guess: with no proof it is C.
