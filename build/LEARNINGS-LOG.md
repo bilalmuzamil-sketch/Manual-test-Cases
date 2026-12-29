@@ -1248,3 +1248,6 @@ Changing Settings > Locations > edit icon > Remit To (Save & Close) changes esti
 
 ## L0118 — 2026-12-28 — A test's text can change after our last check: compare the change date, not only the last line
 The last line says when WE checked; another session may reword the set-up later and leave that line. To find tests not yet verified, read GET /cases/<id>/versions and compare the date of the newest version with the date in the last line.
+
+## L0119 — 2026-12-29 — "Is everything verified?": compare the text at the check with the text now, for every test
+On 28 Dec only the tests reworded that same day were counted, and 119 reworded on 24 to 26 Dec were missed. Run build/ship-to-bv/checked_since_change.py <run> <out.json> --walked <file>: it finds the version where the check line first stood and compares its text with today's (changed and changed back = same). About 110 seconds for 550 tests: run it in the background.

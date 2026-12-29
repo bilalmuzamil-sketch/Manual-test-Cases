@@ -26,7 +26,7 @@ def one(it):
         while n > 1:                                   # back to where this exact line first stood
             n -= 1; v = un(t.call('GET', f'/cases/{i}/versions/{n}')[1])
             if L.group(0) not in P(v.get('expected')): break
-            since = n; b = body(v); why = [k for k in now if b[k] != now[k]] or why
+            since = n; b = body(v); why = [k for k in now if b[k] != now[k]]   # text when the check was written against text now; changed and changed back = same
         r['line since version'] = since
     if i in walked and walked[i]['version'] == c['version_no']: r['group'] = 'WALKED'; r['walk'] = walked[i]
     elif not L: r['group'] = 'NEVER'

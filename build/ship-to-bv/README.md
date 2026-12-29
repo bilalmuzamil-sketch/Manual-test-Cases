@@ -98,3 +98,5 @@ related to customer portal in the LAST". 4. Sign-ins for qb1 and sv13430 (not a 
    Prepared, not run: `checked_since_change.py 70 <out.json> --walked build/ship-to-bv/walked-not-written.json` (reads only; tells for each test whether its text changed after our check; tried on six known tests). QA site now v26.52.3-6efa9de: 17 files changed since 86f0bef, none about Ship To.
    After the signal: (a) run it on all of run 70; (b) read the site's build again and compare the code; (c) walk what is reworded or never checked; (d) one list, one yes for the ending lines. **Then the 82 Sales by Technician tests (approved 29 Dec): C10008394 to C10008407, C10008579 to C10008646, run 90.**
    **29 Dec, 05:35 UTC: the sign-ins for sv13755 and for staging have both ended** (`sso_required`, same as a nonsense value). Asked the QA lead for a new one for sv13755; staging is needed for Sales by Technician only.
+
+27. **(29 Dec) Signal given.** All 553 tests sorted: 119 reworded after our check and 4 new still need the screen; waits for a sign-in to sv13755. `build/ship-to-bv/ALL-TESTS-CHECK-2026-12-29.md`.
