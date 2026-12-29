@@ -1,0 +1,41 @@
+// Set-ups of the new tests (C10008579 and on), one entry per test code. Clocks: [technician, hour, minute, length in minutes, day offset (-1 = yesterday)].
+// F, G, H = our own empty locations (Edmonton time); C = our own location a day ahead (Kiritimati).
+const l = (n, h, price, tech, clocks, o = {}) => ({ n, h, price, tech, clocks, ...o });
+const r = (n, h, rate, tech, clocks, o = {}) => ({ n, h, rate, tech, clocks, ...o });
+export const WP = { F: { n: 'Test-SV-13755 Location F', id: 'b8eab899-0bd4-464d-b3b5-ef8b3357b56a', z: 'America/Edmonton' }, G: { n: 'Test-SV-13755 Location G', id: '13141afb-ae77-4caf-ad87-ab7b3685b2c9', z: 'America/Edmonton' }, H: { n: 'Test-SV-13755 Location H', id: 'bf3bc132-a319-4bb4-a236-4a4db1a12191', z: 'America/Edmonton' }, C: { n: 'Test-SV-13755 Location C', id: 'dd38743d-6ed9-4390-9abb-612419bce321', z: 'Pacific/Kiritimati' } };
+export const SPEC = {
+  S1134: { techs: { ANA: ['C'] }, wos: [{ n: 1, loc: 'C', lines: [l('Line 1', 2, 200, ['ANA'], [], { open: 1 })] }] },
+  S1136: { techs: { ELI: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, ['ELI'], [['ELI', 9, 0, 135]], { open: 1 })] }, { n: 2, lines: [l('Line 2', 1, 100, ['ELI'], [], { open: 1 })] }] },
+  S221: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, [], [['Ana', 8, 0, 60]]), l('Line 2', 1, 100, [], [['Ana', 9, 0, 60]])] }, { n: 2, lines: [l('Line 3', 1, 100, [], [['Ana', 10, 0, 60]])] }] },
+  S222: { techs: { Ana: ['F'] }, rates: { 'Rate-A': 100 }, wos: [{ n: 1, lines: [r('Line 1', 1, 'Rate-A', [], [['Ana', 8, 0, 60]], { part: 20 })] }] },
+  S224: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, [], [['Ana', 8, 0, 60]])] }] },
+  S320: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, [], [['Ana', 8, 0, 60]])] }] },
+  INV12: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 3, 300, [], [['Ana', 8, 0, 150]]), l('Line 2', 1, 100, ['Ana'])] }] },
+  S454: { techs: { Ana: ['F'], Ben: ['F'], Cal: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 3, 0, [], [['Ana', 8, 0, 120], ['Ben', 10, 0, 60]], { part: 100, disc: 117.61 }), l('Line 2', 1, 100, ['Cal'])] }] },
+  S455: { techs: { Ben: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 2, 200, ['Ben'])] }] },
+  S456: { techs: { Ana: ['F'], Ben: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 3, 360, [], [['Ana', 8, 0, 75], ['Ana', 11, 0, 45], ['Ben', 9, 30, 60]], { part: 200 })] }] },
+  S457: { techs: { Ana: ['F'], Ben: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 2, 200, [], [['Ana', 8, 0, 1], ['Ben', 8, 10, 3]])] }] },
+  S460: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 0, [], [['Ana', 8, 0, 60]], { part: 50, qty: 2 }), l('Line 2', 1, 100, [], [], { open: 1 })] }] },
+  S461: { techs: { Ana: ['F'], Ben: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 2, 200, ['Ana']), l('Line 2', 1, 100, [], [], { open: 1 })] }] },
+  S554: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, [], [['Ana', 8, 0, 60]])] }, { n: 2, lines: [l('Line 2', 2, 200, ['Ana'])] }] },
+  S556: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, ['Ana'])] }] },
+  S557: { techs: { Ana: ['F'], Ben: ['F'] }, rates: { 'Rate-A': 100, 'Rate-B': 150 }, wos: [{ n: 1, lines: [r('Line 1', 1, 'Rate-A', [], [['Ana', 8, 0, 60]], { part: 40 })] }, { n: 2, lines: [r('Line 2', 2, 'Rate-A', ['Ana'])] }, { n: 3, lines: [r('Line 3', 1, 'Rate-B', [], [['Ana', 10, 0, 60]])] }, { n: 4, lines: [r('Line 4', 1, 'Rate-A', [], [['Ben', 8, 0, 60]])] }] },
+  S558: { techs: { Ana: ['F'], Cal: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, [], [['Ana', 8, 0, 60]])] }, { n: 2, lines: [l('Line 2', 1, 100, ['Cal'])] }] },
+  S560: { techs: { Dan: ['G'] }, wos: [{ n: 1, loc: 'G', lines: [l('Line 1', 1, 100, ['Dan'])] }] },
+  S730: { techs: { Ana: ['F'], Ben: ['F'], Cal: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 2, 200, [], [['Ana', 8, 0, 180]])] }, { n: 2, lines: [l('Line 2', 1.5, 75, [], [['Ben', 8, 0, 30]], { part: 15 })] }, { n: 3, lines: [l('Line 3', 1.5, 75, [], [['Ben', 9, 0, 30]], { part: 15 })] }, { n: 4, lines: [l('Line 4', 1, 300, [], [['Cal', 8, 0, 90]], { part: 10 })] }] },
+  S731: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, [], [['Ana', 8, 0, 120]])] }, { n: 2, lines: [l('Line 2', 1, 300, ['Ana'])] }, { n: 3, lines: [l('Line 3', 1, 200, [], [['Ana', 11, 0, 30]])] }] },
+  S732: { techs: { Ana: ['F', 'G'], Ben: ['F', 'G'] }, rates: { 'Rate-A': 100, 'Rate-C': 200 }, ratesAt: { G: { 'Rate-B': 150 } }, wos: [{ n: 1, lines: [r('Brake check', 1, 'Rate-A', [], [['Ana', 8, 0, 60]])] }, { n: 2, loc: 'G', lines: [r('Alignment', 1, 'Rate-B', [], [['Ana', 10, 0, 60]])] }, { n: 3, lines: [r('Air test', 1, 'Rate-C', [], [['Ben', 8, 0, 60]])] }] },
+  S733: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, [], [['Ana', 8, 0, 60]])] }, { n: 2, lines: [l('Line 2', 1, 100, [], [['Ana', 9, 0, 60]])] }, { n: 3, lines: [l('Line 3', 1, 100, [], [['Ana', 10, 0, 60]])] }], finish: ['Line 2', 'Line 3', 'Line 1'] },
+  S734: { techs: { Ana: ['C'] }, wos: [{ n: 1, loc: 'C', order: ['Line 1', 'Line 3'], lines: [l('Line 1', 1, 100, [], [['Ana', 8, 0, 60]]), l('Line 2', 1, 100, [], [['Ana', 9, 0, 60]], { open: 1 }), l('Line 3', 1, 300, [], [['Ana', 10, 0, 60]])] }] },
+  S832: { techs: { Ana: ['F'], Ben: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, [], [['Ana', 8, 0, 60]])] }, { n: 2, lines: [l('Line 2', 2, 200, ['Ben'])] }] },
+  S833: { techs: { Ana: ['F'], Ben: ['F'], Cal: ['F'], Dan: ['F'] }, wos: [['Line 1', ['Ben']], ['Line 2', ['Ana']], ['Line 3', ['Cal']], ['Line 4', []], ['Line 5', ['Dan']]].map(([n, t], i) => ({ n: i + 1, lines: [l(n, 1, 100, t)] })) },
+  S834: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, [], [['Ana', 8, 0, 60]])] }] },
+  S835: { techs: { Ana: ['F'] }, rates: { Rate: 100 }, wos: [{ n: 1, lines: [r('Line 1', 2, 'Rate', [], [['Ana', 8, 0, 60]])] }] },
+  S836: { techs: { Ana: ['F', 'G', 'H'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, ['Ana'])] }, { n: 2, loc: 'G', lines: [l('Line 2', 1, 100, ['Ana'])] }, { n: 3, loc: 'H', lines: [l('Line 3', 1, 100, ['Ana'])] }] },
+  S837: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, ['Ana'])] }] },
+  S838: { techs: { Ana: ['F'], Ben: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 0, [], [['Ana', 8, 0, 60]], { part: 100, disc: 117.61 }), l('Line 2', 1, 100, ['Ben'])] }] },
+  S839: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, [], [['Ana', 8, 0, 60]], { part: 50 })] }] },
+  S840: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, ['Ana'])] }] },
+  S1131: { techs: { ANA: ['G'] }, wos: [{ n: 1, loc: 'G', lines: [l('Line 1', 2, 200, [], [['ANA', 8, 0, 60]], { tt: 1.5 })] }, { n: 2, loc: 'H', lines: [l('Line 2', 5, 500, [], [['ANA', 12, 0, 180]], { tt: 4 })] }] },
+  S1133: { techs: { ANA: ['F'], Ben: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 2, 200, ['ANA'])] }, { n: 2, lines: [l('Line 2', 3, 300, ['ANA', 'Ben'])] }] },
+};

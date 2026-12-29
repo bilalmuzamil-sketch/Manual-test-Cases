@@ -1,0 +1,6 @@
+// Sales by Technician, 82 new tests: the site's version, our own locations with their clock and number prefix, our staff there, and whether the report is in the Reports menu. Looks only.
+import { open, T } from './common.mjs'; const k = await open('p230-' + process.env.BR, '/workorders'), { step, log, done, api, page } = k;
+await step('look', async () => { const v = await page.evaluate(() => document.querySelector('meta[name=version]')?.content || window.__APP_VERSION__ || ''); log('VERSION', v || (await page.content()).match(/v26\.\d+\.\d+-\w{7}/)?.[0]);
+  const w = (await api('GET', 'workplaces?pagination%5Bpage%5D=1&pagination%5BrowsPerPage%5D=200')).d, L = (w.collection || w || []).filter(x => /Test-SV-13755|South Dallas|Fort Worth/.test(x.name)); log('KEYS', Object.keys(L[0] || {}).slice(0, 40)); for (const x of L) log('LOC', x.name, x.id, x.timezone || x.time_zone || '', x.prefix || x.location_prefix || x.number_prefix || x.code || '');
+  await k.hdr.getByText('Reports', { exact: true }).first().click(); await page.waitForTimeout(1500); log('REPORTS', T(await page.locator('.q-menu:visible, .q-drawer:visible, .q-page-container').last().innerText()).slice(0, 900)); });
+await done();

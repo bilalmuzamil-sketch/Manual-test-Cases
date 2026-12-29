@@ -1257,3 +1257,9 @@ QA lead, 29 Dec 2026: 'Note the QA branch sv13755 is for technician production. 
 
 ## L0121 — 2026-12-29 — A list in the app can be up to 30 seconds old: read twice before calling a state wrong
 Staging v26.52.4-487fd3d, 29 Dec 2026, Settings > Taxes: a tax whose only work order was just deleted still showed Delete greyed out when the page was opened again within 30 seconds, and was right after that. The same the other way round: a tax just taken into use still looked free. The page asks for its list again only when the last one is over 30 seconds old (app default for most lists), without any message. So a first reading that contradicts the test proves nothing: wait 30 seconds or reload the page, read again. A hand tester who comes back quickly meets it too (C10007805, 7806, 7807, 7820, 7821, 7829). Script: build/ship-to-bv/probe/v43_50_tax.mjs (wo, del, del2, wait).
+
+## L0122 — 2026-12-29 — The shared Admin's location can be changed: reload first, click the name itself, scroll the list
+The profile menu looked read-only on the QA site. The list of locations is filled only after a fresh load, opens only on a click on the location's name itself, and draws only the rows in view, so scroll it (both ways) until the wanted name is drawn. My claim that Admin could use one location only was wrong. Built into build/ship-to-bv/probe/lib.mjs start().
+
+## L0123 — 2026-12-29 — A lost click can look like a product fault: read the record's state before reading what depends on it
+29 Dec, Ship To: the tax of an 'invoiced' job still read as in use. The Create Invoice click had been lost and the job was only Complete. A second job, really Invoiced, read as the test says. Log the status badge right before the look, and use two records.

@@ -38,3 +38,15 @@ QA lead, 29 Dec: "The Branch for SHip To is staging". So the site is staging, no
 **Not looked at today:** C10005594, 5698, C10006539 (records only a developer can prepare; only their set-up words changed) and C10007838, 7839, 7905, 7906, 7912 (developer-only checks).
 **QA site against staging:** the program of sv13755 on 28/29 Dec (6efa9de) and staging (487fd3d) differ in three files, all about how the app works out whether a tax may be deleted. All 159 tests above were also run on staging by the running session (26 and 28 Dec).
 **Settings:** Legacy invoice layout on staging was on for about two minutes and is off again, read at 06:38 UTC. sv13755: Remit To and Legacy put back and read.
+
+## Written, 29 Dec 07:21 UTC (QA lead: "Yes", to the wording of 22 tests and the last-checked line on 159)
+Tool: `tms_ship_to_1229.py` (one update per test, read back; other words unchanged). Its permission in `tms_client.py` is closed again.
+- Five corrected tests looked at once more on staging, v26.52.4-487fd3d, 07:11 to 07:18 UTC, `probe/v43_51_last5.mjs`: C10005536, C10005673 ("Delete Address" window, address gone, asset back to This customer), C10007806 (invoiced: Delete can be clicked; reversed: greyed out), C10007807, C10007829 (Delete can be clicked straight after the delete, with the reload).
+- Wording: C10005593, C10005536, 5673, 5722, C10007814, C10005637, C10008370 to 8379, C10007805, 7806, 7807, 7820, 7821, 7829. Last-checked line: 119 tests with today's staging build, 40 with their own check of 28 Dec. C10005635 keeps its mark "run for the tester in the test browser". C10005593 keeps its 23 Dec line (not in the approved 159).
+- Run 70: 549 entries with results compared before and after, 0 changed; every entry shows the newest wording except the retired C10005682.
+- Text checks on the 160: 9 flagged before, 8 after; the 8 are the screen's own word "Open API", a quoted requirement number, and one developer-only test.
+
+## Ready for the test-running session? YES (29 Dec)
+553 in run 70: 515 Ready (511 passed, 4 never run), 18 developer-only (passed), 16 staging-before-the-release (passed), 4 retired. See `HANDOVER-TO-TEST-RUNNING-2026-12-29.md`. To run now: C10008661 to C10008664.
+SV-15114 (own address saved without asking, clearer message on closed jobs) moved to "In Progress" on 29 Dec: when it arrives, 14 drafted tests come in and C10005583, C10005584, C10005822, C10005884 change.
+

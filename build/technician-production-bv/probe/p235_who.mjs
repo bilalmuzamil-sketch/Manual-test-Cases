@@ -1,0 +1,5 @@
+// Our two sign-ins Ana and D Only: locations they are in, their role, their running clock, and the departments of our locations. Looks only.
+import { open, T } from './common.mjs'; const k = await open('p235', '/workorders'), { step, log, done, api } = k;
+await step('who', async () => { const L = (await api('GET', 'staff?search=13755&pagination%5Bpage%5D=1&pagination%5BrowsPerPage%5D=1000')).d.collection; for (const x of L.filter(x => ['Ana', 'D Only', 'Cara', 'Dan'].includes(x.last_name))) log(x.last_name, 'role', x.role_label, 'invited ok', !!x.confirmed_invitation_on, JSON.stringify(x.departments).slice(0, 400), 'main', x.workplace_id);
+  const w = (await api('GET', 'workplaces?pagination%5Bpage%5D=1&pagination%5BrowsPerPage%5D=200')).d.collection.filter(x => /13755/.test(x.name)); for (const x of w) { const r = await api('GET', 'departments?workplace_id=' + x.id); const c = r.d?.collection || r.d || []; log(x.name.slice(14), r.s, (Array.isArray(c) ? c : []).slice(0, 3).map(d => d.name + ' ' + (d.workplace_id || d.workplace?.id || '') + ' ' + d.id)); } });
+await done();

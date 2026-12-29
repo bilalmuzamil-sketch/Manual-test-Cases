@@ -101,3 +101,4 @@ related to customer portal in the LAST". 4. Sign-ins for qb1 and sv13430 (not a 
 
 27. **(29 Dec) Signal given.** All 553 tests sorted: 119 reworded after our check and 4 new still need the screen; waits for a sign-in to sv13755. `build/ship-to-bv/ALL-TESTS-CHECK-2026-12-29.md`.
 28. **(29 Dec) Done on STAGING** (QA lead: "The Branch for SHip To is staging"). Four new tests seen as written, the reworded ones seen, five points to correct, nothing written. Waits for one yes. `build/ship-to-bv/ALL-TESTS-CHECK-2026-12-29.md`. Next job: the 82 Sales by Technician tests, run 90, sv13755.
+29. **(29 Dec) Yes given and written:** wording of 22 tests, last-checked line on 159; run 70 results unchanged; READY for the test-running session (`HANDOVER-TO-TEST-RUNNING-2026-12-29.md`). Only C10008661 to C10008664 were never run.

@@ -78,6 +78,7 @@ def no_ending(html):
 
 # QA lead, 27 Dec 2026, "Yes to all three": the ending lines of these three may be written (seen on staging)
 SHIP_TO_ENDING_APPROVED = (10005589, 10005590, 10005591)
+# QA lead, 29 Dec 2026, "Yes": the last-checked line on 159 named tests and the wording of 22 was written with build/ship-to-bv/tms_ship_to_1229.py; that permission is used up and closed again.
 
 
 class TMS:
