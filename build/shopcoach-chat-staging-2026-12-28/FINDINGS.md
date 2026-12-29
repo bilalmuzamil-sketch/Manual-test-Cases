@@ -199,3 +199,7 @@ Passed: diagnose after customer's own work, install bumper and flaps, remove plo
 **Filed (eighth): SV-15201** "we supply it" after a customer-supplied radiator adds the coolant, not the radiator: 3 of 3 (S2-76747, 76780, 76798); right when the radiator is named (76801) and on six other jobs.
 Annotation check: 2 + 2 marks, all viewed full size, clean.
 Passed: merge and split again, add and take back a second job on the same line, axle 3 added and dropped, "remove the last two", left/right changes, rename plus an hour, half an hour off, 30 minutes more, cut in half, an hour and a half more, tech and billed hours in one message. A total for the whole job can't be set by message; ShopCoach says so (3 of 5 clearly).
+
+**Filed (ninth):** numbers like "6 cylinder" or "3 wires burnt" become the number of parts (marker light 2 of 2, headlight 2 of 2, "both the price and the time" 2 of 2, mirror, tail light, cab air bag, injector 1 of 2, turbo with fault codes 1 of 3). S2-76852, 76862, 76866 to 76868, 76873, 76874, 76876 to 76878, 76594. Right on 12 others. The count rule was run on its own from the staging code: it takes the first number 2 to 20 whatever it counts; PR #65 gives the same counts. Annotation check: 4 marks, all viewed full size, clean.
+Method: single rules of the builder can be run here with plain PHP (stub classes, `git archive origin/develop app`): a quick way to find suspects, always confirmed on Staging before filing.
+Seen once: "Replace the fuel tank, 2 dents" also made a job "Replace 2 dents" (S2-76856).
