@@ -326,3 +326,12 @@ Recall: shopcoach hours minutes split part → used SV-15234, 15251, 15157 (know
 - SV-15252 and SV-15253 were made Obsolete by Ahtasham (29 December, 12:01 in Jira, before 17:07 UTC).
 
 Next (round 13): two people in one chat with live updates off; New Line, canned lines and inspections beside an open plan; plan open while the order is invoiced or moved to another shop; long names and descriptions on the printed estimate and in the portal; work order History after Undo and removed lines.
+
+## Round 13 (29 December 2026, Staging v26.52.5-c960de8)
+Recall: shopcoach skip cancel diagnosis only split line → nothing saved; read FreshWorkScope.php.
+- **Filed SV-15289** (Functional, Joe): "diagnosis only" for one problem drops the other repairs: 6 of 8 (S2-82064, 82068, 82070, 82071, 82072, 82074); the same message without "only" right 4 of 4 pairs. Kept when the repair starts with Swap or Change (S2-82062, 82066). Cause: FreshWorkScope L94 and L266-275. Annotation check: 2 marks, both viewed full size, clean. Comment added: a job whose sentence starts with "Cancel button/switch" is dropped, 3 of 3 (S2-82079, 82084, 82085); with "The" in front it is right (S2-82086).
+- Right: a line deleted from the order is planned again and added once (S2-82059); a job left out at Add is planned again (S2-82060); after a split the new order knows its own line and the old one plans it again (S2-82058); a deleted order's chat is gone (S2-82049); spelling mistakes, numbered lists, 4 batteries to 2, customer-supplied bumper, "Skip the rear", "Leave out the wipers", "instead of the right", "Do not replace the compressor".
+- Not filed: the saved hours record stays with the old order after a split; not visible, the hours Details button on work order lines is off in this release. "No repair on the trailer brakes until he calls" gives a ticked 0 h draft (S2-82083, 1 seen; kind of SV-15216).
+- My own tool error: ta.py read the oldest plan instead of the newest when a chat has two; fixed (newest by created_at). An "Add 409 Someone is adding this plan" in earlier multi-plan output comes from that.
+
+Next (round 14): the other fixed rules in LineBuilderLineValidator (withLostJobs, isAskedFor, statedAmount, isPartAttribute); limits typed for one diagnosis among several jobs ("1 hour diag max on the ABS, starter is bad"); long names on the printed estimate and in the portal; work order History after Undo. Prefixes used up to dq_k; next dr_.

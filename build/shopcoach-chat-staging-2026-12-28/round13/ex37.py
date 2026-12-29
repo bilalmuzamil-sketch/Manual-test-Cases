@@ -1,0 +1,2 @@
+from draw import *
+shot('z13j',(868,440,2560,1700),'The alternator and the rear shocks are missing from the plan (S2-82071)','Staging, 29 December 2026',[('m1',1)],[('name',2,{'badge_side':'bottom'})],['1: the advisor asks for a diagnosis of the A/C, an alternator and both rear shocks.','2: the plan has only the A/C diagnosis.','The reply does not say that the alternator and the shocks were left out.'],'diag-only.png','rv37')

@@ -1,3 +1,70 @@
+@@SV-15288 [Open] Functional: Shop Coach: "Add 30 minutes" can lower the hours on a job (4 h became 1.5 h)
+Summary
+ When you ask ShopCoach to add or take off time in minutes, it sometimes works out a new time instead of changing the one on the line. "Add 30 minutes" cut a 4 h job to 1.5 h, and "Take 30 minutes off" raised a job from 3.75 h to 4.25 h. The reply still says it did what was asked, so the wrong hours can be billed.
+ Steps to reproduce
+ On Staging Heavy Duty, open a work order with no lines and click  ShopCoach Line Builder  at the top right.
+
+ Send "Replace the wiper motor." and wait for the plan.
+
+ Send "Make it 4 hours."  Estimated  becomes 4 h.
+
+ Send "Add 30 minutes."
+
+ Look at  Estimated  on the draft.
+
+ It doesn't happen every time (5 of 25), so repeat it on a few work orders if the first one is right.
+ Fastest way to see it:  open  S2-82029  and click  ShopCoach Line Builder .
+ Current behaviour
+  Work order
+ Message
+ Estimated before
+ Should be
+ Estimated after
+ Tech after
+
+ S2-82029
+ Add 30 minutes.
+ 4 h
+ 4.5 h
+ 1.5 h
+ 1.5 h
+
+ S2-82014
+ Take 30 minutes off the starter.
+ 3.75 h
+ 3.25 h
+ 4.25 h
+ 2.75 h
+
+ S2-82041
+ Easy access, take 30 minutes off.
+ 5 h
+ 4.5 h
+ 4.5 h
+ 2 h
+
+ S2-82034
+ We already have the fan off, take 45 minutes off the water pump.
+ 6 h
+ 5.25 h
+ 5.25 h
+ 6.25 h
+
+ S2-82033
+ Easy access on this truck, take 30 minutes off the starter.
+ 2.5 h
+ 2 h
+ 2 h
+ 1.5 h
+
+ In all five, Tech was the same as Estimated before the message. The other 20 messages in minutes were right. The same requests in hours ("Add half an hour", "take half an hour off", "Add an hour to each line") were right 9 of 9 times, for example  S2-82036  and  S2-82038 .
+ Expected behaviour
+ The time on the line goes up or down by exactly the minutes asked for, as it does for hours, and Tech follows it.
+ Where it is in the code
+ The code has a check that works out "take half an hour off" itself, because "a new estimate can come back higher than the old one". That check reads hours but not minutes, so "30 minutes" goes to a new estimate:  LineReviser.php, hoursByAmount , called from  asHoursByAmount .
+ Seen on Staging Heavy Duty on 29 December 2026, version v26.52.5-c960de8. The new chat isn't on Production.
+
+
 @@SV-15286 [Open] Functional: ShopCoach: on a work order with a long chat history the plan stops refreshing after a change - the reply confirms the change but the draft and the total keep the old values (plans request fails with 502)
 Preconditions
  Shop with ShopCoach Line Builder chat enabled
@@ -319,7 +386,7 @@ Found while testing the new ShopCoach chat on staging ( SV-12805 )
 
 C Closing this one in favour of  SV-15198 . Both are about the LLM planning text that is not a job for today. The examples from here are now on that ticket.
 
-@@SV-15273 [Open] LLM: ShopCoach: asking for the same job on the other side replaces the open draft instead of adding a second one ("Replace the right rear brake drum." turns the left drum draft into the right)
+@@SV-15273 [OBSOLETE] LLM: ShopCoach: asking for the same job on the other side replaces the open draft instead of adding a second one ("Replace the right rear brake drum." turns the left drum draft into the right)
 Preconditions
  Shop with ShopCoach Line Builder chat enabled
 
@@ -360,6 +427,7 @@ Preconditions
  Found in exploratory testing; no TMS case covers this.
 
 
+C Marked Obsolete by QA. This is LLM interpretation of an ambiguous follow-up, not a functional defect: the PRD lets a follow-up either revise a draft or add work, the reply states what was done ("changed to right rear drum"), and nothing wrong is saved. On re-test it was intermittent: the draft was replaced on 2 of 4 runs and a second draft was added on the other 2. Undo after the replacement was not tested, so that line in the QA Note should be ignored. The example is kept in our LLM list under follow-up interpretation.
 
 @@SV-15272 [Open] Functional: Shop Coach: "Customer approved the starter only, add it" is answered with "press Add 2 Lines", which also adds the horn
 Found while testing the new ShopCoach chat on staging ( SV-12805 )
@@ -1220,6 +1288,7 @@ Preconditions
  Found in exploratory testing; no TMS case covers this.
 
 
+C Marked Obsolete by QA as the same problem as SV-15193 (wording of job names and descriptions, also on the estimate). Seen once. Follow SV-15193.
 
 @@SV-15252 [OBSOLETE] LLM: ShopCoach: the same message on the same work order gives 2.5 h on one build and 10.0 h on the others for the same job
 Preconditions
@@ -1271,6 +1340,8 @@ C Same kind of spread on a brake job, same work order and unit, all with the 15%
 
 C Door handle, one side: 1.5 h on the first build (driver side), 3.5 h on a later build (passenger side, steps 3.0 h).
 
+
+C Marked Obsolete by QA. This is LLM variation, not a functional defect: the PRD says "Model wording, parts, grouping, questions and times vary." Nothing wrong is saved. The examples are kept in our LLM list under labor estimates.
 
 @@SV-15251 [Open] LLM: ShopCoach: "Double the hours" is often refused with "I couldn't tie a change to one of its lines", while "Cut the hours in half" works
 Description
@@ -1659,7 +1730,7 @@ Found while testing the new ShopCoach chat on staging ( SV-12805 )
 
 C Closing this one in favour of  SV-15208 . In both, a message with a word like "checked" or "test" is treated as only a check, so the part is left off. The examples from here are now on that ticket.
 
-@@SV-15234 [Open] Functional: ShopCoach: a time given in minutes by message is rounded up to the next quarter hour ("20 minutes" becomes 0.5 h), while "0.33 hours" is kept exactly
+@@SV-15234 [OBSOLETE] Functional: ShopCoach: a time given in minutes by message is rounded up to the next quarter hour ("20 minutes" becomes 0.5 h), while "0.33 hours" is kept exactly
 Preconditions
  Shop with ShopCoach Line Builder chat enabled
 
@@ -1698,6 +1769,7 @@ Preconditions
  Found in exploratory testing; no TMS case covers this.
 
 
+C Marked Obsolete by QA. The PRD allows this rounding (FR-10): "Normal recommendations can round up to a quarter hour" and "For exact hundredths use the ready draft's field." The QA Note line saying the PRD does not mention rounding was wrong. Typing the hours in the Estimated field keeps the exact value.
 
 @@SV-15232 [Open] Functional: Shop Coach: the older-truck time stays when it is removed together with another change, or when the truck year is corrected
 Found while testing the new ShopCoach chat on staging ( SV-12805 )
