@@ -1275,3 +1275,12 @@ sv13755, 29 Dec 2026. After Save & Close in Settings > Staff the edited user's s
 
 ## L0127 — 2026-12-29 — New Timesheet: dates are typed as 'Jan 5, 2026 09:30 AM', and a department clock asks for a description before Clock Out
 sv13755 v26.52.3-6efa9de, 29 Dec 2026. Reports > Timesheet Activities > New refuses 12/28/2026 12:10 AM with the hint 'Start date is invalid - use Jan 5, 2026 09:30 AM' and keeps Create grey. A clock on a department opens 'Stop working on Administration' with a required description before Clock Out works. One person may hold two closed records that overlap when the second one was started with End empty. Totals on Timesheet Activities drop closing zeros (1), My Timesheets shows 1.00.
+
+## L0128 — 2026-12-29 — Internet off before the click: the page waits and never shows its error message
+29 Dec 2026, sv13755: with the internet off BEFORE a click, the report shows loading dots or the old table and loads by itself when the internet is back; no message, no Retry. The message comes only when the internet goes off JUST AFTER the click (a request is under way); a QA site then leaves the page after 3 seconds. A "cannot load, Retry" test needs that order and staging. C10008149, C10008150, C10008160 (p318_inflight.mjs, p319_reconnect.mjs).
+
+## L0129 — 2026-12-29 — Another session can mark tests READY while I verify: read all marks live before the final report
+29 Dec 2026: twelve waiting tests of run 90 were marked READY by the test-writing session during my pass. Only a live reading of every test before the final report showed them. Count READY tests with and without the current check line, and walk the new ones.
+
+## L0130 — 2026-12-29 — Fifty ticked filter values at most: "Select all" locations is grey in a shop with more than 50
+29 Dec 2026, sv13755: with 54 locations "Select all" in the Location panel is grey, "This change would exceed the 50-value limit across all filters". Tick single locations instead. C10006378.

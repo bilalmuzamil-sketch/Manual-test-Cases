@@ -7,6 +7,10 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-29, 15:00 UTC: Technician Production build-verified, waiting for the QA lead
+- **Yes needed to correct 10 tests** (set-up, steps or one wording): C10006378, C10006391, C10008149, C10008150, C10008160, C10008610, C10008627, C10008629, C10008647, C10008648; and to retire C10008151, C10008152. Details: `build/technician-production-bv/findings-2026-12-29.md`.
+- **Two differences between the site and the requirements:** C10008616 (no technician ticked: downloads grey, no message) and C10008625 (clock running since yesterday: Yesterday shows 0.00). His choice: ticket or question. Nothing filed or sent.
+
 ## 2026-12-28 — Ship To: 24 new tests walked, one yes needed
 - **Ship To: answered and written, 29 Dec** (`build/ship-to-bv/ALL-TESTS-CHECK-2026-12-29.md`). Ready for the test-running session; C10008661 to C10008664 still to run. Waits for SV-15114 (In Progress): 14 drafted tests, and C10005583, C10005584, C10005822, C10005884 change then.
 - **Technician Production:** nine tests wait for the report on staging, and staging needs a new sign-in (ended 28 Dec). C10006205 waits for Chris Ward.

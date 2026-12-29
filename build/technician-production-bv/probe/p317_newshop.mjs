@@ -1,0 +1,4 @@
+// C10008407: our own second shop, its administrator's profile menu and My Timesheets card. Looks only.
+import { openB, T } from './orgb.mjs'; const k = await openB('card'), { page, log, step, shot } = k, W = n => page.waitForTimeout(n);
+await step('card', async () => { await page.goto(`https://${process.env.BR}.qa.shopview.com/workorders`); await W(4000); await page.locator('[data-test-id=profile_menu_button]').first().click(); await W(1200); log('MENU', T(await page.locator('.q-menu:visible').last().innerText()).replace(/\S+@\S+/g, '<mail>').slice(0, 260)); await page.locator('.q-menu:visible').last().getByText('My Timesheets', { exact: true }).click(); await W(5000); log('PAGE', T(await page.locator('.q-page-container').innerText()).slice(0, 420)); await shot('card'); });
+process.exit(0);
