@@ -16,5 +16,6 @@ Nothing on them saves at once and nothing starts a process (Create Invoice, Prin
 | Deleting a technician (Settings → Staff) | Refused while the technician has any clock record; after it, finished lines go to "Deleted technician", unfinished ones to who is left | S4-E5 to S4-E6 tests, S4-55, S4-58, S4-59 (28 Dec 2026 drafts) |
 | Edit Line on a reopened line | "Deleted technician" with an X, "Save & close" | S4-58, S4-59 (on hold for SV-15130) |
 | Download while the report still loads | The file must match the filters on screen | Story 8 tests, S8-32 to S8-42 (28 Dec 2026 drafts) |
+| Parts → Part Sales (the shared price code changes) | Total Price stays the same | INV-33 (10008667), staging, before and after |
 
 `timing_coverage_check.py` passes since 25 Dec 2026. No question on double-clicking a download: S8-R20 settles it and C10006375 tests it.

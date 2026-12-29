@@ -116,3 +116,5 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 ## How to save a learning so that it stays right and stays used
 - Do not turn one bad run into "never": prove the cause first → `build/LEARNING-DISCIPLINE.md`.
 - Saved but unreachable is the same as not saved (L-34). Older lessons, September 2026: `build/LEARNINGS-LOG.md` (searched by `learn.py find`).
+- A work order can be invoiced with a past date: type it in Invoice Date on the invoice, so a test on last month or last weekend needs no waiting → `build/technician-production/tms-2026-12-29c/PROPOSED-FIXES.md`
+- The Part Sales list remembers sort and Status filter for the shared login: put them back after taking pictures → `build/technician-production/staging-before-2026-12-29/BEFORE-STATE.md`
