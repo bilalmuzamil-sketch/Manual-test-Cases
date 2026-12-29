@@ -242,3 +242,11 @@ Passed, batch 98: "Replace broken/cracked/dead/leaking/stuck ..." keep the part 
 Comment on SV-15198: past work ("was here in May to replace the water pump") and other people's suggestions are planned too, 8 of 8 (batches 100, 101).
 Passed, batch 102: two jobs needing the same kind of part each keep their own (wheel seals, shoes, belts, brake chambers), radiator + water pump + thermostat share the coolant job hours.
 Batches 102 to 105 (23 chats: same part in two jobs, shared hours and removing one job, part changes by message) gave nothing new to file. Tech hours not following when the sharing job goes = SV-15163 (Code Review). One-off, not filed: "Add 2 hose clamps" as its own 0.5 h job (S2-77560; right on S2-77566 family repeat).
+
+## Round 8 (29 Dec, staging v26.52.5-c02580c)
+**My set-up mistake:** the scripts sent `make`/`model`; the API wants `maker_name`/`model_name`, so every truck in round 7 had only a year. Fixed in q/qs.py. All round 7 messages were run again on a 2019 Freightliner Cascadia, DD15, 540,000 miles (batches z1a to z1d, 109).
+- Still wrong on complete trucks: SV-15190 (plan only), 15193, 15195 (plan only), 15197, 15198, 15199, 15201, 15203 (marker light 3; headlight 2; injector right this time), 15208, 15210, 15213, 15215 (repairs planned too, but the inspection is still quoted), 15216, 15218, 15219, 15226, 15148, 15149. SV-15200: 1 of 8.
+- Different on complete trucks: SV-15225 (straight pipe no longer ready to add; comment 85170). SV-15211 only without an engine, as the ticket says.
+**Bug 21 SV-15231:** office notes become billed jobs, 6 of 13. **Bug 22 SV-15232:** year correction accepted, hours unchanged, 4 of 5.
+Passed: other kinds of units (reefer trailer, F-150 8 qt, Civic, forklift, bus, generator, excavator), electric truck asked about its oil change, spark plugs on a diesel and DEF on gas asked, DEF choice on an old C15, removing older-truck time by message.
+To re-check with SV-15106: removing the older-truck time by message leaves Tech at the old figure (S2-77692 family z6_c, z6_e, z6_f).

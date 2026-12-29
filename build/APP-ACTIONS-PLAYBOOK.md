@@ -6950,3 +6950,6 @@ Never copy the private code into this public repository.
 - **Fastest way to find ShopCoach bugs: run its word rules here, then confirm on Staging.** `git -C <clone> archive origin/develop app | tar -x -C /tmp/coach/src`, then `require 'round7/rule-harness.php'` (stub classes; `call($object,$reflection,'method',…)` runs a private method). Feed everyday sentences to one rule (counts, names, matching, answers), send the suspects on new work orders, and file only what happens there. Found SV-15200, 15203, 15204, 15208, 15210, 15211 this way. Never copy ShopView code into this repository.
 - **Lines typed by hand first, then a chat:** `round7/gol.py`; **a completed past job on the truck:** `round7/goh.py` (a line needs a tech story before it can be completed).
 - **Check the arithmetic of every changed hour** (before, asked for, after) and open Details: SV-15213 showed only there why 7 h + 25% became 10.25 h.
+
+### §CG. Create a truck by API with everything filled in (29 Dec 2026)
+`POST /api/vehicles/create {company_id, customer_id, unit, year, maker_name, model_name, engine, mileage, vin}`. Unknown fields such as `make` and `model` are ignored without an error. Read back `GET /api/work-orders/view/<id>` → `work_order.vehicle` (`maker_name`, `model_name`, `engine`).
