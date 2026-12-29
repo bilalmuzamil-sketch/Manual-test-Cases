@@ -386,3 +386,13 @@ Recall: shopcoach pair, both, quantity → SV-15203 (same rule, typedQuantity) u
 - Seen, known kinds: "driver stops to check the wheels every hour" adds Check wheels (82417, SV-15198); "fuel line 2" plans 2 lines (82395, SV-15203).
 
 Next (round 19): a unit with a long history; the same request in another shop with other labor rates and taxes; long parts lists changed by hand and then by message; phone width with a long plan. Prefixes used up to fj_h; next fk_.
+
+## Round 19 (29 December 2026; Staging v26.52.5-15cfb97, ShopCoach develop still ee188c6)
+Recall: shopcoach past job, history → SV-15188 (other fault), FR-10 (Tech hours first, rounded to tenths: by design); nothing on doubled parts.
+- **Filed SV-15301** (Functional, Joe, FYI Stefan): on a truck with a past job the main part is planned twice when the names differ. 9 of 19 plans: steer tires (S2-82466, 82480), batteries (82462), starter (82461), water pump (82463, 82478), alternator (82464, 82479, 82436). Cause: LineBuilderV2Assistant L3028-3030 joins both lists, partsNotCovered L3481-3490 only drops a name contained in the other. Annotation check: 3 marks, viewed, clean.
+- Trucks with a history: `round19/hq.py <file>` makes past orders with lines and parts, `fin2.py` approves, writes the tech story and completes the lines (a line must be Complete to count). The start date can't be set by API, so the 12-month limit wasn't tried.
+- Right: hours from one and two past jobs (average); open and unapproved past work is ignored (82437, 82447 to 82459); another axle, side, position or a diagnosis is not taken as the same job (82432, 82433, 82438, 82487, 82488, 82491); other quantity (82485); Details says "This truck, based on 2 past jobs here".
+- Right: five other shops, each with its own labor type and rate (QB Location 135, Lethbridge 125, US Location 135, two test shops 135); phone width with an 11-job plan, nothing runs off the screen, total right (82498).
+- Known: "Fix all of it" after a DOT list gives diagnoses (82498, SV-15215).
+
+Next (round 20): changes after a history plan (split, combine, other side, new number of parts, customer brings the part) with part numbers; a past PM or oil change against "PM and oil change"; parts picked from stock by number; a past job made by ShopCoach itself. Prefixes used up to fq_a; next fr_.
