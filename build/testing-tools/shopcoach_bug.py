@@ -11,6 +11,9 @@ J=lambda m,u,b: c('-X',m,'-H','Content-Type: application/json; charset=utf-8','-
 d=json.load(open(sys.argv[1])); kind=d.get('kind')  # "functional" (wrong in the same way every time, or a screen/save/permission/calculation fault) or "llm" (how a message is read or worded)
 if kind not in ('functional','llm'): sys.exit('add "kind": "functional" or "llm"')
 if kind=='llm' and '--new-llm' not in sys.argv: sys.exit('LLM finding: add it as a comment to an open "LLM: Shop Coach" ticket. New ticket only for a new kind of problem that puts wrong work or money on the order: add --new-llm')
+b=d['body']  # layout asked for by the QA lead, 29 Dec 2026 (TEMPORARY-RULES.md): no "Description" heading, no code part
+bad=[w for w in ('h2. Description','h3. ','in the code','.php','.vue','/blob/') if w in b]+['missing: '+w for w in ('h2. Steps to Reproduce','*Actual Result:*','*Expected Result:*','h2. Screenshots','h2. Environment','h2. Sources') if w not in b]
+if bad or b.lstrip().startswith('h'): sys.exit('ticket layout: '+str(bad or 'starts with a heading'))
 t=('LLM: ' if kind=='llm' else 'Functional: ')+'Shop Coach: '+re.sub(r'^((llm|functional): *)?(shop ?coach( \[LLM\])?:? *)?','',d['title'],flags=re.I)
 r=c('-G',B+'/search/jql','--data-urlencode','jql=project=SV AND created >= -45d AND (summary ~ "ShopCoach" OR summary ~ "\\"Shop Coach\\"" OR parent=SV-13623 OR text ~ "ShopCoach") ORDER BY created DESC','--data-urlencode','fields=summary,description,status,created','--data-urlencode','maxResults=100')[1]
 for i in r.get('issues',[]):

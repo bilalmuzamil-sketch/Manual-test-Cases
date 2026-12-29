@@ -1,0 +1,77 @@
+## fy_b S-82562
+> Replace the alternator and the serpentine belt. [200 29s]
+   SC: **Plan ready: 2 lines, 3 h estimated time.** - Alternator: 2 h from your shop's history on this unit (WO S-82560 2 h). Recommended 2 h. - Serpentine belt: 1 h from your shop's history on this unit (WO S-82560 1 h). Recommended 0.5 h. - Assumed the alternator: Estimate assumes standard external access to the alternator; engine an
+     1[x]Replace alternator|done|est 2 tech 2|-1xSerpentine belt#ZZ-Serpenti; 1xAlternator 24SI#ZZ-Alternat|
+     2[x]Replace serpentine belt|done|est 1 tech 1|1xSerpentine belt#ZZ-Serpenti|
+* Add -> 200 {'data': {'plan': {'id': '01a2c36a-127c-70df-854b-1062443fd8f5', 'thread_id': '01a2c369-f3f5-72d1-8f5e-1c3128bfb4a3', 'work_order_id': '63577935-4463-4678-bb48-
+## fy_a S-82561
+> Replace the front brake shoes and the front wheel seals. [200 41s]
+   SC: **Plan ready: 2 lines, 5 h estimated time.** - Brake shoes: 3 h from your shop's history on this unit (WO S-82559 3 h). Recommended 3 h. - Wheel seals: 2 h from your shop's history on this unit (WO S-82559 2 h). Recommended 1 h. - Listed but not ticked: front brake hardware kit, front brake drum. Tick them if you replace them.
+     1[x]Replace the front brake shoes|done|est 3 tech 3|2xFront brake shoe kit#ZZ-Frontbr; 1xBrake cleaner; -2xFront brake hardware kit; -2xFront brake drum|
+     2[x]Replace the front wheel seals|done|est 2 tech 2|2xFront wheel seal#ZZ-Frontwh; 2xHub oil#ZZ-Huboil|
+* Add -> 200 {'data': {'plan': {'id': '01a2c36a-0ec0-7138-b305-d9dc3054a8e0', 'thread_id': '01a2c369-f284-7248-98b5-060ee800eeba', 'work_order_id': '6713fc64-4c42-40be-9e50-
+## fy_e S-82565
+> Replace the steer tires and do an alignment as one job. [200 64s]
+   SC: **Plan ready: 2 lines, 3.75 h estimated time.** - Steer tires: 1.75 h recommended (estimate 1.6 h). No history for this job on this unit. - Alignment: 2 h recommended (estimate 2 h). No history for this job on this unit. - Assumed the steer tires: Assume the replacement tires match the existing steer tire size and load specifica
+     1[x]Replace steer tires|done|est 1.75 tech 1.75|2xSteer tire; 2xValve stem|
+     2[x]Alignment|done|est 2 tech 2||
+> Split the alignment off. [200 4s]
+   SC: The alignment is already a separate line from the steer tire replacement.
+     1[x]Replace steer tires|done|est 1.75 tech 1.75|2xSteer tire; 2xValve stem|
+     2[x]Alignment|done|est 2 tech 2||
+## fy_d S-82564
+> Replace the horn. [200 22s]
+   SC: **Plan ready: 1 line, 0.5 h estimated time.** - Horn: 0.5 h recommended (estimate 0.5 h). No history for this job on this unit. - Assumed the horn: Estimate assumes the horn is externally accessible without removing cab trim. Change any of them on the line.
+     1[x]Replace horn|done|est 0.5 tech 0.5|1xAir horn assembly|
+* tap 1 {'action': 'add_part', 'name': 'Hose clamp', 'quantity': 2, 'part_number': '4--PET-40'} -> 200
+     1[x]Replace horn|done|est 0.5 tech 0.5|1xAir horn assembly; 2xHose clamp#4--PET-40|
+> Set the hours to 2. [200 16s]
+   SC: **Changed the plan.** The plan is 1 line, 2 h selected. - Changed the horn: estimated time set to 2 h. As you asked: “Set the hours to 2.”
+     1[x]Replace horn|done|est 2H tech 2|1xAir horn assembly; 2xHose clamp#4--PET-40|
+> Also replace the wipers. [200 17s]
+   SC: **Added 1 line to the plan, 0.5 h.** The plan is now 2 lines, 2.5 h selected. - Wipers: 0.5 h recommended (estimate 0.4 h). No history for this job on this unit.
+     1[x]Replace horn|done|est 2H tech 2|1xAir horn assembly; 2xHose clamp#4--PET-40|
+     2[x]Replace wipers|done|est 0.5 tech 0.5|2xWindshield wiper blade|
+* Add -> 200 {'data': {'plan': {'id': '01a2c36a-0231-7111-98e0-77d11f90b5ed', 'thread_id': '01a2c369-f284-71ed-be1a-2904ce50966c', 'work_order_id': '74e3b87a-8f42-473f-8288-
+## fy_g S-82567
+> Oil change and chassis grease as one job. [200 46s]
+   SC: **Plan ready: 1 line, 1.5 h estimated time.** - Oil change/grease: 1.5 h recommended (estimate 1.4 h). No history for this job on this unit. - Recommended, not ticked: engine oil, chassis grease. Tick them if the tech uses them.
+     1[x]Oil change and chassis grease|done|est 1.5 tech 1.5|-47xEngine oil; 1xDD15 engine oil filter set; 1xOil drain plug sealing washer; -4xChassis grease|
+> Split the grease off. [200 25s]
+   SC: **Changed the plan.** The plan is 2 lines, 2 h selected. - Split the oil change/grease into the engine oil change (1.5 h) and the chassis grease (0.5 h). Changed only what your note asked for: “Split the grease off.”
+     1[ ]Oil change and chassis grease|removed|est None tech None||
+     2[x]Change engine oil and filter|done|est 1.5 tech 1.5|1xDD15 engine oil filter set; 1xOil drain plug sealing washer; -47xEngine oil|
+     3[x]Lubricate chassis grease points|done|est 0.5 tech 0.5|-4xChassis grease|
+## fy_c S-82563
+> Replace the horn. [200 30s]
+   SC: **Plan ready: 1 line, 1 h estimated time.** - Horn: 1 h recommended (estimate 0.8 h). No history for this job on this unit.
+     1[x]Replace horn|done|est 1 tech 1|1xAir horn assembly|
+* tap 1 {'action': 'add_part', 'name': 'Hose clamp', 'quantity': 2, 'part_number': '4--PET-40'} -> 200
+     1[x]Replace horn|done|est 1 tech 1|1xAir horn assembly; 2xHose clamp#4--PET-40|
+> Make it 3 hose clamps. [200 30s]
+   SC: **Added 1 line to the plan, 1 h.** The plan is now 2 lines, 2 h selected. - Hose clamps: 1 h recommended (estimate 1 h). No history for this job on this unit.
+     1[x]Replace horn|done|est 1 tech 1|1xAir horn assembly; 2xHose clamp#4--PET-40|
+     2[x]Make it 3 hose clamps|done|est 1 tech 1|-1xAir horn assembly; 3xHose clamp#4--PET-40|
+> Take the hose clamps off. [200 7s]
+   SC: **Changed the plan.** The plan is 1 line, 1 h selected. - Removed the hose clamps: The hose clamp work is no longer needed. As you asked: “Take the hose clamps off.”
+     1[x]Replace horn|done|est 1 tech 1|1xAir horn assembly; -2xHose clamp#4--PET-40|
+     2[ ]Make it 3 hose clamps|removed|est None tech None||
+* Add -> 200 {'data': {'plan': {'id': '01a2c36a-0b2e-7007-8bee-35bcb2746560', 'thread_id': '01a2c369-f39e-7058-b314-ff9fc82198ff', 'work_order_id': 'b8b8af61-caab-449e-9ede-
+## fy_f S-82566
+> Replace the water pump and thermostat as one job. [200 54s]
+   SC: **Plan ready: 1 line, 5.75 h estimated time.** - Water pump and thermostat: 5.75 h recommended (estimate 5.7 h). No history for this job on this unit. - Recommended, not ticked: coolant. Tick them if the tech uses them.
+     1[x]Replace water pump and thermostat|done|est 5.75 tech 5.75|1xWater pump; 1xWater pump seal; 2xThermostat; 2xThermostat housing seal; -12xCoolant|
+> Split the thermostat into its own job. [200 30s]
+   SC: **Changed the plan.** The plan is 2 lines, 8.5 h selected. - Split the water pump and thermostat into the water pump (5.5 h) and the thermostat (3 h). Changed only what your note asked for: “Split the thermostat into its own job.”
+     1[ ]Replace water pump and thermostat|removed|est None tech None||
+     2[x]Replace water pump|done|est 5.5 tech 5.5|1xWater pump; 1xWater pump seal; -12xCoolant|
+     3[x]Replace both thermostats|done|est 3 tech 3|2xThermostat; 2xThermostat seal; -14xCoolant|
+## fy_h S-82568
+> Replace the front brake pads and rotors as one job, 4 hours. [200 54s]
+   SC: **Plan ready: 1 line, 4 h estimated time.** - Brake pads and rotors: 4 h as you set it. Recommended 4 h (estimate 4 h). No history for this job on this unit.
+     1[x]Replace front brake pads and rotors|done|est 4H tech 4|2xFront air-disc brake pad set; 2xFront brake rotor; 1xBrake cleaner|
+> Split the rotors into their own job. [200 33s]
+   SC: **Changed the plan.** The plan is 2 lines, 6 h selected. - Split the brake pads and rotors into the brake pads (3 h) and the brake rotors (3 h). Changed only what your note asked for: “Split the rotors into their own job.”
+     1[ ]Replace front brake pads and rotors|removed|est None tech None||
+     2[x]Replace front brake pads|done|est 3 tech 3|2xFront air-disc brake pad set; 1xBrake cleaner; 1xHigh-temperature brake lubricant|
+     3[x]Replace front brake rotors|done|est 3 tech 3|2xFront brake rotor; 1xBrake cleaner|
