@@ -90,10 +90,10 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 786614,10008134,Add Address and Edit Address window,A Quebec address picked from Google is saved with its province,Passed,,,2026-12-29 12:33
 786615,10008135,Add Address and Edit Address window,A Quebec address typed by hand is saved with its province,Passed,,,2026-12-29 12:33
 786616,10008139,Add Address and Edit Address window,Edit Customer shows a message when a deleted address was already gone,Passed,,,2026-12-29 12:33
-786860,10008380,Add Address and Edit Address window,Keep This Address saves the customer's own address on a work order,Not run yet,,,
-786861,10008381,Add Address and Edit Address window,Editing a one-off Ship To into the customer's own address asks first,"Run, being checked",,,
-786862,10008382,Add Address and Edit Address window,"On a part sale, adding the customer's own address asks to use This customer",Not run yet,,,
-786863,10008390,Add Address and Edit Address window,"On a work order, an address someone else just saved is refused with a message",Not run yet,,,
+786860,10008380,Add Address and Edit Address window,Keep This Address saves the customer's own address on a work order,Passed,,,2026-12-29 14:30
+786861,10008381,Add Address and Edit Address window,Editing a one-off Ship To into the customer's own address asks first,Passed,,,2026-12-29 14:30
+786862,10008382,Add Address and Edit Address window,"On a part sale, adding the customer's own address asks to use This customer",Passed,,,2026-12-29 14:30
+786863,10008390,Add Address and Edit Address window,"On a work order, an address someone else just saved is refused with a message",Passed,,,2026-12-29 14:30
 370983,10005597,Tax on a Ship To address,"Taxes lists Default Tax Settings first, then the shop's taxes with rates",Passed,,,2026-12-29 12:35
 370984,10005598,Tax on a Ship To address,An address used before with a tax brings that tax pre-selected,Passed,,,2026-12-29 12:35
 370985,10005599,Tax on a Ship To address,A tax already picked is not replaced by the earlier tax,Passed,,,2026-12-29 12:35
@@ -115,7 +115,7 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 712509,10007915,Tax on a Ship To address,Edit Address hides the Used before line while its own tax is the one named,Passed,,,2026-12-29 12:44
 786617,10008136,Tax on a Ship To address,A pre-selected tax stays when Save follows a postal code in small letters,Passed,,,2026-12-29 12:35
 786618,10008137,Tax on a Ship To address,A tax picked by hand stays when Save follows a postal code in small letters,Passed,,,2026-12-29 12:35
-786864,10008386,Tax on a Ship To address,A tax the app filled in changes when the address matches another job,Not run yet,,,
+786864,10008386,Tax on a Ship To address,A tax the app filled in changes when the address matches another job,"Run, being checked",,,
 786865,10008387,Tax on a Ship To address,A tax the app filled in is cleared when the address matches no job,Not run yet,,,
 786866,10008388,Tax on a Ship To address,The Used before line names the tax of the most recently updated job,Not run yet,,,
 786867,10008389,Tax on a Ship To address,The Used before line skips a deleted tax and names one that still exists,Not run yet,,,
@@ -168,8 +168,8 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 712511,10007911,Ship To on the work order and part sale Customer card,"On a part sale, Create Invoice works after the no-connection message",Passed,,,2026-12-29 13:03
 786619,10008138,Ship To on the work order and part sale Customer card,Deleting an address another user already deleted shows a message,Passed,,,2026-12-29 12:45
 786620,10008143,Ship To on the work order and part sale Customer card,A reversed part sale keeps its Ship To and prints it when invoiced again,Passed,,,2026-12-29 12:45
-786868,10008370,Ship To on the work order and part sale Customer card,A reopened No Charge work order's Ship To can be changed again,Not run yet,,,
-786869,10008371,Ship To on the work order and part sale Customer card,A reopened Internal work order's Ship To can be changed again,Not run yet,,,
+786868,10008370,Ship To on the work order and part sale Customer card,A reopened No Charge work order's Ship To can be changed again,"Run, being checked",,,
+786869,10008371,Ship To on the work order and part sale Customer card,A reopened Internal work order's Ship To can be changed again,"Run, being checked",,,
 786870,10008383,Ship To on the work order and part sale Customer card,On an invoiced part sale the Ship To says why it cannot change,Not run yet,,,
 371019,10005636,The Ship To list and copying another customer's address,The work order Ship To list shows every address with its tax,Passed,,,2026-12-29 13:03
 371020,10005637,The Ship To list and copying another customer's address,A long saved address name ends in dots and its tax still shows,Passed,,,2026-12-29 13:03
@@ -328,15 +328,15 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 371102,10005728,Ship To on printed documents,The Ship To box leaves out an empty Address 2 and phone,Passed,,,2026-12-29 13:45
 371103,10005729,Ship To on printed documents,With a Bill To and a Ship To the modern invoice prints a Ship To banner,Passed,,,2026-12-29 13:45
 371104,10005730,Ship To on printed documents,A long Ship To banner wraps onto a second line,Passed,,,2026-12-29 13:45
-371105,10005731,Ship To on printed documents,A legacy invoice adds Ship To in the middle without moving other blocks,"Run, being checked",,,
-371106,10005732,Ship To on printed documents,With a Bill To and a Ship To the legacy invoice prints a banner,"Run, being checked",,,
+371105,10005731,Ship To on printed documents,A legacy invoice adds Ship To in the middle without moving other blocks,Passed,,,2026-12-29 14:21
+371106,10005732,Ship To on printed documents,With a Bill To and a Ship To the legacy invoice prints a banner,Passed,,,2026-12-29 14:21
 371107,10005733,Ship To on printed documents,A modern estimate prints the current Ship To,Passed,,,2026-12-29 13:45
-371108,10005734,Ship To on printed documents,A legacy estimate prints the Ship To in the middle,"Run, being checked",,,
+371108,10005734,Ship To on printed documents,A legacy estimate prints the Ship To in the middle,Passed,,,2026-12-29 14:21
 371109,10005735,Ship To on printed documents,A modern part sale invoice prints the Ship To,Passed,,,2026-12-29 13:45
-371110,10005736,Ship To on printed documents,A legacy part sale invoice prints the Ship To,"Run, being checked",,,
+371110,10005736,Ship To on printed documents,A legacy part sale invoice prints the Ship To,Passed,,,2026-12-29 14:30
 371111,10005737,Ship To on printed documents,A batch invoice prints Ship To only on the invoice that has one,Passed,,,2026-12-29 13:45
 371112,10005738,Ship To on printed documents,A modern credit memo prints its original invoice's Ship To,Passed,,,2026-12-29 13:54
-371113,10005739,Ship To on printed documents,A legacy credit memo prints its original invoice's Ship To,Not run yet,,,
+371113,10005739,Ship To on printed documents,A legacy credit memo prints its original invoice's Ship To,Passed,,,2026-12-29 14:30
 371114,10005740,Ship To on printed documents,A part sale credit prints its original invoice's Ship To,Passed,,,2026-12-29 13:45
 371115,10005741,Ship To on printed documents,A re-invoiced work order prints the Ship To it had when invoiced again,Passed,,,2026-12-29 13:45
 371116,10005742,Ship To on printed documents,Print Work Order shows a Ship To row after Company,Passed,,,2026-12-29 13:54
@@ -347,7 +347,7 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 371121,10005747,Ship To on printed documents,A customer statement never prints a Ship To,Passed,,,2026-12-29 13:54
 371122,10005748,Ship To on printed documents,A purchase order never prints a Ship To,Passed,,,2026-12-29 13:54
 371257,10005749,Ship To on printed documents,A $0 invoice prints the Ship To like any invoice,Passed,,,2026-12-29 13:54
-371258,10005893,Ship To on printed documents,A legacy no-charge work order document prints the Ship To,Not run yet,,,
+371258,10005893,Ship To on printed documents,A legacy no-charge work order document prints the Ship To,Passed,,,2026-12-29 14:30
 371259,10005894,Ship To on printed documents,A credit memo not issued from an invoice prints no Ship To,Passed,,,2026-12-29 13:54
 371260,10005895,Ship To on printed documents,Invoices printed together each print their own Ship To,Passed,,,2026-12-29 13:54
 396627,10005936,Ship To on printed documents,"A Ship To banner prints a long city and the phone whole, as typed",Passed,,,2026-12-29 13:54
@@ -360,12 +360,12 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 697886,10007823,Ship To on printed documents,A credit billed to another payer still prints the shop's own Ship To address,Passed,,,2026-12-29 14:03
 786878,10008375,Ship To on printed documents,A modern No Charge work order document prints the Ship To,Not run yet,,,
 786879,10008376,Ship To on printed documents,A modern Internal work order document prints the Ship To,Not run yet,,,
-786880,10008377,Ship To on printed documents,A legacy Internal work order document prints the Ship To,Not run yet,,,
-786881,10008391,Ship To on printed documents,A legacy invoice's Ship To banner prints Address 2 after the street,Not run yet,,,
+786880,10008377,Ship To on printed documents,A legacy Internal work order document prints the Ship To,"Run, being checked",,,
+786881,10008391,Ship To on printed documents,A legacy invoice's Ship To banner prints Address 2 after the street,"Run, being checked",,,
 786882,10008392,Ship To on printed documents,Print Work Order prints the Ship To's Address 2 and no phone,Not run yet,,,
-802515,10008661,Ship To on printed documents,A legacy invoice's Ship To banner keeps the phone number in one piece,Not run yet,,,
+802515,10008661,Ship To on printed documents,A legacy invoice's Ship To banner keeps the phone number in one piece,Passed,,,2026-12-29 14:30
 802516,10008662,Ship To on printed documents,A modern part sale invoice's Ship To banner keeps the phone in one piece,Passed,,,2026-12-29 13:54
-802517,10008663,Ship To on printed documents,A legacy part sale invoice's Ship To banner keeps the phone in one piece,Not run yet,,,
+802517,10008663,Ship To on printed documents,A legacy part sale invoice's Ship To banner keeps the phone in one piece,Passed,,,2026-12-29 14:30
 802518,10008664,Ship To on printed documents,Invoices printed together keep the Ship To banner's phone in one piece,Passed,,,2026-12-29 13:54
 371123,10005750,Work Order Log and Sales Tax report,Picking a Ship To writes a Ship To changed entry with both sides,Passed,,,2026-12-29 13:55
 371124,10005751,Work Order Log and Sales Tax report,A Ship To change that moves the tax also writes the tax entry,Passed,,,2026-12-29 13:54
