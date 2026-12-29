@@ -1,0 +1,96 @@
+## gb_c S-82592
+> Replace the horn. [200 22s]
+   SC: **Plan ready: 1 line, 0.75 h estimated time.** - Horn: 0.75 h recommended (estimate 0.7 h). No history for this job on this unit. - Assumed the horn: Assume one electrically connected horn assembly with reusable mounting and connector. Change any of them on the line.
+     1[x]Replace horn|done|est 0.75 tech 0.75|1xElectric horn assembly|
+* tap 1 {'action': 'add_part', 'name': 'Relay', 'quantity': 1} -> 200
+     1[x]Replace horn|done|est 0.75 tech 0.75|1xElectric horn assembly; 1xRelay|
+> Make it 2 relays and set the hours to 1. [200 5s]
+   SC: **Changed the plan.** The plan is 1 line, 1 h selected. - Changed the horn: estimated time set to 1 h. As you asked: “Make it 2 relays” “set the hours to 1.”
+     1[x]Replace horn|done|est 1H tech 1|1xElectric horn assembly; 2xRelay|
+> Swap the relay for a switch. [200 4s]
+   SC: **Changed the plan.** The plan is 1 line, 1 h selected. As you asked: “Swap the relay for a switch.”
+     1[x]Replace horn|done|est 1H tech 1|1xElectric horn assembly; 1xSwitch; -2xRelay|
+* Add -> 200 {'data': {'plan': {'id': '01a2c374-f0ef-71ea-96e9-127a91e4cde2', 'thread_id': '01a2c374-deb9-7048-bfa5-893762b48182', 'work_order_id': '10e86118-0c05-4b56-9d7e-
+## gb_b S-82590
+> Unit is in for the alternator and the air dryer. Driver also says the wipers streak. [200 36s]
+   SC: **Plan ready: 3 lines, 4.5 h estimated time.** - Alternator: 2 h from your shop's history on this unit (WO S-82588 2 h). Recommended 2 h. - Air dryer: 2 h from your shop's history on this unit (WO S-82588 2 h). Recommended 2 h. - Wipers diagnosis: 0.5 h recommended (estimate 0.5 h). No history for this job on this unit. - Assume
+     1[x]Alternator|done|est 2 tech 2|1xAlternator 24SI#ZZ-Alternat|
+     2[x]Air dryer|done|est 2 tech 2|1xAir dryer#ZZ-Airdrye|
+     3[x]Diagnose wipers|done|est 0.5 tech 0.5||
+> Dryer declined. [200 5s]
+   SC: **Changed the plan.** The plan is 2 lines, 2.5 h selected. - Removed the air dryer: The air dryer replacement was declined by the advisor. As you asked: “Dryer declined.”
+     1[x]Alternator|done|est 2 tech 2|1xAlternator 24SI#ZZ-Alternat|
+     2[ ]Air dryer|removed|est None tech None||
+     3[x]Diagnose wipers|done|est 0.5 tech 0.5||
+> Alternator was 2 hours last time, use 2.5. [200 7s]
+   SC: **Changed the plan.** The plan is 2 lines, 3 h selected. - Changed the alternator: estimated time set to 2.5 h. As you asked: “Alternator was 2 hours last time, use 2.5.”
+     1[x]Alternator|done|est 2.5H tech 2.5|1xAlternator 24SI#ZZ-Alternat|
+     2[ ]Air dryer|removed|est None tech None||
+     3[x]Diagnose wipers|done|est 0.5 tech 0.5||
+> Replace the wiper blades. [200 14s]
+   SC: **Added 1 line to the plan, 0.5 h.** The plan is now 3 lines, 3.5 h selected. - Wiper blades: 0.5 h recommended (estimate 0.4 h). No history for this job on this unit.
+     1[x]Alternator|done|est 2.5H tech 2.5|1xAlternator 24SI#ZZ-Alternat|
+     2[ ]Air dryer|removed|est None tech None||
+     3[x]Diagnose wipers|done|est 0.5 tech 0.5||
+     4[x]Replace wiper blades|done|est 0.5 tech 0.5|2xWindshield wiper blade|
+> What did we do on this truck before? [200 4s]
+   SC: I build line items for this work order. Tell me the problem and I'll plan the lines.
+     1[x]Alternator|done|est 2.5H tech 2.5|1xAlternator 24SI#ZZ-Alternat|
+     2[ ]Air dryer|removed|est None tech None||
+     3[x]Diagnose wipers|done|est 0.5 tech 0.5||
+     4[x]Replace wiper blades|done|est 0.5 tech 0.5|2xWindshield wiper blade|
+* Add -> 200 {'data': {'plan': {'id': '01a2c374-fd11-73e9-a7bf-a2575ba32afe', 'thread_id': '01a2c374-df6e-7003-9894-6f5376a1e5d5', 'work_order_id': 'c164c28e-949a-4ccf-b8f8-
+## gb_d S-82593
+> Replace the front shocks, 2 hours. [200 13s]
+   SC: **Plan ready: 1 line, 2 h estimated time.** - Front shocks: 2 h as you set it. Recommended 2 h (estimate 2 h). No history for this job on this unit.
+     1[x]Replace front shocks|done|est 2H tech 2|2xFront shock absorber|
+> Add the bushings, 4 of them. [200 36s]
+   SC: **Added 1 line to the plan, 1.25 h.** The plan is now 2 lines, 3.25 h selected. - Bushings: 1.25 h recommended (estimate 2.3 h, −1.2 h shared with the front shocks). No history for this job on this unit.
+     1[x]Replace front shocks|done|est 2H tech 2|2xFront shock absorber|
+     2[x]Add 4 bushings|done|est 1.25 tech 1.25|4xFront shock bushing|
+> No, 8 bushings. [200 19s]
+   SC: **Updated 1 line.** The plan is 2 lines, 4.25 h selected. - Add 8 bushings: hours 1.25 → 2.25 h. Changed only what your note asked for: “No, 8 bushings.”
+     1[x]Replace front shocks|done|est 2H tech 2|2xFront shock absorber|
+     2[x]Add 8 bushings|done|est 2.25 tech 2.25|8xFront shock bushing|
+> Remove the bushings. [200 7s]
+   SC: I couldn't answer that this time, and the plan hasn't changed. Try sending it again.
+     1[x]Replace front shocks|done|est 2H tech 2|2xFront shock absorber|
+     2[x]Add 8 bushings|done|est 2.25 tech 2.25|8xFront shock bushing|
+> Undo that. [200 7s]
+   SC: What would you like me to undo—the front shock replacement, the bushing work, or a specific change to one of those lines?
+     1[x]Replace front shocks|done|est 2H tech 2|2xFront shock absorber|
+     2[x]Add 8 bushings|done|est 2.25 tech 2.25|8xFront shock bushing|
+* Add -> 200 {'data': {'plan': {'id': '01a2c374-ef99-7192-b415-89731ca8d0fb', 'thread_id': '01a2c374-deb2-717c-9002-a8a88e1e71de', 'work_order_id': '635a941e-02ed-4af4-bd10-
+## gb_a S-82591
+> Replace the front brake shoes, the starter and the batteries. [200 26s]
+   SC: **Plan ready: 3 lines, 6.5 h estimated time.** - Front brake shoes: 3 h from your shop's history on this unit (WO S-82589 3 h). Recommended 3 h. - Starter: 2.5 h from your shop's history on this unit (WO S-82589 2.5 h). Recommended 2.5 h. - Batteries: 1 h from your shop's history on this unit (WO S-82589 1 h). Recommended 1 h. -
+     1[x]Replace front brake shoes|done|est 3 tech 3|2xFront brake shoe kit#ZZ-Frontbr; 1xBrake cleaner; -2xFront brake hardware kit|
+     2[x]Replace the starter|done|est 2.5 tech 2.5|1xStarter#ZZ-Starter|
+     3[x]Replace the batteries|done|est 1 tech 1|4xBattery#ZZ-Battery|
+> Customer only wants 2 batteries. [200 23s]
+   SC: **Updated 1 line.** The plan is 3 lines, 6 h selected. - Battery: hours 1 → 0.5 h. Changed only what your note asked for: “Customer only wants 2 batteries.”
+     1[x]Replace front brake shoes|done|est 3 tech 3|2xFront brake shoe kit#ZZ-Frontbr; 1xBrake cleaner; -2xFront brake hardware kit|
+     2[x]Replace the starter|done|est 2.5 tech 2.5|1xStarter#ZZ-Starter|
+     3[x]Replace 2 batteries|done|est 0.5 tech 0.5|2xBattery#ZZ-Battery|
+> Starter should be 3 hours. [200 4s]
+   SC: **Changed the plan.** The plan is 3 lines, 6.5 h selected. - Changed the starter: estimated time set to 3 h. As you asked: “Starter should be 3 hours.”
+     1[x]Replace front brake shoes|done|est 3 tech 3|2xFront brake shoe kit#ZZ-Frontbr; 1xBrake cleaner; -2xFront brake hardware kit|
+     2[x]Replace the starter|done|est 3H tech 3|1xStarter#ZZ-Starter|
+     3[x]Replace 2 batteries|done|est 0.5 tech 0.5|2xBattery#ZZ-Battery|
+> Drop the brakes, he does those himself. [200 4s]
+   SC: **Changed the plan.** The plan is 2 lines, 3.5 h selected. - Removed the front brake shoes: The customer does the brake work himself. As you asked: “Drop the brakes, he does those himself.”
+     1[ ]Replace front brake shoes|removed|est None tech None||
+     2[x]Replace the starter|done|est 3H tech 3|1xStarter#ZZ-Starter|
+     3[x]Replace 2 batteries|done|est 0.5 tech 0.5|2xBattery#ZZ-Battery|
+> Actually put the brakes back. [200 4s]
+   SC: **Changed the plan.** The plan is 3 lines, 6.5 h selected. - Put the front brake shoes (3 h) back in the plan. As you asked: “Actually put the brakes back.”
+     1[x]Replace front brake shoes|done|est 3 tech 3|2xFront brake shoe kit#ZZ-Frontbr; 1xBrake cleaner; -2xFront brake hardware kit|
+     2[x]Replace the starter|done|est 3H tech 3|1xStarter#ZZ-Starter|
+     3[x]Replace 2 batteries|done|est 0.5 tech 0.5|2xBattery#ZZ-Battery|
+> Also check the charging system. [200 20s]
+   SC: **Added 1 line to the plan, 0.5 h.** The plan is now 4 lines, 7 h selected. - Charging system check: 0.5 h recommended (estimate 0.5 h, −0.2 h shared with the battery). No history for this job on this unit.
+     1[x]Replace front brake shoes|done|est 3 tech 3|2xFront brake shoe kit#ZZ-Frontbr; 1xBrake cleaner; -2xFront brake hardware kit|
+     2[x]Replace the starter|done|est 3H tech 3|1xStarter#ZZ-Starter|
+     3[x]Replace 2 batteries|done|est 0.5 tech 0.5|2xBattery#ZZ-Battery|
+     4[x]Check charging system|done|est 0.5 tech 0.5||
+* Add -> 200 {'data': {'plan': {'id': '01a2c374-f3f8-7329-b201-f9c72fc12c15', 'thread_id': '01a2c374-dee9-732a-8046-cba3b9b176f4', 'work_order_id': 'ff25f4fe-546c-4dfc-b2de-

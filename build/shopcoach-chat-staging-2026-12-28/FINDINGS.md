@@ -412,3 +412,15 @@ Next (round 21): split totals on more job pairs; parts picked from stock and the
 - QA lead, 29 December: this task is temporary; rules moved to build/skills/shopcoach-llm-testing/RULES-AND-LESSONS.md; new ticket layout, no code part.
 
 Next (round 22): comment for "Make it N"; longer chats on trucks with history. Prefixes used up to ga_h; next gb_.
+
+## Round 22 (29 December 2026; same versions)
+Recall: tech hours, estimated, building → SV-15106, SV-15163 (other causes).
+- **Filed SV-15317** (Functional, Joe, FYI Stefan): Estimated changed by hand while other drafts are still being made leaves Tech at the old hours, 7 of 7 (S2-82604, 82611, 82608, 82609, 82616, 82619, 82626); saved that way (82616, 82611); right on a finished plan (82610), and a later edit repairs it (82604). Seen on screen (82616, 82619). Cause: PlanComposer.php L131 "A progressive Estimated edit is independent of the initial Tech default"; no document allows it (FR-12). Annotation check: 3 marks, viewed, clean.
+- **SV-15198 comment 85270** (LLM): "Make it 3 air lines" becomes a job, 3 of 14. Annotation check: 3 marks, viewed, clean.
+- Right during a build: quantity edits and optional parts are kept (82611, 82608); a second edit with an old value, Add and a second message are refused (82626).
+- Right: 5 and 6 message chats on trucks with history (82590, 82591), swap a part, two changes in one message (82592).
+- "I couldn't answer that this time ... Try sending it again" once (82593); 6 of 6 right on repeat: the written message for a failed answer, not a bug.
+- "Make it 4 seals" on front wheel seals: 3 h becomes 12 h (82579), seen once.
+- QA lead: ShopCoach testing is now a separate skill (`build/skills/shopcoach-llm-testing/`).
+
+Next (round 23): Stop right after an edit made during a build; edits while a later message is being built; a part changed by hand that the finished plan then renames or shares; the same on a phone. Prefixes used up to gf_b; next gg_.

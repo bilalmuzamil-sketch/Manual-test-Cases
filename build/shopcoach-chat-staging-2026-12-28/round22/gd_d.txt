@@ -1,0 +1,14 @@
+gd_d S-82608
+22 s turn {'kind': 'build', 'lines': [0, 1, 2, 3], 'pending': [0, 1, 2], 'progressive_editing': True, 'build_generation': 1, 'progress_seq': 23, 'active_line_numbers': [1], 'active_line_stages': {'1': {'stage': 'estimating', 'started_at': '2026-12-29T20:25:59.164Z'}}, 'message_id': '01a2c37b-0d23-7295-b47d-84a8423da800'} no offers
+  ! PATCH /api/shopcoach/plans/01a2c37b-1ddd-7322-8298-03364209ecba/lines/1 422 {'message': 'Select a suggested part to include it.'}
+25 s [1, 'select_part', 'gasket', False] 422 {'message': 'Select a suggested part to include it.'}
+25 s [1, 'set_part_quantity', 'pump$', 2] 200 
+27 s [1, 'select_part', 'oolant', True] 200 
+  ! PATCH /api/shopcoach/plans/01a2c37b-1ddd-7322-8298-03364209ecba/lines/2 422 {'message': 'Select a suggested part to include it.'}
+66 s [2, 'select_part', 'gasket|seal', False] 422 {'message': 'Select a suggested part to include it.'}
+67 s [2, 'set_hours', None, 4] 200 
+72 s end, not done: []
+1[x]Replace water pump|done|est 6 tech 6|2xWater pump; 1xWater pump gasket; 15xCoolant
+2[x]Replace thermostat|done|est 4 tech 1.5|2xThermostat; 2xThermostat seal; -14xCoolant
+3[x]Replace radiator hoses|done|est 1.25 tech 1.25|1xUpper radiator hose; 1xLower radiator hose; -4xRadiator hose clamps; -12xCoolant
+4[x]Replace serpentine belt|done|est 0.25 tech 0.25|1xSerpentine belt
