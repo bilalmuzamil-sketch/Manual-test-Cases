@@ -1,0 +1,16 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-472a6b0, 29 Dec 2026, 21:13 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: My Timesheets does not apply a date range over 366 days. → Passed
+- Step 1: The profile menu opens. Seen: the menu is open. → Verified (Screenshot 1)
+- Step 2: My Timesheets opens. Seen: the page reads "Timesheets for TP-S11-39fd Ana Date Range: To". → Verified (Screenshot 2)
+- Step 3: The Date Range panel opens. Seen: the panel with calendar and ready ranges is open. → Verified (Screenshot 3)
+- Step 4: The Date Range chip reads "This month". Seen: Date Range: This month. → Verified (Screenshot 4)
+- Step 5: The Date Range panel opens. Seen: the panel with calendar and ready ranges is open. → Verified (Screenshot 5)
+- Step 6: The calendar shows January 2025. Seen: January 2025. → Verified (Screenshot 6)
+- Step 7: The start date is set. Seen: the picked day is blue in the calendar; Jan 1, 2025. → Verified (Screenshot 7)
+- Step 8: The calendar shows January 2026. Seen: January 2026. → Verified (Screenshot 8)
+- Step 9: The panel shows "Range: 367 days (max 366)". Seen: Range: 367 days (max 366) Today Appl. → Verified (Screenshot 9)
+- Step 10: "Apply" cannot be clicked. The Date Range chip still reads "This month". Seen: the button "Apply" is greyed out; Date Range: This month. → Verified (Screenshot 10)
+- Step 11: The start date is set again. Seen: the picked day is blue in the calendar. → Verified (Screenshot 11)
+- Step 12: The calendar shows January 2026. Seen: January 2026. → Verified (Screenshot 12)
+- Step 13: The panel no longer shows "Range: 367 days (max 366)". Seen: Range: 366 days Today Apply. → Verified (Screenshot 13)
+- Step 14: The range is applied: the Date Range chip no longer reads "This month". Seen: Date Range: Jan 1, 2025 – Jan 1, 2026. → Verified (Screenshot 14)

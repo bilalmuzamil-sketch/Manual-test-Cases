@@ -633,3 +633,14 @@
 - **Labor on a line shows "Deleted user"** on a line without a technician after a time entry is added in Timesheet Activities > New: see the end of this day's notes in FINDINGS.md.
 - QA lead's orders of 29 Dec for this feature's defects: assigned to the developer he named, "FYI" with Chris Ward's mention as the ticket's last line, only the link into the Slack thread (his own key), title and link told to him in the chat at once.
 - In search words: summary card missing, My Timesheets card gone, version changed during the run, feature flag, tech time zero, mobile filter row, name not cut.
+
+## L1025 — 2026-12-29 — Technician Production, end of the round: why a script "hangs", old rows, grey downloads, and a real lost connection
+
+- **A test that seems to hang may only be slow:** reading text that is not on the page waits 30 seconds each time. My Timesheets of a technician without hours has no Totals row, three reads of it cost 90 seconds a step, so 11 steps ran into the 18 minute limit. Every read of something that may be absent needs `timeout: 1500`. `final-run.ts` now prints `SLOW step …` with the time for doing and for reading.
+- **Look at the times of the step pictures first** (`ls -l --time-style=+%H:%M:%S`), they show at once whether a run stands or crawls.
+- **After coming back to the report the old rows stand while it loads again;** a check for new figures has to look again for up to 20 seconds.
+- **The four downloads are grey while a tab change loads** (about 2.7 seconds for a year); a click on a grey one does nothing. The file then holds the new tab's figures.
+- **`setOffline(true)` does not end requests that already run.** To play a lost connection, hold the waiting request with a route and end it with `internetdisconnected` at the cut. The My Timesheets card asks two addresses: `individual-punch-clock` (Clocked Hours) and `individual-production-hours` (Completed and Invoiced Hours).
+- **Messages at the bottom stay about 5 seconds:** fully there after 0.9, fading from 6.1, gone at 7.0 seconds.
+- **Design pictures need a location of their own:** a crowded one pushes the row out of the picture.
+- In search words: script hangs, step takes two minutes, test timeout exceeded, downloads grey, lost connection card, production hours address, toast time.

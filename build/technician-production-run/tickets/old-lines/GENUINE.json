@@ -1,0 +1,83 @@
+{
+ "claim": "In Technician Production, a technician's lines keep the old hours when the report is opened again more than 30 seconds after the hours changed; the technician's own row already shows the new hours.",
+ "title": "Technician Production - Lines Keep the Old Hours When the Report Is Opened Again Until the Page Is Reloaded",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "time between the change and opening the report again",
+    "value": "50 seconds, 2 minutes and more than 3 minutes",
+    "why_it_could_cause_this": "within 30 seconds old figures are allowed (S9-E1)"
+   },
+   {
+    "setting": "filters and tab",
+    "value": "This month, Completed tab, same before and after",
+    "why_it_could_cause_this": "other filters could give other hours"
+   }
+  ],
+  "what_would_make_this_my_fault": "the report opened again within 30 seconds, or the row read while the lines were still loading",
+  "how_ruled_out": "the time was measured; the technician's row on the same screen already shows the new hours; the line stayed old for 30 seconds more and after closing and opening the row; a reload shows the new hours at once",
+  "finding_gate": "n/a: both figures stand on one screen, with a reload as control"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-29",
+  "result": "not_on_production",
+  "evidence": "Technician Production is a new report",
+  "not_on_production_reason": "Technician Production is a new report that is only on the test site sv13755 so far"
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Technician Production Report PRD, Confluence page 1042710552",
+   "version": "47",
+   "section": "Story 9, S9-E1",
+   "read_on": "2026-12-29",
+   "quote": "The report shows current data; opened again within 30 seconds, it may still show the figures it had before."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "the developer thread of 29 Dec and the defects thread read: nothing about it",
+  "jira_search": "text ~ \"Technician Production\" AND (stale, cached, refresh, old hours) (24 read) and all Story Defects of the feature (2): none about it",
+  "newest_po_statements": "PRD version 47 of 29 Dec 2026 (checked again 21:20 UTC) keeps S9-E1; no other word found",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "the technician's row and the Totals row of the same report: they show the new hours when the report is opened again",
+   "the same line after a reload of the page"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 3,
+  "build": "v26.52.5-472a6b0",
+  "last_reproduced_at": "2026-12-29T21:26:00+00:00",
+  "evidence": "test 10006266 (clock-out in a second browser, S13755-21542, 21:15 UTC) and tests/125-lines-old twice (time entry added, S13755-21542 and S13755-21538)"
+ },
+ "C6_duplicate": {
+  "jql": "project=SV AND text ~ \"Technician Production\" AND (text ~ stale OR text ~ cached OR text ~ refresh); Story Defects of the feature's stories",
+  "results_read": 26,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13762",
+  "priority": "Medium",
+  "other_type_reason": ""
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the technician's row and its line show different hours for the same work"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "Reports menu, Technician Production, chevron, then another report and back"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "the technician's row and the Totals row do load the new hours"
+ },
+ "C12_passed_on_qa_before": {
+  "passed_before": false,
+  "which_result": "the fault is on the QA branch itself, in the new words of test 10006266 of 29 Dec, which never ran before. The older words passed on 27 Dec (v26.52.3); they told the tester to reload the page, and a reload hides the fault"
+ }
+}

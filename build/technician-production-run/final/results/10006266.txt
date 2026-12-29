@@ -1,0 +1,9 @@
+**Failed at step 11** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-472a6b0, 29 Dec 2026, 21:15 UTC.
+**Fails against:** Technician Production Report PRD, version 47, S9-E1: "The report shows current data; opened again within 30 seconds, it may still show the figures it had before."
+- What to set up: a technician is clocked into a line. The report was opened once and the technician's line was looked at.
+- What to do: clock the technician out, wait 30 seconds, open Timesheet Activities and then Technician Production again, without reloading the page.
+- Timesheet Activities shows 0.30 hours for the line. (Screenshot 1)
+- **Step 11: the line still reads 0.00 in Clocked Hrs**, although the technician's own row above it already reads 0.30. This was more than two minutes after the clock-out. (Screenshot 2)
+- The line shows the new hours only after the page is reloaded. The test passed on 27 Dec because its older words told the tester to reload the page.
+- What to do next: nothing new to report. Run this test again when the ticket is fixed.
+Follow the status here https://shopview.atlassian.net/browse/SV-15321
