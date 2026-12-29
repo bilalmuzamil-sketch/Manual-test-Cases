@@ -258,4 +258,5 @@ One-off, not filed: a job the truck can't have stays ticked at 0.25 h with no pa
 Passed: harmless "keep/back/again" messages after a removal 5 of 5; hour wording mostly right (11 of 13), "Double the hours" is refused with a clear message; capitals, typos, quotes, "2 of the 4 batteries", "inner is ok", dependent rebuild, "send the old one for cleaning" (batches 128, 131 to 134).
 One-offs, not filed: 1 S-cam instead of 4 (S2-78210; 4 on S2-78249). Upsell, unit questions, "check my lines" and "diagnosis done" are switched off in this release.
 **Stop point round 8:** batches 131 to 134 (32 chats) gave no new kind of bug.
-Comment on SV-15213: "Take 30 minutes off it" 8 to 8.75 h (S2-78180 family ap_b) and "Round it down" 8.5 to 9.25 h (ap_e): the older-truck 15% is added again; 2 of 10 reductions (batches 131, 135). Found only because the last unfinished chats were read before reporting.
+Comment on SV-15213: "Take 30 minutes off it" 8 to 8.75 h (S2-78180) and "Round it down" 8.5 to 9.25 h (S2-78185): the older-truck 15% is added again; 2 of 10 reductions (batches 131, 135). Found only because the last unfinished chats were read before reporting.
+SV-15231 narrowed: "call the customer", "send the invoice", "need a PO", "park it outside", "book him in" are left out correctly, 10 of 10 (batches 114, 136). Every chat of batches 106 to 136 has been read.
