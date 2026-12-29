@@ -2,7 +2,7 @@
 // F, G, H = our own empty locations (Edmonton time); C = our own location a day ahead (Kiritimati).
 const l = (n, h, price, tech, clocks, o = {}) => ({ n, h, price, tech, clocks, ...o });
 const r = (n, h, rate, tech, clocks, o = {}) => ({ n, h, rate, tech, clocks, ...o });
-export const WP = { F: { n: 'Test-SV-13755 Location F', id: 'b8eab899-0bd4-464d-b3b5-ef8b3357b56a', z: 'America/Edmonton' }, G: { n: 'Test-SV-13755 Location G', id: '13141afb-ae77-4caf-ad87-ab7b3685b2c9', z: 'America/Edmonton' }, H: { n: 'Test-SV-13755 Location H', id: 'bf3bc132-a319-4bb4-a236-4a4db1a12191', z: 'America/Edmonton' }, X1: { n: 'TP X1', id: '411661a8-9f4f-423f-856b-c9721b24602b', z: 'America/Los_Angeles' }, C: { n: 'Test-SV-13755 Location C', id: 'dd38743d-6ed9-4390-9abb-612419bce321', z: 'Pacific/Kiritimati' } };
+export const WP = { D: { n: 'Test-SV-13755 Location D', id: 'a76aae0d-1726-45dd-a97b-5e462e5a0e23', z: 'America/Edmonton' }, F: { n: 'Test-SV-13755 Location F', id: 'b8eab899-0bd4-464d-b3b5-ef8b3357b56a', z: 'America/Edmonton' }, G: { n: 'Test-SV-13755 Location G', id: '13141afb-ae77-4caf-ad87-ab7b3685b2c9', z: 'America/Edmonton' }, H: { n: 'Test-SV-13755 Location H', id: 'bf3bc132-a319-4bb4-a236-4a4db1a12191', z: 'America/Edmonton' }, X1: { n: 'TP X1', id: '411661a8-9f4f-423f-856b-c9721b24602b', z: 'America/Los_Angeles' }, C: { n: 'Test-SV-13755 Location C', id: 'dd38743d-6ed9-4390-9abb-612419bce321', z: 'Pacific/Kiritimati' } };
 export const SPEC = {
   S1134: { techs: { ANA: ['C'] }, wos: [{ n: 1, loc: 'C', lines: [l('Line 1', 2, 200, ['ANA'], [], { open: 1 })] }] },
   S1136: { techs: { ELI: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, ['ELI'], [['ELI', 9, 0, 135]], { open: 1 })] }, { n: 2, lines: [l('Line 2', 1, 100, ['ELI'], [], { open: 1 })] }] },
@@ -41,5 +41,7 @@ export const SPEC = {
   INV12B: { techs: { Ana: ['F'] }, cust: { I: 'Test-SV-13755 INV12 Customer' }, wos: [{ n: 1, cust: 'I', lines: [l('Line 1', 3, 300, [], [['Ana', 8, 0, 150]]), l('Line 2', 1, 100, ['Ana'])] }] },
   S735: { techs: { Ana: ['F', 'X1'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, [], [['Ana', 8, 0, 60]])] }, { n: 2, loc: 'X1', lines: [l('Line 2', 1, 100, [], [['Ana', 10, 0, 60]])] }] },
   S1132: { home: 'C', techs: { FAY: ['C'] }, enrol: 1, wos: [{ n: 1, loc: 'C', lines: [l('Line 1', 2, 200, [], [['FAY', 8, 0, 135, 0]], { open: 1 })] }, { n: 2, loc: 'C', lines: [l('Line 2', 1, 100, ['FAY'])] }] },
+  S736: { home: 'D', techs: {}, person: { NC: 'No Company Tech' }, cust: { K: '3 Kings Test-SV-13755 S736', A: 'Alpha Test-SV-13755 S736' }, wos: [{ n: 1, loc: 'D', cust: 'K', lines: [l('Line 1', 1, 100, [], [['NC', 8, 0, 60]])] }, { n: 2, loc: 'D', cust: 'A', lines: [l('Line 2', 1, 100, [], [['NC', 10, 0, 60]])] }] },
+  S462: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 2, 200, [], [['Ana', 8, 0, 60]], { tt: 0 })] }] },
   S1133: { techs: { ANA: ['F'], Ben: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 2, 200, ['ANA'])] }, { n: 2, lines: [l('Line 2', 3, 300, ['ANA', 'Ben'])] }] },
 };
