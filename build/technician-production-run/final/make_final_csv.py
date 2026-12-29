@@ -30,12 +30,9 @@ for i in items:
     rows.append(dict(test=i['id'], case=c, area=re.sub(r' - discuss with.*|^(Story \d+: |\d+ )', '', i['section_name']), title=t, state=st, waiting_on=w, ticket=tk, site='Staging' if stg else 'Test site', tested_at=at.replace('T', ' ')[:16] + ' UTC' if new else ''))
 with open('status.csv', 'w', newline='') as f: w = csv.DictWriter(f, rows[0].keys(), lineterminator='\n'); w.writeheader(); w.writerows(rows)
 print(len(rows), 'tests', dict(collections.Counter(r['state'] for r in rows)), '| start', START or 'not started')
-if not os.path.exists('tickets.csv'): open('tickets.csv', 'w').write(open('../report/tp-tickets.csv').read())
-T = list(csv.DictReader(open('tickets.csv')))
-for t in T:
-    r = subprocess.run(['curl', '-s', '-m', '20', f"https://shopview.atlassian.net/rest/api/3/issue/{t['ticket']}?fields=status,summary"], capture_output=True, text=True).stdout
-    try: f = json.loads(r)['fields']; t['status'], t['summary'] = f['status']['name'], f['summary']
-    except Exception: sys.exit('Jira could not be read for ' + t['ticket'] + '; do NOT stamp the page as checked now')
-    t['link'] = t.get('link') or 'https://shopview.atlassian.net/browse/' + t['ticket']
+# 29 Dec 2026 (QA lead): two blocks on the page: the defects of THIS run (tickets.csv: reported since the start) and all defects of the feature so far (all-defects.csv)
+r = subprocess.run([sys.executable, '../../testing-tools/feature_defects.py', '--epic', 'SV-12778', '--name', 'Technician Production', '--since', '2026-11-01', '--out', 'all-defects.csv'], capture_output=True, text=True)
+if r.returncode: sys.exit(r.stdout + r.stderr + ' do NOT stamp the page as checked now')
+A = list(csv.DictReader(open('all-defects.csv'))); T = [{k: a[k] for k in ('ticket', 'summary', 'status', 'link')} for a in A if START and a['reported'] >= str(START)[:10]]
 with open('tickets.csv', 'w', newline='') as f: w = csv.DictWriter(f, ['ticket', 'summary', 'status', 'link'], lineterminator='\n'); w.writeheader(); w.writerows(T)
-print('tickets', dict(collections.Counter(t['status'] for t in T)))
+print('defects of this run', len(T), '| all so far:', r.stdout.strip().split('\n')[-1])
