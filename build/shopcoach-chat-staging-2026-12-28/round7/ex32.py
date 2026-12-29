@@ -1,0 +1,2 @@
+from draw import *
+shot('elec',(868,830,2560,2990),'The trailer itself is billed as a 6-hour job (S2-81602)','The advisor asked for two jobs on an electric brake trailer.',[('m',1)],[('a',2,{'badge_side':'right'}),('h',3,{'badge_side':'left','ink':False}),('b',4,{'badge_side':'right'})],['1: the message: a brake inspection and a bearing service.','2 and 3: Draft 1 is only the kind of trailer, but it has 6 h, 4 wheel seals and is ticked.','4: the bearing service is there as well, 7 h and 6 more seals.'],'elecx.png','rv/el')

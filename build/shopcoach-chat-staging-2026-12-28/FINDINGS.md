@@ -273,3 +273,8 @@ Recall: ShopCoach batches, word rules, bug tool → used go.py/cap19/draw, playb
 - SV-15198 comment: outside work (dealer, tire shop, body shop) billed as ours. SV-15226 comment: "Price 2 steer tires".
 - Right: combine/split (12 of 14), long 6-message chats, lists and shorthand, tune up on 8 engines (EcoBoost, V10, J08E, DD8, A26, MaxxForce, 6.0 gas, 4HK1), two trucks in one message (it asks), "unless/if" (it asks).
 - One-offs not filed: combining pump + thermostat gave 9.5 h and 2 thermostats (S2-81436, not repeated); trailer work planned on the tractor's order (S2-81488).
+- SV-15274 "Electric brake trailer, ..." bills the trailer as a job (5 of 5 electric/air).
+- "Drive brake shoes and wheel seals" planned for one wheel (seals 1 in 8 of 11): round7/t34.py.
+- SV-15106 comment: Tech also stays when a message shortens the job (2 of 3).
+- Right: 24 real canned job names, drafts named by number (8 of 8), part changes in plain words (8 of 8), plurals (8 of 8).
+- Real shop wording source: GET /api/work-orders/canned-lines?page=N&limit=100 (canned_line_name).

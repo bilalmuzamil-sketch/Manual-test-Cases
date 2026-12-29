@@ -1,0 +1,2 @@
+from draw import *
+shot('oneend',(868,570,2560,2160),'"Shoes and wheel seals" is planned for one wheel (S2-81655)','A drive axle has two ends. The advisor wrote shoes and seals.',[('m',1)],[('a',2,{'badge_side':'right'}),('b',3,{'badge_side':'right'})],['1: the message: wheel seals, more than one.','2: one shoe set, guessed "one wheel end".','3: one wheel seal, guessed "one wheel end".'],'oneendx.png','rv/oe')
