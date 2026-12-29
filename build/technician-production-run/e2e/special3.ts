@@ -90,6 +90,8 @@ export const special3: Record<string, Sp> = {
   '10006385': { ...old('10006385'), shot: async (n, x) => { if (n === 9 || n === 15) await inList(/TP-S9-6\w* Ben/)(n, x); } },
   // the new labor rate stands far down a long list: scroll to it before reading and before the picture
   '10006301': { ...old('10006301'), expect: async (l, n, x) => { const m = l.match(/^The dialog closes and (\S+ Rate-New) is listed on the Labor Rates page/); if (!m) return old('10006301').expect?.(l, n, x) ?? null; const p = x.page, r = p.locator('tbody tr').filter({ hasText: m[1] }).first(); for (let i = 0; i < 40 && !(await r.count()); i++) { await p.locator('tbody tr').last().scrollIntoViewIfNeeded().catch(() => {}); await p.waitForTimeout(700); } const there = !!(await r.count()); if (there) await r.scrollIntoViewIfNeeded(); await p.waitForTimeout(500); return { st: there && !(await p.locator('.q-dialog:visible').count()) ? 'ok' : 'fail', seen: there ? E.norm(await r.innerText()) : 'not in the list' } as any; } },
+  // a location of their own: the pictures have to show every row the test names
+  '10006447': { ...old('10006447'), fresh: true }, '10006448': { ...old('10006448'), fresh: true }, '10006469': { ...old('10006469'), fresh: true },
   // clock-out as the test now says it: click the running time (step 4), then Clock Out (step 5)
   '10006266': { start: old('10006266').start, expect: old('10006266').expect },
   // under 1,024 px the chips stand in the app's own mobile row
