@@ -20,3 +20,8 @@ Also asked by the QA lead himself, in the channel and in this thread (29 Dec): A
 29 Dec 2026, 08:40 UTC: 10008596 left "On hold" for Story 5; 10 tests stay there (rows 2a, 2b, 2c).
 
 29 Dec 2026, 10:51 UTC: on the QA lead's order this thread, Chris's messages and Ship To's SV-15114 are no longer checked. He tells us when there is news.
+
+## 29 Dec 2026, 15:49 UTC, sent to Nikola in the thread (ts 1798559331.767209)
+1. Who turns the two switches on and off for a new organization on sv13755 (11 switch tests, 1 delete test and 3 changed tests need one).
+2. Staging: both switches off for the first hour after the release, then on for the shop with Staging Heavy Duty - 9919.
+3. A post when each of the three is on the test site: switches, 4,000 limit, delete block (44 tests wait).

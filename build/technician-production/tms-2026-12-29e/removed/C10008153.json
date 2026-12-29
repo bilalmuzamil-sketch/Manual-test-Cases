@@ -1,0 +1,152 @@
+{
+ "case": {
+  "id": 10008153,
+  "project_id": 1,
+  "section_id": 10000220,
+  "title": "Saving a finished line again keeps a deleted technician's share",
+  "template": 1,
+  "preconditions": "<ul><li>Sign in as a user whose role has &#039;Page Access → Reports&#039;, &#039;Work orders → View mode → Full View&#039; and &#039;Work order lines → Create &amp; Edit&#039;, at the test location.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).</li><li>Use a location where no other deleted technician has a line completed this month (a location made for this test, if yours has one).</li><li>Have technicians &#34;TP-S4-35 Ana&#34;, &#34;TP-S4-35 Dan&#34;: active staff members at this location with Time Clock on.</li><li>Have a customer named &#34;TP-S4-35 Customer&#34;.</li><li>Have work order 1 for &#34;TP-S4-35 Customer&#34; at this location with two approved lines, &#34;TP-S4-35 Line 1&#34; and &#34;TP-S4-35 Line 2&#34;. Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts.</li><li>&#34;TP-S4-35 Line 1&#34; is assigned to TP-S4-35 Ana and TP-S4-35 Dan and nobody clocked it.</li><li>&#34;TP-S4-35 Line 1&#34; is marked Complete today. &#34;TP-S4-35 Line 2&#34; is not complete, so the work order stays open.</li><li>After that work, the staff record of TP-S4-35 Dan was deleted (Settings → Staff, Delete).</li></ul>",
+  "steps": "<ol><li>Open work order 1.</li><li>Click the title of &#34;TP-S4-35 Line 1&#34;.</li><li>In Description, type &#34;Checked again&#34;.</li><li>Click &#34;Save &amp; close&#34;.</li><li>Wait 30 seconds.</li><li>Click Reports in the top menu.</li><li>Click Technician Production in the Performance group.</li></ol>",
+  "steps_separated": null,
+  "expected": "<p><strong>Step 1:</strong></p><ul><li>The work order opens with its two lines.</li></ul><p><strong>Step 2:</strong></p><ul><li>The Edit Line window opens.</li></ul><p><strong>Step 3:</strong></p><ul><li>The text shows.</li></ul><p><strong>Step 4:</strong></p><ul><li>The window closes and the line stays Complete.</li></ul><p><strong>Step 5:</strong></p><ul><li>30 seconds have passed.</li></ul><p><strong>Step 6:</strong></p><ul><li>The Reports menu opens.</li></ul><p><strong>Step 7:</strong></p><ul><li>TP-S4-35 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00, half of the line and not all of it.</li><li>The &#34;Deleted technician&#34; row reads Estimated Hrs 1.00 and Labor Earned $100.00.</li></ul><p></p><p>Last checked against build v26.52.3-6efa9de (QA site sv13755) on 12/29/2026.</p><p>AUTOMATION: READY</p>",
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 0,
+  "test_layer": 1,
+  "refs": "SV-13757, S4-E6, S2-R4",
+  "display_order": 33,
+  "version_no": 4,
+  "created_by": 4,
+  "updated_by": 4,
+  "created_at": "2026-12-26T21:24:21+00:00",
+  "updated_at": "2026-12-29T12:50:09+00:00",
+  "deleted_at": null
+ },
+ "run_item": {
+  "id": 786631,
+  "run_id": 90,
+  "case_id": 10008153,
+  "case_version_id": 42795,
+  "version_no": 4,
+  "title": "Saving a finished line again keeps a deleted technician's share",
+  "section_id": 10000220,
+  "section_name": "Story 4: How a line is credited",
+  "display_order": 83,
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 0,
+  "test_layer": 1,
+  "refs": "SV-13757, S4-E6, S2-R4",
+  "assigned_to": 6,
+  "current_status": 1,
+  "latest_result": {
+   "id": 123193,
+   "status": 1,
+   "created_by": 4,
+   "created_at": "2026-12-27T00:43:03+00:00"
+  },
+  "case_deleted": false,
+  "is_latest_version": true
+ },
+ "results": [
+  {
+   "id": 123193,
+   "run_item_id": 786631,
+   "run_id": 90,
+   "case_id": 10008153,
+   "status": 1,
+   "comment": "Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.3-5a5b6fa, 27 Dec 2026, 00:31 UTC. The steps were followed on the screen and every expected result was checked.\n- What the test checks holds: Saving a finished line again keeps a deleted technician's share. → Passed\n- Step 1: The work order opens with its two lines. Seen: TP-S4-35k Line 1, TP-S4-35k Line 2. → Verified (Screenshot 1)\n- Step 2: The Edit Line window opens. Under Technicians it lists TP-S4-35k Ana. Seen: Edit Line close Title Description Status Complete arrow_drop_down Technicians Deleted user close TP-S4-35k Ana close Add Technician arrow_drop_down Labor Rate Fixed Labor Total arrow_drop_down Estimat. → Verified (Screenshot 2)\n- Step 3: The text shows. Seen: Description reads \"Checked again\". → Verified (Screenshot 3)\n- Step 4: The window closes and the line stays Complete. Seen: the window is closed, the line reads Complete. → Verified (Screenshot 4)\n- Step 5: 30 seconds have passed. Seen: waited. → Verified (Screenshot 5)\n- Step 6: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 6)\n- Step 7: TP-S4-35k Ana reads Estimated Hrs 1.00 and Labor Earned $100.00, half of the line and not all of it. Seen: TP-S4-35k Ana Estimated Hrs 1.00; TP-S4-35k Ana Labor Earned $100.00. → Verified (Screenshot 7)\n- Step 7: The \"Deleted technician\" row reads Estimated Hrs 1.00 and Labor Earned $100.00. Seen: Deleted technician Estimated Hrs 1.00; Deleted technician Labor Earned $100.00. → Verified (Screenshot 7)\n- The records of this run carry the letter \"k\" after the number in their names (every run makes its own records). They are at the location \"TP X4\", work order SX4-20389.",
+   "elapsed_seconds": null,
+   "version": "v26.52.3-5a5b6fa",
+   "defects": null,
+   "source": "api",
+   "created_by": 4,
+   "api_key_id": 15,
+   "created_at": "2026-12-27T00:43:03+00:00",
+   "case_version_no": 2,
+   "attachments": [
+    {
+     "id": 20444,
+     "owner_type": "result",
+     "owner_id": 123193,
+     "filename": "10008153-Screenshot-1.png",
+     "mime": "image/png",
+     "size_bytes": 207416,
+     "created_by": 4,
+     "created_at": "2026-12-27T00:43:03+00:00",
+     "url": "/api/v1/attachments/20444"
+    },
+    {
+     "id": 20447,
+     "owner_type": "result",
+     "owner_id": 123193,
+     "filename": "10008153-Screenshot-2.png",
+     "mime": "image/png",
+     "size_bytes": 252209,
+     "created_by": 4,
+     "created_at": "2026-12-27T00:43:04+00:00",
+     "url": "/api/v1/attachments/20447"
+    },
+    {
+     "id": 20450,
+     "owner_type": "result",
+     "owner_id": 123193,
+     "filename": "10008153-Screenshot-3.png",
+     "mime": "image/png",
+     "size_bytes": 249842,
+     "created_by": 4,
+     "created_at": "2026-12-27T00:43:04+00:00",
+     "url": "/api/v1/attachments/20450"
+    },
+    {
+     "id": 20453,
+     "owner_type": "result",
+     "owner_id": 123193,
+     "filename": "10008153-Screenshot-4.png",
+     "mime": "image/png",
+     "size_bytes": 210276,
+     "created_by": 4,
+     "created_at": "2026-12-27T00:43:04+00:00",
+     "url": "/api/v1/attachments/20453"
+    },
+    {
+     "id": 20456,
+     "owner_type": "result",
+     "owner_id": 123193,
+     "filename": "10008153-Screenshot-5.png",
+     "mime": "image/png",
+     "size_bytes": 209520,
+     "created_by": 4,
+     "created_at": "2026-12-27T00:43:04+00:00",
+     "url": "/api/v1/attachments/20456"
+    },
+    {
+     "id": 20459,
+     "owner_type": "result",
+     "owner_id": 123193,
+     "filename": "10008153-Screenshot-6.png",
+     "mime": "image/png",
+     "size_bytes": 194197,
+     "created_by": 4,
+     "created_at": "2026-12-27T00:43:05+00:00",
+     "url": "/api/v1/attachments/20459"
+    },
+    {
+     "id": 20462,
+     "owner_type": "result",
+     "owner_id": 123193,
+     "filename": "10008153-Screenshot-7.png",
+     "mime": "image/png",
+     "size_bytes": 238255,
+     "created_by": 4,
+     "created_at": "2026-12-27T00:43:05+00:00",
+     "url": "/api/v1/attachments/20462"
+    }
+   ]
+  }
+ ]
+}
