@@ -594,3 +594,12 @@
 - **A new script's first Passed is held** until a person looked at its pictures (`final/cleared.json`); an expected line without a rule never counts as passed (`final/EYE.md`).
 - **No midnight in the run:** the test locations get a time zone where it is morning; a two-day test needs a location where midnight comes soon (Honolulu).
 - In search words: start all Technician Production tests, wrong location after switching, script proved without the site, midnight during a test run.
+
+## L1021 — 2026-12-29 — A drop-down whose choices arrive after it opened can miss rows for good on a busy computer; and the Ship To list of an open work order is read only once
+**Tags:** #ship-to #dropdown #quasar #flaky #playwright #staging
+- **The picture tells the cause:** Ship To list with only the picked address WITH its pencil = the addresses arrived, the row was not drawn (Quasar's virtual scroll, one frame job undoes the other). WITHOUT pencil and a turning circle = still loading. WITHOUT pencil and a red message = the request failed.
+- **Way round for scripts:** press Escape and open the list again; waiting longer never helps. Counts: `ship-to/evidence/ship-to-list-short-1229/`.
+- **To make such a fault on purpose:** hold back `requestAnimationFrame` (`FRAME=600` in `ship-to/e2e/tests/183-list-short.spec.ts`; without a site: `ship-to/stg/list_short_local.mjs`). Slowing the processor alone does not show it.
+- **State of a component on a live site:** walk the page's component tree from `#q-app`'s `_vnode` (function `inside` in the same file) to see what the list was given against what it drew.
+- **The list is not read again when it is opened a second time** on the same open page: an address added in another tab shows only after a reload (35 seconds later still missing).
+- In search words: Ship To list shows only one address, saved address missing in the list, option never appears, waiting for locator ship-to-select__option, list not refreshed after adding in another tab.
