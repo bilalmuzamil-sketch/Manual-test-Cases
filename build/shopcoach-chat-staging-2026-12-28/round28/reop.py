@@ -1,0 +1,7 @@
+import sys; k=sys.argv[1]; m=sys.argv[2]; sys.argv=['qs.py','st','[]']; import re,uuid; exec(open('/tmp/coach/q/qs.py').read().replace("if __name__=='__main__':","if False:"))
+w=W[k]['id']; print('reopen',api('POST','/api/work-orders/change-status',{'id':w,'status':'approved'})[0]); x=th(w)[1]; t=x['thread']['id']; print('send',api('POST',f'/api/shopcoach/threads/{t}/messages',{'content':m})[0]); time.sleep(3)
+T=time.time()
+while time.time()-T<45 and busy(th(w)[1]): time.sleep(2)
+x=th(w)[1]; p=max(x['plans'],key=lambda p:p['created_at']); z=msgs(t)[-1]; print(str(z.get('text') or z.get('content'))[:400])
+for l in p['proposal']['lines']: print(' ',l['number'],l.get('selected'),l['name'],l.get('state'),l.get('estimate'))
+r=api('POST',f"/api/shopcoach/plans/{p['id']}/commit",{'revision':p['revision'],'addAttemptId':str(uuid.uuid4())}); print('Add',r[0],str(r[1])[:160] if r[0]!=200 else '')

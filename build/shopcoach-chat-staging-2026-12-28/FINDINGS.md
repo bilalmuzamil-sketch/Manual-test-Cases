@@ -478,3 +478,13 @@ Recall: not cooling, typed hours → SV-15197.
 - Six longer chats right: decline with shared hours, put back, split that already exists, renamed part kept (82996 to 83001).
 
 Next (round 28): check first for a new ShopCoach version or a status change of our tickets; then the answers to guesses (Change in Details, "Something else"), only where it is not SV-15096's own subject; Add while a second plan is being made; order status changes during a build; notes and printed estimate of a line with hours typed by the advisor. Prefixes used up to hn_h; next ho_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 28 (29 December 2026; same versions as round 23)
+Recall: read only after Add → SV-15160, 15164, 15254, 15204.
+- **SV-15160 (Ahtasham's), comment 85278 with picture:** after Add, the same part on the other side or axle is refused with "This plan is read only": 10 of 12 ("Also replace the right headlight." after the left one; 83061, 83065 to 83067, 83069 to 83071, 83074, 83076, 83079). Right: a different job (83078, 83060), drive tires after steer tires (83075), "Customer also wants the rear brake shoes replaced." (83077). Not a new ticket: same message and same refusal. In an earlier round I had noted this family as known without a plain example on any ticket.
+- "Replace the starter again, the new one failed." and "The new starter failed, replace it." are refused the same way (83058, 83059, 83054); not in the comment.
+- "What did you add?" after Add gets a general answer = SV-15166 (83056).
+- Order changed during a build: a line added by hand is reported at Add (83035); approved or in progress: fine (83037, 83041); complete or declined: Add refused, chat says "Lines can't be added to a complete work order." (83043, 83045); declined and reopened, then "Try the horn ... again" works (83045). A complete order can't be reopened. The app has no route to change an order's truck.
+- Guess answered with own words (Cummins X15): right on screen (83031). DD13 choice: my script ran out of time, not a result.
+
+Next (round 28b/29): the DD13 choice again; after Add: PM, "do the same on the trailer", a price question, a second person adding; order notes and printed estimate with hours typed by the advisor; other customers' unit with the same number. Prefixes used up to hu_; next hv_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.

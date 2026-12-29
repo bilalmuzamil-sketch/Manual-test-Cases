@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/tmp/coach/q/mid.py", line 19, in <module>
+    wait(); p=show()
+    ~~~~^^
+  File "/tmp/coach/q/mid.py", line 11, in wait
+    while time.time()-T<110 and busy(th(w)[1]): time.sleep(2)
+                                ~~~~^^^^^^^^^^
+  File "<string>", line 66, in busy
+KeyError: 'thread'
