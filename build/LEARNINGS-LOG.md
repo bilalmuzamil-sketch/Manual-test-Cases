@@ -1261,5 +1261,5 @@ Staging v26.52.4-487fd3d, 29 Dec 2026, Settings > Taxes: a tax whose only work o
 ## L0122 — 2026-12-29 — The shared Admin's location can be changed: reload first, click the name itself, scroll the list
 The profile menu looked read-only on the QA site. The list of locations is filled only after a fresh load, opens only on a click on the location's name itself, and draws only the rows in view, so scroll it (both ways) until the wanted name is drawn. My claim that Admin could use one location only was wrong. Built into build/ship-to-bv/probe/lib.mjs start().
 
-## L0123 — 2026-12-29 — A lost click can look like a product fault: read the record's state before reading what depends on it
-29 Dec, Ship To: the tax of an 'invoiced' job still read as in use. The Create Invoice click had been lost and the job was only Complete. A second job, really Invoiced, read as the test says. Log the status badge right before the look, and use two records.
+## L0123 — 2026-12-29 — After Create Invoice the "New Customer Payment" window opens: closing it with its X takes the invoice back
+29 Dec, Ship To: the tax of an 'invoiced' job still read as in use. I had closed the New Customer Payment window with its X, and the job was only Complete again (first written here as a lost click, which was wrong). The job where the window was left open stayed Invoiced. Leave the window open and reload the page, and read the status badge before judging anything that depends on it.
