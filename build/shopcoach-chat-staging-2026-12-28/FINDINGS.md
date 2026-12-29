@@ -335,3 +335,13 @@ Recall: shopcoach skip cancel diagnosis only split line → nothing saved; read 
 - My own tool error: ta.py read the oldest plan instead of the newest when a chat has two; fixed (newest by created_at). An "Add 409 Someone is adding this plan" in earlier multi-plan output comes from that.
 
 Next (round 14): the other fixed rules in LineBuilderLineValidator (withLostJobs, isAskedFor, statedAmount, isPartAttribute); limits typed for one diagnosis among several jobs ("1 hour diag max on the ABS, starter is bad"); long names on the printed estimate and in the portal; work order History after Undo. Prefixes used up to dq_k; next dr_.
+
+## Round 14 (29 December 2026; Staging v26.52.5-c960de8, then 15cfb97 from 17:32 UTC, no ShopCoach change in it)
+Recall: shopcoach fluid amount, declined part → SV-15149, 15203, 15281 (used); read statedAmount, crossLinePass, withoutOpenRepairs.
+- **Filed SV-15291** (Functional, Joe): a part the customer declined moves to another job, ticked, and is added. 13 of 13 when both jobs planned the part (S2-82122, 82136, 82141, 82149, 82152, 82153, 82155, 77541, 77430, 78212, 77945, 76561, 81345). Not when only one job has it (82135, 82138, 82139, 82144, 82145, 82147, 82148, 82154, 82157). Annotation check: 3 marks, viewed, clean.
+- **SV-15149 is Functional, not LLM** (comment 85253, title changed): the fixed rule statedAmount can't read "with 12 gallons", "change, 40 quarts" or R134a; ran it on the ticket's 8 examples, all match. Two amounts in one message can give the front diff the rear amount (S2-82099).
+- **SV-15203** comment 85254: "11 gal of 15W40, 2 fuel filters, 1 oil filter" gives 4 and 2, 2 of 2 (S2-82102, 82107).
+- Right: hour limits on a diagnosis beside a repair, limit on two diagnoses, repairs "if needed" wait unticked, "fix anything that is out", top-offs, shared coolant comes back to the other job, numbers in shop wording ("2 speed switch", "5th wheel", "90 degree elbow", "3 axle").
+- Seen, known kinds: "customer will replace the wipers himself" and "last shop said to replace the hoses" are planned (SV-15198).
+
+Next (round 15): Undo after a decline (does the part go back?); the same shared-part rule with parts typed by hand; steps shared between jobs when one is declined (SV-15163 family); long names on the printed estimate and in the portal; History after Undo. Prefixes used up to dy_c; next dz_.

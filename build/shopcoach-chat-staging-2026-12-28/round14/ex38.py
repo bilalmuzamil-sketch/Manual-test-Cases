@@ -1,0 +1,3 @@
+from draw import *
+shot('z14j',(868,440,2560,1800),'Front diff: 20 quarts asked, 18 on the line (S2-82099)','Staging, 29 December 2026',[('m1',1)],[('a',2),('b',3)],['1: the advisor asks for 20 quarts in the front and 18 in the rear.','2: the front diff has 18, the rear amount.','3: the rear diff has 18, as asked.'],'diff-amount.png','rv38')
+shot('z14q',(868,480,2560,1560),'2 fuel filters and 1 oil filter asked: 4 and 2 on the line (S2-82107)','Staging, 29 December 2026',[('m1',1)],[('a',2),('b',3)],['1: the advisor asks for 2 fuel filters and 1 oil filter.','2: the line has 2 oil filters.','3: the line has 4 fuel filters.'],'filters-doubled.png','rv39')

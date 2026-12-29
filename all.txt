@@ -1,3 +1,74 @@
+@@SV-15289 [Open] Functional: Shop Coach: "diagnosis only" for one problem drops the other repairs in the message without saying so
+Summary
+ When a message says "diagnosis only" or "diag only" about one problem, ShopCoach leaves out other repairs asked for in the same message. The reply doesn't mention them, so the customer's estimate can go out without that work.
+ Steps to reproduce
+ On Staging Heavy Duty, open a work order with no lines and click  ShopCoach Line Builder  at the top right.
+
+ Send "Truck has no A/C, diagnosis only for now. Alternator is shot, both rear shocks are leaking."
+
+ Wait for the plan. It has one draft,  Diagnose A/C . The alternator and the shocks are missing.
+
+ Fastest way to see it:  open  S2-82071  and click  ShopCoach Line Builder .
+ Current behaviour
+  The repairs were left out in 6 of 8 messages with "only". The same message with "diagnose it" or "diagnose" planned every job in all 4 pairs below.
+ Message
+ Work order
+ Left out
+ Same message without "only"
+
+ No heat in the cab, diag only. Needs two new steer tires and the starter is bad.
+ S2-82064 ,  S2-82070
+ steer tires, starter
+ S2-82065 : all 3 jobs
+
+ Diagnosis only on the air leak. Water pump is leaking, swap it out.
+ S2-82068
+ water pump
+ S2-82069 : both jobs
+
+ Coolant leak, diag only. Batteries are dead, needs 4 new ones.
+ S2-82072
+ batteries
+ S2-82073 : both jobs
+
+ Left headlight is out. Air dryer is bad. Check engine light, diagnosis only.
+ S2-82074
+ air dryer
+ S2-82075 : all 3 jobs
+
+ Truck has no A/C, diagnosis only for now. Alternator is shot, both rear shocks are leaking.
+ S2-82071
+ alternator, rear shocks
+ not tried
+
+ The other two messages were right. In both, the repair starts with an action: "Swap the wiper blades" ( S2-82062 ) and "Change the batteries" ( S2-82066 ).
+ On  S2-82070 ,  How I split the work  says the diagnosis "is separate from the tire and starter work", but there is no tire or starter draft.
+ Expected behaviour
+ "Diagnosis only" applies to the problem it was typed with. The other jobs in the message are planned as usual. The ShopCoach requirements say it "proposes separate lines for the described work" (S2-R1).
+ Where it is in the code
+ "Diagnosis only" is read for the whole message:  FreshWorkScope.php, line 94 . A repair is then dropped when the advisor's own words for it don't include "replace", "repair", "install" or "fix":  lines 266 to 275 . The comment there says a limit on the diagnosis "takes nothing from the repairs typed beside it", but "diagnosis only" still does.
+ Seen on Staging Heavy Duty on 29 December 2026, version v26.52.5-c960de8. The new chat isn't on Production.
+
+C The same file also drops a job when its sentence starts with the word "Cancel", even when it names a part. The reply doesn't mention it either.
+ Message
+ Work order
+ Plan
+
+ Cancel button on the cruise control is broken, fix it. Replace the horn.
+ S2-82079 ,  S2-82084
+ only the horn
+
+ Replace the horn. Cancel switch for the turn signals is stuck, repair it.
+ S2-82085
+ only the horn
+
+ The cancel button on the cruise control is broken, fix it. Replace the horn.
+ S2-82086
+ both jobs (right)
+
+ "Cancel button" and "cancel switch" should be read as parts, the way "Scratch on the door" already is:  FreshWorkScope.php, line 22 .
+ Staging Heavy Duty, 29 December 2026, version v26.52.5-c960de8.
+
 @@SV-15288 [Open] Functional: Shop Coach: "Add 30 minutes" can lower the hours on a job (4 h became 1.5 h)
 Summary
  When you ask ShopCoach to add or take off time in minutes, it sometimes works out a new time instead of changing the one on the line. "Add 30 minutes" cut a 4 h job to 1.5 h, and "Take 30 minutes off" raised a job from 3.75 h to 4.25 h. The reply still says it did what was asked, so the wrong hours can be billed.
@@ -3395,6 +3466,25 @@ C This is worse than the first examples: a number that is part of the  part's na
 
  Where it comes from:  the list of words that are not counts ( LineBuilderV2Assistant.php, line 232 ) has speed, way, stage and piece, but not ply, lug, wire, pin, bolt, point and so on.
 
+C An everyday oil change shows the same fault, 2 of 2 times:  "Oil change with 11 gal of 15W40, 2 fuel filters, 1 oil filter."  The 2 from "2 fuel filters" becomes two complete services, so the line gets 4 fuel filters and 2 oil filters, and more hours.
+  Work order
+ Oil filters (1 asked)
+ Fuel filters (2 asked)
+ Estimated
+
+ S2-82102
+ 2
+ 4
+ 2.5 h
+
+ S2-82107
+ 2
+ 4
+ 3.5 h
+
+ With "Oil change, 2 fuel filters and 1 air filter" the filters got their own drafts and the amounts were right ( S2-82109 ).
+ Staging Heavy Duty, 29 December 2026, version v26.52.5-c960de8.
+
 @@SV-15202 [Open] Functional: ShopCoach: a negative part quantity sent by message rebuilds the draft and changes other quantities, while the reply says the part "changed to -2"
 Preconditions
  Shop with ShopCoach Line Builder chat enabled
@@ -5217,7 +5307,7 @@ Summary
 
 C Closing this one in favour of  SV-15193 . Both are job names written by the LLM that end up wrong or unclear on the estimate. LLM findings are now kept together, one ticket for each kind of problem, so they can be handled as a group. The examples from here are now on that ticket.
 
-@@SV-15149 [Open] LLM: Shop Coach: a fluid is left off the line even when the message gives the amount
+@@SV-15149 [Open] Functional: Shop Coach: a fluid is left off the line even when the message gives the amount
 Summary
  When the message says how much fluid to use, ShopCoach often still puts the fluid under Optional parts instead of on the line. After Add, the fluid isn't on the work order, so it can be missed on the estimate and the invoice.
  Steps to reproduce
@@ -5349,6 +5439,38 @@ C The same happens when the advisor names the fluid in a second message. 4 of 5 
  Yes
 
  Expected:  the fluid the advisor named, in that amount, is on the line, and the row it replaces is gone.
+
+C Cause found.  A fixed rule in the code reads the typed amount, and it only knows some wordings:  LineBuilderLineValidator.php, statedAmount . When it can't read the amount, the fluid stays unticked. Running the rule on this ticket's eight examples gives the same result as the table: it reads the three that worked and none of the five that failed. So this is a code fault and not a model one, and the title now says Functional.
+ Wording
+ Is the amount read?
+ Seen today
+
+ Change the coolant, 12 gallons
+ yes
+ 
+
+ Change the coolant  with  12 gallons
+ no
+ not ticked,  S2-82110
+
+ Change the transmission fluid  with  28 quarts
+ no
+ not ticked,  S2-82111
+
+ Oil  change, 40 quarts
+ no
+ in the table above
+
+ A/C recharge, 2.5 pounds of  R134a  (without the word "refrigerant")
+ no
+ in the table above
+
+ 14 quarts  in the front , 18 quarts  in the rear  of 75W-90
+ no
+ not ticked,  S2-82106
+
+ Two amounts in one message can also go wrong.  "Change the diff fluid, 20 quarts front diff and 18 quarts rear diff of 75W-90" gave both diffs 18 quarts on  S2-82099 . Only the amount next to "75W-90" is read, and it was used for the front diff too. On  S2-82105  the same message left the front diff's 20 quarts unticked.
+  Staging Heavy Duty, 29 December 2026, version v26.52.5-c960de8.
 
 @@SV-15148 [Open] Functional: Shop Coach: when a message asks for several changes, the ones it skips aren't mentioned
 Summary

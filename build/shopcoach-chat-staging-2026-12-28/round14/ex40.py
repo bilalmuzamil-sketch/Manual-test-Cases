@@ -1,0 +1,2 @@
+from draw import *
+shot('z15',(868,1000,2560,2020),'The customer declined the drive belt, and it was added anyway (S2-82136)','Staging, 29 December 2026',[('ask',1)],[('rem',2),('p',3)],['1: the advisor says that the customer declined the drive belt.','2: ShopCoach says the drive belt is removed from the plan.','3: the belt is now a part of the tensioner job, and it was added to the work order.'],'declined-belt.png','rv40')
