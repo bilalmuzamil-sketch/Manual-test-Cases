@@ -1,0 +1,452 @@
+[
+ {
+  "k": "SV-11850",
+  "old": "ShopCoach Line Builder on staging: Build Lines fails with \"Failed to parse work description into lines\" and the UI shows nothing",
+  "new": "Functional: ShopCoach Line Builder on staging: Build Lines fails with \"Failed to parse work description into lines\" and the UI shows nothing",
+  "n": 140
+ },
+ {
+  "k": "SV-14260",
+  "old": "ShopCoach Line Builder: blank title and negative labor hours pass builder editing; Add fails with toast only and no row marking",
+  "new": "Functional: ShopCoach Line Builder: blank title and negative labor hours pass builder editing; Add fails with toast only and no row marking",
+  "n": 139
+ },
+ {
+  "k": "SV-15091",
+  "old": "ShopCoach: the build notes on the Notes tab show as empty cards, although their text is saved",
+  "new": "Functional: ShopCoach: the build notes on the Notes tab show as empty cards, although their text is saved",
+  "n": 105
+ },
+ {
+  "k": "SV-15092",
+  "old": "ShopCoach: \"diagnose first or just replace?\" gets \"Tell me the problem\" instead of the blocking question",
+  "new": "LLM: ShopCoach: \"diagnose first or just replace?\" gets \"Tell me the problem\" instead of the blocking question",
+  "n": 109
+ },
+ {
+  "k": "SV-15093",
+  "old": "ShopCoach: the reply says a part was added when it was only suggested as optional",
+  "new": "Functional: ShopCoach: the reply says a part was added when it was only suggested as optional",
+  "n": 93
+ },
+ {
+  "k": "SV-15095",
+  "old": "ShopCoach: changing a part quantity on a draft shows \"You changed a choice.\"",
+  "new": "Functional: ShopCoach: changing a part quantity on a draft shows \"You changed a choice.\"",
+  "n": 88
+ },
+ {
+  "k": "SV-15098",
+  "old": "ShopCoach: \"diagnose first, replace X if bad\" silently drops the conditional repair from the plan",
+  "new": "LLM: ShopCoach: \"diagnose first, replace X if bad\" silently drops the conditional repair from the plan",
+  "n": 102
+ },
+ {
+  "k": "SV-15099",
+  "old": "ShopCoach plan: a part added by hand gets no \"New\" tag on the line",
+  "new": "Functional: ShopCoach plan: a part added by hand gets no \"New\" tag on the line",
+  "n": 78
+ },
+ {
+  "k": "SV-15100",
+  "old": "ShopCoach: no \"Check my lines\" start on a work order with lines, and typing it gets the greeting",
+  "new": "Functional: ShopCoach: no \"Check my lines\" start on a work order with lines, and typing it gets the greeting",
+  "n": 108
+ },
+ {
+  "k": "SV-15101",
+  "old": "ShopCoach: a mismatched chat link can add lines to a different work order than the one on screen",
+  "new": "Functional: ShopCoach: a mismatched chat link can add lines to a different work order than the one on screen",
+  "n": 108
+ },
+ {
+  "k": "SV-15102",
+  "old": "ShopCoach: duplicate part warning uses the row position instead of the draft number",
+  "new": "Functional: ShopCoach: duplicate part warning uses the row position instead of the draft number",
+  "n": 95
+ },
+ {
+  "k": "SV-15109",
+  "old": "ShopCoach: a message naming two saved lines gets a reply about only the first one",
+  "new": "Functional: ShopCoach: a message naming two saved lines gets a reply about only the first one",
+  "n": 93
+ },
+ {
+  "k": "SV-15110",
+  "old": "ShopCoach: a part quantity set by message can be fractional (2.5), although the quantity field allows whole numbers only, and it saves to the work order",
+  "new": "Functional: ShopCoach: a part quantity set by message can be fractional (2.5), although the quantity field allows whole numbers only, and it saves to the work order",
+  "n": 164
+ },
+ {
+  "k": "SV-15111",
+  "old": "ShopCoach: messages report a quantity change when an invalid value leaves the part unchanged",
+  "new": "Functional: ShopCoach: messages report a quantity change when an invalid value leaves the part unchanged",
+  "n": 104
+ },
+ {
+  "k": "SV-15113",
+  "old": "ShopCoach: a quantity of 1000 or an overlong part name set by message blocks Add",
+  "new": "Functional: ShopCoach: a quantity of 1000 or an overlong part name set by message blocks Add",
+  "n": 92
+ },
+ {
+  "k": "SV-15116",
+  "old": "ShopCoach: answering \"Replace now\" to the blocking question still adds the diagnosis line, ticked and ready to add",
+  "new": "Functional: ShopCoach: answering \"Replace now\" to the blocking question still adds the diagnosis line, ticked and ready to add",
+  "n": 126
+ },
+ {
+  "k": "SV-15117",
+  "old": "ShopCoach plan: renaming a part to a name the draft already has fails with \"This plan changed. Try again.\"",
+  "new": "Functional: ShopCoach plan: renaming a part to a name the draft already has fails with \"This plan changed. Try again.\"",
+  "n": 118
+ },
+ {
+  "k": "SV-15118",
+  "old": "ShopCoach plan: after a guess is answered, that draft drops below the others (Draft 2 shows above Draft 1)",
+  "new": "Functional: ShopCoach plan: after a guess is answered, that draft drops below the others (Draft 2 shows above Draft 1)",
+  "n": 118
+ },
+ {
+  "k": "SV-15119",
+  "old": "ShopCoach: a rejected draft or part rename is reported as successful",
+  "new": "Functional: ShopCoach: a rejected draft or part rename is reported as successful",
+  "n": 80
+ },
+ {
+  "k": "SV-15125",
+  "old": "ShopCoach: Tech hours outside 0 to 999 set by message get \"I couldn't tie a change to one of its lines\" instead of the hours limit",
+  "new": "Functional: ShopCoach: Tech hours outside 0 to 999 set by message get \"I couldn't tie a change to one of its lines\" instead of the hours limit",
+  "n": 142
+ },
+ {
+  "k": "SV-15138",
+  "old": "ShopCoach: after \"Could not confirm delivery.\", deleting the message does not stop it - the draft is still built, ticked and ready to add",
+  "new": "Functional: ShopCoach: after \"Could not confirm delivery.\", deleting the message does not stop it - the draft is still built, ticked and ready to add",
+  "n": 149
+ },
+ {
+  "k": "SV-15141",
+  "old": "ShopCoach: \"Replace the turbo, 3 to 4 hours\" is read as a quantity, so the plan has 3 turbos and 17.5 h",
+  "new": "Functional: ShopCoach: \"Replace the turbo, 3 to 4 hours\" is read as a quantity, so the plan has 3 turbos and 17.5 h",
+  "n": 115
+ },
+ {
+  "k": "SV-15142",
+  "old": "ShopCoach: \"We supply the alternator\" is read as customer-supplied, so the part is left off the plan",
+  "new": "LLM: ShopCoach: \"We supply the alternator\" is read as customer-supplied, so the part is left off the plan",
+  "n": 105
+ },
+ {
+  "k": "SV-15143",
+  "old": "ShopCoach: \"Bring both drafts back\" doesn't restore the removed drafts and adds an invented job instead (2 air dryers, 2.5 h)",
+  "new": "LLM: ShopCoach: \"Bring both drafts back\" doesn't restore the removed drafts and adds an invented job instead (2 air dryers, 2.5 h)",
+  "n": 130
+ },
+ {
+  "k": "SV-15144",
+  "old": "ShopCoach: \"We need 8 shoes\" changes the part to 8 shoe sets",
+  "new": "LLM: ShopCoach: \"We need 8 shoes\" changes the part to 8 shoe sets",
+  "n": 65
+ },
+ {
+  "k": "SV-15145",
+  "old": "ShopCoach: a time typed as \"1/2 hour\" is ignored, and the draft gets ShopCoach's own estimate",
+  "new": "Functional: ShopCoach: a time typed as \"1/2 hour\" is ignored, and the draft gets ShopCoach's own estimate",
+  "n": 105
+ },
+ {
+  "k": "SV-15146",
+  "old": "ShopCoach: \"Move the brake cleaner to draft 2\" copies the part, so it is on both drafts",
+  "new": "LLM: ShopCoach: \"Move the brake cleaner to draft 2\" copies the part, so it is on both drafts",
+  "n": 92
+ },
+ {
+  "k": "SV-15147",
+  "old": "ShopCoach: \"Uncheck draft 2\" removes the draft from the plan instead of unticking it",
+  "new": "Functional: ShopCoach: \"Uncheck draft 2\" removes the draft from the plan instead of unticking it",
+  "n": 96
+ },
+ {
+  "k": "SV-15152",
+  "old": "ShopCoach: asking for a job that is already on the work order gets \"new line\" when a plan is already open, and the draft is tagged both \"New\" and \"Added\"",
+  "new": "Functional: ShopCoach: asking for a job that is already on the work order gets \"new line\" when a plan is already open, and the draft is tagged both \"New\" and \"Added\"",
+  "n": 165
+ },
+ {
+  "k": "SV-15153",
+  "old": "ShopCoach: Build lines from an inspection adds a job that is already on the work order, with no notice",
+  "new": "Functional: ShopCoach: Build lines from an inspection adds a job that is already on the work order, with no notice",
+  "n": 114
+ },
+ {
+  "k": "SV-15154",
+  "old": "ShopCoach: removing the diagnosis draft unlocks the repair that was waiting for it - the repair is ticked by itself and can be added",
+  "new": "Functional: ShopCoach: removing the diagnosis draft unlocks the repair that was waiting for it - the repair is ticked by itself and can be added",
+  "n": 144
+ },
+ {
+  "k": "SV-15157",
+  "old": "ShopCoach: one part with \"and\" in its name is split into two parts, so a fake part such as \"Service specification\" reaches the work order",
+  "new": "Functional: ShopCoach: one part with \"and\" in its name is split into two parts, so a fake part such as \"Service specification\" reaches the work order",
+  "n": 149
+ },
+ {
+  "k": "SV-15158",
+  "old": "ShopCoach: on phone and tablet widths, pressing Escape with the \"Guessed\" list open closes the whole chat instead of only the list",
+  "new": "Functional: ShopCoach: on phone and tablet widths, pressing Escape with the \"Guessed\" list open closes the whole chat instead of only the list",
+  "n": 142
+ },
+ {
+  "k": "SV-15160",
+  "old": "ShopCoach: after Add, a message that names a new job plus something already added is refused with \"This plan is read only\" - the new job is not built",
+  "new": "Functional: ShopCoach: after Add, a message that names a new job plus something already added is refused with \"This plan is read only\" - the new job is not built",
+  "n": 161
+ },
+ {
+  "k": "SV-15161",
+  "old": "ShopCoach: a job already covered by a work order line is drafted as a \"New\" line with 0.0 h, ticked and ready to add",
+  "new": "Functional: ShopCoach: a job already covered by a work order line is drafted as a \"New\" line with 0.0 h, ticked and ready to add",
+  "n": 128
+ },
+ {
+  "k": "SV-15162",
+  "old": "ShopCoach: clicking Add on a plan that was already added shows \"Someone is adding this plan.\" instead of saying it was added",
+  "new": "Functional: ShopCoach: clicking Add on a plan that was already added shows \"Someone is adding this plan.\" instead of saying it was added",
+  "n": 136
+ },
+ {
+  "k": "SV-15163",
+  "old": "ShopCoach: unticking a job that shares access raises Estimated on the other line but leaves Tech at the old figure",
+  "new": "Functional: ShopCoach: unticking a job that shares access raises Estimated on the other line but leaves Tech at the old figure",
+  "n": 126
+ },
+ {
+  "k": "SV-15164",
+  "old": "ShopCoach: after a diagnosis or inspection line is added, asking for the repair it found is refused with \"This plan is read only\"",
+  "new": "Functional: ShopCoach: after a diagnosis or inspection line is added, asking for the repair it found is refused with \"This plan is read only\"",
+  "n": 141
+ },
+ {
+  "k": "SV-15165",
+  "old": "ShopCoach: a condition that was already met stays in the line description and prints on the customer's estimate (\"If the customer approves\")",
+  "new": "Functional: ShopCoach: a condition that was already met stays in the line description and prints on the customer's estimate (\"If the customer approves\")",
+  "n": 152
+ },
+ {
+  "k": "SV-15166",
+  "old": "ShopCoach: after Add, the reply says \"You can still ask questions about it\", but questions about the plan are not answered",
+  "new": "Functional: ShopCoach: after Add, the reply says \"You can still ask questions about it\", but questions about the plan are not answered",
+  "n": 134
+ },
+ {
+  "k": "SV-15167",
+  "old": "ShopCoach: shared-access credit is given between jobs on different axles - front rotors \"With the rear wheel seals\", rear drums cut from 2.75 h to 0.75 h",
+  "new": "Functional: ShopCoach: shared-access credit is given between jobs on different axles - front rotors \"With the rear wheel seals\", rear drums cut from 2.75 h to 0.75 h",
+  "n": 165
+ },
+ {
+  "k": "SV-15186",
+  "old": "ShopCoach: confirming a diagnosis by message unlocks and ticks the waiting repair, but the reply says \"No change to the plan.\"",
+  "new": "Functional: ShopCoach: confirming a diagnosis by message unlocks and ticks the waiting repair, but the reply says \"No change to the plan.\"",
+  "n": 138
+ },
+ {
+  "k": "SV-15187",
+  "old": "ShopCoach: when another user stops your build, the chat only says \"Stopped. The work order is unchanged.\" with no name",
+  "new": "Functional: ShopCoach: when another user stops your build, the chat only says \"Stopped. The work order is unchanged.\" with no name",
+  "n": 130
+ },
+ {
+  "k": "SV-15188",
+  "old": "ShopCoach: a job added in the same message that removes a draft is estimated without the unit's history",
+  "new": "Functional: ShopCoach: a job added in the same message that removes a draft is estimated without the unit's history",
+  "n": 115
+ },
+ {
+  "k": "SV-15191",
+  "old": "ShopCoach: answering a guess with \"Two drive axles\" sometimes renames the line but leaves the one-axle hours",
+  "new": "LLM: ShopCoach: answering a guess with \"Two drive axles\" sometimes renames the line but leaves the one-axle hours",
+  "n": 113
+ },
+ {
+  "k": "SV-15194",
+  "old": "ShopCoach: a job already on the work order is drafted again as new when it is worded differently or asked for in another language",
+  "new": "LLM: ShopCoach: a job already on the work order is drafted again as new when it is worded differently or asked for in another language",
+  "n": 134
+ },
+ {
+  "k": "SV-15202",
+  "old": "ShopCoach: a negative part quantity sent by message rebuilds the draft and changes other quantities, while the reply says the part \"changed to -2\"",
+  "new": "Functional: ShopCoach: a negative part quantity sent by message rebuilds the draft and changes other quantities, while the reply says the part \"changed to -2\"",
+  "n": 158
+ },
+ {
+  "k": "SV-15205",
+  "old": "ShopCoach: work the advisor says is already done is quoted again, ticked and with hours (\"Finished wheel seal\", 3 h, $449.85)",
+  "new": "LLM: ShopCoach: work the advisor says is already done is quoted again, ticked and with hours (\"Finished wheel seal\", 3 h, $449.85)",
+  "n": 130
+ },
+ {
+  "k": "SV-15206",
+  "old": "ShopCoach: items the advisor reports as OK (\"Brakes 8 mm ok, tires 10/32 ok\") become ticked lines with hours",
+  "new": "LLM: ShopCoach: items the advisor reports as OK (\"Brakes 8 mm ok, tires 10/32 ok\") become ticked lines with hours",
+  "n": 113
+ },
+ {
+  "k": "SV-15207",
+  "old": "ShopCoach: when the customer will pick one of two options, both are ticked and added together (\"rebuild or replace\" gives 22.5 h)",
+  "new": "LLM: ShopCoach: when the customer will pick one of two options, both are ticked and added together (\"rebuild or replace\" gives 22.5 h)",
+  "n": 134
+ },
+ {
+  "k": "SV-15209",
+  "old": "ShopCoach: combining two drafts by message raises Estimated on other drafts, the reply does not say so, and Undo does not always restore them",
+  "new": "Functional: ShopCoach: combining two drafts by message raises Estimated on other drafts, the reply does not say so, and Undo does not always restore them",
+  "n": 153
+ },
+ {
+  "k": "SV-15212",
+  "old": "ShopCoach: the shared-work saving on a draft is larger than the job it is shared with (seals 7.0 h alone, 1.75 h \"with the rear brake drums\" that are 2.75 h)",
+  "new": "Functional: ShopCoach: the shared-work saving on a draft is larger than the job it is shared with (seals 7.0 h alone, 1.75 h \"with the rear brake drums\" that are 2.75 h)",
+  "n": 169
+ },
+ {
+  "k": "SV-15214",
+  "old": "ShopCoach: a countable part can be given a liquid unit by message (\"Rear axle wheel seal (gallon)\") and it is saved to the work order",
+  "new": "Functional: ShopCoach: a countable part can be given a liquid unit by message (\"Rear axle wheel seal (gallon)\") and it is saved to the work order",
+  "n": 145
+ },
+ {
+  "k": "SV-15221",
+  "old": "ShopCoach: when a message gives both tech hours and billed hours, one of them is lost (\"tech gets 2 hours, bill the customer 3\" bills 2 h)",
+  "new": "LLM: ShopCoach: when a message gives both tech hours and billed hours, one of them is lost (\"tech gets 2 hours, bill the customer 3\" bills 2 h)",
+  "n": 143
+ },
+ {
+  "k": "SV-15222",
+  "old": "ShopCoach: hours typed for two jobs together are ignored without a word (\"5 hours for both\" gives 3.25 h)",
+  "new": "LLM: ShopCoach: hours typed for two jobs together are ignored without a word (\"5 hours for both\" gives 3.25 h)",
+  "n": 110
+ },
+ {
+  "k": "SV-15223",
+  "old": "ShopCoach: a travel hour typed in the first message is left out of the plan (\"Labor 3 hours, travel 1 hour\" gives 3 h)",
+  "new": "LLM: ShopCoach: a travel hour typed in the first message is left out of the plan (\"Labor 3 hours, travel 1 hour\" gives 3 h)",
+  "n": 123
+ },
+ {
+  "k": "SV-15224",
+  "old": "ShopCoach: a flat price or discount in the first message is skipped and the reply doesn't say so (\"charge him 500 flat\")",
+  "new": "Functional: ShopCoach: a flat price or discount in the first message is skipped and the reply doesn't say so (\"charge him 500 flat\")",
+  "n": 132
+ },
+ {
+  "k": "SV-15234",
+  "old": "ShopCoach: a time given in minutes by message is rounded up to the next quarter hour (\"20 minutes\" becomes 0.5 h), while \"0.33 hours\" is kept exactly",
+  "new": "Functional: ShopCoach: a time given in minutes by message is rounded up to the next quarter hour (\"20 minutes\" becomes 0.5 h), while \"0.33 hours\" is kept exactly",
+  "n": 161
+ },
+ {
+  "k": "SV-15250",
+  "old": "ShopCoach: \"2 more on the other axle\" adds the labor but leaves the tires off, because they are taken for the same tires",
+  "new": "Functional: ShopCoach: \"2 more on the other axle\" adds the labor but leaves the tires off, because they are taken for the same tires",
+  "n": 132
+ },
+ {
+  "k": "SV-15251",
+  "old": "ShopCoach: \"Double the hours\" is often refused with \"I couldn't tie a change to one of its lines\", while \"Cut the hours in half\" works",
+  "new": "LLM: ShopCoach: \"Double the hours\" is often refused with \"I couldn't tie a change to one of its lines\", while \"Cut the hours in half\" works",
+  "n": 139
+ },
+ {
+  "k": "SV-15252",
+  "old": "ShopCoach: the same message on the same work order gives 2.5 h on one build and 10.0 h on the others for the same job",
+  "new": "LLM: ShopCoach: the same message on the same work order gives 2.5 h on one build and 10.0 h on the others for the same job",
+  "n": 122
+ },
+ {
+  "k": "SV-15253",
+  "old": "ShopCoach: a line description starts with a broken fragment of the message (\"Left front marker lamp carefully.\") and it is saved to the work order",
+  "new": "LLM: ShopCoach: a line description starts with a broken fragment of the message (\"Left front marker lamp carefully.\") and it is saved to the work order",
+  "n": 151
+ },
+ {
+  "k": "SV-15254",
+  "old": "ShopCoach: a job left out at Add is refused when the advisor asks for it later (\"Customer approved the alternator, add it\")",
+  "new": "Functional: ShopCoach: a job left out at Add is refused when the advisor asks for it later (\"Customer approved the alternator, add it\")",
+  "n": 135
+ },
+ {
+  "k": "SV-15255",
+  "old": "ShopCoach: Tech hours typed by hand are lost when two drafts are combined (1 h and 2 h become 4.5 h)",
+  "new": "Functional: ShopCoach: Tech hours typed by hand are lost when two drafts are combined (1 h and 2 h become 4.5 h)",
+  "n": 112
+ },
+ {
+  "k": "SV-15256",
+  "old": "ShopCoach: \"Tick the starter\" doesn't tick an unticked draft, and the reply can say it is already ticked",
+  "new": "Functional: ShopCoach: \"Tick the starter\" doesn't tick an unticked draft, and the reply can say it is already ticked",
+  "n": 116
+ },
+ {
+  "k": "SV-15257",
+  "old": "ShopCoach: the total hours given in chat include unticked drafts (chat says 5.25 h, the plan says 2.75 h)",
+  "new": "Functional: ShopCoach: the total hours given in chat include unticked drafts (chat says 5.25 h, the plan says 2.75 h)",
+  "n": 117
+ },
+ {
+  "k": "SV-15258",
+  "old": "ShopCoach: with a long message (about 2,700 characters) the message box grows past the bottom of the screen, so the end of the message and the Send button cannot be seen or reached",
+  "new": "Functional: ShopCoach: with a long message (about 2,700 characters) the message box grows past the bottom of the screen, so the end of the message and the Send button cannot be seen or reached",
+  "n": 192
+ },
+ {
+  "k": "SV-15259",
+  "old": "ShopCoach: a message over 10,000 characters is refused only after Send with \"The content field must not be greater than 10000 characters.\", and \"Try again\" can never succeed",
+  "new": "Functional: ShopCoach: a message over 10,000 characters is refused only after Send with \"The content field must not be greater than 10000 characters.\", and \"Try again\" can never succeed",
+  "n": 185
+ },
+ {
+  "k": "SV-15264",
+  "old": "ShopCoach: when one side of a job is already on the work order, a request for both sides is drafted for the other side only, but the draft is still named \"both sides\" and nothing says it was reduced",
+  "new": "Functional: ShopCoach: when one side of a job is already on the work order, a request for both sides is drafted for the other side only, but the draft is still named \"both sides\" and nothing says it was reduced",
+  "n": 210
+ },
+ {
+  "k": "SV-15271",
+  "old": "ShopCoach: a new draft charges again for access work that a line already on the work order includes (rear brake shoes repeat wheel and drum removal while \"Replace rear brake drums\" is saved)",
+  "new": "Functional: ShopCoach: a new draft charges again for access work that a line already on the work order includes (rear brake shoes repeat wheel and drum removal while \"Replace rear brake drums\" is saved)",
+  "n": 202
+ },
+ {
+  "k": "SV-15273",
+  "old": "ShopCoach: asking for the same job on the other side replaces the open draft instead of adding a second one (\"Replace the right rear brake drum.\" turns the left drum draft into the right)",
+  "new": "LLM: ShopCoach: asking for the same job on the other side replaces the open draft instead of adding a second one (\"Replace the right rear brake drum.\" turns the left drum draft into the right)",
+  "n": 192
+ },
+ {
+  "k": "SV-15277",
+  "old": "ShopCoach: answering a \"Guessed\" question resets part changes made by hand (2 starters go back to 1, a removed part comes back)",
+  "new": "Functional: ShopCoach: answering a \"Guessed\" question resets part changes made by hand (2 starters go back to 1, a removed part comes back)",
+  "n": 139
+ },
+ {
+  "k": "SV-15278",
+  "old": "ShopCoach: combining two drafts resets part quantities set by hand to 1",
+  "new": "Functional: ShopCoach: combining two drafts resets part quantities set by hand to 1",
+  "n": 83
+ },
+ {
+  "k": "SV-15281",
+  "old": "ShopCoach: a part on a Declined work order line is still counted as covering a new draft, so \"Replace both wiper arms\" gets one arm when the line holding the other arm was declined",
+  "new": "Functional: ShopCoach: a part on a Declined work order line is still counted as covering a new draft, so \"Replace both wiper arms\" gets one arm when the line holding the other arm was declined",
+  "n": 192
+ },
+ {
+  "k": "SV-15286",
+  "old": "ShopCoach: on a work order with a long chat history the plan stops refreshing after a change - the reply confirms the change but the draft and the total keep the old values (plans request fails with 502)",
+  "new": "Functional: ShopCoach: on a work order with a long chat history the plan stops refreshing after a change - the reply confirms the change but the draft and the total keep the old values (plans request fails with 502)",
+  "n": 215
+ }
+]

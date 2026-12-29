@@ -38,3 +38,21 @@ The QA lead sent a full set of classification rules and asked if they help. They
   - SV-15232: when the line is changed as well, the removal is only passed on as words (LineReviser.php L1188) and the code adds the percentage again. 6 of 6. Comment and picture on the ticket, title changed.
 - Kept open on purpose: SV-15276 (two of our own instructions contradict each other, half the parts are quoted) and SV-15262 (a basic request refused 8 of 15 times).
 - Possible missing safeguard: the plan does not show the description before Add (noted on SV-15195).
+
+## Teammates' tickets (Mudassir 38, Ahtasham 37; titles changed 29 December 2026 with the QA lead's yes)
+Only the title got "LLM: " or "Functional: " in front; status and parent checked unchanged on all 75 (`rename-teammates-log.json`).
+- LLM (18): SV-15092, 15098, 15142, 15143, 15144, 15146, 15191, 15194, 15205, 15206, 15207, 15221, 15222, 15223, 15251, 15252, 15253, 15273. The other 57 are functional.
+- Proven in code: 15147 and 15256 (no tool to tick or untick a draft), 15160 and 15164 (the same fixed "This plan is read only" answer, LineBuilderConversation.php L319), 15254 (fixed answer for "add it", as in our SV-15272), 15157, 15250. The rest are judged from the ticket text.
+
+### Could be closed as Obsolete: proposed to the QA lead, NOT done (needs a yes)
+| Ticket | Into | Why |
+|---|---|---|
+| SV-15100 | - | "Check my lines" is switched off on purpose in this release (SV-13883) |
+| SV-15252 | - | the same request gives different hours; the ticket itself says the PRD expects model times to vary |
+| SV-15251 | - | "Double the hours" is refused, nothing wrong is saved, other wordings and the hours box work |
+| SV-15253 | SV-15193 | one odd sentence, seen once; belongs with unclear wording on the estimate |
+| SV-15205, 15206 | SV-15198 | same behaviour: text that is not a job for today becomes a ticked job |
+| SV-15164 | SV-15160 | same fixed "read only" refusal of new work after Add |
+| SV-15147 | SV-15256 | same cause: ShopCoach cannot tick or untick by message |
+| SV-15278 | SV-15255 | same cause: combining builds a new draft and drops hand edits |
+| SV-15224 | SV-15148 | same behaviour: a skipped request is not mentioned; Chris ruled on it there |
