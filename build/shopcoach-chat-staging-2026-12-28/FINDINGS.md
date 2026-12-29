@@ -214,3 +214,6 @@ One-off, not filed: F-150 plan had 8 spark plugs and 4 ignition coils.
 **Filed (twelfth):** typed "Don't build anything" at the open question builds the whole plan (5 of 5: S2-77092, vq_5, vq_6, vn_2, vp_4); typed "Use your best guess" is refused (5 of 5). Clicking the same links works (S2-77031, vq_4). Annotation check: 4 marks viewed full size, clean.
 Not a bug: "Not sure" keeps the question open on purpose (the reader's own rule). "5.0 V8" not accepted as petrol once; "5.4 Triton" accepted. SV-15157 (fake "Load rating" / "Service specification" part) still happens on tires: 4 of 5 tire jobs.
 With a plan ready and no question open, "Don't build anything" gets "I can't help with that here yet"; "cancel that" removes the line.
+
+**Filed (thirteenth):** "Replace the doser" (also doser valve, dosing module, urea pump, urea injector, exhaust filter) leaves the main part only optional on a truck with no engine recorded: 8 of 8. Right with "DEF doser" and "DEF pump". Annotation check: 3 marks viewed full size, clean.
+Passed, batches 60 to 66: typed undo (remove, hours, added job, one side, combine; one step only, as designed); shared parts and time across jobs that touch each other; shorthand and capitals, codes and regen, mud flaps and lug nuts, lists, patch or replace a tire, engine mounts, bumper and step.
