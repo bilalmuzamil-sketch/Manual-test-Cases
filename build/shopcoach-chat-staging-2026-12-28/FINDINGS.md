@@ -448,3 +448,13 @@ Recall: waits for diagnosis, no plan → SV-15154 (Code Review), SV-15186 (anoth
 - Phone (390 wide) and Details looked at on screen: right.
 
 Next (round 25): the screens around a plan that were read only as data so far: history card, "How I split the work", Undo texts, receipts after Add, notes on the work order; long part names on the phone; trailers and equipment without an engine; a second plan after Add. Prefixes used up to gy_h; next gz_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 25 (29 December 2026; same versions as round 23)
+Recall: typed hours, past jobs → SV-15319, SV-15301.
+- **SV-15319 made stronger (title, description, first picture hours-past-job.png):** on a truck with past jobs, hours given after the list of jobs are replaced by the past job's hours: 3 + 4 h typed became 1 + 1.5 h (S2-82889), 6 h became 2 h (82887), 4 h became 1 h (82881). 3 of 3. Right when the hours are directly behind each job (82888), with one job (82879) and "same hours as last time" (82882). Annotation check: 3 marks, seen full size, clean.
+- Core functions repeated on the new ShopCoach version, all right: hour limits 0, -1, 1000, 3.37 (82864); part quantity 0, 1000, 1.5, new name, Add (82865); four Undos in a row (82866); split, remove, put back (82869); part renamed by hand kept when a relay is added (82868). Combining resets a quantity of 2 to 1 (82867) = SV-15278.
+- Trailers, a generator, a loader and a pickup (82836 to 82841): sensible plans, Add and a second plan after Add right, receipts right on screen.
+- Undo on screen: the draft says "You undid the last choice" and the hours go back, also after a reload (82847). The reply above still says "estimated time set to 3 h"; it is the history of that message, not filed.
+- Numbers in brackets right: (2nd time this year), (30/30), (22.5), (1 of 2 broken), Firestone 9. "(3 flashing)" gives 3 lights (82857) = SV-15203.
+
+Next (round 26): typed hours on trucks with past jobs in other wordings (the words of SV-15197, tech hours of SV-15221); past jobs with several lines and other names; hours by hand, then a message that rebuilds the line on a truck with history; two trucks of one customer. Prefixes used up to he_c; next hf_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
