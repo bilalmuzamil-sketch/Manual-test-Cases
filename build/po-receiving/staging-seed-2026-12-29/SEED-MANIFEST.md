@@ -53,7 +53,7 @@ PO and Receiving (SV-13714): staging 'before' records, pictures and export made 
 |---|---|---|---|
 | PR-INV-049-3/01-vendor-bill-export-dialog.png | Export dialog: Vendor Bill, Custom, 12/21/2026 to 12/21/2026 | 2026-12-29T10:15:32 | PR-INV-49c Tester |
 
-## PR-INV-036 (TMS 10007583) - PREPARED, not received
+## PR-INV-036 (TMS 10007583) - RECEIVED 29 Dec 2026, 18:12 UTC (12:12 PM at the location), picture on the test
 
 - user: PR-INV-36 Tester
 - records: po: I2-1731; poId: 279d0683-74cc-4eba-b46a-4fdeb01bb6c1; vendor: PR-INV-36 Vendor (Net 7); part: PR-INV-36 Filter (PRINV36-FLT), quantity 1, $8.00; createdAtUtc: 2026-12-29T10:10:22Z; vendorInvoiceToMake: PR-INV-36-C
