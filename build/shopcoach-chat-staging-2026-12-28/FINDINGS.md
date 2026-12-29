@@ -229,3 +229,5 @@ Passed, batch 78: combine two lines, split front and rear, rename, "same thing f
 Pasted lists right: numbered list, fleet email with signature and PO number, "Authorized / Not authorized" with prices, lines with hours, parts list to order and install. Bare numbers (0.5, 2.5) are not read as hours: unclear request, not filed. "DVIR defects: ... Repair all defects" also adds "Diagnose DVIR defects" 1 h (S2-77343 family of SV-15215).
 
 **Filed (seventeenth):** "Rebuild the front end, kingpins, tie rod ends, drag link" quotes the big job and its pieces: 4 of 4 for front end and steering. Right for brakes, in-frame, suspension, wheel end. S2-77430. Annotation check: 5 marks viewed full size, clean.
+
+**Filed (eighteenth):** a list of faults ending in "Fix all / Fix both / Repair" often plans only diagnoses: 7 of 13 (S2-77473: "Diagnose mudflap" for a torn-off mudflap). Annotation check: 4 marks viewed full size, clean.
