@@ -6940,3 +6940,10 @@ Never copy the private code into this public repository.
 - Tax dates: public API `GET /api/v1/taxes/{id}` -> `updated_at`; customer tax `PATCH /api/v1/customers/{id} {tax_id}`.
 - Moving a default tax: do it in the second Staging test company, never in the shared one.
 - Film captions: `window.__qaCaption('')` before a page change (the text is remembered across pages); set `transform:none` to move the box off the field being shown; wait 3 s before closing or the end is missing.
+
+### §CF — ShopCoach: check for duplicates over the full ticket texts, and batch real advisor messages (proven 29 Dec 2026)
+- **Duplicate check:** `build/shopcoach-chat-staging-2026-12-28/round7/pull.py` saves the text and comments of every ShopCoach ticket (about 250) to `/tmp/coach/dup/all.txt`; `dup.sh "word|other word"` lists the tickets that contain it with the matching line. Search by the symptom in several wordings, run `pull.py` again just before filing (other testers file every hour), then `shopcoach_bug.py x.json` without `--go`.
+- **Many messages at once:** `go.py batch.json` = `{"name":{"m":["first message","follow-up"]}}`, one new truck and work order each, 6 to 8 at a time (about a minute). It stops if a name was used before: a reused name sends the message into the old chat and the result is worthless. `qn.py name…` prints lines, descriptions and parts; `sv2.py name…` prints what was saved after Add.
+- **Always read `description`:** the plan on screen doesn't show it, only Details does, and the customer reads it on the estimate (Finance tab). SV-15190 and SV-15195 were both found there.
+- **The builder's own rules** are in ShopView/shopview-shopcoach, `app/Services/Assistants/LineBuilderV2Assistant.php` around line 4607 (names, descriptions, actions): quote them as the expected result.
+- **Past job with a cored part:** make-request with `inventory_part_id` and `core_charge`, `authorized`, pick, `change-story`, `complete`; then ask for the same job on a new order for the same truck.
