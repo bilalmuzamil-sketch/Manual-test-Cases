@@ -1269,3 +1269,9 @@ On a work order's part: Receive needs vendor, invoice number AND a part number, 
 
 ## L0125 — 2026-12-29 — Technician Production with no rows: two different kinds of empty
 Empty because every technician or labor rate is unticked: all four download choices are greyed, no message. Empty because the dates hold no work: the choices work and 'Empty export' shows. Test each kind by its own steps before judging. The list also draws only the rows in view: filter to the technicians you need before reading rows.
+
+## L0126 — 2026-12-29 — Saving a staff record signs that user out, and a staff-list row joins first and last name without a space
+sv13755, 29 Dec 2026. After Save & Close in Settings > Staff the edited user's saved session is dead: sign in again before looking. In the list the two names are separate cells, so a match on 'Test-SV-13755 Ivy' finds nothing; use a pattern with \s*. The My Timesheets address is /timesheets (seen by clicking it), not /my-timesheets.
+
+## L0127 — 2026-12-29 — New Timesheet: dates are typed as 'Jan 5, 2026 09:30 AM', and a department clock asks for a description before Clock Out
+sv13755 v26.52.3-6efa9de, 29 Dec 2026. Reports > Timesheet Activities > New refuses 12/28/2026 12:10 AM with the hint 'Start date is invalid - use Jan 5, 2026 09:30 AM' and keeps Create grey. A clock on a department opens 'Stop working on Administration' with a required description before Clock Out works. One person may hold two closed records that overlap when the second one was started with End empty. Totals on Timesheet Activities drop closing zeros (1), My Timesheets shows 1.00.
