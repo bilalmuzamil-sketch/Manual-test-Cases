@@ -283,7 +283,7 @@ Recall: ShopCoach batches, word rules, bug tool → used go.py/cap19/draw, playb
 
 ## Round 10 (29 Dec 2026, Staging v26.52.5-c960de8)
 - SV-15203 widened and retitled: "10 ply trailer tire" = 10 tires, 10 h; also 6 point harness, 8 lug wheel, 3 wire alternator, 4 bolt flange, 5 pin relay (7 of 24 part names with a number). Cause: COUNT_PATTERN, LineBuilderV2Assistant L232.
-- SV-15200 cause: MoneyScrub hides "total 16.25 estimated hours" (5 of 13 total questions).
+- SV-15200 cause: MoneyScrub hides "total 16.25 estimated hours" (5 of 16 total questions).
 - Comments: SV-15268 (belt + bracket; lug nuts + studs), SV-15157 (Connections, Output for unit, Configuration), SV-15205 ("tests fine").
 - Right: work orders with existing lines (8), trucks with past jobs (8), kits (5 of 5), "not wanted / is ok" (7 of 8), specs given after the plan (6 of 6), two 5-7 message chats, work added on the same access (4 of 4).
 - SV-15204 not seen this time for "found bad starter" or another axle (2 tries), so it is not every time.
