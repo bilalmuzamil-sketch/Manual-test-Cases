@@ -1,0 +1,1 @@
+import {start} from '../q/ql.mjs'; const s=await start('st',{dpr:1,vp:{width:1280,height:900},tag:'b'}); const o=await s.tab(s.W[process.argv[2]].id); await o.p.waitForTimeout(4000); await o.p.getByText('Details',{exact:true}).first().click(); await o.p.waitForTimeout(3000); console.log((await o.txt()).slice(-1500)); process.exit(0)

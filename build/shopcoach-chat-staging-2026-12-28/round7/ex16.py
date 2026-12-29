@@ -1,0 +1,2 @@
+from draw import *
+shot('R1',(868,390,2560,1510),'Four things to fix became one inspection with no parts (S2-77235)','No tire, light, brake chamber or wiper line. The inspection has already been done.',[('m',1)],[('n',2,{'badge_side':'right'}),('p',3,{'badge_side':'right'})],['1: the advisor lists four faults and says "Fix all of it".','2: the plan has one line, "DOT inspection", 3.5 h.','3: it has no parts.'],'dot.png','rv/r')
