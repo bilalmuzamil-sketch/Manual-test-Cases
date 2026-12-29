@@ -1,0 +1,7 @@
+One pointer for the fix. ShopCoach already writes the sentence, but the chat doesn't show it.
+
+The reply ShopCoach sends back includes: "The request says “Customer approved 2 hours”. This plan is 5.25 h." On the screen you only see "Here's the plan" and the guesses. It isn't under {{How I split the work}} either.
+
+Checked today on Staging, version v26.52.4-8ce4030: [S2-76438|https://app.staging.shopview.com/workorders/d72255ae-7552-446f-88ee-ba2ff25d8b5c/lines] (1 hour approved, plan is 1.25 h) and [S2-76435|https://app.staging.shopview.com/workorders/e7eea9a7-895d-43d1-b193-aeaf45e7e23f/lines] (2 hours approved, plan is 5.25 h). The QA site for the other ShopCoach fixes, sv15156, does the same.
+
+The sentence is written in [PlanSummary.php, overTypedLimit|https://github.com/ShopView/shopview-shopcoach/blob/3f6a9b4f3ca6d9710fa8c0eb880ce6badfc1b9a1/app/CoachEngine/LineBuilder/Application/Service/PlanSummary.php#L105-L108].

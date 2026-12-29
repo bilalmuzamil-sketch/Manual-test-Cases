@@ -1,0 +1,22 @@
+I tried the fix on [Joe's QA site|https://sv15156.qa.shopview.com] (version v26.52.4-6efa9de, 29 December 2026). Hours typed by hand now stay. A part renamed by hand is still lost, as Mudassir noted above.
+
+*What still happens:* 2 out of 2 times, [S15156-19919|https://sv15156.qa.shopview.com/workorders/7482e36d-4e94-428a-a1c0-10029df03ef0/lines] and [S15156-19892|https://sv15156.qa.shopview.com/workorders/5663eb30-14f9-4525-b6b4-e4471e6cd75c/lines].
+
+*Steps*
+# Open a work order with no lines, click {{ShopCoach Line Builder}} and send "Replace the starter".
+# In {{Parts}}, click the pencil next to Starter, type "QA starter K080910" and press Enter.
+# Send "Also replace the starter relay on that line".
+# The renamed part is gone and a plain "Starter" is back.
+
+!renamed-part.png|width=620,height=618!
+
+*Expected:* the renamed part stays. [ShopCoach V1 requirements|https://shopview.atlassian.net/wiki/spaces/PM/pages/1098055683], FR-11: _"Check that unrelated jobs and deliberate manual overrides survive."_
+
+*What works now*
+||Work order||Typed||Then||Hours after||
+|[S15156-19889|https://sv15156.qa.shopview.com/workorders/0826f3cd-6c16-4e7d-ad21-3838bb45190f/lines]|12 h|Asked for the radiator hoses too|(/) 12 h|
+|[S15156-19887|https://sv15156.qa.shopview.com/workorders/eda02035-9a5e-480f-941c-708112d0727c/lines]|12 h|Asked for all four shocks|(/) 12 h|
+|[S15156-19888|https://sv15156.qa.shopview.com/workorders/1908e78e-239c-459d-9e47-c4261f34a84c/lines]|12 h|Asked for the air intake boot too|(/) 12 h|
+|[S15156-19919|https://sv15156.qa.shopview.com/workorders/7482e36d-4e94-428a-a1c0-10029df03ef0/lines]|9 h|Asked for the starter relay too|(/) 9 h|
+|[S15156-19890|https://sv15156.qa.shopview.com/workorders/0b679cd6-3bf4-4a4a-b8d5-24391988deb5/lines]|9 h|Changed the guess to disc pads|(/) 9 h|
+|[S15156-19891|https://sv15156.qa.shopview.com/workorders/3d3a4040-348e-41e0-9f10-b6bfbfda5ff1/lines]|9 h|Changed the guess to more than one filter|(/) 9 h|

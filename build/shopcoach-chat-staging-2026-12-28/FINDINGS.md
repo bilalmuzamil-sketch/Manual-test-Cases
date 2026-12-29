@@ -132,3 +132,25 @@ Roles reset first: Technician on Production was unchanged (Save stayed grey). Se
 This closes B11, the last open line in COVERAGE.md.
 
 **SV-15104:** Joe Lynch, comment 85105 (28 Dec): live updates between people are out of scope for V1 and don't block the release; V1 only has to refuse an outdated plan, which it does. Matches FR-15 in the V1 requirements ("Updates arrive through notifications or refresh"). Follow-up is SV-12817.
+
+## Re-check of my open bugs (29 Dec, 05:10 to 06:15 UTC)
+Staging v26.52.4-8ce4030 (fixes not there yet) against the QA site sv15156, v26.52.4-6efa9de (ShopView PR #5430 with ShopCoach PR #65, `3f6a9b4`, both still open). Recall: ShopCoach helpers §CA, "run the real code on a test copy" §CC, both used.
+
+| Ticket | QA site | Staging | Posted |
+|---|---|---|---|
+| SV-15156 long link | Fixed, 7 checks (sent, failed, reply box, start box, reload, phone and computer) | Broken | 85124 PASSED, QAcomplete, QA Complete, QA assignee set |
+| SV-15106 Tech hours | Fixed 4 of 4 | Broken 3 of 4 | 85127 |
+| SV-15105 typed hours | Hours stay 6 of 6 (4 added work, 2 changed guess); a renamed part is lost 2 of 2 | Broken (28 Dec) | 85126 |
+| SV-15096 double diagnosis | 9 right, 3 doubled, all brake pull (4 tried); Replace now 2 of 2 right | Broken (S2-76454) | 85125 |
+| SV-15137 approved hours | Same | Same: 1 h gives 1.25, 2 h gives 5.25 | 85128 pointer: the reply has the sentence, the chat does not show it |
+| SV-15107, 15148, 15149, 15150, 15151, 15092 | Same | Same | nothing new |
+| SV-15108 wrong screen first | 3 of 3, about 1.1 s | 3 of 3, about 0.7 s | nothing new |
+| SV-15124 rounding (2022 truck) | Still there: S15156-19918 steps add up to 7.1 h, line says 7.25 h, Details gives no reason | Not re-confirmed today: both plans needed no rounding (2 h, 5 h) | nothing new |
+| SV-15133 truck changed after the plan | No notice, added as is (S15156-19920) | No notice (S2-76459) | nothing new |
+| SV-15139 role reset | Turns Build lines off | Turns it off (not saved, role unchanged) | nothing new |
+| SV-15159 guess in the description | 2 of 4 | 3 of 4 | nothing new |
+
+SV-15096 cause: `PlanQuestions::complaint` strips a plural s and special-cases "disappearing", so "pulls" and "pulling" differ and a second diagnosis is added. Run with the real code (scripts/t96.php): pulls/pulling, knocks/knocking, slips/slipping all missed; battery drain matched.
+Seen once, not reported: on S15156-19908 Draft 1 guessed air brakes and Draft 2 hydraulic disc brakes.
+SV-15156 failed message: the send was blocked in the browser on purpose; said so in the comment.
+Annotation check: 3 pictures, 10 marks, each viewed full size, clean. Pre-post gate: versions, PR head and newest comments re-read just before posting; comments read back.

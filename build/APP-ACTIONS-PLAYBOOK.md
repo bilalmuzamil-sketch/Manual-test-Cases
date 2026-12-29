@@ -6925,3 +6925,9 @@ For a check behind a permission or sign-in nobody can give right now. It is a se
 4. **Always run the same own test on the code before the fix.** If it doesn't fail there, it proves nothing.
 5. CI results of a commit: `gh api repos/<owner>/<repo>/commits/<sha>/check-runs`.
 Never copy the private code into this public repository.
+
+### §CD — Re-checking ShopCoach fixes on a QA site against Staging (proven 29 Dec 2026)
+- One tool drives both sites: `build/shopcoach-chat-staging-2026-12-28/recheck-2026-12-29/scripts/qs.py <qa|st>` makes orders and chats, `st.py` prints each plan (hours, ticked, waits), `ans3.mjs <site> <tag> <0|1> <keys>` clicks the answer on screen (`shopcoach_question_answer_N`), `guess.mjs` types hours then changes a guess.
+- The QA site sleeps mid-run. If a screen check finds nothing, look at the screenshot first (it may show "Environment Sleeping"); wake it with the toggleQaEnv call and run again. Open one page at a time after the chats finish; wait up to 25 s for the button.
+- A failed message: answer the send request with status 500 in the browser (`route.fulfill`), as a follow-up in an existing chat. Say in the comment that it was done on purpose.
+- Same request, several work orders: ShopCoach asks or doesn't ask at random, and one wording can fail while others pass. Try at least 3 different jobs, 3 times each, before saying a ShopCoach fix works.

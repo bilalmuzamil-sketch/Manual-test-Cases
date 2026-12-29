@@ -1,0 +1,19 @@
+I tried the fix on [Joe's QA site|https://sv15156.qa.shopview.com] (version v26.52.4-6efa9de, 29 December 2026). It works for most jobs, but one still gives the same diagnosis twice.
+
+*What still happens:* with a brake pull, answering "diagnose first" still gives two diagnosis lines, both ticked. 3 out of 4 times: [S15156-19898|https://sv15156.qa.shopview.com/workorders/4e1ce2aa-289c-4094-8605-501491b8e089/lines], [S15156-19908|https://sv15156.qa.shopview.com/workorders/aa037123-6fcb-4d28-9b46-57532a6b9030/lines], [S15156-19917|https://sv15156.qa.shopview.com/workorders/dba38dc0-e679-48b8-a242-5e2435ef9b5a/lines].
+
+*Steps*
+# Open a work order with no lines, click {{ShopCoach Line Builder}} and send "Truck pulls to the left when braking, maybe a stuck caliper. Diagnose it or replace the caliper".
+# When ShopCoach asks, click the button that starts with "Diagnose". If it builds a plan without asking, try another work order.
+# The plan has the diagnosis on Draft 1 and again on Draft 3.
+
+!double-diagnosis.png|width=620,height=684!
+
+*Expected:* one diagnosis line, and the caliper waits for it.
+
+*Where it comes from:* the new check compares the words one by one. "Pull*s*" in the message doesn't match "pull*ing*" in the draft name, so it adds a new diagnosis. I ran the same code with "slips" and "slipping", and "knocks" and "knocking", and it missed those too. It also misses when the question's name for the job is worded differently ("Diagnose the left pull under braking"). Code: [PlanQuestions.php, matchesComplaint and complaint|https://github.com/ShopView/shopview-shopcoach/blob/3f6a9b4f3ca6d9710fa8c0eb880ce6badfc1b9a1/app/CoachEngine/LineBuilder/Application/Service/PlanQuestions.php#L459-L510], changed in PR #65.
+
+*What works now*
+||Answer||Jobs tried||Result||
+|Diagnose first|Coolant loss, battery drain, AC, transmission, and one brake pull where the draft was named only "Diagnose truck"|(/) One diagnosis, 9 out of 9|
+|Replace now|Battery drain, twice|(/) The diagnosis is taken off, 2 out of 2|

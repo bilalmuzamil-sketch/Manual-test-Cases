@@ -1,0 +1,15 @@
+{panel:bgColor=#e3fcef}*OVERALL QA STATUS: PASSED*
+Tested on [Joe's QA site|https://sv15156.qa.shopview.com] (version v26.52.4-6efa9de, 29 December 2026). All 7 checks passed.{panel}
+
+A long link or a long part number now goes onto the next line inside your own message, on a phone and on a computer. Nothing runs off the screen any more.
+
+!long-link-before-after.png|width=900,height=596!
+
+||#||What was checked||Result||
+|1|The long link from this ticket, phone (390 wide), [S15156-19886|https://sv15156.qa.shopview.com/workorders/73359938-7de4-4b82-be84-a28e7f1bd591/lines]|(/) PASSED, all of it is inside the message|
+|2|The same link, computer (1440 wide)|(/) PASSED|
+|3|A 72-character part number, phone and computer, [S15156-19885|https://sv15156.qa.shopview.com/workorders/931b5349-4e0c-443d-a816-ba83101f5cbd/lines]|(/) PASSED|
+|4|Both again after reloading the page|(/) PASSED|
+|5|A message that could not be sent, with the long link in it, phone and computer|(/) PASSED, all of it is readable and *Try again* shows. I blocked the send on purpose to get this message.|
+|6|Pasting the long link into the reply box, phone and computer|(/) PASSED, the Send button stays on the screen|
+|7|Pasting it into the *What do you need?* box on an empty work order, phone|(/) PASSED, the Send button stays on the screen|
