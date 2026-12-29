@@ -14,7 +14,8 @@ case $W in both|after|before) ;; *) echo "both, after, before, side or --check";
 [ -s $K/staging-sso.txt ] || { echo "no sign-in file"; exit 1; }; mkdir -p $O
 one() { # <site> <phase>: the set-up alone, then the checks in lanes; a whole run starts with an empty folder (the older one is kept), chosen checks are added to it
   export ST_PHASE=$2 ST15114_OUT=$O/$2 ST_WORKPLACE="$([ $1 = staging ] && echo 'Heavy Duty' || echo 'South Dallas')"; [ -z "$C" ] && [ -d $O/$2 ] && mv $O/$2 $O/$2-$(date -u -r $O/$2 +%m%d%H%M%S)
-  if [ $1 != staging ]; then install -m 600 $K/staging-sso.txt $K/$1-sso.txt; node $S/../../testing-tools/wake_branch.mjs $1 10 || { echo "$1 did not wake up"; return 1; }; fi
+  if [ $1 != staging ]; then install -m 600 $K/staging-sso.txt $K/$1-sso.txt; # 29 Dec: the login page goes to Google now, so wake_branch.mjs never sees its Admin button; the site is up when it answers the sign-in
+    local i; for i in 1 2 3 4; do python3 $S/../../testing-tools/signin_alive.py $1 | tee /dev/stderr | grep -q ALIVE && break; node $S/../../testing-tools/wake_branch.mjs $1 2 > /dev/null 2>&1; done; [ $i = 4 ] && ! python3 $S/../../testing-tools/signin_alive.py $1 | grep -q ALIVE && { echo "$1 did not wake up"; return 1; }; fi
   ST_LIMIT=900 $E/run.sh $1 $T-$2-setup tests/182-sv15114.spec.ts -g "SV-15114 set-up"; grep -a 'SET-UP' /tmp/claude-0/st-$T-$2-setup.log; grep -aq '1 passed' /tmp/claude-0/st-$T-$2-setup.log || { echo "$1: the set-up did not pass, see /tmp/claude-0/st-$T-$2-setup.log"; return 1; }
   local g="SV-15114 check $([ -n "$C" ] && echo "($(echo $C | tr ' ' '|')):" || echo '\d+:')"; ST_LIMIT=14400 $E/run.sh $1 $T-$2 tests/182-sv15114.spec.ts -g "$g" --workers=$L --fully-parallel; echo "$1 ($2): $(grep -aoE '[0-9]+ (passed|failed|skipped|did not run)' /tmp/claude-0/st-$T-$2.log | tr '\n' ' ')"; }
 [ $W != after ] && { (one staging before) & }; [ $W != before ] && { (one $T after) & }; wait
