@@ -1,0 +1,31 @@
+Found while testing [SV-14903|https://shopview.atlassian.net/browse/SV-14903]
+*Also reproducible on Production:* yes, on [Production|https://portal.shopview.com] and on [Staging|https://staging.portal.shopview.com]. The steps and pictures below are from Production. It is not caused by SV-14903.
+
+h3. Summary
+In the Customer Portal, a customer edits their service request and clicks *Save*. The request page then shows *Location* as "-", as if the location was lost. *Requested At* can also jump to another time or day. Refreshing the page brings both back, and nothing is saved wrongly.
+
+h3. Steps to reproduce
+# Open the [Customer Portal|https://portal.shopview.com] and sign in as a customer who has a service request with the status *New*.
+# In the left menu, click *Service Requests*, then open the *New* request.
+# In the *Service Request Details* box, look at *Location* and *Requested At*.
+# At the bottom right of the box, click *Edit*, then *Save*. You don't have to change anything.
+# Look at *Location* and *Requested At* again:
+!location-gone-after-save.png|width=720,height=774!
+# Refresh the page. Both are correct again.
+
+*To also see the time change (2),* your computer must be in a different time zone from the shop. If both are the same, only *Location* changes.
+
+h3. Expected behaviour
+After *Save*, *Location* still shows the shop's location and *Requested At* stays the same.
+*Where this comes from:* the guide [Customer Portal - Service Requests|https://shopview.atlassian.net/wiki/spaces/PM/pages/148570120/Customer+Portal+-+Service+Requests] (version 8). The request page shows _"Requested By, Location (not shown to users who are also shop admins), Requested At, Requested Service Date and Service Description"_, and an edit can't touch the location: _"Only the Desired Service Date and the Service Description can change. The asset, location and attachments can't."_ The guide doesn't say which time zone *Requested At* uses. The page uses the shop's time zone until *Save*.
+
+h3. Current behaviour
+*Location* turned into "-" on every save. *Cancel* doesn't cause it.
+
+||Site||Saves||Location became "-"||Requested At, when the computer is in another time zone||
+|Production|7|7 of 7|Changed every time, for example Dec 29, 09:59 AM to Dec 28, 11:59 PM|
+|Staging|11|11 of 11|Changed every time, for example 02:13 PM to 03:13 PM|
+
+*For the developer:* opening the page loads the location, but saving returns the same page without it: [ServiceRequestsService.php, lines 206-207|https://github.com/ShopView/shopview-portal/blob/189d3b484682d04ab2e8b412a4955beee5d31aba/app/Services/ServiceRequestsService.php#L206-L207]. It has been like this since the location was added to the page (SV-5963, PR #258).
+
+Tested on Production and Staging, 28 and 29 December 2026.

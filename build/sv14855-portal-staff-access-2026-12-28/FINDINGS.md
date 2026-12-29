@@ -27,3 +27,8 @@ Left on Staging: shop "ZZAUTOTEST Shop B", role "ZZAUTOTEST Portal role", staff 
 ## 29 Dec 2026, 04:55 UTC: signed in to the portal Team Tools
 Works, but the QA lead's user has Permissions "None", so there is no Impersonate action (the server returns no actions for users, contacts or clients). Holders of "Can Impersonate" + "Can Manage Permissions": Nemanja Djuric, Viktoria Videnovic (117 users read).
 Asked Stefan V. and Nemanja in comment 85121, ticket moved to Blocked. Reminder set for 3 hours later. ST1 is active on the portal role and ready.
+
+## Impersonate through the ShopView Team Tools (staging.teamtools.shopview.com, QA lead's link), 29 Dec 05:00 UTC
+- Active ST1: ShopView opens with "Account Access Mode: Staff ST1", profile menu > Customer Portal opens the portal in the right shop (ZZAUTOTEST SV12577 US Shop) with the staff menu. PASS.
+- Right after deactivating ST1: no access mode, the admin stays themselves. A minute later "Impersonate User" is greyed out for ST1 and ST2. PASS (refused).
+- This site only lists staff. Customers can't be impersonated here, and the refusal message of part 5 step 2 belongs to the portal's Team Tools (`ImpersonationService`). So part 5 still needs "Can Impersonate" there.
