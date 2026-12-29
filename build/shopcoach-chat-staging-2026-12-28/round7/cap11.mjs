@@ -1,0 +1,5 @@
+import {start} from '../q/ql.mjs'; import {shotWithRects} from '/home/user/Manual-test-Cases/build/testing-tools/mark_rects.mjs';
+const s=await start('st',{dpr:2,vp:{width:1280,height:1250},tag:'b'}); const o=await s.tab(s.W.wh_2.id); const p=o.p; await p.waitForTimeout(4500);
+await p.getByText(/^Optional parts \(/).first().click(); await p.waitForTimeout(1500); await p.mouse.move(5,5); await p.waitForTimeout(700);
+await p.evaluate(()=>{ const w=document.createTreeWalker(document.body,4); let t; const q=(e,k)=>e.setAttribute('data-qa',k); while(t=w.nextNode()){ const x=t.textContent.trim(),e=t.parentElement; if(!e.getBoundingClientRect().width) continue; if(x==='Use 40 quarts of 10W-30') q(e,'m'); if(/^Optional parts \(2/.test(x)) q(e,'o'); if(/^Engine oil filter/.test(x)) q(e,'f'); if(/^10W-30 engine oil/.test(x)) q(e.closest('div')||e,'n'); } });
+console.log(await shotWithRects(p,'/tmp/coach/n/Q1.png',Object.fromEntries(['m','o','f','n'].map(k=>[k,{sel:`[data-qa="${k}"]`}])),2)); process.exit(0)

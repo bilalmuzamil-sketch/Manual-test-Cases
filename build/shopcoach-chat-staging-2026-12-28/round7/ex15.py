@@ -1,0 +1,2 @@
+from draw import *
+shot('Q1',(868,730,2560,1860),'The oil that was asked for is not on the line (S2-77207)','40 quarts of 10W-30 went to Optional parts. "Add 1 Line" would leave it out.',[('m',1)],[('f',2,{'badge_side':'right'}),('n',3,{'badge_side':'left'})],['1: the advisor gives the amount and the oil.','2: the only part on the line is the oil filter.','3: the 40 quarts of 10W-30 are only offered under Optional parts.'],'oil.png','rv/q')

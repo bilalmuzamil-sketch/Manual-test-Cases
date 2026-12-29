@@ -220,3 +220,4 @@ Passed, batches 60 to 66: typed undo (remove, hours, added job, one side, combin
 
 **Filed (fourteenth):** typed percentages on an older truck add the 15% age allowance twice (9 of 13; right on a 2026 truck 2 of 2). Details shows it: steps 8.75 h (7.0 + 25%) and then "Older truck: +15%". "Double the time" is refused 6 of 8 or has the same extra. Annotation check: 4 marks viewed full size, clean.
 Passed, batches 69 and hour changes: a typed check followed by a repair keeps both lines (8 of 8); "bring down 30 minutes", "subtract 1 hour", "cut in half", "drop two hours", "add 1 1/2 hours".
+Batches 73 to 77: 2026 truck control right; plain hour changes 7 of 7 right; swaps, sides, tire counts, declined job and "optional/tick/untick" requests right apart from one "make the rotors optional" (1 of 2) that did nothing. A fluid named with its grade in a second message stays optional (4 of 5): commented on SV-15149 (85152), not a new ticket.
