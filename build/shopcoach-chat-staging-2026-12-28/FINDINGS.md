@@ -353,3 +353,7 @@ Recall: shopcoach customer brings part, supply, plural → SV-15201 (Obsolete), 
 - Right: very long part name and part number wrap on the printed estimate, nothing cut off (S2-82243).
 - Known kinds seen again: "4 bolt flange yoke" plans 4 yokes, "truck did 2 regens" plans 2 filters, "3 or 4 seconds" plans 3 starters (S2-82183, 82184, 82196; SV-15203); 14 made-up parts such as "Connector configuration", "Load rating to match existing fitment", "Fill per system label" among all saved plans (SV-15157, Mudassir's).
 - Stefan FYI rule (user, 29 Dec): only on functional ShopCoach tickets given to someone else from the start: SV-15289, 15291, 15296.
+- Also right: split, combine and split again keep typed hours and hand quantities (S2-82249, 82255, 82256, 82257); a confirmed diagnosis unlocks its repair before and after Add (82250, 82251); empty, blank and over-10,000-character messages are refused with a clear reason, 9,000 characters plans one job (ZZ-ep_a).
+- Seen, not filed (LLM, the reply says it): "Put them back together" after splitting alternator and belt also joins the horn, 2 of 2 (S2-82247, 82254); right 2 of 2 on other jobs (82255, 82256).
+
+Next (round 16): partWords rule in other places (shared parts between jobs with "battery/batteries", part tags); Approve on Add with parts changed after approval; two shops (location switch) with an open plan; plans on trailers and units without year or make; History after Undo and in the portal. Prefixes used up to ep_a; next eq_.
