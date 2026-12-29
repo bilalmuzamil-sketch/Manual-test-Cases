@@ -241,3 +241,4 @@ Questions about the open plan: comment on SV-15166 ("List the parts on this plan
 Passed, batch 98: "Replace broken/cracked/dead/leaking/stuck ..." keep the part name, fault goes to the description.
 Comment on SV-15198: past work ("was here in May to replace the water pump") and other people's suggestions are planned too, 8 of 8 (batches 100, 101).
 Passed, batch 102: two jobs needing the same kind of part each keep their own (wheel seals, shoes, belts, brake chambers), radiator + water pump + thermostat share the coolant job hours.
+Batches 102 to 105 (23 chats: same part in two jobs, shared hours and removing one job, part changes by message) gave nothing new to file. Tech hours not following when the sharing job goes = SV-15163 (Code Review). One-off, not filed: "Add 2 hose clamps" as its own 0.5 h job (S2-77560; right on S2-77566 family repeat).
