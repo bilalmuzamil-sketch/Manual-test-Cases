@@ -239,3 +239,5 @@ Questions about the open plan: comment on SV-15166 ("List the parts on this plan
 
 **Filed (twentieth):** the price-hiding rule also runs on new lines: "Charge 4 batteries and load test" becomes "[amount removed] batteries" on the plan, the work order and the customer's estimate, 6 of 6 (S2-77531, S2-77532). Found by running the rule over 73 shop sentences here first. Annotation check: 3 marks viewed full size, clean.
 Passed, batch 98: "Replace broken/cracked/dead/leaking/stuck ..." keep the part name, fault goes to the description.
+Comment on SV-15198: past work ("was here in May to replace the water pump") and other people's suggestions are planned too, 8 of 8 (batches 100, 101).
+Passed, batch 102: two jobs needing the same kind of part each keep their own (wheel seals, shoes, belts, brake chambers), radiator + water pump + thermostat share the coolant job hours.
