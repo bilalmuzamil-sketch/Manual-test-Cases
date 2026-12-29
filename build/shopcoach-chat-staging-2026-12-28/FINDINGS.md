@@ -260,3 +260,11 @@ One-offs, not filed: 1 S-cam instead of 4 (S2-78210; 4 on S2-78249). Upsell, uni
 **Stop point round 8:** batches 131 to 134 (32 chats) gave no new kind of bug.
 Comment on SV-15213: "Take 30 minutes off it" 8 to 8.75 h (S2-78180) and "Round it down" 8.5 to 9.25 h (S2-78185): the older-truck 15% is added again; 2 of 10 reductions (batches 131, 135). Found only because the last unfinished chats were read before reporting.
 SV-15231 narrowed: "call the customer", "send the invoice", "need a PO", "park it outside", "book him in" are left out correctly, 10 of 10 (batches 114, 136). Every chat of batches 106 to 136 has been read.
+
+## Round 9 (29 Dec 2026, Staging v26.52.5-5537b2e)
+Recall: ShopCoach batches, word rules, bug tool → used go.py/cap19/draw, playbook CF.
+- SV-15262 "Quote an alternator and a starter" refused (8 of 15).
+- SV-15267 "Oil change plus grease" → made-up job "Change plus" (also along / first / "check nothing else"). Cause: withLostJobs, LineBuilderLineValidator L295-343.
+- Spare part counted twice (10 of 14): see round7/t29.py. "No install" still billed 0.25 h (4 of 4): round7/t30.py.
+- SV-15157 comment: more fake parts (Load specification, Fill per system label).
+- Right: change of mind, undo, merge, headlights left/both, tires 4→8→6, approved/scheduled/ordered wordings, "asap/only/overdue".

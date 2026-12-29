@@ -1,0 +1,2 @@
+from draw import *
+shot('spare',(868,480,2560,1640),'Two belts wanted, three belts planned (S2-81332)','One belt goes on the truck, one is a spare for the customer.',[('m',1)],[('p',2,{'badge_side':'right'}),('r',3,{'badge_side':'right'})],['1: the message: one belt to fit and one spare.','2: the repair already has 2 belts. It should have 1.','3: the spare is there again as its own job, with 0.25 h of labor.'],'sparex.png','rv/sp')

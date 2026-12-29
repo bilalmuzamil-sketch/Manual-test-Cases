@@ -1,0 +1,2 @@
+from draw import *
+shot('plus',(868,560,2560,2440),'One message, and the oil change is there twice (S2-81347)','The advisor typed "Oil change plus grease". Draft 3 is made up.',[('m',1)],[('a',2,{'badge_side':'right'}),('b',3,{'badge_side':'right'})],['1: the message: two jobs.','2: Draft 1, the oil change, 1.5 h.','3: Draft 3, "Change plus": the same oil change and grease again, 2 h more.'],'plusx.png','rv/pl')
