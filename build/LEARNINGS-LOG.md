@@ -619,3 +619,17 @@
 - His words: "We do not need to do any testing on production, that is why we simulate the testing which is supposed to be done on production on staging". Only "if we have a very genuine reason". Rule 126 amended; I had listed "check Ship To on production" as work left and asked how much of it, which was wrong.
 - So a feature's testing ends with its full Staging run; after the release only defect retests and changed tests are left.
 - In search words: test on production after release, production smoke test, post-release check, is the feature fully done.
+
+## L1024 — 2026-12-29 — Technician Production final run live: the site changed twice while it ran, a switched-off card looked like failures, and the script faults the first hour showed
+**Tags:** #technician-production #final-round #version #feature-switch #playwright #judging
+- **A site that changes during a run shows itself as sudden failures of ONE area:** the My Timesheets card was gone and the Totals row read whole numbers ("WO 1") because the new version brought an on/off switch that was off. Stop the round first, then compare `build` in each result.json, then read the shop's switches with `technician-production-run/e2e/tests/115-switches.spec.ts` (request `organization/feature-flags`, names TechnicianProduction and TechnicianProductionMyTimesheets). The app code of a feature branch is not in `develop`, so `git log` cannot explain it.
+- **Taking an area out of a running round:** the scheduler reads its queue only at the start: `start.sh --stop`, move the tests from queue.json to another file, start again (it goes on where it stopped); later run them with `later.sh`/`again.sh` beside the queue.
+- **The API keeps 2.00 when a line is made with Tech Time 0:** make the line, then type 0 on the screen in Edit Line (as the test says).
+- **Every new version sets the Shop Id of all locations to 13755,** so two different work order prefixes need two brand-new locations (`place.ts` newLoc).
+- **Names must be long enough to be cut:** a technician row may use the empty cells beside it, so about 100 characters are needed; the location must be a long one too.
+- **Under 1,024 px the filter chips stand in `.mobile-filter-chip-row`** and scroll in `.mobile-filter-chip-row__scroller`.
+- **A list in a picture needs the row scrolled into view first** (`shot` in special3.ts, `inView` in final-run.ts); the script may be right while the picture proves nothing.
+- **pgrep/pkill with a pattern also finds my own command line;** stop by process id.
+- **Labor on a line shows "Deleted user"** on a line without a technician after a time entry is added in Timesheet Activities > New: see the end of this day's notes in FINDINGS.md.
+- QA lead's orders of 29 Dec for this feature's defects: assigned to the developer he named, "FYI" with Chris Ward's mention as the ticket's last line, only the link into the Slack thread (his own key), title and link told to him in the chat at once.
+- In search words: summary card missing, My Timesheets card gone, version changed during the run, feature flag, tech time zero, mobile filter row, name not cut.

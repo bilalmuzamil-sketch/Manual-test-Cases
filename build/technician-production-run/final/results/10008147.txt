@@ -1,0 +1,16 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-472a6b0, 29 Dec 2026, 18:33 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Sorting a technician with over 500 lines sorts all of their lines. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 2)
+- Step 3: The Date panel opens. Seen: the panel is open. → Verified (Screenshot 3)
+- Step 4: "Last year" is picked and the report starts to load last year. Seen: Date: Last year. → Verified (Screenshot 4)
+- Step 5: The panel closes. The table shows last year once it has loaded. Seen: the panel is closed; Date: Last year; Totals 20002.57 hours, $5,386,019.78. → Verified (Screenshot 5)
+- Step 6: The Technician panel opens. Seen: the panel is open. → Verified (Screenshot 6)
+- Step 7: No technician is selected. Seen: nobody ticked. → Verified (Screenshot 7)
+- Step 8: Only that technician is selected. Seen: ticked: Carolyn Avery. → Verified (Screenshot 8)
+- Step 9: Only that technician has a row. Seen: rows: Carolyn Avery. → Verified (Screenshot 9)
+- Step 10: The first lines show. Do not scroll down. Seen: 63 lines drawn. → Verified (Screenshot 10)
+- Step 11: The lines sort by Subtotal, highest first. The technician stays open. Seen: Subtotals from the top: $4,324.30, $3,992.30, $3,721.51, $3,505.27. → Verified (Screenshot 11)
+- Step 12: The menu opens. Seen: Download Summary (PDF) Download Expanded View (PDF) Download Summary (CSV) Download Expanded View (CSV). → Verified (Screenshot 12)
+- Step 13: A CSV downloads. Seen: technician-production-expanded-last_year.csv. → Verified (Screenshot 13)
+- Step 14: The first 20 lines on screen show the same 20 Subtotals, in the same order: all the lines are sorted, not only the ones loaded before the sort. Seen: on screen: 4324.3, 3992.3, 3721.51, 3505.27, 3302.92, 3300.21, 3247.43, 3232.43, 3232.43, 3232.43, 3182.08, 3000, 2784.65, 2723.91, 2490.1, 2448.27, 2331.13, 2275.23, 2171.71, 2143.09; in the CSV: 4324.3, 3992.3, 3721.51, 3505.27, 3302.92, 3300.21, 3247.43, …. → Verified (Screenshot 14)

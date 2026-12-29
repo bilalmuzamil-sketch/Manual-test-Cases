@@ -33,7 +33,7 @@ export async function looks3(x: Ctx, line: string): Promise<Verdict | null> {
   }
   const G = (await p.evaluate(() => {
     const b = (e: any) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); };
-    const c = [...document.querySelectorAll('.tp-filter-band [data-test-id^=filter_chip_]')].filter((e: any) => e.offsetParent && /:/.test(e.innerText)).map((e: any) => [e.innerText.replace(/\s+/g, ' ').trim(), ...b(e)]);
+    const c = [...document.querySelectorAll('.tp-filter-band [data-test-id^=filter_chip_], .mobile-filter-chip-row [data-test-id^=filter_chip_]')].filter((e: any) => e.offsetParent && /:/.test(e.innerText)).map((e: any) => [e.innerText.replace(/\s+/g, ' ').trim(), ...b(e)]);
     const u = c.filter((v: any, i) => c.findIndex((w: any) => w[1] === v[1] && w[2] === v[2]) === i); const t = document.querySelector('.tp-tabs');
     const ti = [...document.querySelectorAll('[data-test-id=page_technician_production_report] *')].find((e: any) => !e.children.length && e.textContent.trim() === 'Technician Production' && e.offsetParent);
     const ar = [...document.querySelectorAll('.tp-filter-band i, .tp-filter-band button')].filter((e: any) => e.offsetParent && /^chevron_(left|right)$/.test(e.textContent.trim())).length;

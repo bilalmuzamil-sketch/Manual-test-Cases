@@ -1,0 +1,88 @@
+{
+ "kind": "regular_bug",
+ "claim": "A time entry added in Timesheet Activities > New on a work order line without a technician puts a 'Deleted user' (with its own Start button) on that line's Labor beside the technician, although nobody was deleted.",
+ "title": "Work Orders - Time Entry Added in Timesheet Activities Shows a \"Deleted user\" on an Unassigned Line",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "technician of the entry",
+    "value": "an active staff member, never deleted",
+    "why_it_could_cause_this": "a really deleted person is shown as Deleted user on purpose"
+   },
+   {
+    "setting": "technician on the line before the entry",
+    "value": "nobody (fault) and, as control, the same technician already on the line (no fault)",
+    "why_it_could_cause_this": "the empty place of the line is what is later read as a deleted person"
+   },
+   {
+    "setting": "how the line was made",
+    "value": "behind the screen on S2-82320 and S2-82343; on the test site also in the New Line window (S13755-21017)",
+    "why_it_could_cause_this": "a line made behind the screen could hold its empty place in an unusual way"
+   }
+  ],
+  "what_would_make_this_my_fault": "a deleted staff member on the line, or a line made in a way the screen cannot make",
+  "how_ruled_out": "before the entry the line reads Unassigned; the entry is added in the New window on the screen; the control line gets no Deleted user",
+  "finding_gate": "n/a: the line was read on the screen before and after, with a control"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-29",
+  "result": "reproduced_on_staging",
+  "evidence": "Staging v26.52.5-15cfb97, work orders S2-82320 and S2-82343; control S2-82361; pictures 1-before.png and 3-after.png"
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Jira SV-11398 Lines Tab - Moved Time Entry Adds a 'Deleted user' to the Receiving Line's Labor (Done)",
+   "version": "as read 29 Dec 2026",
+   "section": "Description",
+   "read_on": "2026-12-29",
+   "quote": "that line's Labor should list the people who worked on it, and only them. Nobody on the work order was deleted, so no Deleted user entry should appear."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "not possible with the key (no search right)",
+  "jira_search": "text ~ \"Deleted user\": all results read; SV-11398/SV-11087 fixed the same symptom for MOVED entries only",
+  "newest_po_statements": "Chris Ward in SV-11398 treated the entry as a fault that was fixed",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "the same entry on a line that already has the technician: no Deleted user (the technician is listed twice)",
+   "a time entry moved to an unassigned line: only the technician (SV-11398, Done)"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 4,
+  "build": "v26.52.5-15cfb97",
+  "last_reproduced_at": "2026-12-29T18:56:00+00:00",
+  "evidence": "Staging S2-82320, S2-82343; test site sv13755 S13755-20978, S13755-21017"
+ },
+ "C6_duplicate": {
+  "jql": "project=SV AND text ~ \"Deleted user\"",
+  "results_read": 12,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Bug",
+  "parent": "",
+  "priority": "Medium",
+  "other_type_reason": "not part of Technician Production: Staging, which does not have the report, does it too"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the line names a deleted person who never existed and offers a Start button for that person"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "Reports > Timesheet Activities > New"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "Timesheet Activities and the Lines tab are on Staging today"
+ },
+ "C12_passed_on_qa_before": {
+  "passed_before": false,
+  "which_result": "no test covers the Labor names of a line after an added time entry; seen first on 29 Dec during the Technician Production run"
+ }
+}

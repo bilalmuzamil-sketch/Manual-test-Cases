@@ -1,0 +1,12 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-472a6b0, 29 Dec 2026, 18:33 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: The Locations line names the two locations picked out of three. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 2)
+- Step 3: The Location panel opens. Only TP Location-A is selected. Seen: the panel is open; 3 in the list, ticked: TP Location-A. → Verified (Screenshot 3)
+- Step 4: TP Location-A and TP Location-B are selected. Seen: ticked: TP Location-A, TP Location-B. → Verified (Screenshot 4)
+- Step 5: The panel closes. Seen: the panel is closed. → Verified (Screenshot 5)
+- Step 6: The menu opens. Seen: Download Summary (PDF) Download Expanded View (PDF) Download Summary (CSV) Download Expanded View (CSV). → Verified (Screenshot 6)
+- Step 7: A CSV downloads. Seen: technician-production-expanded-this_month.csv. → Verified (Screenshot 7)
+- Step 8: The last header line starts with "Locations:" and names TP Location-A and TP Location-B only. It does not read "All locations". Seen: Locations: TP Location-A, TP Location-B. → Verified (Screenshot 8)
+- Step 8: "TP-S8-36fb Line 1" and "TP-S8-36fb Line 2" are in the file. "TP-S8-36fb Line 3" is not. Seen: in the file: TP-S8-36fb Line 1 yes, TP-S8-36fb Line 2 yes, TP-S8-36fb Line 3 no. → Verified (Screenshot 8)
+- The records of this run carry the letter "fb" after the number in their names (every run makes its own records). They are at the location "TP Location-A", work orders S13755-21155, S13755-21156, S13755-21157.

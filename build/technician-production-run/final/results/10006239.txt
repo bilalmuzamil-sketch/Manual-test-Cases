@@ -1,0 +1,8 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-15cfb97, 29 Dec 2026, 18:18 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: A declined line never counts, even when it was clocked. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 2)
+- Step 3: On Completed, TP-S3-15fb Ana reads Estimated Hrs 1.00, Clocked Hrs 1.00, Labor Earned $100.00 and Parts Earned $0.00. Seen: Completed tab; TP-S3-15fb Ana Estimated Hrs 1.00; TP-S3-15fb Ana Clocked Hrs 1.00; TP-S3-15fb Ana Labor Earned $100.00; TP-S3-15fb Ana Parts Earned $0.00. → Verified (Screenshot 3)
+- Step 3: "TP-S3-15fb Line 2" is not listed. Seen: lines shown: TP-S3-15fb Line 1. → Verified (Screenshot 3)
+- Step 4: On Invoiced, TP-S3-15fb Ana reads Estimated Hrs 1.00, Clocked Hrs 1.00, Labor Invoiced $100.00 and Parts Invoiced $0.00: the declined line adds no hours, no clocked time and no dollars. Seen: Invoiced tab; TP-S3-15fb Ana Estimated Hrs 1.00; TP-S3-15fb Ana Clocked Hrs 1.00; TP-S3-15fb Ana Labor Invoiced $100.00; TP-S3-15fb Ana Parts Invoiced $0.00. → Verified (Screenshot 4)
+- The records of this run carry the letter "fb" after the number in their names (every run makes its own records). They are at the location "TP S3", work order S13755-21114.
