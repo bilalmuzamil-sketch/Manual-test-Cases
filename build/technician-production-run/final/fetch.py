@@ -29,6 +29,9 @@ for i, c in zip(items, C):
     out.append(dict(id=str(i['case_id']), item=str(i['id']), title=i['title'], section=f"{secs.index(i['section_name']) + 1:02d}", area=i['section_name'], refs=i['refs'], pre=lines(pre), steps=lines(st), exp=E, pics=re.findall(r'^[-\s]*([\w.-]+\.png)$', whole, re.M))); out[-1]['site'], out[-1]['why_staging'] = site(out[-1]['pre'], E)
     IT.append({**{q: i.get(q) for q in ('id', 'case_id', 'case_version_id', 'title', 'section_id', 'section_name', 'refs', 'assigned_to', 'current_status')}, 'version_no': c.get('version_no'), 'automation_status': c.get('automation_status'), 'created_by': c.get('created_by')})
     if i.get('is_latest_version') is False: stale.append(i['case_id'])
+BV = {i for v in json.load(open(H + '/bv.json')).values() for i in v} if os.path.exists(H + '/bv.json') else None   # 29 Dec 2026, order of the QA lead: only the 390 ready tests run now (bv_list.py)
+for c in out:
+    if BV is not None and c['id'] not in BV: c['site'], c['why_staging'] = ('staging', c['why_staging'] or 'Release to Staging') if 'Staging' in c['area'] else ('hold', 'Developer: it stands in the folder "On hold - waiting for the developer"' if 'hold' in c['area'].lower() else 'Not part of this round')
 json.dump(IT, open(H + '/items.json', 'w'), indent=0); json.dump(out, open(H + '/cases.json', 'w'), indent=0, ensure_ascii=False)
 print(len(items), 'in the run;', len(retired), 'retired:', retired, ';', len(out), 'tests,', sum(len(c['steps']) for c in out), 'steps,', sum(sum(map(len, c['exp'].values())) for c in out), 'expected lines; the run holds an older version of:', stale)
 if '--keys' in sys.argv: print({k: str(v)[:80] for k, v in C[0].items()}); print({k: str(v)[:80] for k, v in items[0].items()})

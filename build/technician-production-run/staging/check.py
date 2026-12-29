@@ -9,7 +9,7 @@ h = sh(['curl', '-s', '-m', '60', '-L', '-K', cfg, U + '/']).stdout; v = re.sear
 print('sign-in on Staging:', r, '| version', v.group(1) if v else 'not read', '| Technician Production in the code:', 'YES' if there else f'NO (read {len(js) // 1024} KB of the main program)')
 if r != '200': bad.append('the sign-in of Staging does not answer 200: a new sign-in is needed (https://app.staging.shopview.com)')
 if len(js) < 200_000: bad.append('the program of Staging was not read')
-C = [c for c in json.load(open(F + '/cases.json')) if c['site'] != 'test']; T = [c['id'] for c in C]; none = {'10008158': 'measures loading time, needs no reading before', '10008164': 'measures loading time, needs no reading before'}; miss = [i for i in T if i not in none and not os.path.exists(f'{H}/before/{i}.json')]
+C = [c for c in json.load(open(F + '/cases.json')) if c['site'] == 'staging']; T = [c['id'] for c in C]; none = {'10008158': 'measures loading time, needs no reading before', '10008164': 'measures loading time, needs no reading before'}; miss = [i for i in T if i not in none and not os.path.exists(f'{H}/before/{i}.json')]
 vs = {}; [vs.setdefault(json.load(open(f))['version'], []).append(1) for f in glob.glob(H + '/before/*.json')]; print(f"tests for Staging: {len(T)} | read before the release: {len(T) - len(none) - len(miss)}, not needed: {len(none)}, missing: {miss or 'none'} | versions of the readings: { {k: len(x) for k, x in vs.items()} }")
 if miss: bad.append('no reading before the release for ' + ' '.join(miss))
 Q = json.load(open(H + '/queue.json')); q = [i for g in Q for i in g['ids']]; notin = [i for i in T if i not in q]; twice = {i for i in q if q.count(i) > 1}; print(f'in the plan: {len(set(q))}, missing {notin}, twice {sorted(twice)}')

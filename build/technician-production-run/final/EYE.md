@@ -1,8 +1,8 @@
 # Lines a person judges from the picture
 
-177 lines in 73 tests: 10006200 10006222 10006302 10006307 10006319 10006340 10006375 10006389 10006390 10006392 10006395 10006396 10006407 10006426 10006427 10006428 10006429 10006430 10006431 10006432 10006433 10006435 10006436 10006437 10006438 10006439 10006441 10006442 10006443 10006444 10006445 10006446 10006447 10006448 10006449 10006450 10006451 10006453 10006455 10006456 10006457 10006458 10006459 10006460 10006461 10006462 10006463 10006464 10006465 10006466 10006467 10006468 10006469 10006470 10006473 10006474 10006479 10006481 10006483 10008059 10008060 10008062 10008063 10008087 10008088 10008089 10008090 10008149 10008150 10008160 10008161 10008586 10008599
+195 lines in 77 tests: 10006200 10006222 10006302 10006307 10006319 10006340 10006375 10006378 10006379 10006389 10006390 10006392 10006395 10006396 10006407 10006426 10006427 10006428 10006429 10006430 10006431 10006432 10006433 10006435 10006436 10006437 10006438 10006439 10006441 10006442 10006443 10006444 10006445 10006446 10006447 10006448 10006449 10006450 10006451 10006453 10006455 10006456 10006457 10006458 10006459 10006460 10006461 10006462 10006463 10006464 10006465 10006466 10006467 10006468 10006469 10006470 10006473 10006474 10006479 10006481 10006483 10008059 10008060 10008062 10008063 10008087 10008088 10008089 10008090 10008161 10008586 10008599 10008610 10008612 10008625 10008651 10008848
 
-82 tests have a script that has never run on the site; the poster holds them until their pictures were looked at once and the id is in final/cleared.json: 10006198 10006205 10006206 10006229 10006238 10006254 10006289 10006298 10006309 10006378 10006399 10006412 10006415 10008057 10008065 10008076 10008096 10008146 10008147 10008148 10008149 10008150 10008153 10008160 10008396 10008407 10008579 10008580 10008581 10008582 10008583 10008584 10008585 10008586 10008587 10008588 10008589 10008590 10008591 10008592 10008593 10008594 10008595 10008596 10008597 10008598 10008599 10008600 10008601 10008602 10008603 10008604 10008605 10008606 10008607 10008608 10008609 10008610 10008611 10008612 10008613 10008614 10008615 10008616 10008617 10008618 10008619 10008620 10008621 10008622 10008623 10008624 10008625 10008626 10008627 10008628 10008629 10008647 10008648 10008649 10008650 10008651
+84 tests have a script that has never run on the site; the poster holds them until their pictures were looked at once and the id is in final/cleared.json: 10006206 10006211 10006212 10006229 10006238 10006254 10006270 10006282 10006283 10006289 10006298 10006309 10006345 10006363 10006378 10006379 10006399 10006412 10006415 10006458 10008057 10008065 10008076 10008096 10008146 10008147 10008148 10008396 10008405 10008579 10008580 10008581 10008582 10008583 10008584 10008585 10008586 10008587 10008588 10008589 10008590 10008591 10008594 10008595 10008596 10008597 10008598 10008599 10008600 10008601 10008602 10008603 10008604 10008605 10008606 10008607 10008608 10008609 10008610 10008611 10008612 10008613 10008614 10008615 10008616 10008617 10008618 10008619 10008620 10008621 10008622 10008623 10008624 10008625 10008626 10008627 10008628 10008629 10008647 10008648 10008649 10008650 10008651 10008848
 
 ## 10006200 Technician Production has its own briefcase-with-clock icon (Story 1)
 - Step 1: The icon beside Technician Production is a briefcase with a small clock.
@@ -30,6 +30,13 @@
 
 ## 10006375 A running export shows a spinner and cannot be clicked again (Story 8)
 - Step 7: Nothing happens: only one file downloads.
+
+## 10006378 A CSV over 50,000 rows is refused (Run at the end - discuss with Bilal first)
+- Step 8: The report shows January 13 to December 28, 2026.
+- Step 10: Two locations are ticked: this one and Test-SV-13755 Location C.
+
+## 10006379 The Expanded CSV starts with Unassigned, then Deleted technician (Story 8)
+- Step 10: The other technicians follow A to Z, with TP-S8-23fak Ana's row and "TP-S8-23fak Line 1" among them.
 
 ## 10006389 The page uses the same layout as Sales By Customer (Story 10)
 - Step 3: Toolbar, column headers, rows and Totals sit on the same light grey page background as Sales By Customer, with a thin line under the column headers.
@@ -146,7 +153,7 @@
 - Step 6: The TP Location-A work order number is blue; the TP Location-B number is plain text in the normal colour.
 - Step 6: The customer name is blue on both lines.
 
-## 10006447 Design: The sort arrow shows only on the sorted header (Design — how it looks)
+## 10006447 Design: The sort arrow shows on the header the table is sorted by (Design — how it looks)
 - Step 3: A small dark ▼ shows beside Subtotal; Technician has no arrow.
 - Step 3: Unassigned stays first; TP-D-22fa Ana ($250.00) comes before TP-D-22fa Ben ($100.00).
 - Step 4: A small dark ▲ shows beside Subtotal.
@@ -184,9 +191,10 @@
 - Step 5: The empty state shows "No record matches these filters" and "Try changing filters to widen your results.", with a white "Clear all filters" button with a thin outline and dark text under it.
 
 ## 10006458 Design: The Deleted technician row looks like any technician row (Design — how it looks)
-- Step 2: "Deleted technician" sits right after Unassigned, bold like every name, with a › chevron, no special colour and no icon.
-- Step 3: In the panel, "Deleted technician" is listed after "Unassigned" and before TP-D-31fa Aaron, ticked like the others.
-- Step 5: No line row has a chevron. The Technician cell reads "Not clocked" on both lines.
+- Step 7: "Deleted technician" sits right after Unassigned, bold like every name, with a › chevron, no special colour and no icon.
+- Step 8: In the panel, "Deleted technician" is listed after "Unassigned" and before the first technician by name, ticked like the others.
+- Step 10: "TP-S8-23fal Line 3" (December 27) is listed above "TP-S8-23fak Line 3" (December 26): newest first.
+- Step 10: No line row has a chevron. The Technician cell reads "Not clocked" on both lines.
 
 ## 10006459 Design: In dark mode the report, chips and tabs look as in the design (Design — how it looks)
 - Step 2: The page, header, sidebar, toolbar, column headers and rows are dark navy with white text; nothing stays light.
@@ -301,18 +309,6 @@
 ## 10008090 Correcting a forgotten clock-out removes its Forgotten tag (Story 4)
 - Step 6: End reads the new time.
 
-## 10008149 When a technician's lines cannot load, Retry loads them (To be Run On Staging)
-- Step 5: The panel closes and the table shows last year.
-- Step 7: Compare only the message and "Retry" with the attached picture; the rest of the picture is not judged here.
-
-## 10008150 When the report cannot load, it says so and Retry loads it (To be Run On Staging)
-- Step 2: The "Technician Production" report opens on the Completed tab and lists this month's technicians.
-- Step 6: Compare only the message and "Retry" with the attached picture; the rest of the picture is not judged here.
-
-## 10008160 When more lines cannot load while scrolling, the lines already shown stay (To be Run On Staging)
-- Step 5: The panel closes and the table shows last year.
-- Step 8: Compare only the message and "Retry" with the attached picture; the rest of the picture is not judged here.
-
 ## 10008161 A clock still running past midnight stays one row until the clock-out (Story 11)
 - Step 4: The clock-in shows as one row: the Date and Clock In are yesterday's, and it has no clock-out time.
 - Step 4: Its Total Hours are the whole time since the clock-in, for example about 15.00 at 9:00 AM. There is no second row for today.
@@ -326,3 +322,33 @@
 
 ## 10008599 A link copied with nothing selected still opens on the empty state (Story 5)
 - Step 8: The new tab is empty.
+
+## 10008610 On Invoiced the Invoice column sorts by the number after the prefix (Story 7)
+- Step 12: The lines of S3-19000, S2-19021 and S3-19046 show.
+- Step 13: The numbers run up: S3-19000, S2-19021, S3-19046. S2-19021 stands between the two S3 numbers: the prefix does not change the order.
+- Step 14: The numbers run down: S3-19046, S2-19021, S3-19000.
+
+## 10008612 The Technicians line starts with Unassigned, then Deleted technician (Story 8)
+- Step 13: A "Technicians:" line lists "Unassigned" first, then "Deleted technician", then TP-S5-11fak Ana, TP-S7-17fal Ana and TP-S7-17fal Ben.
+- Step 13: TP-S5-11fak Zoe is not named and has no row.
+
+## 10008625 Yesterday leaves out a running clock until the technician clocks out (Story 11)
+- Step 2: My Timesheets shows.
+- Step 6: Only the finished clock-in of 2.00 hours is listed. The clock-in that is still running is not listed.
+- Step 7: The Clock Out window opens. If the work order opens instead, click the running time once more.
+- Step 8: TP-S11-34fa Ana is clocked out.
+- Step 10: My Timesheets shows.
+- Step 12: The clock-in from about 6:00 PM is now listed too, with about 6.00 hours (6:00 PM to midnight).
+- Step 14: The clock-in is listed from 12:00 AM to the time you clocked out.
+- Step 14: WO Hours on the card and in the Totals row read the hours from midnight to the clock-out.
+
+## 10008651 A fixed-price line shows a long dash in Billed Labor Rate, sorted last (Story 6)
+- Step 8: "TP-S6-47fa Line Fixed Labor" and "TP-S6-47fa Line Fixed Total" have an empty cell under Billed Labor Rate.
+- Step 8: "TP-S6-47fa Line Free" has 0 (0 or 0.00), not an empty cell.
+
+## 10008848 Timesheet Activities also leaves a running clock out of Yesterday (Prepare the day before - needs a wait past midnight)
+- Step 4: The table shows yesterday.
+- Step 6: The table lists only TP-S11-40fa Ana's finished clock-in of 2.00 hours. The clock-in that is still running is not listed.
+- Step 6: WO Hours in the Totals row reads 2.00. This page may leave out a closing zero: 2 is the same as 2.00.
+- Step 8: My Timesheets shows.
+- Step 10: WO Hours in the Totals row reads 2.00, the same as on Timesheet Activities.

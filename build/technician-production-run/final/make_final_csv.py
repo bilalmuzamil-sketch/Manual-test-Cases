@@ -18,11 +18,12 @@ rows = []; CASE = {c['id']: c for c in json.load(open('cases.json'))}
 for i in items:
     r = i.get('latest_result') or {}; c = str(i['case_id'])
     if i.get('case_deleted') or ST.get(i['current_status']) == 'Skipped': continue
-    m = re.match(r'^\s*((?:SV-\d+[,\s]*)+)-\s+', i['title']); tk = m.group(1).strip() if m else ''; t = i['title'][m.end():] if m else i['title']; at = str(r.get('created_at') or '')[:19]; new = bool(START and at and at >= START[:19]); s = ST.get(r.get('status')) if new else None; w = ''; stg = CASE[c]['site'] != 'test' if c in CASE else bool(re.search(r'on staging', i['section_name'], re.I))   # where it runs: read from its words (fetch.py)
+    m = re.match(r'^\s*((?:SV-\d+[,\s]*)+)-\s+', i['title']); tk = m.group(1).strip() if m else ''; t = i['title'][m.end():] if m else i['title']; at = str(r.get('created_at') or '')[:19]; new = bool(START and at and at >= START[:19]); s = ST.get(r.get('status')) if new else None; w = ''; hold = CASE.get(c, {}).get('site') == 'hold'; stg = CASE[c]['site'] == 'staging' if c in CASE else bool(re.search(r'on staging', i['section_name'], re.I))   # where it runs: read from its words (fetch.py)
     if s == 'Passed': st = 'Passed'
     elif s == 'Failed': st, w = 'Failed', f'Developer fix ({tk})' if tk else 'Developer fix'
     elif s in ('Blocked', 'Retest'): st, w = 'Blocked', W.get(c, 'See the comment in the test run')
     elif c in W: st, w = 'Waiting for a colleague', W[c]
+    elif hold: st, w = 'Waiting for a colleague', CASE[c]['why_staging']
     elif stg: st, w = 'Waiting for Staging', CASE.get(c, {}).get('why_staging') or 'Release to Staging'
     elif c in ran: st = 'Run, being checked'
     else: st = 'Not run yet'

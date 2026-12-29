@@ -7,14 +7,6 @@
   "steps": [],
   "look": []
  },
- "10006198": {
-  "title": "Performance keeps the same order without Internal Work Orders",
-  "area": "Story 1: Find the report",
-  "own": true,
-  "setup": [],
-  "steps": [],
-  "look": []
- },
  "10006199": {
   "title": "The phone menu lists the Performance reports in the same order",
   "area": "Story 1: Find the report",
@@ -72,14 +64,6 @@
   "steps": [],
   "look": []
  },
- "10006205": {
-  "title": "Every shop has the report with no setting to turn on",
-  "area": "Story 1: Find the report",
-  "own": true,
-  "setup": [],
-  "steps": [],
-  "look": []
- },
  "10006206": {
   "title": "The report opens on Completed with its default filters the first time",
   "area": "Story 2: Report at a glance",
@@ -123,7 +107,7 @@
  "10006211": {
   "title": "Work of every deleted technician merges onto one Deleted technician row",
   "area": "Story 2: Report at a glance",
-  "own": false,
+  "own": true,
   "setup": [],
   "steps": [],
   "look": []
@@ -131,7 +115,7 @@
  "10006212": {
   "title": "Deleted technician sits right after Unassigned with a bold name",
   "area": "Story 2: Report at a glance",
-  "own": false,
+  "own": true,
   "setup": [],
   "steps": [],
   "look": []
@@ -334,7 +318,7 @@
   "look": []
  },
  "10006238": {
-  "title": "A work order whose only invoice is void is not on Invoiced",
+  "title": "A work order whose only invoice was reversed is not on Invoiced",
   "area": "Story 3: Invoiced and Completed tabs",
   "own": false,
   "setup": [],
@@ -438,7 +422,7 @@
   "look": []
  },
  "10006251": {
-  "title": "A line counts at its work order's location, wherever its clocks came from",
+  "title": "A line counts at its work order's location, not where its clock was ended",
   "area": "Story 4: How a line is credited",
   "own": true,
   "setup": [],
@@ -584,15 +568,7 @@
  "10006270": {
   "title": "An unclocked line assigned to a deleted technician goes to Deleted technician",
   "area": "Story 4: How a line is credited",
-  "own": false,
-  "setup": [],
-  "steps": [],
-  "look": []
- },
- "10006271": {
-  "title": "In an even split each deleted technician counts as one",
-  "area": "Story 4: How a line is credited",
-  "own": false,
+  "own": true,
   "setup": [],
   "steps": [],
   "look": []
@@ -680,7 +656,7 @@
  "10006282": {
   "title": "The Technician list puts Unassigned and Deleted technician first",
   "area": "Story 5: Filters",
-  "own": false,
+  "own": true,
   "setup": [],
   "steps": [],
   "look": []
@@ -688,7 +664,7 @@
  "10006283": {
   "title": "Deleted technician is offered only when it has work in the range",
   "area": "Story 5: Filters",
-  "own": false,
+  "own": true,
   "setup": [],
   "steps": [],
   "look": []
@@ -1008,14 +984,6 @@
    ]
   ]
  },
- "10006320": {
-  "title": "Expand all on a year opens every technician within 1 second",
-  "area": "Run at the end - discuss with Bilal first",
-  "own": true,
-  "setup": [],
-  "steps": [],
-  "look": []
- },
  "10006321": {
   "title": "Without See Financial Data the invoice number is plain text",
   "area": "Story 6: Technician lines",
@@ -1224,7 +1192,7 @@
  "10006345": {
   "title": "Unassigned and Deleted technician stay on top whatever the sort",
   "area": "Story 7: Columns and sorting",
-  "own": false,
+  "own": true,
   "setup": [],
   "steps": [],
   "look": []
@@ -1368,7 +1336,7 @@
  "10006363": {
   "title": "Unassigned is the first row in an export, then Deleted technician",
   "area": "Story 8: Exports",
-  "own": false,
+  "own": true,
   "setup": [],
   "steps": [],
   "look": []
@@ -1496,15 +1464,29 @@
   "own": true,
   "setup": [],
   "steps": [],
-  "look": []
+  "look": [
+   [
+    8,
+    "The report shows January 13 to December 28, 2026."
+   ],
+   [
+    10,
+    "Two locations are ticked: this one and Test-SV-13755 Location C."
+   ]
+  ]
  },
  "10006379": {
   "title": "The Expanded CSV starts with Unassigned, then Deleted technician",
   "area": "Story 8: Exports",
-  "own": false,
+  "own": true,
   "setup": [],
   "steps": [],
-  "look": []
+  "look": [
+   [
+    10,
+    "The other technicians follow A to Z, with TP-S8-23fak Ana's row and \"TP-S8-23fak Line 1\" among them."
+   ]
+  ]
  },
  "10006380": {
   "title": "The empty state offers Clear all filters when a filter is narrowed",
@@ -1515,7 +1497,7 @@
   "look": []
  },
  "10006381": {
-  "title": "The empty state has no Clear all filters when only the date differs",
+  "title": "Clear all filters does not show when only Date or Hours differs",
   "area": "Story 9: Edge and permission states",
   "own": false,
   "setup": [],
@@ -1829,7 +1811,7 @@
   "look": []
  },
  "10006415": {
-  "title": "Opening and exporting the report changes no work order or timesheet",
+  "title": "Opening and exporting the report changes no work order, timesheet or pay",
   "area": "What must not change",
   "own": true,
   "setup": [],
@@ -1869,7 +1851,7 @@
   "look": []
  },
  "10006425": {
-  "title": "Estimated Hrs read the same line estimate as Technician Efficiency",
+  "title": "Estimated Hrs read the same line estimate as the other reports",
   "area": "What must not change",
   "own": false,
   "setup": [],
@@ -2280,7 +2262,7 @@
   ]
  },
  "10006447": {
-  "title": "Design: The sort arrow shows only on the sorted header",
+  "title": "Design: The sort arrow shows on the header the table is sorted by",
   "area": "Design — how it looks",
   "own": false,
   "setup": [],
@@ -2455,20 +2437,24 @@
  "10006458": {
   "title": "Design: The Deleted technician row looks like any technician row",
   "area": "Design — how it looks",
-  "own": false,
+  "own": true,
   "setup": [],
   "steps": [],
   "look": [
    [
-    2,
+    7,
     "\"Deleted technician\" sits right after Unassigned, bold like every name, with a › chevron, no special colour and no icon."
    ],
    [
-    3,
-    "In the panel, \"Deleted technician\" is listed after \"Unassigned\" and before TP-D-31fa Aaron, ticked like the others."
+    8,
+    "In the panel, \"Deleted technician\" is listed after \"Unassigned\" and before the first technician by name, ticked like the others."
    ],
    [
-    5,
+    10,
+    "\"TP-S8-23fal Line 3\" (December 27) is listed above \"TP-S8-23fak Line 3\" (December 26): newest first."
+   ],
+   [
+    10,
     "No line row has a chevron. The Technician cell reads \"Not clocked\" on both lines."
    ]
   ]
@@ -2905,7 +2891,7 @@
   ]
  },
  "10008061": {
-  "title": "A credited part is taken off the Totals row",
+  "title": "Negative parts are taken off the Totals row",
   "area": "Story 2: Report at a glance",
   "own": false,
   "setup": [],
@@ -3310,48 +3296,6 @@
   "steps": [],
   "look": []
  },
- "10008149": {
-  "title": "When a technician's lines cannot load, Retry loads them",
-  "area": "To be Run On Staging",
-  "own": true,
-  "setup": [],
-  "steps": [],
-  "look": [
-   [
-    5,
-    "The panel closes and the table shows last year."
-   ],
-   [
-    7,
-    "Compare only the message and \"Retry\" with the attached picture; the rest of the picture is not judged here."
-   ]
-  ]
- },
- "10008150": {
-  "title": "When the report cannot load, it says so and Retry loads it",
-  "area": "To be Run On Staging",
-  "own": true,
-  "setup": [],
-  "steps": [],
-  "look": [
-   [
-    2,
-    "The \"Technician Production\" report opens on the Completed tab and lists this month's technicians."
-   ],
-   [
-    6,
-    "Compare only the message and \"Retry\" with the attached picture; the rest of the picture is not judged here."
-   ]
-  ]
- },
- "10008153": {
-  "title": "Saving a finished line again keeps a deleted technician's share",
-  "area": "Story 4: How a line is credited",
-  "own": false,
-  "setup": [],
-  "steps": [],
-  "look": []
- },
  "10008154": {
   "title": "A leftover cent stays with the same technician after a sort or filter",
   "area": "Story 4: How a line is credited",
@@ -3391,23 +3335,6 @@
   "setup": [],
   "steps": [],
   "look": []
- },
- "10008160": {
-  "title": "When more lines cannot load while scrolling, the lines already shown stay",
-  "area": "To be Run On Staging",
-  "own": true,
-  "setup": [],
-  "steps": [],
-  "look": [
-   [
-    5,
-    "The panel closes and the table shows last year."
-   ],
-   [
-    8,
-    "Compare only the message and \"Retry\" with the attached picture; the rest of the picture is not judged here."
-   ]
-  ]
  },
  "10008161": {
   "title": "A clock still running past midnight stays one row until the clock-out",
@@ -3467,7 +3394,7 @@
   "look": []
  },
  "10008394": {
-  "title": "SV-15130 - Editing an unfinished line does not put a deleted technician back on it",
+  "title": "SV-15130 - Editing an unfinished line does not bring back a deleted technician",
   "area": "Story 4: How a line is credited",
   "own": true,
   "setup": [],
@@ -3475,7 +3402,7 @@
   "look": []
  },
  "10008395": {
-  "title": "SV-15130 - A new lead technician keeps the line after a deleted technician and an edit",
+  "title": "SV-15130 - A new lead technician keeps an edited line of a deleted technician",
   "area": "Story 4: How a line is credited",
   "own": true,
   "setup": [],
@@ -3485,46 +3412,6 @@
  "10008396": {
   "title": "When Completed and Invoiced Hours cannot load, My Timesheets says so",
   "area": "To be Run On Staging",
-  "own": true,
-  "setup": [],
-  "steps": [],
-  "look": []
- },
- "10008397": {
-  "title": "Reopening a finished line does not take a deleted technician's share",
-  "area": "Story 4: How a line is credited",
-  "own": true,
-  "setup": [],
-  "steps": [],
-  "look": []
- },
- "10008398": {
-  "title": "Taking a deleted technician off a reopened line gives the others all of it",
-  "area": "Story 4: How a line is credited",
-  "own": true,
-  "setup": [],
-  "steps": [],
-  "look": []
- },
- "10008399": {
-  "title": "Taking the only, deleted technician off a reopened line makes it Unassigned",
-  "area": "Story 4: How a line is credited",
-  "own": true,
-  "setup": [],
-  "steps": [],
-  "look": []
- },
- "10008400": {
-  "title": "A technician added to a reopened line shares it with the deleted one",
-  "area": "Story 4: How a line is credited",
-  "own": true,
-  "setup": [],
-  "steps": [],
-  "look": []
- },
- "10008401": {
-  "title": "A deleted technician stays on a reopened line when the X is not saved",
-  "area": "Story 4: How a line is credited",
   "own": true,
   "setup": [],
   "steps": [],
@@ -3549,14 +3436,6 @@
  "10008406": {
   "title": "A download made after a change has the newer figures",
   "area": "Story 8: Exports",
-  "own": true,
-  "setup": [],
-  "steps": [],
-  "look": []
- },
- "10008407": {
-  "title": "A new shop sees the My Timesheets summary card with no setting to turn on",
-  "area": "Story 11: My Timesheets summary",
   "own": true,
   "setup": [],
   "steps": [],
@@ -3650,7 +3529,7 @@
  "10008589": {
   "title": "A technician deleted after invoicing keeps the line on both tabs",
   "area": "Story 4: How a line is credited",
-  "own": false,
+  "own": true,
   "setup": [],
   "steps": [],
   "look": []
@@ -3665,22 +3544,6 @@
  },
  "10008591": {
   "title": "A line clocked for a few minutes splits by the clock, not evenly",
-  "area": "Story 4: How a line is credited",
-  "own": false,
-  "setup": [],
-  "steps": [],
-  "look": []
- },
- "10008592": {
-  "title": "Taking one of two deleted technicians off a line leaves the other on it",
-  "area": "Story 4: How a line is credited",
-  "own": false,
-  "setup": [],
-  "steps": [],
-  "look": []
- },
- "10008593": {
-  "title": "A technician who replaces the deleted one on a reopened line gets all of it",
   "area": "Story 4: How a line is credited",
   "own": false,
   "setup": [],
@@ -3826,7 +3689,20 @@
   "own": true,
   "setup": [],
   "steps": [],
-  "look": []
+  "look": [
+   [
+    12,
+    "The lines of S3-19000, S2-19021 and S3-19046 show."
+   ],
+   [
+    13,
+    "The numbers run up: S3-19000, S2-19021, S3-19046. S2-19021 stands between the two S3 numbers: the prefix does not change the order."
+   ],
+   [
+    14,
+    "The numbers run down: S3-19046, S2-19021, S3-19000."
+   ]
+  ]
  },
  "10008611": {
   "title": "An export of clocked lines only says so and leaves the other lines out",
@@ -3839,10 +3715,19 @@
  "10008612": {
   "title": "The Technicians line starts with Unassigned, then Deleted technician",
   "area": "Story 8: Exports",
-  "own": false,
+  "own": true,
   "setup": [],
   "steps": [],
-  "look": []
+  "look": [
+   [
+    13,
+    "A \"Technicians:\" line lists \"Unassigned\" first, then \"Deleted technician\", then TP-S5-11fak Ana, TP-S7-17fal Ana and TP-S7-17fal Ben."
+   ],
+   [
+    13,
+    "TP-S5-11fak Zoe is not named and has no row."
+   ]
+  ]
  },
  "10008613": {
   "title": "The Summary leaves out Location and Billed Labor Rate shown on screen",
@@ -3941,12 +3826,45 @@
   "look": []
  },
  "10008625": {
-  "title": "A clock running since yesterday counts only the hours after midnight",
+  "title": "Yesterday leaves out a running clock until the technician clocks out",
   "area": "Story 11: My Timesheets summary",
   "own": true,
   "setup": [],
   "steps": [],
-  "look": []
+  "look": [
+   [
+    2,
+    "My Timesheets shows."
+   ],
+   [
+    6,
+    "Only the finished clock-in of 2.00 hours is listed. The clock-in that is still running is not listed."
+   ],
+   [
+    7,
+    "The Clock Out window opens. If the work order opens instead, click the running time once more."
+   ],
+   [
+    8,
+    "TP-S11-34fa Ana is clocked out."
+   ],
+   [
+    10,
+    "My Timesheets shows."
+   ],
+   [
+    12,
+    "The clock-in from about 6:00 PM is now listed too, with about 6.00 hours (6:00 PM to midnight)."
+   ],
+   [
+    14,
+    "The clock-in is listed from 12:00 AM to the time you clocked out."
+   ],
+   [
+    14,
+    "WO Hours on the card and in the Totals row read the hours from midnight to the clock-out."
+   ]
+  ]
  },
  "10008626": {
   "title": "The day changes at the location's midnight, not the computer's",
@@ -4018,6 +3936,44 @@
   "own": true,
   "setup": [],
   "steps": [],
-  "look": []
+  "look": [
+   [
+    8,
+    "\"TP-S6-47fa Line Fixed Labor\" and \"TP-S6-47fa Line Fixed Total\" have an empty cell under Billed Labor Rate."
+   ],
+   [
+    8,
+    "\"TP-S6-47fa Line Free\" has 0 (0 or 0.00), not an empty cell."
+   ]
+  ]
+ },
+ "10008848": {
+  "title": "Timesheet Activities also leaves a running clock out of Yesterday",
+  "area": "Prepare the day before - needs a wait past midnight",
+  "own": true,
+  "setup": [],
+  "steps": [],
+  "look": [
+   [
+    4,
+    "The table shows yesterday."
+   ],
+   [
+    6,
+    "The table lists only TP-S11-40fa Ana's finished clock-in of 2.00 hours. The clock-in that is still running is not listed."
+   ],
+   [
+    6,
+    "WO Hours in the Totals row reads 2.00. This page may leave out a closing zero: 2 is the same as 2.00."
+   ],
+   [
+    8,
+    "My Timesheets shows."
+   ],
+   [
+    10,
+    "WO Hours in the Totals row reads 2.00, the same as on Timesheet Activities."
+   ]
+  ]
  }
 }
