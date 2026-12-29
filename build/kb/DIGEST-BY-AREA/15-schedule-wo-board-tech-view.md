@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/wo-board-tech-view/PROJECT-STATE.md · build/schedule/PROJECT-STATE.md · playbook "§P — SCHEDULE QA BRANCH sv8685" · playbook "§T — AN AUTOMATED KEYBOARD SWEEP CAN CLOCK YOU IN"
 
-## Facts (118)
+## Facts (119)
 
+- Technician Production, end of the round: why a script "hangs", old rows, grey downloads, and a real lost connection · Look at the times of the step pictures first (ls -l --time-style=+%H:%M:%S), they show at once whether a run stands or crawls. (L1025 · 2026-12-29)
 - Preparing the next full round while testing is paused: make the round's files, prove no test is missing, new status page, newest wording in the run · A run can show OLD words after another session rewords tests (309 of 443 in run 90): testing-tools/run_update_versions.py --run N lists them, --apply brings the run to the newest wording and compares every result before and after. (L1019 · 2026-12-29)
 - SV-11835 (minimap) is Done and live on production v26.45.0; C682419 re-run there; a run can be signed out mid-way · First run was signed out ~1 minute in (login page in the s8 reading, restore 401): another sign-in to the shared test account (L0511). (L0616 · 2026-11-03)
 - Production v26.43.5: SV-11524 shipped, so every older WO Board script that reassigns is broken; use parked-prod-1102.mts · The lead-change message is the design's own toast, NOT a .q-notification: readers that look only at .q-notification (wob.mts toasts(), c97022 toastsOn) report "no message" (old prod run, C96957 "message":[]). (L0612 · 2026-11-02)

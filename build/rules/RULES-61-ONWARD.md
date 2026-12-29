@@ -4893,6 +4893,15 @@ test case link at the bottom of the ticket. Make it a permanent rule"*. Surfaced
 ⛔ **Supersedes** `build/skills/06-DEFECT-PREP.md` §7 (*"NO TEST CASES SECTION IN THE TICKET — HE REMOVED IT
 2026-09-17"*), kept there visible and dated.
 
+
+**AMENDED 2026-12-29 (QA lead): "FYI" IS THE LAST LINE, AND EVERY FILED DEFECT IS TOLD TO HIM AT ONCE.** His words: *"All the defects which
+you file should have Chris Ward FYI's at the bottom of the defects."* and *"Whenever you fie a defect, make sure that you post its title and
+link here aswell"*.
+(6) Below the test case link stands one last line: `FYI` and a real mention of Chris Ward (`FYI()` in
+   `build/technician-production-run/tickets/lib.py` makes it).
+(7) The moment a ticket is filed, its title, link and status go into the chat with him, not only into the final report.
+(8) For Technician Production he also asked: assigned to the developer he named, and only the link into his Slack thread of the defects, with his own key.
+
 ---
 
 ## RULE 121 — AN ISSUE THAT PRODUCTION HAS TOO IS NOT A REGRESSION (QA lead 2026-10-12, *"remember with yourself forever"*)

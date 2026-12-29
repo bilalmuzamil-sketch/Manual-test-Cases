@@ -740,6 +740,8 @@ h2. Test case
 A case that no longer exists in TestRail is left off and the omission is reported to him. The ticket number
 still goes onto the case's result in the run (113), so the link runs both ways.
 
+**Since 29 Dec 2026 one line follows it: `FYI @Chris Ward` (a real mention), the very last line of every defect; and the title and link of each filed defect are told to the QA lead in the chat at once (Rule 120, points 6 to 8).**
+
 ### 7-OLD. ⛔ SUPERSEDED 2026-10-09 BY RULE 120, KEPT DATED: NO "TEST CASES" SECTION IN THE TICKET — HE REMOVED IT 2026-09-17
 
 *"Also do not mention the test cases at the bottom."*
