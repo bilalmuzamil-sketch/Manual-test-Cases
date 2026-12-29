@@ -275,3 +275,9 @@ All records are ours and stay on the QA site; do not change them. Four at "Test-
 - **New words confirmed:** C10006388 (Authorized reads Approved in the list, then Complete), C10006424 (Date calendar, same day twice, Apply), C10008057 ($112.51, $112.51, $225.01). C10008161 repeats its own first two steps, seen on 27 Dec morning; not walked again.
 - **Not repeated:** C10006279 (needs a second user without Full View). The new version changes only how technician and labor rate choices are written in the address.
 - **Left:** nine tests for staging (C10008149, C10008150, C10008158, C10008160, C10008164 to C10008168) and C10006205 (question 27).
+
+## 29 Dec 2026, 07:30 UTC: full build verification of Technician Production started (QA lead: "And then you must automatically start Build verification for Technician Production.")
+Run 90 read live: 443 tests (QA site sv13755, v26.52.3-6efa9de). Work list: `to-verify-2026-12-29.json` (made with `../ship-to-bv/checked_since_change.py 90` and `reworded_since.py`).
+- 23 checked and not changed since · 139 where only one start sentence came in after our check ("Make sure Technician Production was last left on the Completed tab, ...") · 111 with more new words · 116 marked READY without a check line (47 of them Sales by Technician) · 49 not available yet or on hold · 5 others (4 retired).
+- Order of work: the start sentence once on screen, then the 111, then the 116, then the ones on hold. Records for Sales by Technician stand at Locations C, F, G, H. Clocks still running on purpose: see `probe/sbt_spec.mjs` (C10008625 after 10:00 UTC 29 Dec; C10008627 and C10008629 after 07:05 UTC 30 Dec).
+- Ship To is finished and handed over: `../ship-to-bv/HANDOVER-TO-TEST-RUNNING-2026-12-29.md`.
