@@ -1,0 +1,2 @@
+from draw import *
+shot('U1',(868,830,2560,3130),'The same work is on two lines (S2-77430)','Draft 1 already includes the kingpins, tie rod ends and drag link.',[('m',1)],[('a',2,{'badge_side':'right'}),('b',3,{'badge_side':'right'}),('c',4,{'badge_side':'right'}),('d',5,{'badge_side':'right'})],['1: the advisor names the job and what it consists of.','2: one 15.25 h line for the whole front end, with 2 tie rod ends.','3, 4, 5: the same kingpins, tie rod ends and drag link again, 15 h more.'],'twice.png','rv/u')
