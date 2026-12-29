@@ -40,6 +40,6 @@ export async function act3(x: Ctx, st: string, n: number): Promise<boolean> { co
   if (/^Point at one of the "Forgotten" tags/.test(st)) { await p.locator('[data-test-id=badge_forgotten_clock_out], [data-test-id^=tag_tp_forgotten]').first().hover(); await p.waitForTimeout(1200); return true; }
   if (/^Click the button under "Change Location:"/.test(st)) { const f = p.locator('.q-menu:visible').filter({ hasText: 'Change Location:' }).locator('.q-field').filter({ has: p.locator('[data-test-id=select_location]') }).first(); await f.click(); await p.waitForTimeout(1200); return true; }
   if ((m = st.match(/^Click (TP Location-\w+)\.?$/)) && (await p.locator('.q-menu:visible').count())) { const L = p.locator('.q-menu:visible, .q-dialog:visible').last(); await L.getByText(m[1], { exact: true }).first().click({ timeout: 15_000 }); await p.waitForTimeout(5000); X.homeLoc = m[1]; return true; }
-  if (/^Click your initials at the top right/.test(st)) { await act(x, 'Click your name at the top right.', n); return true; }
+  if (/^(Click your initials at the top right|Right away, click your name)/.test(st)) { await act(x, 'Click your name at the top right.', n); return true; }
   if (/^Wait until the Invoiced figures show\.?$/.test(st)) { await E.settle(p, 1500); for (let i = 0; i < 60 && !(await E.heads(p)).includes('Labor Invoiced'); i++) await p.waitForTimeout(500); await E.settle(p, 1500); return true; }
   if ((m = st.match(/^In the CSV, sort the line rows/))) return false; void switchLoc; void dark; void cardReady; void TZ; return false; }

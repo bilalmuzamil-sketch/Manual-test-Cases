@@ -8,7 +8,7 @@ for f in glob.glob(R + '/out/*/*/result.json'):
     if (j.get('lines') or j.get('stopped')) and (j['id'] not in new or t > new[j['id']][0]): new[j['id']] = (t, j, os.path.dirname(f))
 o = []; n = collections.Counter()
 for c in J(H + '/cases.json', []):
-    if 'staging' in c['area'].lower(): continue
+    if c['site'] != 'test': continue
     i = c['id']; was = ST.get(snap.get(i), str(snap.get(i))); j = new.get(i, (0, None, ''))[1]
     if not j: now = 'no result'
     elif j.get('stopped'): now = 'stopped: ' + j['stopped'][:90]

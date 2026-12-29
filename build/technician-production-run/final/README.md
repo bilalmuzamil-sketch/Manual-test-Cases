@@ -1,6 +1,8 @@
 # Technician Production, final round of run 90 (test site sv13755)
 
-**Do not start before the QA lead's green signal.** 400 tests run on the test site; the 39 Staging tests are not part of this round.
+**Do not start before the QA lead's green signal.** 405 tests run on the test site (counted on 29 Dec, 10:30 UTC); the 35 that still ask for Staging are not part of this round. Where a test runs is read from its own words (`site()` in `fetch.py`), not from its section: 10008149, 10008150, 10008160, 10008396 and 10008587 stand in "To be Run On Staging" but use data of the test site.
+
+**Words changed again? One command:** `final/refresh_words.sh` (touches no site): reads all tests, prints old and new lines, checks that the scripts understand them, makes the plan again and accepts only what is fully understood. Tests it still holds back are named; after adapting `e2e/special3.ts`: `final/refresh_words.sh --accept <id,id>`.
 
 ## Start (one line)
 
@@ -12,7 +14,7 @@ While it runs: `echo 3 > /tmp/claude-0/tp/final/final1/lanes` changes the number
 
 What it does, in this order: check again · `final/START` (time) · state of every test and result saved (`snap-start.json`) · run 90 brought to the newest words (`run_update_versions.py --run 90 --apply`, stops on any changed result) · every test read again; tests whose words changed after the scripts were made (`prepared.json`) are **held back and named**, `hold_changed.json` · time zone of our own "TP …" locations set to the one where it is morning now, a "TP Night …" location whose midnight comes in 30 to 90 minutes, one new role and two users · the queue (`plan.py`) · three easy tests first (if none runs to the end, everything stops) · new and reworked tests · all others, one location at a time · tests that measure loading, alone · second halves of the two-day tests · the 50,000-row test alone at the end · one second try for every test that stopped · a line `DONE`.
 
-Expected: about **4.7 hours with 2 browsers, 3.2 with 3** (last round's times plus making the records). The two-day tests end only after their location's midnight plus up to 4 hours.
+Expected: about **4.8 hours with 2 browsers, 3.3 with 3** (last round's times plus making the records). The two-day tests end only after their location's midnight plus up to 4 hours.
 
 Folder outside git: `/tmp/claude-0/tp/final/final1/` (`status`, `logs/`, `out/<group>/<test>/` with result.json and a picture of every step, `made/`, `queue.json`, `state.json`, `post.log`).
 
@@ -20,8 +22,8 @@ Folder outside git: `/tmp/claude-0/tp/final/final1/` (`status`, `logs/`, `out/<g
 
 - `TP_ROUND=final1 python3 looks.py [ids]` (one folder up): lines still open, with the figures seen and the folder of the pictures.
 - Looked at and right: add to `final/judged.json`: `{"<test>": {"<step>.<line>": "what was seen"}}`.
-- First run of a new script (76 tests, `firstrun.json`): look at its pictures once, then add the id to `final/cleared.json`.
-- `final/EYE.md`: 171 lines in 70 tests that only an eye can judge, by test id. A line without a rule never counts as passed.
+- First run of a new script (82 tests, `firstrun.json`): look at its pictures once, then add the id to `final/cleared.json`.
+- `final/EYE.md`: 177 lines in 73 tests that only an eye can judge, by test id. A line without a rule never counts as passed.
 
 ## Post
 
@@ -39,21 +41,20 @@ https://claude.ai/artifact/JdAwWNRvrcvfBxXbRGuzeL (slug 8eb8422f-85da-4d4a-853e-
 
 ## Proofs without the site
 
-From `build/bill-to/e2e` with `TP_ROUND=final1`, `npx playwright test -c ../../technician-production-run/e2e/playwright.config.ts tests/<name>`: `90-dry` (every set-up sentence and step understood; which lines need an eye) · `94-plan` (places, times, order → `plan.json`; then `plan.py --list`) · `95-flow` (the real set-up of all tests against a stand-in for the site) · `92-sim` (the rules against a model of the report) · `93-replay` (the rules against the tables of 27/28 December). After a test's words change: `fetch.py`, `diff.py`, adapt, `90-dry`, `94-plan`, `changed.py --save`.
+From `build/bill-to/e2e` with `TP_ROUND=final1`, `npx playwright test -c ../../technician-production-run/e2e/playwright.config.ts tests/<name>`: `90-dry` (every set-up sentence and step understood; which lines need an eye) · `94-plan` (places, times, order → `plan.json`; then `plan.py --list`) · `95-flow` (the real set-up of all tests against a stand-in for the site) · `92-sim` (the rules against a model of the report) · `93-replay` (the rules against the tables of 27/28 December). After a test's words change: `fetch.py`, `diff.py`, adapt: all in `refresh_words.sh`.
 
 ## Try first, may need a repair of the script
 
-10008594 (part window) · 10008602 (New Labor Rate window, exactly seven rates) · 10008603, 10008076 (new pairs of locations) · 10008604 (Invoice Date in last quarter) · 10008610 (which location holds the larger number) · 10008651 (Fixed Line Total) · 10008583, 10006238 (line set back after a reversal) · 10008592, 10008593, 10008595 (names on the Edit Line window) · 10008586, 10008621 (faster than the page) · 10006415 (fields of the staff record) · 10008650 (technician without company) · 10006198, 10006205, 10008407 (new shops, throw-away inbox).
+10008594 (part window) · 10008602 (New Labor Rate window, exactly seven rates) · 10008603, 10008076 (new pairs of locations) · 10008604 (Invoice Date in last quarter) · 10008610 (which location holds the larger number) · 10008651 (Fixed Line Total) · 10006298 (work of last month typed in) · 10008149, 10008150, 10008160, 10008396, 10008619 (connection off) · 10008587 · 10008583, 10006238 (line set back after a reversal) · 10008592, 10008593, 10008595 (names on the Edit Line window) · 10008586, 10008621 (faster than the page) · 10006415 (fields of the staff record) · 10008650 (technician without company) · 10006198, 10006205, 10008407 (new shops, throw-away inbox).
 
 ## Known before the start
 
 - 10008394, 10008395: likely Failed again (SV-15130, open).
-- 10008619: on a test site a lost connection opens the site's own "Environment Sleeping" page; the script keeps that page away, but the message may still be the test site's and not the product's. Then it belongs to Staging.
+- 10008149, 10008150, 10008160, 10008396, 10008619 (connection off): the script really switches the browser's connection off. Read in the code of v26.52.3: the report's own requests wait while the browser is offline instead of failing, so after "turn off, then click" there may be **no message at all** until the connection is back. If so, this is a finding for the QA lead (judge first, compare with the requirement), not a script fault. When a request does fail, a test site leaves for its "Environment Sleeping" page after about 3 seconds; the script holds that jump back and notes it. All five are in `hold.json`: nothing is posted before somebody has read the note.
 - 10008628: a technician made for a test has no password; the second sign-in is put into the same browser within the 30 seconds, everything else the browser kept is left as it is.
 - 10008598 needs the 3rd of a month or later; 10008604 Monday to Friday. In January "This month" no longer holds the ready records of 26 to 28 December: 10006309 then needs new records over three days.
 - 10006378 says "discuss with Bilal" before it is run; it is last in the queue.
 
 ## Tests a new tester could not follow as written (not edited)
 
-- 10006198: "Open the email that says you have been invited to join that organization, click Accept Invitation": while Admin is still signed in this only opens Work Orders. 10006205 and 10008407 say "Log out of ShopView first (click your initials at the top right, then Logout)"; 10006198 does not.
-- 10008596: "The records below … are put on the test site for this test. Do not make or change them yourself.": neither the location nor the names of ready records are given (other ready-record tests say "Work at the location …").
+Nothing open: 10006198 now says to log out first, and 10008596 names TP S4 and its ready work order S13755-20874.

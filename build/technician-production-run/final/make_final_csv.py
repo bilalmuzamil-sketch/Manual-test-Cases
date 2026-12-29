@@ -14,20 +14,20 @@ items, n = [], 1
 while True:
     d = g(f'/runs/90/items?per_page=200&page={n}')['data']; items += d; n += 1
     if len(d) < 200: break
-rows = []
+rows = []; CASE = {c['id']: c for c in json.load(open('cases.json'))}
 for i in items:
     r = i.get('latest_result') or {}; c = str(i['case_id'])
     if i.get('case_deleted') or ST.get(i['current_status']) == 'Skipped': continue
-    m = re.match(r'^\s*((?:SV-\d+[,\s]*)+)-\s+', i['title']); tk = m.group(1).strip() if m else ''; t = i['title'][m.end():] if m else i['title']; at = str(r.get('created_at') or '')[:19]; new = bool(START and at and at >= START[:19]); s = ST.get(r.get('status')) if new else None; w = ''
+    m = re.match(r'^\s*((?:SV-\d+[,\s]*)+)-\s+', i['title']); tk = m.group(1).strip() if m else ''; t = i['title'][m.end():] if m else i['title']; at = str(r.get('created_at') or '')[:19]; new = bool(START and at and at >= START[:19]); s = ST.get(r.get('status')) if new else None; w = ''; stg = CASE[c]['site'] != 'test' if c in CASE else bool(re.search(r'on staging', i['section_name'], re.I))   # where it runs: read from its words (fetch.py)
     if s == 'Passed': st = 'Passed'
     elif s == 'Failed': st, w = 'Failed', f'Developer fix ({tk})' if tk else 'Developer fix'
     elif s in ('Blocked', 'Retest'): st, w = 'Blocked', W.get(c, 'See the comment in the test run')
     elif c in W: st, w = 'Waiting for a colleague', W[c]
-    elif re.search(r'on staging', i['section_name'], re.I): st, w = 'Waiting for Staging', 'Technician Production to reach Staging'
+    elif stg: st, w = 'Waiting for Staging', CASE.get(c, {}).get('why_staging') or 'Release to Staging'
     elif c in ran: st = 'Run, being checked'
     else: st = 'Not run yet'
     if not new: tk = tk if st == 'Failed' else ''
-    rows.append(dict(test=i['id'], case=c, area=re.sub(r' - discuss with.*|^(Story \d+: |\d+ )', '', i['section_name']), title=t, state=st, waiting_on=w, ticket=tk, site='Staging' if re.search(r'on staging', i['section_name'], re.I) else 'Test site', tested_at=at.replace('T', ' ')[:16] + ' UTC' if new else ''))
+    rows.append(dict(test=i['id'], case=c, area=re.sub(r' - discuss with.*|^(Story \d+: |\d+ )', '', i['section_name']), title=t, state=st, waiting_on=w, ticket=tk, site='Staging' if stg else 'Test site', tested_at=at.replace('T', ' ')[:16] + ' UTC' if new else ''))
 with open('status.csv', 'w', newline='') as f: w = csv.DictWriter(f, rows[0].keys(), lineterminator='\n'); w.writeheader(); w.writerows(rows)
 print(len(rows), 'tests', dict(collections.Counter(r['state'] for r in rows)), '| start', START or 'not started')
 if not os.path.exists('tickets.csv'): open('tickets.csv', 'w').write(open('../report/tp-tickets.csv').read())

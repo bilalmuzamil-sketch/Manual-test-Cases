@@ -4,7 +4,7 @@ Order: the "yesterday" halves of the two-day tests first (before that location's
 import collections, json, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); P = json.load(open(H + '/plan.json')); a = sys.argv; opt = lambda k, d: a[a.index(k) + 1] if k in a else d
 HOLD = [i for i in opt('--hold', '').split(',') if i]; Z = json.load(open(opt('--zones', ''))) if '--zones' in a else {}; SIZE = 9
-C = [c for c in json.load(open(H + '/cases.json'))]; want = [c['id'] for c in C if 'staging' not in c['area'].lower()]; stg = [c['id'] for c in C if 'staging' in c['area'].lower()]
+C = [c for c in json.load(open(H + '/cases.json'))]; want = [c['id'] for c in C if c['site'] == 'test']; stg = [c['id'] for c in C if c['site'] != 'test']
 ids = [p['id'] for p in P]; twice = [i for i, n in collections.Counter(ids).items() if n > 1]; missing = [i for i in want if i not in ids and i not in HOLD]; extra = [i for i in ids if i not in want]; P = [p for p in P if p['id'] in want]   # extra = retired or moved to Staging since the plan was made: left out and named
 OWN = {'fresh', 'TP Main'} | {f'TP S{n}' for n in (3, 5, 6, 7, 8, 9)} | {f'TP D{n}' for n in range(1, 9)} | {f'TP Location-{l}' for l in ('A', 'B', 'C')}
 def zone(p): return 'MAIN' if p['at'] in OWN or p['at'] in ('TP Location-East',) else Z.get(p['at'], 'America/Los_Angeles')

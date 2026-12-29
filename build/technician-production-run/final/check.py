@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check.py — start.sh --check: is everything ready to start? Signs in to sv13755 (POST quick-login must answer 200), asks the site's version, proves every one of the 400 test-site tests is in the plan exactly once, lets the runner read every script, looks at the clock (month end, week day). Makes nothing, changes nothing. Last line READY or NOT READY."""
+"""check.py — start.sh --check: is everything ready to start? Signs in to sv13755 (POST quick-login must answer 200), asks the site's version, proves every test-site test is in the plan exactly once, lets the runner read every script, looks at the clock (month end, week day). Makes nothing, changes nothing. Last line READY or NOT READY."""
 import datetime as dt, json, os, re, subprocess, sys, zoneinfo
 H = os.path.dirname(os.path.abspath(__file__)); bad = []; warn = []
 def sh(a, **k): return subprocess.run(a, capture_output=True, text=True, **k)

@@ -4212,15 +4212,15 @@
    ],
    [
     "11.1",
-    "fail",
+    "ok",
     "No technician is selected.",
     "nobody ticked"
    ],
    [
     "12.1",
-    "fail",
-    "Only Andrew Burns is selected.",
-    "Date: Last month · Hours: Tech time · Lines: Clocked lines only · Technician: All technicians · Labor Rate: All labor rates · Location: No locations"
+    "ok",
+    "Only TP-S5-27fa Ana is selected.",
+    "2 in the list, ticked: TP-S5-27fa Ana"
    ],
    [
     "13.1",
@@ -4238,13 +4238,13 @@
     "15.1",
     "ok",
     "No labor rate is selected.",
-    "0 of 1 ticked"
+    "0 of 2 ticked"
    ],
    [
     "16.1",
-    "fail",
+    "ok",
     "Only TP-S5-27fa Rate-A is selected.",
-    "1 in the list, ticked: nobody"
+    "2 in the list, ticked: TP-S5-27fa Rate-A"
    ],
    [
     "17.1",
@@ -4260,9 +4260,9 @@
    ],
    [
     "19.1",
-    "fail",
+    "ok",
     "Both locations are selected.",
-    "3 in the list, ticked: nobody"
+    "2 in the list, ticked: TP Location-A, TP Location-B"
    ],
    [
     "20.1",
@@ -4284,9 +4284,9 @@
    ],
    [
     "23.1",
-    "fail",
-    "The report opens on Invoiced with Date Last month, Hours Tech time, Lines Clocked lines only, only Andrew Burns selected, only TP-S5-27fa Rate-A selected and both locations selected.",
-    "Invoiced; Date: Last month · Hours: Tech time · Lines: Clocked lines only · Technician: All technicians · Labor Rate: No labor rates · Location: No locations"
+    "ok",
+    "The report opens on Invoiced with Date Last month, Hours Tech time, Lines Clocked lines only, only TP-S5-27fa Ana selected, only TP-S5-27fa Rate-A selected and both locations selected.",
+    "Invoiced; Date: Last month · Hours: Tech time · Lines: Clocked lines only · Technician: TP-S5-27fa Ana · Labor Rate: TP-S5-27fa Rate-A · Location: All locations"
    ]
   ],
   "unknown": []
@@ -12247,9 +12247,9 @@
    ],
    [
     "11.1",
-    "ok",
+    "fail",
     "\"TP-S6-30fa Line 1\" shows today's date at TP Location-East, for example \"Oct 27 2025\".",
-    "TP-S6-30fa Line 1: Date Dec 29 2026; the date there now is Dec 29 2026"
+    "TP-S6-30fa Line 1: Date Dec 29 2026; the date there now is Dec 30 2026"
    ],
    [
     "11.2",
@@ -14835,6 +14835,174 @@
   ],
   "unknown": []
  },
+ "10008149": {
+  "title": "When a technician's lines cannot load, Retry loads them",
+  "lines": [
+   [
+    "1.1",
+    "ok",
+    "The Reports menu opens.",
+    "the menu shows Technician Production"
+   ],
+   [
+    "2.1",
+    "ok",
+    "The \"Technician Production\" report opens on the Completed tab.",
+    "Technician Production, Completed tab"
+   ],
+   [
+    "3.1",
+    "ok",
+    "The Date panel opens.",
+    "the panel is open"
+   ],
+   [
+    "4.1",
+    "ok",
+    "\"Last year\" is picked and the report starts to load last year.",
+    "Date: Last year; Totals undefined"
+   ],
+   [
+    "5.1",
+    "look",
+    "The panel closes and the table shows last year.",
+    ""
+   ],
+   [
+    "6.1",
+    "fail",
+    "The connection is off. The technician rows still show.",
+    "the browser reports no connection, a test request fails; 0 rows"
+   ],
+   [
+    "7.1",
+    "ok",
+    "Under that technician, \"Something went wrong loading these lines.\" shows with a \"Retry\" button.",
+    "the message and \"Retry\" show"
+   ],
+   [
+    "7.2",
+    "look",
+    "The message is small red text in the middle of the table, in a row directly under that technician. To its right is a blue round arrow with a blue \"Retry\", with no box around them.",
+    "the message: "
+   ],
+   [
+    "7.3",
+    "fail",
+    "The technician rows and the Totals row still show their figures.",
+    "0 rows (Totals among them) as before the click"
+   ],
+   [
+    "7.4",
+    "look",
+    "Compare only the message and \"Retry\" with the attached picture; the rest of the picture is not judged here.",
+    "the design picture is attached to the test"
+   ],
+   [
+    "8.1",
+    "fail",
+    "The connection is back.",
+    "the browser is connected again (the page is https://t/reports/technician-production)"
+   ],
+   [
+    "9.1",
+    "fail",
+    "The message goes away and the lines of that technician show.",
+    "the message still shows; 0 technicians, 0 lines"
+   ]
+  ],
+  "unknown": [
+   "Turn the internet connection on again.",
+   "Click \"Retry\" under the technician."
+  ]
+ },
+ "10008150": {
+  "title": "When the report cannot load, it says so and Retry loads it",
+  "lines": [
+   [
+    "1.1",
+    "ok",
+    "The Reports menu opens.",
+    "the menu shows Technician Production"
+   ],
+   [
+    "2.1",
+    "look",
+    "The \"Technician Production\" report opens on the Completed tab and lists this month's technicians.",
+    ""
+   ],
+   [
+    "3.1",
+    "ok",
+    "The Date panel opens.",
+    "the panel is open"
+   ],
+   [
+    "4.1",
+    "fail",
+    "The connection is off. The Date panel is still open.",
+    "the browser reports no connection, a test request fails; 0 rows, panel open"
+   ],
+   [
+    "5.1",
+    "ok",
+    "\"Last year\" is picked and the report tries to load last year.",
+    "Date: Last year"
+   ],
+   [
+    "6.1",
+    "ok",
+    "The panel closes.",
+    "the panel is closed"
+   ],
+   [
+    "6.2",
+    "ok",
+    "Above the table, \"Something went wrong loading this report. Please try again.\" shows with a \"Retry\" button.",
+    "the message and \"Retry\" show"
+   ],
+   [
+    "6.3",
+    "look",
+    "The message is red text that starts at the left edge of the table, between the filter chips and the column headers. Right after it is a blue round arrow with a blue \"Retry\". The column headers still show, and nothing covers the chips or the headers.",
+    "the message: "
+   ],
+   [
+    "6.4",
+    "ok",
+    "The table is empty: the technicians and figures of this month are gone, so no old figures stay beside the message.",
+    "no rows"
+   ],
+   [
+    "6.5",
+    "fail",
+    "The table does not say \"No record matches these filters\".",
+    "it says so"
+   ],
+   [
+    "6.6",
+    "look",
+    "Compare only the message and \"Retry\" with the attached picture; the rest of the picture is not judged here.",
+    "the design picture is attached to the test"
+   ],
+   [
+    "7.1",
+    "fail",
+    "The connection is back.",
+    "the browser is connected again (the page is https://t/reports/technician-production)"
+   ],
+   [
+    "8.1",
+    "fail",
+    "The message goes away and the technicians and the Totals row of last year show.",
+    "the message still shows; 0 technicians, 0 lines"
+   ]
+  ],
+  "unknown": [
+   "Turn the internet connection on again.",
+   "Click \"Retry\"."
+  ]
+ },
  "10008153": {
   "title": "Saving a finished line again keeps a deleted technician's share",
   "lines": [
@@ -15126,6 +15294,94 @@
    "Scroll down slowly to the last technician."
   ]
  },
+ "10008160": {
+  "title": "When more lines cannot load while scrolling, the lines already shown stay",
+  "lines": [
+   [
+    "1.1",
+    "ok",
+    "The Reports menu opens.",
+    "the menu shows Technician Production"
+   ],
+   [
+    "2.1",
+    "ok",
+    "The \"Technician Production\" report opens on the Completed tab.",
+    "Technician Production, Completed tab"
+   ],
+   [
+    "3.1",
+    "ok",
+    "The Date panel opens.",
+    "the panel is open"
+   ],
+   [
+    "4.1",
+    "ok",
+    "\"Last year\" is picked and the report starts to load last year.",
+    "Date: Last year; Totals undefined"
+   ],
+   [
+    "5.1",
+    "look",
+    "The panel closes and the table shows last year.",
+    ""
+   ],
+   [
+    "6.1",
+    "fail",
+    "The first lines show.",
+    "0 lines drawn"
+   ],
+   [
+    "7.1",
+    "fail",
+    "The connection is off. The lines still show.",
+    "the browser reports no connection, a test request fails; 0 rows"
+   ],
+   [
+    "8.1",
+    "fail",
+    "The lines that were already there stay.",
+    "undefined lines before the connection went off, undefined read while scrolling down"
+   ],
+   [
+    "8.2",
+    "ok",
+    "After them, \"Something went wrong loading these lines.\" shows with a \"Retry\" button.",
+    "the message and \"Retry\" show"
+   ],
+   [
+    "8.3",
+    "look",
+    "The message is small red text in the middle of the table, in a row of its own. To its right is a blue round arrow with a blue \"Retry\", with no box around them.",
+    "the message: "
+   ],
+   [
+    "8.4",
+    "look",
+    "Compare only the message and \"Retry\" with the attached picture; the rest of the picture is not judged here.",
+    "the design picture is attached to the test"
+   ],
+   [
+    "9.1",
+    "fail",
+    "The connection is back.",
+    "the browser is connected again (the page is https://t/reports/technician-production)"
+   ],
+   [
+    "10.1",
+    "fail",
+    "The message goes away and the next lines show below the earlier ones.",
+    "the message still shows; 0 technicians, 0 further lines read while scrolling on"
+   ]
+  ],
+  "unknown": [
+   "Scroll down through the lines until no more come.",
+   "Turn the internet connection on again.",
+   "Click \"Retry\" under the technician."
+  ]
+ },
  "10008161": {
   "title": "A clock still running past midnight stays one row until the clock-out",
   "lines": [
@@ -15163,7 +15419,7 @@
     "5.1",
     "look",
     "The Clock Out window opens. If the work order opens instead, click the running time once more.",
-    "Clocked Hours: WO Hours 6.56 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 6.56, Internal 0.00, Total 6.56"
+    "Clocked Hours: WO Hours 8.39 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 8.39, Internal 0.00, Total 8.39"
    ],
    [
     "6.1",
@@ -15838,6 +16094,124 @@
    "Click \"Complete All Lines\".",
    "If there is a TP-S4-45fa Ana row, click its chevron.",
    "If there is a \"Deleted technician\" row, click its chevron."
+  ]
+ },
+ "10008396": {
+  "title": "When Completed and Invoiced Hours cannot load, My Timesheets says so",
+  "lines": [
+   [
+    "1.1",
+    "ok",
+    "The Reports menu opens.",
+    "the menu shows Technician Production"
+   ],
+   [
+    "2.1",
+    "ok",
+    "The \"Technician Production\" report opens on the Completed tab.",
+    "Technician Production, Completed tab"
+   ],
+   [
+    "3.1",
+    "ok",
+    "The Date panel opens.",
+    "the panel is open"
+   ],
+   [
+    "4.1",
+    "ok",
+    "\"Last year\" is picked and the report starts to load last year.",
+    "Date: Last year; Totals undefined"
+   ],
+   [
+    "5.1",
+    "fail",
+    "The panel closes. The table shows last year.",
+    "Date: Last year; Totals undefined"
+   ],
+   [
+    "6.1",
+    "ok",
+    "The Location panel opens.",
+    "the panel is open"
+   ],
+   [
+    "7.1",
+    "fail",
+    "Both locations are ticked.",
+    "3 in the list, ticked: nobody"
+   ],
+   [
+    "8.1",
+    "fail",
+    "The panel closes. The table shows last year for both locations.",
+    "Date: Last year; Totals undefined"
+   ],
+   [
+    "9.1",
+    "fail",
+    "The report shows last year again.",
+    "Date: Last year; Totals undefined"
+   ],
+   [
+    "10.1",
+    "ok",
+    "The menu opens.",
+    "menu"
+   ],
+   [
+    "11.1",
+    "fail",
+    "The download starts.",
+    "no request for a file"
+   ],
+   [
+    "12.1",
+    "fail",
+    "The menu opens.",
+    "the profile menu opened, My Timesheets is in it"
+   ],
+   [
+    "13.1",
+    "fail",
+    "The card shows Clocked Hours with WO Hours 0.50 or more.",
+    "WO Hours undefined, undefined ms after the click on the download"
+   ],
+   [
+    "13.2",
+    "fail",
+    "Completed Hours and Invoiced Hours are still loading: no figures yet.",
+    "undefined grey loading bars; the card reads: undefined"
+   ],
+   [
+    "14.1",
+    "fail",
+    "The card shows \"Something went wrong loading this report. Please try again.\"",
+    "the card reads: undefined; failed requests: undefined"
+   ],
+   [
+    "14.2",
+    "fail",
+    "Completed Hours and Invoiced Hours are not on the card.",
+    "the card reads: undefined"
+   ],
+   [
+    "14.3",
+    "fail",
+    "Clocked Hours still shows, with the same WO Hours.",
+    "WO Hours undefined before, undefined after"
+   ],
+   [
+    "15.1",
+    "fail",
+    "The connection is back.",
+    "the browser is connected again (the page is https://t/timesheets)"
+   ]
+  ],
+  "unknown": [
+   "Reload the page.",
+   "Right away, click your name at the top right.",
+   "Turn the internet connection on again."
   ]
  },
  "10008397": {
@@ -17068,6 +17442,65 @@
   ],
   "unknown": []
  },
+ "10008587": {
+  "title": "A part credited back on its own keeps its minus amount",
+  "lines": [
+   [
+    "1.1",
+    "ok",
+    "The Reports menu opens.",
+    "the menu shows Technician Production"
+   ],
+   [
+    "2.1",
+    "ok",
+    "The \"Technician Production\" report opens on the Completed tab.",
+    "Technician Production, Completed tab"
+   ],
+   [
+    "3.1",
+    "ok",
+    "The Date panel opens.",
+    "the panel is open"
+   ],
+   [
+    "4.1",
+    "fail",
+    "The calendar shows November 2025.",
+    "Date"
+   ],
+   [
+    "5.1",
+    "ok",
+    "The start date is set.",
+    "the picked day is blue in the calendar; Date"
+   ],
+   [
+    "6.1",
+    "fail",
+    "The end date is set.",
+    "the panel reads \"Range: undefined days\""
+   ],
+   [
+    "7.1",
+    "fail",
+    "The report shows November 13 to 14, 2025.",
+    "Date: This month"
+   ],
+   [
+    "8.1",
+    "fail",
+    "The line of S3-11305 is listed with Labor Earned $0.00, Parts Earned (-$19.09) and Subtotal (-$19.09).",
+    "the line is not listed under Unassigned"
+   ]
+  ],
+  "unknown": [
+   "With the arrows beside the month and the year, show November 2025 in the calendar.",
+   "In the calendar, click November 13, 2025.",
+   "In the calendar, click November 14, 2025.",
+   "Click \"Apply\"."
+  ]
+ },
  "10008588": {
   "title": "Negative parts split between technicians keep their minus amounts",
   "lines": [
@@ -17605,48 +18038,83 @@
    ],
    [
     "3.1",
-    "fail",
-    "The Invoiced tab shows. TP-S5-53fa Ana reads Labor Invoiced $440.00 (300 + 100 + the 40 fee).",
-    "Technician Production, Invoiced tab; no row for TP-S5-53fa Ana"
+    "ok",
+    "The Invoiced tab shows.",
+    "Technician Production, Invoiced tab"
    ],
    [
     "4.1",
+    "ok",
+    "The Date panel opens.",
+    "the panel is open"
+   ],
+   [
+    "5.1",
+    "fail",
+    "The calendar shows December 2026.",
+    "Date"
+   ],
+   [
+    "6.1",
+    "ok",
+    "The start date is set.",
+    "the picked day is blue in the calendar; Date"
+   ],
+   [
+    "7.1",
+    "fail",
+    "The end date is set.",
+    "the panel reads \"Range: undefined days\""
+   ],
+   [
+    "8.1",
+    "fail",
+    "The report shows December 29, 2026. TP-S5-53fa Ana reads Labor Invoiced $440.00 (300 + 100 + the 40 fee).",
+    "Date: This month; no row for TP-S5-53fa Ana"
+   ],
+   [
+    "9.1",
     "ok",
     "The Labor Rate panel opens.",
     "the panel is open"
    ],
    [
-    "5.1",
+    "10.1",
     "ok",
     "No labor rate is selected.",
     "0 of 1 ticked"
    ],
    [
-    "6.1",
+    "11.1",
     "fail",
     "TP-S5-53fa Ana reads Labor Invoiced $330.00 (300 + 3/4 of 40), not $340.00.",
     "no row for TP-S5-53fa Ana"
    ],
    [
-    "7.1",
+    "12.1",
     "fail",
     "TP-S5-53fa Ana reads Labor Invoiced $440.00.",
     "TP-S5-53fa Ana Labor Invoiced no row"
    ],
    [
-    "8.1",
+    "13.1",
     "fail",
     "TP-S5-53fa Ana reads Labor Invoiced $110.00 (100 + 1/4 of 40), not $140.00.",
     "no row for TP-S5-53fa Ana"
    ],
    [
-    "8.2",
+    "13.2",
     "fail",
     "The two rates alone add back to all rates: $330.00 + $110.00 = $440.00.",
     "$330.00, $110.00 and $440.00 were each read on the technician's row in this test"
    ]
   ],
-  "unknown": []
+  "unknown": [
+   "With the arrows beside the month and the year, show December 2026 in the calendar.",
+   "In the calendar, click December 29, 2026.",
+   "In the calendar, click December 29, 2026 again.",
+   "Click \"Apply\"."
+  ]
  },
  "10008597": {
   "title": "A link to another location opens for a user who has only one location",
@@ -19267,7 +19735,7 @@
     "4.1",
     "fail",
     "The connection is off.",
-    "the browser reports no connection"
+    "the browser reports no connection, a test request fails; 2 rows"
    ],
    [
     "5.1",
@@ -19279,7 +19747,7 @@
     "6.1",
     "fail",
     "The connection is back.",
-    "connected; the page is undefined"
+    "the browser is connected again (the page is https://t/reports/technician-production)"
    ],
    [
     "7.1",
@@ -19633,13 +20101,13 @@
     "4.1",
     "fail",
     "WO Hours on the card reads the time since midnight (for example about 9.00 at 9:00 AM), not the whole time since the clock-in (about 15.00).",
-    "WO Hours 6.55; since midnight at the location 0.56"
+    "WO Hours 8.38; since midnight at the location 2.39"
    ],
    [
     "4.2",
     "ok",
     "WO Hours and Total Hours in the Totals row read the same as the card.",
-    "Clocked Hours: WO Hours 6.55 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 6.55, Internal 0.00, Total 6.55"
+    "Clocked Hours: WO Hours 8.38 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 8.38, Internal 0.00, Total 8.38"
    ],
    [
     "5.1",
@@ -19651,7 +20119,7 @@
     "6.1",
     "fail",
     "WO Hours on the card and in the Totals row read about 6.00 (6:00 PM to midnight).",
-    "Clocked Hours: WO Hours 6.55 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 6.55, Internal 0.00, Total 6.55"
+    "Clocked Hours: WO Hours 8.38 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 8.38, Internal 0.00, Total 8.38"
    ]
   ],
   "unknown": []

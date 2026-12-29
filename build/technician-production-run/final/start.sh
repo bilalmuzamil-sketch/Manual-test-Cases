@@ -1,6 +1,6 @@
 #!/bin/bash
 # start.sh — the whole final round of run 90 with one command. ONLY AFTER THE QA LEAD'S GREEN SIGNAL.
-#   start.sh --check      proves that everything is ready (sign-in, all 400 tests in the plan once, scripts readable); makes and changes nothing
+#   start.sh --check      proves that everything is ready (sign-in, every test-site test in the plan once, scripts readable); makes and changes nothing
 #   start.sh [--lanes N]  starts (or goes on with) the round in the background, 2 browsers unless told otherwise; change while it runs:  echo 3 > /tmp/claude-0/tp/final/final1/lanes
 #   start.sh --status     the last lines and the counts          start.sh --stop   stops the round (the same command goes on where it stopped)
 export TP_ROUND=${TP_ROUND:-final1}; R=/tmp/claude-0/tp/final/$TP_ROUND; HERE="$(cd "$(dirname "$0")" && pwd)"; T="$HERE/.."; TT="$HERE/../../testing-tools"

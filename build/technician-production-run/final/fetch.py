@@ -9,6 +9,14 @@ while True:
     if len(d) < 200: break
 def body(i): d = g(f"/cases/{i['case_id']}"); return d.get('data', d)
 with cf.ThreadPoolExecutor(8) as ex: C = list(ex.map(body, items))
+def site(pre, exp):
+    """Where a test can run, read from its own words (29 Dec 2026: the section name says nothing any more, some of its tests now use data of the test site). Returns ('test', '') or ('staging', reason for the status page)."""
+    t = [l for l in pre if re.search(r'deployed to staging|already on staging|on staging, |Staging (Heavy Duty|Lethbridge)', l) and not re.search(r'that is checked on staging', l)]
+    if not t: return 'test', ''
+    a = '\n'.join(pre)
+    if re.search(r'pictures? show|BEFORE-|before this feature was deployed there', a): return 'staging', 'Release to Staging: it is compared with pictures taken on Staging before the release'
+    if re.search(r'S2-\d+|before the release|did not have this feature', a): return 'staging', 'Release to Staging: it uses records made on Staging before the release'
+    return 'staging', 'Release to Staging: its words ask for Staging after the release'
 out, retired, stale, IT = [], [], [], []; secs = []
 for i, c in zip(items, C):
     if i['section_name'] not in secs: secs.append(i['section_name'])
@@ -18,7 +26,7 @@ for i, c in zip(items, C):
         s = re.match(r'Step (\d+):$', l)
         if s: k = s.group(1); E[k] = []
         else: E.setdefault(k, []).append(l)
-    out.append(dict(id=str(i['case_id']), item=str(i['id']), title=i['title'], section=f"{secs.index(i['section_name']) + 1:02d}", area=i['section_name'], refs=i['refs'], pre=lines(pre), steps=lines(st), exp=E, pics=re.findall(r'^[-\s]*([\w.-]+\.png)$', whole, re.M)))
+    out.append(dict(id=str(i['case_id']), item=str(i['id']), title=i['title'], section=f"{secs.index(i['section_name']) + 1:02d}", area=i['section_name'], refs=i['refs'], pre=lines(pre), steps=lines(st), exp=E, pics=re.findall(r'^[-\s]*([\w.-]+\.png)$', whole, re.M))); out[-1]['site'], out[-1]['why_staging'] = site(out[-1]['pre'], E)
     IT.append({**{q: i.get(q) for q in ('id', 'case_id', 'case_version_id', 'title', 'section_id', 'section_name', 'refs', 'assigned_to', 'current_status')}, 'version_no': c.get('version_no'), 'automation_status': c.get('automation_status'), 'created_by': c.get('created_by')})
     if i.get('is_latest_version') is False: stale.append(i['case_id'])
 json.dump(IT, open(H + '/items.json', 'w'), indent=0); json.dump(out, open(H + '/cases.json', 'w'), indent=0, ensure_ascii=False)
