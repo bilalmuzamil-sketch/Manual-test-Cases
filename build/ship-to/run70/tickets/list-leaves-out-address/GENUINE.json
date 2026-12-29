@@ -1,0 +1,90 @@
+{
+ "claim": "On a work order the Ship To list can open without one of the customer's saved addresses and stays like that, with no message, until it is closed and opened again.",
+ "title": "Ship To – Address List on a Work Order Can Leave Out a Saved Address until It Is Opened Again",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "speed of my computer",
+    "value": "the fault needs a computer too busy to draw for about 0.2 to 0.4 s; with normal drawing 0 of 56 openings, also with the processor 4 and 8 times slower",
+    "why_it_could_cause_this": "my runs used many browsers at once"
+   },
+   {
+    "setting": "customer addresses",
+    "value": "both addresses are in the server answer and in the list component each time",
+    "why_it_could_cause_this": "a missing record would look the same"
+   }
+  ],
+  "what_would_make_this_my_fault": "the picture taken before the answer arrived, or the address not saved yet",
+  "how_ruled_out": "the answer had arrived (the pencil shows, no turning circle), the row was still missing seconds later, and closing and opening the same list showed it",
+  "finding_gate": "n/a: positive control in every round, the same list opened again shows all addresses"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-29",
+  "result": "not_on_production",
+  "evidence": "",
+  "not_on_production_reason": "Ship To is new: it goes to production with the release of 30 Dec 2026, so production has no Ship To list."
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Ship To PRD (Confluence 1044676610)",
+   "version": "43",
+   "section": "S6-R1",
+   "read_on": "2026-12-29",
+   "quote": "The list shows the customer's name with \"This customer\" under it, the document's one-off address when it has one (S5-R6), then the saved addresses A to Z by name, then any new address still held until the customer or asset window is saved, then a divider and \"Add Address\" last."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "#fs-bill-to-ship-to, the 25 newest messages to 29 Dec 13:45 UTC: nothing about addresses missing from the list",
+  "jira_search": "project SV, Bug and Story Defect, 400 days: text \"saved address\" missing / address not listed / options missing dropdown / dropdown shows only one: 50 newest read, none about this; \"Ship To\" list and dropdown titles: 7 read, none",
+  "newest_po_statements": "none found on this",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "the same Ship To list opened a second time shows every saved address",
+   "Ship To list on a computer that is not overloaded: 56 of 56 openings complete"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 11,
+  "build": "v26.52.5-c960de8",
+  "last_reproduced_at": "2026-12-29T16:07:00+00:00",
+  "evidence": "by itself in full test rounds 26 Dec 12:12, 28 Dec 04:35 and 22:12, 29 Dec 14:03 UTC and once in the checks of SV-15114; on purpose on this build 4 of 4 and 2 of 2; address-left-out.png, build/ship-to/evidence/ship-to-list-short-1229"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND created >= -400d AND issuetype in (Bug, \"Story Defect\") AND (text ~ \"\\\"saved address\\\" missing\" OR text ~ \"address not listed\" OR text ~ \"options missing dropdown\" OR text ~ \"dropdown shows only one\")",
+  "results_read": 57,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13632",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the addresses reach the page, the list does not draw one of them and gives no sign of it"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "click the Ship To field on a work order while the computer is very busy"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "seen on Staging v26.52.5-c960de8"
+ },
+ "C10_tolerance": {
+  "agreed_tolerance": "none found",
+  "inside_it": false
+ },
+ "C12_passed_on_qa_before": {
+  "passed_before": true,
+  "which_result": "10005635, Passed on the QA branch and in every Staging round after it was run again",
+  "why_not_caught": "it did not show on the QA branch; on Staging I saw the short list and only ran the test again",
+  "checked_again_how": "fresh records on the newest build, cause found, control: the same list opened again and normal openings",
+  "reported_to_him": "chat 29 Dec 2026, final Ship To report",
+  "his_yes": "yes, file the address list fault as a small defect and make it reflect in the Artifact too."
+ }
+}

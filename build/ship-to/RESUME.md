@@ -4,7 +4,8 @@
 - **549 of 549 Passed today on Staging** (4 more items are retired), nothing failed, every item has a new result, none lost (`run70_snapshot.py --compare`). 70 tests have two results of today: repeated after a new Staging version, or posted again with a better picture.
 - Versions: v26.52.5-c02580c until 13:42 UTC, -5537b2e (SV-15114) from 13:43, -c960de8 (accounting command-line tools, no Ship To) from about 15:14; each result names its own.
 - After SV-15114 the 81 tests it can touch ran again; after c960de8 the four AccountingHub tests. SV-15114: 34 checks passed on its site and on Staging, Ready for Production.
-- **Left:** 10005583, 10005584, 10005822, 10005884 expect the question SV-15114 took away; 14 tests drafted by the build verification session, to be run when they are in run 70. Fixed values list on 30 Dec (IN-FLIGHT 24). Questions W99 (rare list fault, evidence/ship-to-list-short-1229), W100 (two tabs).
+- **Left:** 10005583, 10005584, 10005822, 10005884 expect the question SV-15114 took away; 14 tests drafted by the build verification session, to be run when they are in run 70. Fixed values list on 30 Dec (IN-FLIGHT 24). **SV-15283** (rare list fault, Open, parent SV-13632; `run70/tickets/list-leaves-out-address/`, made at will with one console line: `e2e/tests/185-list-short-console.spec.ts`). Question W100 (two tabs) open.
+- **The YES for the release is for v26.52.5-c960de8.** Not on Staging yet at 16:10 UTC: 197 changed files on develop (invoices, work orders, QuickBooks; none of Ship To itself). If they come to Staging before the release: repeat the invoice, print, credit, QuickBooks and AccountingHub tests.
 - Settings read back (`e2e/tests/184-settings-after-run.spec.ts`, `101-qb-us-map` MODE=read): Internal Work Orders on, Require Review off, modern layout, Las Goku matches empty and its own tax HST.
 - Page: https://claude.ai/artifact/PFhmkCPxh5ZbeaNkSKCvAc (upload needs shared_live "org"). Traps: L1022.
 
