@@ -368,3 +368,13 @@ Recall: shopcoach shared part, keyboard, saved line compare → SV-15250 (shared
 - Seen: "Tech needs 20 minutes more" on 1.5 h gives 2 h (rounded up to a quarter hour, the reply says 2 h; S2-82272).
 
 Next (round 17): when Staging gets a new ShopCoach version, re-check our open functional tickets first; otherwise longer real shop conversations, a unit with a long history, and the portal copy of the estimate. Prefixes used up to et_e; next eu_.
+
+## Round 17 (29 December 2026; Staging v26.52.5-15cfb97, ShopCoach develop still ee188c6)
+Recall: shopcoach was replaced, action word, both sides → SV-15198 (finished work planned), 15208 (look words), 15218 (same work twice) read; none covers the rename.
+- **Filed SV-15299** (Functional, Joe, FYI Stefan): a complaint with an action word anywhere in it becomes that job. "Transmission won't change gears" = Change transmission, new transmission, 13 to 15 h (3 of 3: S2-82321, 82330, 82331); "Turbo makes a noise when he changes gears" = new turbo 8 h (82336); "can't change gear" = new clutch 12 h (82335); "Governor was replaced last week" = new compressor (82286, 82289, 82297); batteries (82292, 82299); pads (82295, 82301); 12 more only wrongly named. Right without the word (82333, 82334, 82298, 82300). Cause: LineBuilderLineValidator::checkedName L637-638 (action words matched anywhere in the message). Description rewritten once around the transmission example; comment 85261 = also on a later message (82312). Annotation check: 8 marks in 2 pictures, all viewed, clean.
+- SV-15218 comment 85260 (LLM): declined one-side job wanted again on both sides: the other side's new job gets 2 parts, 6 of 10.
+- SV-15198 comment 85263 (LLM): "Diagnose boss", "Diagnose prices", "Diagnose losing money".
+- Right: seven long conversations of 4 to 5 messages saved correctly (S2-82277 to 82280, 82339, 82341, 82342); "Total 5 hours" and other messages are refused while a question is open, with a clear reply (82340).
+- Seen, not filed: "No start. Load is late, driver is stuck." refused 1 of 8 (82348); belt planned again under the tensioner (82342, kind of SV-15250).
+
+Next (round 18): other fixed word lists used out of context: PUT_NEW_PATTERN, NAMED_SERVICE_PATTERN, REPAIR_ACTIONS and LOOK_PATTERN in LineBuilderLineValidator, component word lists; a unit with a long history; portal copy of the estimate. Prefixes used up to fc_h; next fd_.

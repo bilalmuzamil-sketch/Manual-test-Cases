@@ -1,0 +1,88 @@
+## ew_f S-82310
+> Truck pulls right. Alignment was done last month by the tire shop. Replace the left front shock, it's leaking. [200 10s]
+   SC: Quote the left front shock as its own line? It may come from the truck pull diagnosis.
+     1[ ]Diagnose truck pulls right|pending|est None tech None||
+     2[ ]Replace left front shock|pending|est None tech None||
+## ew_g S-82311
+> Diagnose the air leak. Compressor was replaced in the spring. [200 29s]
+   SC: **Plan ready: 1 line, 1 h estimated time.** - Air leak diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit.
+     1[x]Diagnose air leak|done|est 1 tech 1||
+## ew_e S-82309
+> Replace the left rear mudflap and the horn. [200 29s]
+   SC: **Plan ready: 2 lines, 1.25 h estimated time.** - Left rear mudflap: 0.5 h recommended (estimate 0.4 h). No history for this job on this unit. - Horn: 0.75 h recommended (estimate 0.7 h). No history for this job on this unit. - Assumed the left rear mudflap: Estimate assumes existing mounting hardware is reusable; the horn: Esti
+     1[x]Replace left rear mudflap|done|est 0.5 tech 0.5|1xLeft rear mudflap|
+     2[x]Horn|done|est 0.75 tech 0.75|1xAir horn; -1xAir horn mounting hardware|
+> He also wants the mudflap on the other side. [200 22s]
+   SC: **Changed the plan.** The plan is 3 lines, 1.75 h selected. - Added the right rear mudflap (0.5 h). Changed only what your note asked for: “He also wants the mudflap on the other side.”
+     1[x]Replace left rear mudflap|done|est 0.5 tech 0.5|1xLeft rear mudflap|
+     2[x]Horn|done|est 0.75 tech 0.75|1xAir horn; -1xAir horn mounting hardware|
+     3[x]Replace right rear mudflap|done|est 0.5 tech 0.5|1xRight-rear mudflap|
+* Add -> 200 {'data': {'plan': {'id': '01a2c31f-2673-71cb-9bcb-77785f433193', 'thread_id': '01a2c31f-143b-728c-b796-3bfd551269e8', 'work_order_id': '1d0f0e0c-df82-4817-8f51-
+## ew_h S-82312
+> Replace the horn. [200 54s]
+   SC: **Plan ready: 1 line, 0.75 h estimated time.** - Horn: 0.75 h recommended (estimate 0.7 h). No history for this job on this unit. - Assumed the horn: Estimate assumes ordinary access to the air horn without cab-trim or major body disassembly. Change any of them on the line.
+     1[x]Replace the horn|done|est 0.75 tech 0.75|1xAir horn|
+> Also the engine is overheating. Thermostat was replaced last week by another shop. [200 19s]
+   SC: **Added 1 line to the plan, 1 h.** The plan is now 2 lines, 1.75 h selected. - Engine overheating diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit.
+     1[x]Replace the horn|done|est 0.75 tech 0.75|1xAir horn|
+     2[x]Replace engine overheating|done|est 1 tech 1||
+## ew_a S-82305
+> Replace the left headlight assembly. Horn is weak, replace it. [200 39s]
+   SC: **Plan ready: 2 lines, 1.5 h estimated time.** - Headlight assembly: 1 h recommended (estimate 0.8 h). No history for this job on this unit. - Horn: 0.5 h recommended (estimate 0.5 h). No history for this job on this unit.
+     1[x]Replace the left headlight assembly|done|est 1 tech 1|1xLeft headlamp assembly|
+     2[x]Replace horn|done|est 0.5 tech 0.5|1xAir horn assembly|
+> Customer declined the headlight. [200 7s]
+   SC: **Changed the plan.** The plan is 1 line, 0.5 h selected. - Removed the headlight assembly: The customer declined the headlight replacement. As you asked: “Customer declined the headlight.”
+     1[ ]Replace the left headlight assembly|removed|est None tech None||
+     2[x]Replace horn|done|est 0.5 tech 0.5|1xAir horn assembly|
+> He changed his mind, do the headlights, both sides. [200 22s]
+   SC: **Added 1 line to the plan, 1.25 h.** The plan is now 2 lines, 1.75 h selected. - Headlights: 1.25 h recommended (estimate 1.2 h). No history for this job on this unit.
+     1[ ]Replace the left headlight assembly|removed|est None tech None||
+     2[x]Replace horn|done|est 0.5 tech 0.5|1xAir horn assembly|
+     3[x]Headlights both sides|done|est 1.25 tech 1.25|2xHeadlamp assembly|
+* Add -> 200 {'data': {'plan': {'id': '01a2c31f-3ca2-70bb-9499-60d12403edc1', 'thread_id': '01a2c31f-1428-731d-9caa-fc5fdbda1af9', 'work_order_id': '1cab234a-1c60-4904-9db9-
+## ew_d S-82308
+> Replace the left rear air bag. Replace the horn. [200 47s]
+   SC: **Plan ready: 2 lines, 2.75 h estimated time.** - Left rear air bag: 1.75 h recommended (estimate 1.7 h). No history for this job on this unit. - Horn: 1 h recommended (estimate 1 h). No history for this job on this unit. - Assumed the horn: Assume one exterior-mounted air horn, accessible without cab trim removal; configuration
+     1[x]Replace left rear air bag|done|est 1.75 tech 1.75|1xRear suspension air spring|
+     2[x]Replace horn|done|est 1 tech 1|1xAir horn assembly|
+> Customer declined the air bag. [200 7s]
+   SC: **Changed the plan.** The plan is 1 line, 1 h selected. - Removed the left rear air bag: The customer declined the air bag replacement. As you asked: “Customer declined the air bag.”
+     1[ ]Replace left rear air bag|removed|est None tech None||
+     2[x]Replace horn|done|est 1 tech 1|1xAir horn assembly|
+> Actually do the air bags after all, both sides. [200 19s]
+   SC: **Changed the plan.** The plan is 3 lines, 5.5 h selected. - Put the left rear air bag (1.75 h) back in the plan. - Added the right rear air bag (2.75 h). Changed only what your note asked for: “Actually do the air bags after all, both sides.”
+     1[x]Replace left rear air bag|done|est 1.75 tech 1.75|1xRear suspension air spring|
+     2[x]Replace horn|done|est 1 tech 1|1xAir horn assembly|
+     3[x]Replace right rear air bag|done|est 2.75 tech 2.75|2xRear suspension air spring assembl|
+* Add -> 200 {'data': {'plan': {'id': '01a2c31f-4d79-72fd-88ae-fd0be923d1ed', 'thread_id': '01a2c31f-1429-7066-9c07-6fbbe7c66b99', 'work_order_id': '7ee7bbe7-cb67-4dab-8735-
+## ew_b S-82306
+> Replace the right front shock. Replace the starter. [200 57s]
+   SC: **Plan ready: 2 lines, 3 h estimated time.** - Right front shock: 1 h recommended (estimate 1 h). No history for this job on this unit. - Starter: 2 h recommended (estimate 1.8 h). No history for this job on this unit. - Assumed the right front shock: Estimate assumes normal access to the right front shock without removing the w
+     1[x]Replace right front shock|done|est 1 tech 1|1xFront shock absorber|
+     2[x]Replace starter|done|est 2 tech 2|1xStarter|
+> Customer declined the shock. [200 4s]
+   SC: **Changed the plan.** The plan is 1 line, 2 h selected. - Removed the right front shock: The customer declined the shock replacement. As you asked: “Customer declined the shock.”
+     1[ ]Replace right front shock|removed|est None tech None||
+     2[x]Replace starter|done|est 2 tech 2|1xStarter|
+> He wants the shocks now, do both sides. [200 17s]
+   SC: **Changed the plan.** The plan is 3 lines, 4 h selected. - Put the right front shock (1 h) back in the plan. - Added the left front shock (1 h). Changed only what your note asked for: “He wants the shocks now, do both sides.”
+     1[x]Replace right front shock|done|est 1 tech 1|1xFront shock absorber|
+     2[x]Replace starter|done|est 2 tech 2|1xStarter|
+     3[x]Replace left front shock|done|est 1 tech 1|1xFront shock absorber|
+* Add -> 200 {'data': {'plan': {'id': '01a2c31f-325e-701e-8a77-0854d65f54ce', 'thread_id': '01a2c31f-15b9-7328-bf4f-c63fb8f636de', 'work_order_id': '525586b4-a5ab-44b8-bfb4-
+## ew_c S-82307
+> Replace the left mirror. Oil change. [200 47s]
+   SC: **Plan ready: 2 lines, 2.5 h estimated time.** - Left mirror: 1.25 h recommended (estimate 1.2 h). No history for this job on this unit. - Oil change: 1.25 h recommended (estimate 1.2 h). No history for this job on this unit. - Assumed the left mirror: Estimate assumes replacement of the complete left cab-mounted exterior mirror
+     1[x]Replace the left mirror|done|est 1.25 tech 1.25|1xLeft exterior cab mirror assembly,; 1xLeft mirror mounting gasket|
+     2[x]Oil change|done|est 1.25 tech 1.25|-38xEngine oil; 1xEngine oil filter kit|
+> Leave out the mirror. [200 7s]
+   SC: **Changed the plan.** The plan is 1 line, 1.25 h selected. - Removed the left mirror: The mirror replacement is not needed. As you asked: “Leave out the mirror.”
+     1[ ]Replace the left mirror|removed|est None tech None||
+     2[x]Oil change|done|est 1.25 tech 1.25|-38xEngine oil; 1xEngine oil filter kit|
+> Put the mirror back, and do both sides. [200 31s]
+   SC: **Changed the plan.** The plan is 3 lines, 3.5 h selected. - Put the left mirror (1.25 h) back in the plan. - Added the right mirror (1 h). Changed only what your note asked for: “Put the mirror back, and do both sides.”
+     1[x]Replace the left mirror|done|est 1.25 tech 1.25|1xLeft exterior cab mirror assembly,; 1xLeft mirror mounting gasket|
+     2[x]Oil change|done|est 1.25 tech 1.25|-38xEngine oil; 1xEngine oil filter kit|
+     3[x]Replace the right mirror|done|est 1 tech 1|1xRight cab-mounted exterior mirror ; 1xMirror mounting gasket|
+* Add -> 200 {'data': {'plan': {'id': '01a2c31f-4931-73fd-b621-905d16d887b9', 'thread_id': '01a2c31f-15b3-72b1-88e4-07b54f22ae09', 'work_order_id': '1cb1da2f-f801-45ef-b4b2-

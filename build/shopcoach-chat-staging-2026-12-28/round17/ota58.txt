@@ -1,0 +1,125 @@
+  ! POST /api/shopcoach/plans/01a2c326-44de-70e0-bd61-bc4fe51e3ca3/commit 400 {'errors': [{'error': 'This value should be positive.'}]}
+## fa_b S-82340
+> Regen keeps failing, SCR efficiency code. Customer is losing money, needs it back tomorrow. [200 38s]
+   SC: Quote the SCR diagnosis as its own line? It may come from the regen diagnosis.
+     1[ ]Diagnose regen|pending|est None tech None||
+     2[ ]Diagnose SCR|pending|est None tech None||
+     3[x]Diagnose losing money|done|est 2.5 tech 2.5||
+> DEF doser is crystallized. Clean it, and replace the DEF filter. [200 4s]
+   SC: I still need a clear answer to the question before I can build the lines.
+     1[ ]Diagnose regen|pending|est None tech None||
+     2[ ]Diagnose SCR|pending|est None tech None||
+     3[x]Diagnose losing money|done|est 2.5 tech 2.5||
+> Then do a forced regen and road test. [200 4s]
+   SC: I still need a clear answer to the question before I can build the lines.
+     1[ ]Diagnose regen|pending|est None tech None||
+     2[ ]Diagnose SCR|pending|est None tech None||
+     3[x]Diagnose losing money|done|est 2.5 tech 2.5||
+> Total for the aftertreatment job should be 5 hours. [200 4s]
+   SC: I still need a clear answer to the question before I can build the lines.
+     1[ ]Diagnose regen|pending|est None tech None||
+     2[ ]Diagnose SCR|pending|est None tech None||
+     3[x]Diagnose losing money|done|est 2.5 tech 2.5||
+* Add -> 400 {'errors': [{'error': 'This value should be positive.'}]}
+## fa_c S-82341
+> Trailer: rear door won't latch, two marker lights out on the right side, landing gear is hard to crank. [200 19s]
+   SC: **Plan ready: 3 lines, 3 h estimated time.** - Rear door diagnosis: 0.75 h recommended (estimate 0.5 h, +15% for the unit's age). No history for this job on this unit. - Marker lights diagnosis: 1.25 h recommended (estimate 1 h, +15% for the unit's age). No history for this job on this unit. - Landing gear diagnosis: 1 h recomme
+     1[x]Diagnose rear door|done|est 0.75 tech 0.75||
+     2[x]Diagnose two marker lights on the right side|done|est 1.25 tech 1.25||
+     3[x]Diagnose landing gear|done|est 1 tech 1||
+> Door needs a new latch and hinge pins on the right door. [200 28s]
+   SC: **Changed the plan.** The plan is 4 lines, 6 h selected. - Added the right rear door latch and pins (3 h). Changed only what your note asked for: “Door needs a new latch and hinge pins on the right door.”
+     1[x]Diagnose rear door|done|est 0.75 tech 0.75||
+     2[x]Diagnose two marker lights on the right side|done|est 1.25 tech 1.25||
+     3[x]Diagnose landing gear|done|est 1 tech 1||
+     4[x]Replace rear door latch and hinge pins on the right door|done|est 3 tech 3|1xRight rear door latch assembly; 3xDoor hinge pins; -3xHinge pin retaining clips|
+> Landing gear just needs grease. [200 19s]
+   SC: **Changed the plan.** The plan is 4 lines, 5.75 h selected. - Removed the landing gear diagnosis: The hard-cranking diagnosis is no longer needed because the landing gear only needs grease. - Added the landing gear grease (0.75 h). Changed only what your note asked for: “Landing gear just needs grease.”
+     1[x]Diagnose rear door|done|est 0.75 tech 0.75||
+     2[x]Diagnose two marker lights on the right side|done|est 1.25 tech 1.25||
+     3[ ]Diagnose landing gear|removed|est None tech None||
+     4[x]Replace rear door latch and hinge pins on the right door|done|est 3 tech 3|1xRight rear door latch assembly; 3xDoor hinge pins; -3xHinge pin retaining clips|
+     5[x]Grease landing gear|done|est 0.75 tech 0.75|-0.1xLanding gear grease|
+> The marker lights are the LED kind, 2 inch round. [200 13s]
+   SC: **Updated 1 line.** The plan is 4 lines, 5.75 h selected. - Marker lights diagnosis: hours unchanged at 1.25 h. Changed only what your note asked for: “The marker lights are the LED kind, 2 inch round.”
+     1[x]Diagnose rear door|done|est 0.75 tech 0.75||
+     2[x]Diagnose two marker lights on the right side|done|est 1.25 tech 1.25||
+     3[ ]Diagnose landing gear|removed|est None tech None||
+     4[x]Replace rear door latch and hinge pins on the right door|done|est 3 tech 3|1xRight rear door latch assembly; 3xDoor hinge pins; -3xHinge pin retaining clips|
+     5[x]Grease landing gear|done|est 0.75 tech 0.75|-0.1xLanding gear grease|
+> Hold off on the door until next week. [200 4s]
+   SC: **Changed the plan.** The plan is 2 lines, 2 h selected. - Removed the rear door diagnosis and the right rear door latch and pins: Door work postponed until next week. As you asked: “Hold off on the door until next week.”
+     1[ ]Diagnose rear door|removed|est None tech None||
+     2[x]Diagnose two marker lights on the right side|done|est 1.25 tech 1.25||
+     3[ ]Diagnose landing gear|removed|est None tech None||
+     4[ ]Replace rear door latch and hinge pins on the right door|removed|est None tech None||
+     5[x]Grease landing gear|done|est 0.75 tech 0.75|-0.1xLanding gear grease|
+* Add -> 200 {'data': {'plan': {'id': '01a2c326-4526-7145-b7a5-bf5d3a71430e', 'thread_id': '01a2c326-246a-72a6-9487-4a064d16054b', 'work_order_id': '45330f0a-4491-4548-ad32-
+## fa_d S-82342
+> Oil leak at the front of the engine. [200 19s]
+   SC: **Plan ready: 1 line, 1 h estimated time.** - Oil leak diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Recommended, not ticked: engine oil, specification to verify. Tick them if the tech uses them.
+     1[x]Diagnose oil leak|done|est 1 tech 1|-1xEngine oil, specification to verif|
+> It's the front main seal. Replace it. [200 19s]
+   SC: **Changed the plan.** The plan is 2 lines, 5.5 h selected. - Added the front main seal (4.5 h). Changed only what your note asked for: “It's the front main seal. Replace it.”
+     1[x]Diagnose oil leak|done|est 1 tech 1|-1xEngine oil, specification to verif|
+     2[x]Replace front main seal|done|est 4.5 tech 4.5|1xFront crankshaft oil seal|
+> While the front is open also put a new serpentine belt and the tensioner. [200 35s]
+   SC: **Added 2 lines to the plan, 1 h.** The plan is now 4 lines, 6.5 h selected. - Serpentine belt: 0.5 h recommended (estimate 0.5 h, −0.1 h shared with the front main seal). No history for this job on this unit. - Tensioner: 0.5 h recommended (estimate 0.9 h, −0.4 h shared with the front main seal). No history for this job on this
+     1[x]Diagnose oil leak|done|est 1 tech 1|-1xEngine oil, specification to verif|
+     2[x]Replace front main seal|done|est 4.5 tech 4.5|1xFront crankshaft oil seal|
+     3[x]Replace serpentine belt|done|est 0.5 tech 0.5|1xSerpentine drive belt|
+     4[x]Tensioner|done|est 0.5 tech 0.5|1xDrive belt tensioner; 1xSerpentine belt|
+> Oh and top off the oil after, about 6 quarts. [200 19s]
+   SC: **Added 1 line to the plan, 0.5 h.** The plan is now 5 lines, 7 h selected. - Oil: 0.5 h recommended (estimate 0.4 h). No history for this job on this unit. - Recommended, not ticked: engine oil, correct engine specification. Tick them if the tech uses them.
+     1[x]Diagnose oil leak|done|est 1 tech 1|-1xEngine oil, specification to verif|
+     2[x]Replace front main seal|done|est 4.5 tech 4.5|1xFront crankshaft oil seal|
+     3[x]Replace serpentine belt|done|est 0.5 tech 0.5|1xSerpentine drive belt|
+     4[x]Tensioner|done|est 0.5 tech 0.5|1xDrive belt tensioner; 1xSerpentine belt|
+     5[x]Top off the oil|done|est 0.5 tech 0.5|-6xEngine oil, correct engine specifi|
+> Drop the tensioner, it's still good. [200 8s]
+   SC: **Changed the plan.** The plan is 4 lines, 6.5 h selected. - Removed the tensioner: The tensioner is still good. As you asked: “Drop the tensioner, it's still good.”
+     1[x]Diagnose oil leak|done|est 1 tech 1|-1xEngine oil, specification to verif|
+     2[x]Replace front main seal|done|est 4.5 tech 4.5|1xFront crankshaft oil seal|
+     3[x]Replace serpentine belt|done|est 0.5 tech 0.5|1xSerpentine drive belt|
+     4[ ]Tensioner|removed|est None tech None||
+     5[x]Top off the oil|done|est 0.5 tech 0.5|-6xEngine oil, correct engine specifi|
+* Add -> 200 {'data': {'plan': {'id': '01a2c326-3bd6-7185-a2bb-704f5e897b61', 'thread_id': '01a2c326-23e0-72db-bbd5-a06821e17fd8', 'work_order_id': '3d3f3a26-c42e-4960-a0a8-
+## fa_a S-82339
+> Customer complaint: 1. Vibration at 60 mph 2. Left low beam out 3. Air leak when parked 4. Needs oil change, 10k overdue [200 39s]
+   SC: **Plan ready: 4 lines, 4.75 h estimated time.** - Vibration diagnosis: 2 h recommended (estimate 2 h). No history for this job on this unit. - Low beam diagnosis: 0.5 h recommended (estimate 0.5 h). No history for this job on this unit. - Air leak diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. -
+     1[x]Diagnose vibration|done|est 2 tech 2||
+     2[x]Diagnose left low beam|done|est 0.5 tech 0.5||
+     3[x]Diagnose air leak|done|est 1 tech 1||
+     4[x]Oil change|done|est 1.25 tech 1.25|-42xEngine oil; 1xOil filter element; 1xOil filter housing cover O-ring; 1xOil drain plug sealing washer|
+> Vibration: found two bad u-joints on the rear driveshaft. Replace both. [200 21s]
+   SC: **Changed the plan.** The plan is 5 lines, 7.75 h selected. - Added the rear driveshaft u-joints (3 h). Changed only what your note asked for: “Vibration: found two bad u-joints on the rear driveshaft. Replace both.”
+     1[x]Diagnose vibration|done|est 2 tech 2||
+     2[x]Diagnose left low beam|done|est 0.5 tech 0.5||
+     3[x]Diagnose air leak|done|est 1 tech 1||
+     4[x]Oil change|done|est 1.25 tech 1.25|-42xEngine oil; 1xOil filter element; 1xOil filter housing cover O-ring; 1xOil drain plug sealing washer|
+     5[x]Replace both rear driveshaft U-joints|done|est 3 tech 3|2xRear driveshaft U-joint; 1xChassis grease|
+> Air leak was the leveling valve, replace it. 45 minutes. [200 19s]
+   SC: **Changed the plan.** The plan is 6 lines, 8.5 h selected. - Added the leveling valve (0.75 h). Changed only what your note asked for: “Air leak was the leveling valve, replace it. 45 minutes.”
+     1[x]Diagnose vibration|done|est 2 tech 2||
+     2[x]Diagnose left low beam|done|est 0.5 tech 0.5||
+     3[x]Diagnose air leak|done|est 1 tech 1||
+     4[x]Oil change|done|est 1.25 tech 1.25|-42xEngine oil; 1xOil filter element; 1xOil filter housing cover O-ring; 1xOil drain plug sealing washer|
+     5[x]Replace both rear driveshaft U-joints|done|est 3 tech 3|2xRear driveshaft U-joint; 1xChassis grease|
+     6[x]Replace chassis leveling valve|done|est 0.75H tech 0.75|1xChassis leveling valve|
+> Low beam: just the bulb. [200 22s]
+   SC: **Updated 1 line.** The plan is 6 lines, 8.5 h selected. - Low-beam bulb: hours unchanged at 0.5 h; added Left low-beam headlamp bulb. Changed only what your note asked for: “Low beam: just the bulb.”
+     1[x]Diagnose vibration|done|est 2 tech 2||
+     2[x]Replace left low-beam bulb|done|est 0.5 tech 0.5|1xLeft low-beam headlamp bulb|
+     3[x]Diagnose air leak|done|est 1 tech 1||
+     4[x]Oil change|done|est 1.25 tech 1.25|-42xEngine oil; 1xOil filter element; 1xOil filter housing cover O-ring; 1xOil drain plug sealing washer|
+     5[x]Replace both rear driveshaft U-joints|done|est 3 tech 3|2xRear driveshaft U-joint; 1xChassis grease|
+     6[x]Replace chassis leveling valve|done|est 0.75H tech 0.75|1xChassis leveling valve|
+> Customer wants the oil change done with Rotella T6, we have it in stock. [200 18s]
+   SC: **Updated 1 line.** The plan is 6 lines, 8.5 h selected. - Oil change: hours unchanged at 1.25 h; added Rotella T6 engine oil. Changed only what your note asked for: “Customer wants the oil change done with Rotella T6, we have it in stock.”
+     1[x]Diagnose vibration|done|est 2 tech 2||
+     2[x]Replace left low-beam bulb|done|est 0.5 tech 0.5|1xLeft low-beam headlamp bulb|
+     3[x]Diagnose air leak|done|est 1 tech 1||
+     4[x]Oil change|done|est 1.25 tech 1.25|-42xRotella T6 engine oil; 1xOil filter element; 1xOil filter housing cover O-ring; 1xOil drain plug sealing washer; -42xEngine oil|
+     5[x]Replace both rear driveshaft U-joints|done|est 3 tech 3|2xRear driveshaft U-joint; 1xChassis grease|
+     6[x]Replace chassis leveling valve|done|est 0.75H tech 0.75|1xChassis leveling valve|
+* Add -> 200 {'data': {'plan': {'id': '01a2c326-412c-71b6-ba25-9bf869b60457', 'thread_id': '01a2c326-2303-72d7-9bd3-7dd438953cc0', 'work_order_id': '5a2cc493-eba6-46bf-91ef-

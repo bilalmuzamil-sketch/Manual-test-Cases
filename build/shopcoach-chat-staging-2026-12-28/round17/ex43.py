@@ -1,0 +1,2 @@
+from draw import *
+shot('kk1',(868,250,2560,1190),'"Governor was replaced last week" turns the diagnosis into a compressor replacement (S2-82286)','Staging, 29 December 2026',[('ask',1)],[('nm',2),('p1',3),('h',4,{'badge_side':'left','ink':False})],['1: the truck won\'t build air. The governor was already replaced last week by another shop.','2: the job is called "Replace air" instead of "Diagnose air".','3 and 4: a new air compressor and 5.5 hours are planned. Nobody asked for that.'],'replace-air.png','rv43')

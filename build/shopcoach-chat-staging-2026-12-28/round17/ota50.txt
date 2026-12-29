@@ -1,0 +1,110 @@
+## eu_d S-82280
+> Annual DOT inspection. Fix whatever fails. [200 16s]
+   SC: **Plan ready: 1 line, 1.5 h estimated time.** - DOT inspection: 1.5 h recommended (estimate 1.5 h). No history for this job on this unit.
+     1[x]Annual DOT inspection|done|est 1.5 tech 1.5||
+> Failed on: left headlight out, right rear outer tire at 2/32, slack adjuster on axle 2 left out of stroke, exhaust leak at the flex pipe. [200 37s]
+   SC: **Added 4 lines to the plan, 2 h.** The plan is now 5 lines, 3.5 h selected. - Left headlight diagnosis: 0.5 h recommended (estimate 0.5 h). No history for this job on this unit. - Right rear outer tire diagnosis: 0.5 h recommended (estimate 0.3 h). No history for this job on this unit. - Slack adjuster diagnosis: 0.5 h recommen
+     1[x]Annual DOT inspection|done|est 1.5 tech 1.5||
+     2[x]Diagnose left headlight|done|est 0.5 tech 0.5||
+     3[x]Diagnose right rear outer tire|done|est 0.5 tech 0.5||
+     4[x]Diagnose slack adjuster|done|est 0.5 tech 0.5||
+     5[x]Diagnose exhaust leak|done|est 0.5 tech 0.5||
+> Customer will do the tire himself. [200 4s]
+   SC: **Changed the plan.** The plan is 4 lines, 3 h selected. - Removed the right rear outer tire diagnosis: The customer will handle the tire work. As you asked: “Customer will do the tire himself.”
+     1[x]Annual DOT inspection|done|est 1.5 tech 1.5||
+     2[x]Diagnose left headlight|done|est 0.5 tech 0.5||
+     3[ ]Diagnose right rear outer tire|removed|est None tech None||
+     4[x]Diagnose slack adjuster|done|est 0.5 tech 0.5||
+     5[x]Diagnose exhaust leak|done|est 0.5 tech 0.5||
+> Slack: replace both sides on axle 2. [200 25s]
+   SC: **Changed the plan.** The plan is 5 lines, 5 h selected. - Added the axle 2 slack adjusters (2 h). Changed only what your note asked for: “Slack: replace both sides on axle 2.”
+     1[x]Annual DOT inspection|done|est 1.5 tech 1.5||
+     2[x]Diagnose left headlight|done|est 0.5 tech 0.5||
+     3[ ]Diagnose right rear outer tire|removed|est None tech None||
+     4[x]Diagnose slack adjuster|done|est 0.5 tech 0.5||
+     5[x]Diagnose exhaust leak|done|est 0.5 tech 0.5||
+     6[x]Replace slack adjusters on both sides of axle 2|done|est 2 tech 2|2xAutomatic slack adjuster; 2xClevis cotter pin|
+* Add -> 200 {'data': {'plan': {'id': '01a2c316-5efb-70e8-8f4c-c08c7ba1bcb7', 'thread_id': '01a2c316-4407-717e-a4f6-201ecaf8219f', 'work_order_id': 'e24c8ab6-3b05-422d-ba46-
+## eu_b S-82278
+> Unit came in on the hook. Won't build air. Governor was replaced last week by another shop. Also both rear brake chambers on the front drive axle are leaking and need replaced. [200 41s]
+   SC: **Plan ready: 2 lines, 7.75 h estimated time.** - Air diagnosis: 5.75 h recommended (estimate 5.6 h). No history for this job on this unit. - Brake chambers: 2 h recommended (estimate 2 h). No history for this job on this unit. - Assumed the air diagnosis: Engine and compressor configuration are not recorded; estimate assumes a 
+     1[x]Replace air|done|est 5.75 tech 5.75|1xAir compressor assembly; 1xAir compressor mounting gasket; 2xAir compressor coolant-line O-ring; 2xAir compressor oil-line sealing wa; 1xAir compressor discharge connectio; -2xEngine coolant; -1xEngine oil|
+     2[x]Replace both rear brake chambers on the front drive axle|done|est 2 tech 2|2xDrive-axle spring brake chamber as|
+> Compressor is not pumping, discharge line is plugged with carbon. Replace the compressor and discharge line. [200 38s]
+   SC: **Updated 1 line.** The plan is 2 lines, 8.25 h selected. - Air compressor and discharge line: hours 5.75 → 6.25 h; added Air compressor discharge line, Air compressor discharge line end seals. Changed only what your note asked for: “Compressor is not pumping, discharge line is plugged with carbon. Replace the compressor and dis
+     1[x]Replace air compressor and discharge line|done|est 6.25 tech 5.75|1xAir compressor assembly; 1xAir compressor mounting gasket; 2xAir compressor coolant-line O-ring; 2xAir compressor oil-line sealing wa; -2xEngine coolant; -1xEngine oil; 1xAir compressor discharge line; 2xAir compressor discharge line end ; -1xAir compressor discharge connectio|
+     2[x]Replace both rear brake chambers on the front drive axle|done|est 2 tech 2|2xDrive-axle spring brake chamber as|
+> Add an air dryer cartridge too. [200 22s]
+   SC: **Added 1 line to the plan, 1 h.** The plan is now 3 lines, 9.25 h selected. - Air dryer cartridge: 1 h recommended (estimate 0.8 h). No history for this job on this unit.
+     1[x]Replace air compressor and discharge line|done|est 6.25 tech 5.75|1xAir compressor assembly; 1xAir compressor mounting gasket; 2xAir compressor coolant-line O-ring; 2xAir compressor oil-line sealing wa; -2xEngine coolant; -1xEngine oil; 1xAir compressor discharge line; 2xAir compressor discharge line end |
+     2[x]Replace both rear brake chambers on the front drive axle|done|est 2 tech 2|2xDrive-axle spring brake chamber as|
+     3[x]Air dryer cartridge|done|est 1 tech 1|1xAir dryer desiccant cartridge|
+> Compressor takes 4 hours, chambers 1.5 total. [200 4s]
+   SC: **Changed the plan.** The plan is 3 lines, 6.5 h selected. - Changed the air compressor and discharge line: estimated time set to 4 h. - Changed the brake chambers: estimated time set to 1.5 h. As you asked: “Compressor takes 4 hours” “chambers 1.5 total”
+     1[x]Replace air compressor and discharge line|done|est 4H tech 4|1xAir compressor assembly; 1xAir compressor mounting gasket; 2xAir compressor coolant-line O-ring; 2xAir compressor oil-line sealing wa; -2xEngine coolant; -1xEngine oil; 1xAir compressor discharge line; 2xAir compressor discharge line end |
+     2[x]Replace both rear brake chambers on the front drive axle|done|est 1.5H tech 1.5|2xDrive-axle spring brake chamber as|
+     3[x]Air dryer cartridge|done|est 1 tech 1|1xAir dryer desiccant cartridge|
+* Add -> 200 {'data': {'plan': {'id': '01a2c316-5dd0-734f-9ba2-e05fd26fb4a2', 'thread_id': '01a2c316-4406-7201-982c-8ad5ed6763a3', 'work_order_id': 'ac88c7c2-1b3f-43c1-8a89-
+## eu_c S-82279
+> AC blows warm. Wipers streak. Seat won't hold air. [200 25s]
+   SC: **Plan ready: 3 lines, 2.5 h estimated time.** - AC diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Wipers diagnosis: 0.5 h recommended (estimate 0.5 h). No history for this job on this unit. - Seat diagnosis: 1 h recommended (estimate 0.9 h). No history for this job on this unit.
+     1[x]Diagnose AC|done|est 1 tech 1||
+     2[x]Diagnose wipers|done|est 0.5 tech 0.5||
+     3[x]Diagnose seat|done|est 1 tech 1||
+> AC: condenser has a hole, replace condenser and receiver drier, evacuate and recharge with 3 lbs of R134a. [200 46s]
+   SC: **Changed the plan.** The plan is 4 lines, 6.5 h selected. - Added the A/C condenser (4 h). Changed only what your note asked for: “replace condenser and receiver drier, evacuate and recharge with 3 lbs of R134a”
+     1[x]Diagnose AC|done|est 1 tech 1||
+     2[x]Diagnose wipers|done|est 0.5 tech 0.5||
+     3[x]Diagnose seat|done|est 1 tech 1||
+     4[x]Replace A/C condenser and receiver drier; evacuate and recha|done|est 4 tech 4|1xA/C condenser; 1xA/C receiver drier; 1xCondenser inlet O-ring; 1xCondenser outlet O-ring; 1xReceiver drier inlet O-ring; 1xReceiver drier outlet O-ring; -3xR134a refrigerant|
+> Seat needs a new air bag. [200 25s]
+   SC: **Updated 1 line.** The plan is 4 lines, 7.5 h selected. - Seat diagnosis: hours 1 → 2 h; added Seat suspension air spring. Changed only what your note asked for: “Seat needs a new air bag.”
+     1[x]Diagnose AC|done|est 1 tech 1||
+     2[x]Diagnose wipers|done|est 0.5 tech 0.5||
+     3[x]Diagnose seat|done|est 2 tech 1|1xSeat suspension air spring|
+     4[x]Replace A/C condenser and receiver drier; evacuate and recha|done|est 4 tech 4|1xA/C condenser; 1xA/C receiver drier; 1xCondenser inlet O-ring; 1xCondenser outlet O-ring; 1xReceiver drier inlet O-ring; 1xReceiver drier outlet O-ring; -3xR134a refrigerant|
+> Wiper blades are fine, just needed cleaning. Take that off. [200 4s]
+   SC: **Changed the plan.** The plan is 3 lines, 7 h selected. - Removed the wipers diagnosis: The wipers only needed cleaning; no wiper repair is needed. As you asked: “Wiper blades are fine, just needed cleaning. Take that off.”
+     1[x]Diagnose AC|done|est 1 tech 1||
+     2[ ]Diagnose wipers|removed|est None tech None||
+     3[x]Diagnose seat|done|est 2 tech 1|1xSeat suspension air spring|
+     4[x]Replace A/C condenser and receiver drier; evacuate and recha|done|est 4 tech 4|1xA/C condenser; 1xA/C receiver drier; 1xCondenser inlet O-ring; 1xCondenser outlet O-ring; 1xReceiver drier inlet O-ring; 1xReceiver drier outlet O-ring; -3xR134a refrigerant|
+> What's left to approve? [200 4s]
+   SC: I build line items for this work order. Tell me the problem and I'll plan the lines.
+     1[x]Diagnose AC|done|est 1 tech 1||
+     2[ ]Diagnose wipers|removed|est None tech None||
+     3[x]Diagnose seat|done|est 2 tech 1|1xSeat suspension air spring|
+     4[x]Replace A/C condenser and receiver drier; evacuate and recha|done|est 4 tech 4|1xA/C condenser; 1xA/C receiver drier; 1xCondenser inlet O-ring; 1xCondenser outlet O-ring; 1xReceiver drier inlet O-ring; 1xReceiver drier outlet O-ring; -3xR134a refrigerant|
+* Add -> 200 {'data': {'plan': {'id': '01a2c316-62c8-7248-bf16-f50462fcff1b', 'thread_id': '01a2c316-44d3-71e6-90cb-7f41fd3bb72d', 'work_order_id': 'ddd79778-9f22-4f4f-9468-
+## eu_a S-82277
+> Driver says truck is hard to start in the morning and the check engine light is on. While it's here do a PM service and grease it. Left rear mudflap is torn, replace it. [200 52s]
+   SC: **Plan ready: 3 lines, 4.25 h estimated time.** - Hard start diagnosis: 1.5 h recommended (estimate 1.5 h). No history for this job on this unit. - PM service: 2.25 h recommended (estimate 2.2 h). No history for this job on this unit. - Left rear mudflap: 0.5 h recommended (estimate 0.5 h). No history for this job on this unit. 
+     1[x]Diagnose hard start and check engine light|done|est 1.5 tech 1.5||
+     2[x]PM service|done|est 2.25 tech 2.25|-40xEngine oil; 1xEngine oil filter element; 1xBypass oil filter element; 1xMain oil filter-cover O-ring; 1xBypass oil filter-cover O-ring; -1xChassis grease|
+     3[x]Replace left rear mudflap|done|est 0.5 tech 0.5|1xLeft rear mudflap; -1xMudflap mounting hardware|
+> Found it: glow of fuel leak at the fuel filter housing, housing is cracked. Replace the housing. [200 28s]
+   SC: **Changed the plan.** The plan is 4 lines, 6.75 h selected. - Added the fuel filter housing (2.5 h). Changed only what your note asked for: “Replace the housing.”
+     1[x]Diagnose hard start and check engine light|done|est 1.5 tech 1.5||
+     2[x]PM service|done|est 2.25 tech 2.25|-40xEngine oil; 1xEngine oil filter element; 1xBypass oil filter element; 1xMain oil filter-cover O-ring; 1xBypass oil filter-cover O-ring; -1xChassis grease|
+     3[x]Replace left rear mudflap|done|est 0.5 tech 0.5|1xLeft rear mudflap; -1xMudflap mounting hardware|
+     4[x]Replace fuel filter housing|done|est 2.5 tech 2.5|1xFuel filter housing assembly|
+> Bill the PM 2.5 hours. [200 7s]
+   SC: **Changed the plan.** The plan is 4 lines, 7 h selected. - Changed the PM service: estimated time set to 2.5 h. As you asked: “Bill the PM 2.5 hours.”
+     1[x]Diagnose hard start and check engine light|done|est 1.5 tech 1.5||
+     2[x]PM service|done|est 2.5H tech 2.5|-40xEngine oil; 1xEngine oil filter element; 1xBypass oil filter element; 1xMain oil filter-cover O-ring; 1xBypass oil filter-cover O-ring; -1xChassis grease|
+     3[x]Replace left rear mudflap|done|est 0.5 tech 0.5|1xLeft rear mudflap; -1xMudflap mounting hardware|
+     4[x]Replace fuel filter housing|done|est 2.5 tech 2.5|1xFuel filter housing assembly|
+> Customer declined the mudflap. [200 7s]
+   SC: **Changed the plan.** The plan is 3 lines, 6.5 h selected. - Removed the left rear mudflap: The customer declined the mudflap replacement. As you asked: “Customer declined the mudflap.”
+     1[x]Diagnose hard start and check engine light|done|est 1.5 tech 1.5||
+     2[x]PM service|done|est 2.5H tech 2.5|-40xEngine oil; 1xEngine oil filter element; 1xBypass oil filter element; 1xMain oil filter-cover O-ring; 1xBypass oil filter-cover O-ring; -1xChassis grease|
+     3[ ]Replace left rear mudflap|removed|est None tech None||
+     4[x]Replace fuel filter housing|done|est 2.5 tech 2.5|1xFuel filter housing assembly|
+> Actually he changed his mind, do the mudflap, both sides. [200 13s]
+   SC: **Changed the plan.** The plan is 5 lines, 7.75 h selected. - Put the left rear mudflap (0.5 h) back in the plan. - Added the right rear mudflap (0.75 h). Changed only what your note asked for: “Actually he changed his mind, do the mudflap, both sides.”
+     1[x]Diagnose hard start and check engine light|done|est 1.5 tech 1.5||
+     2[x]PM service|done|est 2.5H tech 2.5|-40xEngine oil; 1xEngine oil filter element; 1xBypass oil filter element; 1xMain oil filter-cover O-ring; 1xBypass oil filter-cover O-ring; -1xChassis grease|
+     3[x]Replace left rear mudflap|done|est 0.5 tech 0.5|1xLeft rear mudflap; -1xMudflap mounting hardware|
+     4[x]Replace fuel filter housing|done|est 2.5 tech 2.5|1xFuel filter housing assembly|
+     5[x]Replace right rear mudflap|done|est 0.75 tech 0.75|2xRear mudflap|
+* Add -> 200 {'data': {'plan': {'id': '01a2c316-6487-706e-b3e5-663d78f41d2c', 'thread_id': '01a2c316-436f-7301-a532-03d56276bd7e', 'work_order_id': '901009e9-1e90-4899-b547-
