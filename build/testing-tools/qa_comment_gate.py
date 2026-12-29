@@ -24,6 +24,8 @@ import re, sys, html, os, tempfile
 GREEN = re.compile(r'<strong>\s*<span style="color:\s*#36b37e">\s*\(PASSED\b[^)]*\)\s*</span>\s*</strong>|<span style="color:\s*#36b37e">\s*<strong>\s*\(PASSED\b[^)]*\)\s*</strong>\s*</span>', re.I)  # either order: Jira stores span>strong
 
 
+def on_stage(status, text):   # 29 Dec 2026, QA lead on SV-15114 in Testing Stage ("I think you either have not tested it or you have not posted the results") and L0424 ("Testing Stage" is re-tested at once): there a comment passes only when it is about Staging
+    return (status or '').strip().lower() in ('testing stage', 'testing staging') and 'app.staging.shopview.com' in text
 def handed_over(status):
     """True only when the developer has given the ticket to QA (QA lead, 24 Dec 2026)."""
     return re.sub(r'\s+', ' ', (status or '').strip().lower()) in ('ready for qa', 'testing qa')
@@ -89,7 +91,8 @@ def selftest():
     b3, _ = judge(f'<p>→ QA Status: Passed</p>{site}<ol><li>a {G}</li></ol>' + pic.replace(' data-width="10" data-height="10"', ''), edit_of_posted=True); ok3 = bool(b3)
     print(('PASS ' if ok3 else 'FAIL ') + 'refuse a posted picture without its size')
     ok2 = ok3 and all(handed_over(x) for x in ('Ready for QA', 'TESTING QA')) and not any(handed_over(x) for x in ('Open', 'Ready to Fix', 'In Progress', 'Code Review', 'Rejected from Testing', 'QA Complete', '', None))
-    print(('PASS ' if ok2 else 'FAIL ') + 'only Ready for QA / Testing QA count as handed over to QA')
+    ok2 = ok2 and on_stage('TESTING STAGE', 'https://app.staging.shopview.com') and not on_stage('TESTING STAGE', 'https://sv1.qa.shopview.com') and not on_stage('In Progress', 'https://app.staging.shopview.com')
+    print(('PASS ' if ok2 else 'FAIL ') + 'only Ready for QA / Testing QA count as handed over to QA; Testing Stage only for a Staging result')
     return 0 if (ok and ok0 and ok1 and ok2) else 1
 
 
@@ -101,6 +104,6 @@ if __name__ == '__main__':
     if '--edit-of-posted' not in a:
         ts = a[a.index('--ticket-status') + 1] if '--ticket-status' in a else None
         if ts is None: bad.append('give --ticket-status "<the ticket\'s Jira status, read live now>" (Rule 170, 24 Dec)')
-        elif not handed_over(ts): bad.append(f'the ticket is "{ts}": the developer has not handed it to QA. Do not retest, comment a verdict or move it; wait for Ready for QA / Testing QA (Rule 170, 24 Dec)')
+        elif not handed_over(ts) and not on_stage(ts, open(a[0], errors='replace').read()): bad.append(f'the ticket is "{ts}": the developer has not handed it to QA. Do not retest, comment a verdict or move it; wait for Ready for QA / Testing QA (Rule 170, 24 Dec)')
     if bad: print('REFUSED (Rules 154/162):\n- ' + '\n- '.join(bad)); sys.exit(1)
     print(f'OK (Rules 154/162): status line, link, date, {pics} picture(s)')
