@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""final/make_final_csv.py — the two files of the NEW status page (final round): status.csv (test,case,area,title,state,waiting_on,ticket,site,tested_at; every test of run 90 except retired ones) and tickets.csv (ticket,summary,status,link, as on the hourly page).
+A result counts only when it was written after the START of this round (final/START, UTC, written by start.sh; no such file = nothing counts). States: Passed · Failed · Blocked · Run, being checked (a full run is saved here, nothing posted yet) · Waiting for a colleague (waiting.json: case -> "Name: what is needed") · Waiting for Staging · Not run yet.
+Usage: python3 make_final_csv.py   (reads the run and Jira, writes nothing outside this folder; a new ticket: add its row to tickets.csv, key and link are enough)"""
+import collections, csv, glob, json, os, re, subprocess, sys
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(H)); from fetch_run90 import g, ST; os.chdir(H)
+START = open('START').read().strip() if os.path.exists('START') else ''; W = json.load(open('waiting.json')) if os.path.exists('waiting.json') else {}; OUT = f"/tmp/claude-0/tp/final/{os.environ.get('TP_ROUND', 'final1')}/out"
+ran = set()
+for f in glob.glob(OUT + '/*/*/result.json'):
+    try: j = json.load(open(f))
+    except Exception: continue
+    if j.get('lines') and START and os.path.getmtime(f) > 0: ran.add(str(j['id']))
+items, n = [], 1
+while True:
+    d = g(f'/runs/90/items?per_page=200&page={n}')['data']; items += d; n += 1
+    if len(d) < 200: break
+rows = []
+for i in items:
+    r = i.get('latest_result') or {}; c = str(i['case_id'])
+    if i.get('case_deleted') or ST.get(i['current_status']) == 'Skipped': continue
+    m = re.match(r'^\s*((?:SV-\d+[,\s]*)+)-\s+', i['title']); tk = m.group(1).strip() if m else ''; t = i['title'][m.end():] if m else i['title']; at = str(r.get('created_at') or '')[:19]; new = bool(START and at and at >= START[:19]); s = ST.get(r.get('status')) if new else None; w = ''
+    if s == 'Passed': st = 'Passed'
+    elif s == 'Failed': st, w = 'Failed', f'Developer fix ({tk})' if tk else 'Developer fix'
+    elif s in ('Blocked', 'Retest'): st, w = 'Blocked', W.get(c, 'See the comment in the test run')
+    elif c in W: st, w = 'Waiting for a colleague', W[c]
+    elif re.search(r'on staging', i['section_name'], re.I): st, w = 'Waiting for Staging', 'Technician Production to reach Staging'
+    elif c in ran: st = 'Run, being checked'
+    else: st = 'Not run yet'
+    if not new: tk = tk if st == 'Failed' else ''
+    rows.append(dict(test=i['id'], case=c, area=re.sub(r' - discuss with.*|^(Story \d+: |\d+ )', '', i['section_name']), title=t, state=st, waiting_on=w, ticket=tk, site='Staging' if re.search(r'on staging', i['section_name'], re.I) else 'Test site', tested_at=at.replace('T', ' ')[:16] + ' UTC' if new else ''))
+with open('status.csv', 'w', newline='') as f: w = csv.DictWriter(f, rows[0].keys(), lineterminator='\n'); w.writeheader(); w.writerows(rows)
+print(len(rows), 'tests', dict(collections.Counter(r['state'] for r in rows)), '| start', START or 'not started')
+if not os.path.exists('tickets.csv'): open('tickets.csv', 'w').write(open('../report/tp-tickets.csv').read())
+T = list(csv.DictReader(open('tickets.csv')))
+for t in T:
+    r = subprocess.run(['curl', '-s', '-m', '20', f"https://shopview.atlassian.net/rest/api/3/issue/{t['ticket']}?fields=status,summary"], capture_output=True, text=True).stdout
+    try: f = json.loads(r)['fields']; t['status'], t['summary'] = f['status']['name'], f['summary']
+    except Exception: sys.exit('Jira could not be read for ' + t['ticket'] + '; do NOT stamp the page as checked now')
+    t['link'] = t.get('link') or 'https://shopview.atlassian.net/browse/' + t['ticket']
+with open('tickets.csv', 'w', newline='') as f: w = csv.DictWriter(f, ['ticket', 'summary', 'status', 'link'], lineterminator='\n'); w.writeheader(); w.writerows(T)
+print('tickets', dict(collections.Counter(t['status'] for t in T)))
