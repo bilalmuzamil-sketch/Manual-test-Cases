@@ -508,3 +508,13 @@ Recall: notes on the order, new version → round 24 list; SV-15156.
 - Engine recorded after the plan: the next job uses it (83180); "Re-estimate the water pump." asks what to change (83171).
 
 Next (round 31): the old Line Builder and AI Analyze on the new version (error text, normal use); a quick repeat of the main flow on the new version (Add, approve, Undo, Stop); two units with the same number; "check the brakes" next to a full PM (83176 made one line). Prefixes used up to if_; next ig_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes (SV-15156 on Staging already looks right).
+
+## Round 31 (29 December 2026; app v26.52.5-e27884c, ShopCoach develop af3b06e)
+Recall: main flow, AI Analyze, Story → round 3, line 90; QA plan QA-01 to QA-35.
+- No new bug. Main flow by hand on the new version right from start to end: plan, hours, Undo, Approve mark, Stop, Add 2 lines, one approved and one Needs Approval, no errors (83184).
+- The QA plan's own example texts repeated: cancelled flush (83195), one hour for two concerns on a 2014 truck (83196), left side only (83197), combine and split (83198), customer's batteries (83199; "Make it 3 cables." asks which cable, as there is one positive and one negative), new filter after Add (83200), U-joint and headlight (83201).
+- PM with another check: tires, lights, kingpins get their own line, the brake check stays in the PM line and is in its description and steps (83188 to 83193).
+- ShopCoach Analysis works on the new version. Its story for a line without any work: "Found faulty relay. Installed new relay." for a horn (83184). Old Story feature; not part of the new chat, noted only.
+- Outside ShopCoach: the work order's Lines tab shows a line total of 2 x $149.95 as "$299.9" instead of "$299.90" (83184, round31/mf2.png). No ticket found. Not filed; reported to the QA lead.
+
+Next (round 32): inspection finding to a line (QA-34) on the new version; two units with the same number; ShopCoach on a phone in landscape and at tablet width (1024); keyboard only (Tab, Escape); long chat with 20 messages on the new version. Prefixes used up to ij_; next ik_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
