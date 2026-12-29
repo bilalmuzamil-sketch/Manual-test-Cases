@@ -9,13 +9,7 @@
  "10006198": {
   "title": "Performance keeps the same order without Internal Work Orders",
   "area": "Story 1: Find the report",
-  "setup": [
-   "Sign in as the administrator of a second organization, made as below; its role Admin has 'Page Access → Reports'.",
-   "Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name \"TP-S1-2fa Organization\" and Work Order Start Number 1, then click Register.",
-   "Open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.",
-   "Make its first location: click New Location, fill Name \"TP-S1-2fa Location\", Shop Id \"T1\", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.",
-   "Change nothing else: the Reports menu of a new organization does not list Internal Work Orders."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  },
@@ -73,13 +67,7 @@
  "10006205": {
   "title": "Every shop has the report with no setting to turn on",
   "area": "Story 1: Find the report",
-  "setup": [
-   "Sign in as the administrator of a second organization, made as below; its role Admin has 'Page Access → Reports'.",
-   "Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name \"TP-S1-15fa Organization\" and Work Order Start Number 1, then click Register.",
-   "Log out of ShopView first (click your initials at the top right, then Logout); while you are signed in as Admin the invitation only opens the Work Orders page. Then open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.",
-   "Make its first location: click New Location, fill Name \"TP-S1-15fa Location\", Shop Id \"T1\", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.",
-   "Change nothing else: nobody has changed any setting for this report in a new organization."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  },
@@ -352,24 +340,14 @@
   "area": "Story 4: How a line is credited",
   "setup": [],
   "steps": [],
-  "look": [
-   [
-    3,
-    "\"TP-S4-1fa Replace brake pads\" is listed under TP-S4-1fa Ana with those figures."
-   ]
-  ]
+  "look": []
  },
  "10006245": {
   "title": "A line nobody clocked splits evenly between its assigned technicians",
   "area": "Story 4: How a line is credited",
   "setup": [],
   "steps": [],
-  "look": [
-   [
-    4,
-    "\"TP-S4-2fa Oil service\" is listed under TP-S4-2fa Ben with the same figures: 0.50, 0.00, +0.50, $60.00, a dash in ELR and the \"Not clocked\" tag."
-   ]
-  ]
+  "look": []
  },
  "10006246": {
   "title": "A line nobody clocked or was assigned to goes to Unassigned",
@@ -403,12 +381,7 @@
   "title": "Tech Hrs shows the line's current Tech time after it is changed",
   "area": "Story 4: How a line is credited",
   "setup": [],
-  "steps": [
-   [
-    8,
-    "Click \"Save & close\"."
-   ]
-  ],
+  "steps": [],
   "look": []
  },
  "10006251": {
@@ -472,12 +445,7 @@
   "area": "Story 4: How a line is credited",
   "setup": [],
   "steps": [],
-  "look": [
-   [
-    7,
-    "Work order 1 stays invoiced. Closing that window with the X would take the invoice back."
-   ]
-  ]
+  "look": []
  },
  "10006260": {
   "title": "Negative parts keep their minus amount",
@@ -519,32 +487,14 @@
   "area": "Story 4: How a line is credited",
   "setup": [],
   "steps": [],
-  "look": [
-   [
-    4,
-    "Clock Out shows. If the work order opens instead, click the running time once more."
-   ],
-   [
-    8,
-    "The record of TP-S4-23fa Ana on \"TP-S4-23fa Line 1\" is listed. Note its Total Hours."
-   ],
-   [
-    11,
-    "\"TP-S4-23fa Line 1\" now reads the hours you noted in Clocked Hrs."
-   ]
-  ]
+  "look": []
  },
  "10006267": {
   "title": "A forgotten clock-out counts in full and shows the Forgotten tag",
   "area": "Story 4: How a line is credited",
   "setup": [],
   "steps": [],
-  "look": [
-   [
-    3,
-    "\"TP-S4-24fa Line 1\" reads the hours you noted, in full, under Clocked Hrs."
-   ]
-  ]
+  "look": []
  },
  "10006268": {
   "title": "A line clocked by one technician but assigned to another goes by the clock",
@@ -781,12 +731,7 @@
   "title": "A labor rate made after a link was narrowed comes in selected",
   "area": "Story 5: Filters",
   "setup": [],
-  "steps": [
-   [
-    16,
-    "Click \"Save & close\"."
-   ]
-  ],
+  "steps": [],
   "look": []
  },
  "10006302": {
@@ -1226,12 +1171,7 @@
   "area": "Story 8: Exports",
   "setup": [],
   "steps": [],
-  "look": [
-   [
-    4,
-    "A toast shows \"Success\" with \"Data exported successfully.\" and a PDF downloads."
-   ]
-  ]
+  "look": []
  },
  "10006359": {
   "title": "The Expanded PDF holds every line under its technician",
@@ -1343,12 +1283,7 @@
   "area": "Story 8: Exports",
   "setup": [],
   "steps": [],
-  "look": [
-   [
-    4,
-    "A toast shows \"Success\" with \"Data exported successfully.\" and fades after about 5 seconds."
-   ]
-  ]
+  "look": []
  },
  "10006375": {
   "title": "A running export shows a spinner and cannot be clicked again",
@@ -1379,21 +1314,9 @@
  "10006378": {
   "title": "A CSV over 50,000 rows is refused",
   "area": "Run at the end - discuss with Bilal first",
-  "setup": [
-   "RUN THIS TEST AT THE END. Before you run it, discuss with Bilal what is needed to run it.",
-   "The data is already on the test site: over 50,000 rows on the Completed tab for the year 2026 with every location chosen (50,613 on 12/26/2026). Do not add or delete any of it.",
-   "What the data is, in case the test site is ever emptied",
-   "One row is one technician on one finished work order line, so a line shared by two technicians makes two rows.",
-   "About 20,400 rows are the site's own. The other 30,000 are about 1,000 finished lines at Test-SV-13755 Location C, each shared by the 30 technicians Test-SV-13755 Load 01 to Test-SV-13755 Load 30.",
-   "The build verification session added them in bulk; it takes about 6 minutes."
-  ],
+  "setup": [],
   "steps": [],
-  "look": [
-   [
-    9,
-    "No file downloads. An error toast shows \"This report is too large to export. Narrow the date range or filters, then try again.\" and fades after about 5 seconds."
-   ]
-  ]
+  "look": []
  },
  "10006379": {
   "title": "The Expanded CSV starts with Unassigned, then Deleted technician",
@@ -1442,12 +1365,7 @@
   "area": "Story 9: Edge and permission states",
   "setup": [],
   "steps": [],
-  "look": [
-   [
-    14,
-    "The TP-S9-6fa Ana row shows again; there is no TP-S9-6fa Ben row."
-   ]
-  ]
+  "look": []
  },
  "10006386": {
   "title": "While the report loads the previous rows stay on screen",
@@ -1467,16 +1385,7 @@
   "title": "A line reopened and completed again moves to its new date",
   "area": "Story 9: Edge and permission states",
   "setup": [],
-  "steps": [
-   [
-    7,
-    "Click \"Save & close\"."
-   ],
-   [
-    10,
-    "Click \"Save & close\"."
-   ]
-  ],
+  "steps": [],
   "look": []
  },
  "10006389": {
@@ -1708,22 +1617,8 @@
   "title": "Opening and exporting the report changes no work order or timesheet",
   "area": "What must not change",
   "setup": [],
-  "steps": [
-   [
-    8,
-    "Open TP-INV-1fa Ana's staff record (Settings → Staff)."
-   ]
-  ],
-  "look": [
-   [
-    7,
-    "TP-INV-1fa Ana's clock record matches the screenshot."
-   ],
-   [
-    8,
-    "Every field, the pay fields included, matches the screenshot."
-   ]
-  ]
+  "steps": [],
+  "look": []
  },
  "10006421": {
   "title": "Tech time with clocked lines only matches Technician Efficiency's hours",
@@ -1744,12 +1639,7 @@
   "area": "What must not change",
   "setup": [],
   "steps": [],
-  "look": [
-   [
-    6,
-    "Technician Production reads $400.00 for it: labor plus parts, with no shop supplies and no credit."
-   ]
-  ]
+  "look": []
  },
  "10006424": {
   "title": "Technician Utilization dates clock time by the day it was clocked",
@@ -2213,10 +2103,6 @@
   "setup": [],
   "steps": [],
   "look": [
-   [
-    4,
-    "A toast shows \"Success\" with \"Data exported successfully.\""
-   ],
    [
     5,
     "The PDF is landscape. \"Technician Production Report\" is the large bold title, with the shop's logo; the company name and the location name follow, then \"Date Range:\", \"Tab: Completed\", \"Hours: Estimated time\", \"Lines: All lines\" and \"Locations:\" with the labels bold and the values regular."
@@ -2690,12 +2576,7 @@
   "area": "Story 4: How a line is credited",
   "setup": [],
   "steps": [],
-  "look": [
-   [
-    7,
-    "Work order 1 stays invoiced. Closing that window with the X would take the invoice back."
-   ]
-  ]
+  "look": []
  },
  "10008057": {
   "title": "Daily reports can add up to a few cents away from the report for both days",
@@ -2817,12 +2698,7 @@
   "area": "Story 6: Technician lines",
   "setup": [],
   "steps": [],
-  "look": [
-   [
-    3,
-    "\"TP-S6-32fa Line 1\" reads the hours you noted under Clocked Hrs."
-   ]
-  ]
+  "look": []
  },
  "10008071": {
   "title": "Without Invoicing & Payments → View the invoice number is plain text",
@@ -3017,12 +2893,7 @@
   "area": "Story 6: Technician lines",
   "setup": [],
   "steps": [],
-  "look": [
-   [
-    3,
-    "\"TP-S6-35fa Line 1\" reads the new hours you noted, in full, under Clocked Hrs."
-   ]
-  ]
+  "look": []
  },
  "10008092": {
   "title": "A 26-hour entry typed in by hand counts in full with no Forgotten tag",
@@ -3050,21 +2921,12 @@
   "area": "Story 11: My Timesheets summary",
   "setup": [],
   "steps": [],
-  "look": [
-   [
-    4,
-    "WO Hours on the card and in the Totals row read the new hours you noted."
-   ]
-  ]
+  "look": []
  },
  "10008096": {
   "title": "Customers that differ only in an accent are not mixed when sorted",
   "area": "Story 7: Columns and sorting",
-  "setup": [
-   "The records below are already on the test site. Do not make them again and do not change them: they cannot be made on the screens, because the site refuses a second customer whose name differs only in an accent.",
-   "Technician \"TP-S7-28fan Ana\".",
-   "Customers \"TP-S7-28fan Jose Trucking\" and \"TP-S7-28fan José Trucking\", each with two finished work order lines clocked by TP-S7-28fan Ana."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  },
@@ -3114,52 +2976,22 @@
   "title": "Sorting a technician with over 500 lines sorts all of their lines",
   "area": "Story 6: Technician lines",
   "setup": [],
-  "steps": [
-   [
-    14,
-    "In the CSV, sort the line rows (without the technician row and Totals) by Subtotal from highest to lowest."
-   ]
-  ],
-  "look": [
-   [
-    14,
-    "The first 20 lines on screen show the same 20 Subtotals, in the same order: all the lines are sorted, not only the ones loaded before the sort."
-   ]
-  ]
+  "steps": [],
+  "look": []
  },
  "10008148": {
   "title": "Changing the date while lines are still loading leaves no old lines behind",
   "area": "Story 6: Technician lines",
   "setup": [],
-  "steps": [
-   [
-    11,
-    "Click the chevron on that technician's row."
-   ]
-  ],
-  "look": [
-   [
-    6,
-    "The technicians open and their lines start to load."
-   ]
-  ]
+  "steps": [],
+  "look": []
  },
  "10008153": {
   "title": "Saving a finished line again keeps a deleted technician's share",
   "area": "Story 4: How a line is credited",
   "setup": [],
-  "steps": [
-   [
-    4,
-    "Click \"Save & close\"."
-   ]
-  ],
-  "look": [
-   [
-    3,
-    "The text shows."
-   ]
-  ]
+  "steps": [],
+  "look": []
  },
  "10008154": {
   "title": "A leftover cent stays with the same technician after a sort or filter",
@@ -3322,16 +3154,7 @@
  "10008407": {
   "title": "A new shop sees the My Timesheets summary card with no setting to turn on",
   "area": "Story 11: My Timesheets summary",
-  "setup": [
-   "Sign in as the administrator of a second organization, made as below; its role Admin has 'Work orders → View mode → Full View'.",
-   "Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name \"TP-S11-30fa Organization\" and Work Order Start Number 1, then click Register.",
-   "Log out of ShopView first (click your initials at the top right, then Logout); while you are signed in as Admin the invitation only opens the Work Orders page. Then open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.",
-   "Make its first location: click New Location, fill Name \"TP-S11-30fa Location\", Shop Id \"T1\", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.",
-   "Make a department in it (Settings → Departments → New Department): a new organization has none.",
-   "In Settings → Staff, on your own row, click \"0 Department\", pick that department in Select Department, click \"Enroll\" and close the window.",
-   "On the same row click the pencil icon, choose \"TP-S11-30fa Location\" in Location, turn Time Clock on and click \"Save & Close\". ShopView then signs you out: sign in again as the same administrator. My Timesheets is now in your profile menu.",
-   "Change nothing else: nobody has changed any setting for this card in a new organization, and nobody has clocked in."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  },
@@ -3366,9 +3189,7 @@
  "10008583": {
   "title": "A work order reversed and invoiced again counts only the new invoice",
   "area": "Story 3: Invoiced and Completed tabs",
-  "setup": [
-   "That invoice was then reversed (Reverse in the invoice's three-dot menu)."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  },
@@ -3390,36 +3211,11 @@
   "title": "Design: Three blue dots show under a technician while the lines load",
   "area": "Design — how it looks",
   "setup": [],
-  "steps": [
-   [
-    10,
-    "Wait until the lines of the first technician show."
-   ]
-  ],
+  "steps": [],
   "look": [
-   [
-    6,
-    "Every technician opens."
-   ],
-   [
-    7,
-    "Under each opened technician on screen, three blue dots show side by side in a row of their own, in the middle of the table."
-   ],
-   [
-    7,
-    "The technician rows, the filter chips and the Totals row still show."
-   ],
-   [
-    8,
-    "The download menu opens: the report can still be used."
-   ],
    [
     9,
     "The menu closes."
-   ],
-   [
-    10,
-    "The blue dots under that technician are gone."
    ]
   ]
  },
@@ -3455,244 +3251,41 @@
   "title": "Taking one of two deleted technicians off a line leaves the other on it",
   "area": "Story 4: How a line is credited",
   "setup": [],
-  "steps": [
-   [
-    3,
-    "Set Status to \"Authorized\"."
-   ],
-   [
-    4,
-    "Click \"Save & close\"."
-   ],
-   [
-    6,
-    "Click the X on one \"Deleted technician\"."
-   ],
-   [
-    7,
-    "Click \"Save & close\"."
-   ],
-   [
-    8,
-    "Click Complete on \"TP-S4-58fa Line 1\"."
-   ]
-  ],
-  "look": [
-   [
-    1,
-    "The work order opens with its two lines."
-   ],
-   [
-    2,
-    "The Edit Line window opens."
-   ],
-   [
-    3,
-    "Status reads \"Authorized\"."
-   ],
-   [
-    4,
-    "The window closes and \"TP-S4-58fa Line 1\" reads Approved."
-   ],
-   [
-    5,
-    "The Edit Line window opens. Under Technicians it shows TP-S4-58fa Ana."
-   ],
-   [
-    5,
-    "It shows \"Deleted technician\" twice, each with an X."
-   ],
-   [
-    6,
-    "TP-S4-58fa Ana and one \"Deleted technician\" are left."
-   ],
-   [
-    7,
-    "The window closes."
-   ],
-   [
-    8,
-    "No window opens, because the line already has its tech story. The line reads Complete."
-   ]
-  ]
+  "steps": [],
+  "look": []
  },
  "10008593": {
   "title": "A technician who replaces the deleted one on a reopened line gets all of it",
   "area": "Story 4: How a line is credited",
   "setup": [],
-  "steps": [
-   [
-    3,
-    "Set Status to \"Authorized\"."
-   ],
-   [
-    4,
-    "Click \"Save & close\"."
-   ],
-   [
-    6,
-    "In \"Add technician\", pick TP-S4-59fa Carl."
-   ],
-   [
-    7,
-    "Click the X on \"Deleted technician\"."
-   ],
-   [
-    8,
-    "Click \"Save & close\"."
-   ],
-   [
-    9,
-    "Click Complete on \"TP-S4-59fa Line 1\"."
-   ]
-  ],
-  "look": [
-   [
-    1,
-    "The work order opens with its two lines."
-   ],
-   [
-    2,
-    "The Edit Line window opens."
-   ],
-   [
-    3,
-    "Status reads \"Authorized\"."
-   ],
-   [
-    4,
-    "The window closes and \"TP-S4-59fa Line 1\" reads Approved."
-   ],
-   [
-    5,
-    "The Edit Line window opens."
-   ],
-   [
-    5,
-    "Under Technicians it shows \"Deleted technician\" with an X."
-   ],
-   [
-    6,
-    "TP-S4-59fa Carl and \"Deleted technician\" are both listed."
-   ],
-   [
-    7,
-    "Only TP-S4-59fa Carl is listed."
-   ],
-   [
-    8,
-    "The window closes."
-   ],
-   [
-    9,
-    "No window opens, because the line already has its tech story. The line reads Complete."
-   ]
-  ]
+  "steps": [],
+  "look": []
  },
  "10008594": {
   "title": "Parts Earned follows a part price changed before invoicing",
   "area": "Story 4: How a line is credited",
   "setup": [],
-  "steps": [
-   [
-    5,
-    "Click the part on \"TP-S4-60fa Line 1\"."
-   ],
-   [
-    6,
-    "Change Sell price to 60.00."
-   ],
-   [
-    7,
-    "Click \"Save & close\"."
-   ]
-  ],
-  "look": [
-   [
-    5,
-    "The window with the part opens."
-   ],
-   [
-    6,
-    "Sell price reads 60.00."
-   ],
-   [
-    7,
-    "The window closes and the part is saved."
-   ]
-  ]
+  "steps": [],
+  "look": []
  },
  "10008595": {
   "title": "Changing the technician on a finished line moves its credit",
   "area": "Story 4: How a line is credited",
   "setup": [],
-  "steps": [
-   [
-    3,
-    "Set Status to \"Authorized\"."
-   ],
-   [
-    4,
-    "Click the X beside TP-S4-61fa Ana under Technicians."
-   ],
-   [
-    5,
-    "In \"Add technician\", pick TP-S4-61fa Ben."
-   ],
-   [
-    6,
-    "Click \"Save & close\"."
-   ],
-   [
-    7,
-    "Click Complete on \"TP-S4-61fa Line 1\"."
-   ]
-  ],
-  "look": [
-   [
-    1,
-    "The work order opens with its two lines."
-   ],
-   [
-    2,
-    "The Edit Line window opens."
-   ],
-   [
-    3,
-    "Status reads \"Authorized\"."
-   ],
-   [
-    4,
-    "TP-S4-61fa Ana is no longer listed."
-   ],
-   [
-    6,
-    "The window closes and \"TP-S4-61fa Line 1\" reads Approved."
-   ],
-   [
-    7,
-    "No window opens, because the line already has its tech story. The line reads Complete."
-   ]
-  ]
+  "steps": [],
+  "look": []
  },
  "10008596": {
   "title": "Each labor rate alone keeps its part of a work order's labor fee",
   "area": "Story 5: Filters",
-  "setup": [
-   "The records below cannot be made on the screens (a labor fee on the whole work order). They are put on the test site for this test. Do not make or change them yourself.",
-   "Technician \"TP-S5-53fa Ana\".",
-   "Labor rates \"TP-S5-53fa Rate-A\" and \"TP-S5-53fa Rate-B\".",
-   "One work order for \"TP-S5-53fa Customer\", invoiced this month, with two lines and no parts: \"TP-S5-53fa Line A\" on TP-S5-53fa Rate-A (Estimated time 1.00 hours, labor $300.00) and \"TP-S5-53fa Line B\" on TP-S5-53fa Rate-B (Estimated time 1.00 hours, labor $100.00). TP-S5-53fa Ana clocked 1.00 hour into each and both are marked Complete. A $40.00 labor fee is on the work order's labor as a whole, not on one line."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  },
  "10008597": {
   "title": "A link to another location opens for a user who has only one location",
   "area": "Story 5: Filters",
-  "setup": [
-   "Have a second user, TP-S5-54fa User-B, with 'Page Access → Reports' at TP Location-A only, signed in in a second browser, where Column Selection is on its default too."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  },
@@ -3732,68 +3325,21 @@
  "10008602": {
   "title": "A labor rate list gets its search box at nine options, not at eight",
   "area": "Story 5: Filters",
-  "setup": [
-   "Have a location made for this test, \"TP Location-A\", with exactly seven labor rates and no work orders."
-  ],
-  "steps": [
-   [
-    6,
-    "Click \"New Labor Rate\"."
-   ],
-   [
-    7,
-    "Type \"TP-S5-59fa Rate-8\" in Name."
-   ],
-   [
-    8,
-    "Type 100.00 in Rate."
-   ]
-  ],
-  "look": [
-   [
-    5,
-    "The Labor Rates page shows."
-   ],
-   [
-    6,
-    "The New Labor Rate dialog opens."
-   ],
-   [
-    7,
-    "Name reads \"TP-S5-59fa Rate-8\"."
-   ],
-   [
-    8,
-    "Rate reads 100.00."
-   ],
-   [
-    9,
-    "The dialog closes and TP-S5-59fa Rate-8 is listed."
-   ],
-   [
-    12,
-    "The report loads again."
-   ]
-  ]
+  "setup": [],
+  "steps": [],
+  "look": []
  },
  "10008603": {
   "title": "Deleted technician is offered only for a location that has such work",
   "area": "Story 5: Filters",
-  "setup": [
-   "Use a TP Location-A where no deleted technician has a counted line this month (a location made for this test, if yours has one)."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  },
  "10008604": {
   "title": "Week and quarter ranges cover the same dates as Sales By Customer",
   "area": "Story 5: Filters",
-  "setup": [
-   "Have one work order at this location invoiced last Saturday and one invoiced last Sunday, each with one approved line marked Complete: labor $110.00 on the Saturday one and $130.00 on the Sunday one, no parts. They show whether both reports start the week on the same day.",
-   "Have at least one invoice with labor at this location from Monday to today, one in last week and one in last quarter.",
-   "Use a location where no work order has two invoices that are not void or was reopened after it was invoiced this quarter or last quarter: the two reports count those differently on purpose.",
-   "Sales By Customer shows this same location only, with every other filter as it opens."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  },
@@ -3835,10 +3381,7 @@
  "10008610": {
   "title": "On Invoiced the Invoice column sorts by the number after the prefix",
   "area": "Story 7: Columns and sorting",
-  "setup": [
-   "Have one work order for \"TP-S7-35fa Customer\" at each location, each with one approved line (Estimated time 1.00 hours, labor $100.00, no parts) that TP-S7-35fa Ana clocked into for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), marked Complete today and invoiced today.",
-   "The invoice whose prefix is first in the alphabet has the larger number (for example S2-10000 and S3-9999). The app gives the numbers, so use as Location-A the location whose prefix comes first and whose newest invoice number is already the higher of the two."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  },
@@ -3902,36 +3445,13 @@
   "title": "A download that fails says so and works again afterwards",
   "area": "Story 8: Exports",
   "setup": [],
-  "steps": [
-   [
-    6,
-    "Turn the internet connection on again."
-   ]
-  ],
-  "look": [
-   [
-    4,
-    "The connection is off."
-   ],
-   [
-    5,
-    "No file downloads. An error toast shows \"This report is too large to export. Narrow the date range or filters, then try again.\" and fades after about 5 seconds."
-   ],
-   [
-    6,
-    "The connection is back."
-   ]
-  ]
+  "steps": [],
+  "look": []
  },
  "10008620": {
   "title": "Names that look like formulas get an apostrophe in the CSV, not in the PDF",
   "area": "Story 8: Exports",
-  "setup": [
-   "Have four customers named exactly \"=2+3 TP-S8-41fa\", \"+1 Trucking TP-S8-41fa\", \"-Fleet TP-S8-41fa\" and \"@Hauling TP-S8-41fa\".",
-   "Have work order 1 for \"=2+3 TP-S8-41fa\", work order 2 for \"+1 Trucking TP-S8-41fa\", work order 3 for \"-Fleet TP-S8-41fa\" and work order 4 for \"@Hauling TP-S8-41fa\", all at this location. Work orders 1, 3 and 4 each have one approved line (Estimated time 1.00 hours, labor $100.00, no parts).",
-   "Work order 2 has a first approved line, \"TP-S8-41fa Line 2\": Estimated time 1.00 hours, no labor, and one $100.00 part with a $117.61 discount on it (the part's three-dot menu → Add Part Fee / Discount), so its parts net -$17.61 (100.00 - 117.61). It also has a second approved line assigned to nobody: Estimated time 1.00 hours, labor $100.00 and no parts. It keeps the whole work order above $0.00.",
-   "The line of work orders 1, 3 and 4 and \"TP-S8-41fa Line 2\" are assigned to TP-S8-41fa Ana. Nobody clocked them. All lines are marked Complete today."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  },
@@ -3966,91 +3486,40 @@
  "10008625": {
   "title": "A clock running since yesterday counts only the hours after midnight",
   "area": "Story 11: My Timesheets summary",
-  "setup": [
-   "TP-S11-34fa Ana clocked into \"TP-S11-34fa Line 1\" yesterday at about 6:00 PM with Clock In in the top bar and has not clocked out. Run the test the next morning, less than 24 hours after that."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  },
  "10008626": {
   "title": "The day changes at the location's midnight, not the computer's",
   "area": "Story 11: My Timesheets summary",
-  "setup": [
-   "With the computer's time zone set to the location's, TP-S11-35fa Ana was given one clock record on \"TP-S11-35fa Line 1\" from yesterday 11:00 PM to today 1:00 AM, 2.00 hours in all (Reports → Timesheet Activities → New, with this Start and End).",
-   "After that, the computer's time zone was set about 5 hours ahead of the location's, and the browser was closed and opened again. Set the time zone back when the test is done."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  },
  "10008627": {
   "title": "My Timesheets and Timesheet Activities give the same totals",
   "area": "Story 11: My Timesheets summary",
-  "setup": [
-   "TP-S11-36fa Ana also has exactly 1.00 hour of internal time today, after that clock-out (Reports → Timesheet Activities → New, with a department and no work order)."
-  ],
-  "steps": [
-   [
-    10,
-    "Click TP-S11-36fa Ana."
-   ]
-  ],
+  "setup": [],
+  "steps": [],
   "look": [
-   [
-    8,
-    "The table shows this month."
-   ],
    [
     9,
     "The staff list opens."
-   ],
-   [
-    10,
-    "The table lists only TP-S11-36fa Ana's records."
-   ],
-   [
-    10,
-    "The Totals row reads the same as on My Timesheets: WO Hours 2.25, Internal Hours 1.00 and Total Hours 3.25 (2.25 + 1.00). The forgotten hours are left out."
    ]
   ]
  },
  "10008628": {
   "title": "The next user on the same computer sees only their own figures",
   "area": "Story 11: My Timesheets summary",
-  "setup": [
-   "Have a second technician \"TP-S11-37fa Ben\" at this location, whose staff record has Time Clock on, whose role has 'Work orders → View mode → Tech view'. Have that sign-in ready."
-  ],
-  "steps": [
-   [
-    4,
-    "Click Logout."
-   ],
-   [
-    5,
-    "Sign in as TP-S11-37fa Ben in the same browser, within 30 seconds."
-   ]
-  ],
-  "look": [
-   [
-    4,
-    "The sign-in page shows."
-   ],
-   [
-    5,
-    "ShopView opens for TP-S11-37fa Ben."
-   ],
-   [
-    7,
-    "The figures of TP-S11-37fa Ana (2.25, 1.50 and 2.00) and an \"Estimated Time\" row never show, not even for a moment."
-   ]
-  ]
+  "setup": [],
+  "steps": [],
+  "look": []
  },
  "10008629": {
   "title": "A forgotten internal clock-in is left out of the Totals row",
   "area": "Story 11: My Timesheets summary",
-  "setup": [
-   "TP-S11-38fa Ana has exactly 1.00 hour of internal time yesterday (Reports → Timesheet Activities → New, with a department and no work order).",
-   "After that, TP-S11-38fa Ana clocked in on a department yesterday with Clock In in the top bar and has not clocked out. Run the test more than 24 hours after that clock-in."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  },
@@ -4078,20 +3547,14 @@
  "10008650": {
   "title": "(No company) sorts as text, first from A to Z in Customer",
   "area": "Story 7: Columns and sorting",
-  "setup": [
-   "Invoice S-19920 is already on the test site. Do not make it again and do not change it: it cannot be made on the screens. Its work order has no customer, and its line \"Test-SV-13755 No Company Line\" is credited to technician \"Test-SV-13755 No Company Tech\". It is dated Dec 26, 2026.",
-   "Have two work orders created for this test at this location, one for customer \"3 Kings TP-S7-36fa\" and one for customer \"Alpha TP-S7-36fa\". Each has one approved line (Estimated time 1.00 hours, labor $100.00, no parts) that Test-SV-13755 No Company Tech clocked into for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), marked Complete today.",
-   "The report opens on This month. If you run this test after December 2026, first click the Date chip and pick a range that covers both Dec 26, 2026 and today."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  },
  "10008651": {
   "title": "A fixed-price line shows a long dash in Billed Labor Rate, sorted last",
   "area": "Story 6: Technician lines",
-  "setup": [
-   "Have four work orders for \"TP-S6-47fa Customer\" at this location, each with one approved line with Estimated time 1.00 hours and no parts. In Edit Line, Labor Rate is: TP-S6-47fa Rate-A on \"TP-S6-47fa Line A\" (labor $100.00), TP-S6-47fa Rate-Free on \"TP-S6-47fa Line Free\" (labor $0.00), \"Fixed Labor Total\" on \"TP-S6-47fa Line Fixed Labor\" with $80.00 in Fixed Labor, and \"Fixed Line Total\" on \"TP-S6-47fa Line Fixed Total\" with $90.00 in Fixed Line Total."
-  ],
+  "setup": [],
   "steps": [],
   "look": []
  }

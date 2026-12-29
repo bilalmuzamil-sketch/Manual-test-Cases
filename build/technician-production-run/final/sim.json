@@ -1484,15 +1484,15 @@
    ],
    [
     "3.1",
-    "ok",
+    "fail",
     "On Completed, TP-S3-14fa Ana reads Estimated Hrs 1.00 and Labor Earned $100.00.",
-    "Completed tab; TP-S3-14fa Ana Estimated Hrs 1.00; TP-S3-14fa Ana Labor Earned $100.00"
+    "Completed tab; TP-S3-14fa Ana Estimated Hrs 3.00; TP-S3-14fa Ana Labor Earned $300.00"
    ],
    [
     "3.2",
-    "ok",
+    "fail",
     "Only \"TP-S3-14fa Line 1\" is listed; \"TP-S3-14fa Line 2\", no longer Complete, is not.",
-    "lines under TP-S3-14fa Ana: TP-S3-14fa Line 1 (Dec 29 2026)"
+    "lines under TP-S3-14fa Ana: TP-S3-14fa Line 1 (Dec 29 2026), TP-S3-14fa Line 2 (Dec 29 2026)"
    ],
    [
     "4.1",
@@ -1690,7 +1690,7 @@
     "3.2",
     "ok",
     "\"TP-S4-1fa Replace brake pads\" is listed under TP-S4-1fa Ana with those figures.",
-    "Estimated Hrs 2.00, Clocked Hrs 2.00, Labor Earned $240.00, Parts Earned $133.33"
+    "the line: 2.00, 2.00, $240.00, $373.33; the technician's row: 2.00, 2.00, $240.00, $373.33"
    ],
    [
     "4.1",
@@ -1732,7 +1732,7 @@
     "4.1",
     "ok",
     "\"TP-S4-2fa Oil service\" is listed under TP-S4-2fa Ben with the same figures: 0.50, 0.00, +0.50, $60.00, a dash in ELR and the \"Not clocked\" tag.",
-    "Estimated Hrs 0.50, Clocked Hrs 0.00, Labor Delta +0.50, Labor Earned $60.00, ELR —, tag \"Not clocked\""
+    "the line: 0.50, 0.00, $60.00, $60.00, Not clocked; the technician's row: 0.50, 0.00, $60.00, $60.00"
    ]
   ],
   "unknown": []
@@ -2323,9 +2323,9 @@
    ],
    [
     "7.1",
-    "look",
+    "fail",
     "Work order 1 stays invoiced. Closing that window with the X would take the invoice back.",
-    ""
+    "the work order reads undefined; the payment window is still open"
    ],
    [
     "8.1",
@@ -2644,9 +2644,9 @@
    ],
    [
     "4.1",
-    "look",
+    "fail",
     "Clock Out shows. If the work order opens instead, click the running time once more.",
-    ""
+    "no Clock Out"
    ],
    [
     "5.1",
@@ -4823,7 +4823,7 @@
     "3.1",
     "fail",
     "TP-S6-6fa Ana's lines read, top to bottom: \"TP-S6-6fa Line 3\", \"TP-S6-6fa Line 2\", \"TP-S6-6fa Line 1\" (newest date first).",
-    "TP-S6-6fa Line 3 (Dec 29 2026), TP-S6-6fa Line 2 (Dec 28 2026)"
+    ""
    ]
   ],
   "unknown": []
@@ -7882,9 +7882,9 @@
    ],
    [
     "9.1",
-    "look",
+    "fail",
     "No file downloads. An error toast shows \"This report is too large to export. Narrow the date range or filters, then try again.\" and fades after about 5 seconds.",
-    ""
+    "message: \"none\", gone after 0.0 s, no file"
    ]
   ],
   "unknown": []
@@ -8483,9 +8483,9 @@
    ],
    [
     "14.1",
-    "look",
+    "ok",
     "The TP-S9-6fa Ana row shows again; there is no TP-S9-6fa Ben row.",
-    ""
+    "rows: TP-S9-6fa Ana, Totals"
    ],
    [
     "15.1",
@@ -9567,15 +9567,15 @@
    ],
    [
     "7.1",
-    "look",
+    "fail",
     "TP-INV-1fa Ana's clock record matches the screenshot.",
-    "before: undefined · after: undefined"
+    "before: undefined; now: x"
    ],
    [
     "8.1",
-    "look",
+    "fail",
     "Every field, the pay fields included, matches the screenshot.",
-    ""
+    "0 fields compared with those read before: all the same; "
    ]
   ],
   "unknown": [
@@ -9747,7 +9747,7 @@
     "6.3",
     "ok",
     "Technician Production reads $400.00 for it: labor plus parts, with no shop supplies and no credit.",
-    "TP-INV-9fa Ana Subtotal $400.00"
+    "TP-INV-9fa Ana: Subtotal $400.00, Labor $300.00, Parts $100.00"
    ]
   ],
   "unknown": [
@@ -12402,9 +12402,9 @@
    ],
    [
     "7.1",
-    "look",
+    "fail",
     "Work order 1 stays invoiced. Closing that window with the X would take the invoice back.",
-    ""
+    "the work order reads undefined; the payment window is still open"
    ],
    [
     "8.1",
@@ -14754,9 +14754,9 @@
    ],
    [
     "14.1",
-    "look",
+    "fail",
     "The first 20 lines on screen show the same 20 Subtotals, in the same order: all the lines are sorted, not only the ones loaded before the sort.",
-    ""
+    "on screen: ; in the CSV:  (of undefined lines)"
    ]
   ],
   "unknown": [
@@ -14840,15 +14840,15 @@
   "lines": [
    [
     "1.1",
-    "fail",
+    "look",
     "The work order opens with its two lines.",
-    "TP-S4-35fa Line 1, TP-S4-35fa Line 2"
+    ""
    ],
    [
     "2.1",
-    "fail",
+    "look",
     "The Edit Line window opens.",
-    "x"
+    ""
    ],
    [
     "3.1",
@@ -14858,9 +14858,9 @@
    ],
    [
     "4.1",
-    "fail",
+    "look",
     "The window closes and the line stays Complete.",
-    "x"
+    ""
    ],
    [
     "5.1",
@@ -15163,7 +15163,7 @@
     "5.1",
     "look",
     "The Clock Out window opens. If the work order opens instead, click the running time once more.",
-    "Clocked Hours: WO Hours 6.21 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 6.21, Internal 0.00, Total 6.21"
+    "Clocked Hours: WO Hours 6.36 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 6.36, Internal 0.00, Total 6.36"
    ],
    [
     "6.1",
@@ -16977,21 +16977,21 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The Location panel opens with only TP Location-A ticked.",
-    "3 in the list, ticked: nobody"
+    "2 in the list, ticked: TP Location-A"
    ],
    [
     "4.1",
-    "fail",
+    "ok",
     "TP Location-A and TP Location-B are ticked; TP Location-C is not.",
-    "3 in the list, ticked: TP Location-B; TP Location-C is not ticked"
+    "2 in the list, ticked: TP Location-A, TP Location-B; TP Location-C is not ticked"
    ],
    [
     "5.1",
     "fail",
     "The chip reads \"Location: 2 locations\".",
-    "Date: This month · Hours: Estimated time · Lines: All lines · Technician: All technicians · Labor Rate: All labor rates · Location: TP Location-B"
+    "Date: This month · Hours: Estimated time · Lines: All lines · Technician: All technicians · Labor Rate: All labor rates · Location: All locations"
    ]
   ],
   "unknown": []
@@ -17031,27 +17031,27 @@
    ],
    [
     "6.1",
-    "look",
+    "fail",
     "Every technician opens.",
-    ""
+    " technician rows, opened by the one click"
    ],
    [
     "7.1",
-    "look",
+    "fail",
     "Under each opened technician on screen, three blue dots show side by side in a row of their own, in the middle of the table.",
-    ""
+    "0 rows of dots on screen; {}"
    ],
    [
     "7.2",
-    "look",
+    "fail",
     "The technician rows, the filter chips and the Totals row still show.",
-    ""
+    "undefined technician rows, undefined chips, Totals row does not show"
    ],
    [
     "8.1",
-    "look",
+    "fail",
     "The download menu opens: the report can still be used.",
-    ""
+    "the menu did not open while undefined rows of dots showed"
    ],
    [
     "9.1",
@@ -17061,9 +17061,9 @@
    ],
    [
     "10.1",
-    "look",
+    "fail",
     "The blue dots under that technician are gone.",
-    ""
+    "under undefined: no lines yet"
    ]
   ],
   "unknown": []
@@ -18154,9 +18154,9 @@
    ],
    [
     "12.1",
-    "look",
+    "ok",
     "The report loads again.",
-    ""
+    "the report shows"
    ],
    [
     "13.1",
@@ -18209,9 +18209,9 @@
    ],
    [
     "6.1",
-    "ok",
+    "fail",
     "Both locations are selected.",
-    "2 in the list, ticked: TP Location-A, TP Location-B"
+    "3 in the list, ticked: nobody"
    ],
    [
     "7.1",
@@ -18319,7 +18319,7 @@
     "15.1",
     "fail",
     "Totals Labor Invoiced equals the Labor Invoiced figure you noted for \"This week\", to the cent: both reports start the week on the same day.",
-    "Totals Labor Invoiced undefined here, undefined noted on Sales By Customer"
+    "Totals Labor Invoiced $650.00 here, undefined noted on Sales By Customer"
    ],
    [
     "16.1",
@@ -18343,7 +18343,7 @@
     "19.1",
     "fail",
     "Totals Labor Invoiced equals the Labor Invoiced figure you noted for \"This quarter\", to the cent.",
-    "Totals Labor Invoiced undefined here, undefined noted on Sales By Customer"
+    "Totals Labor Invoiced $650.00 here, undefined noted on Sales By Customer"
    ],
    [
     "20.1",
@@ -18599,15 +18599,15 @@
    ],
    [
     "3.1",
-    "ok",
+    "fail",
     "The three lines show, all with today's date.",
-    "3 lines: TP-S7-33fa Line 3 Dec 29 2026; TP-S7-33fa Line 2 Dec 29 2026; TP-S7-33fa Line 1 Dec 29 2026"
+    "0 lines: "
    ],
    [
     "4.1",
     "fail",
     "\"TP-S7-33fa Line 1\", \"TP-S7-33fa Line 2\", \"TP-S7-33fa Line 3\": the smallest work order number first, not the line finished first.",
-    "lines from the top: TP-S7-33fa Line 1 is number 3; TP-S7-33fa Line 2 is number 2; TP-S7-33fa Line 3 is number 1"
+    "lines from the top: TP-S7-33fa Line 1: not there; TP-S7-33fa Line 2: not there; TP-S7-33fa Line 3: not there"
    ]
   ],
   "unknown": []
@@ -18683,21 +18683,21 @@
    ],
    [
     "7.1",
-    "fail",
+    "ok",
     "The two lines show.",
-    "0 lines: "
+    "2 lines: TP-S7-35fa Line 2 Dec 29 2026; TP-S7-35fa Line 1 Dec 29 2026"
    ],
    [
     "8.1",
     "fail",
     "The smaller number (for example S3-9999) is above the larger (for example S2-10000): the prefix does not change the order.",
-    "from the top: "
+    "from the top: S1-100, S1-101"
    ],
    [
     "9.1",
     "fail",
     "The larger number is above the smaller.",
-    "from the top: "
+    "from the top: S1-101, S1-100"
    ]
   ],
   "unknown": []
@@ -18983,15 +18983,15 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "The Location panel opens. Only TP Location-A is selected.",
-    "the panel is open; 3 in the list, ticked: nobody"
+    "the panel is open; 2 in the list, ticked: TP Location-A"
    ],
    [
     "4.1",
-    "fail",
+    "ok",
     "TP Location-A and TP Location-B are selected.",
-    "ticked: TP Location-B"
+    "ticked: TP Location-A, TP Location-B"
    ],
    [
     "5.1",
@@ -19015,13 +19015,13 @@
     "8.1",
     "fail",
     "The last header line starts with \"Locations:\" and names TP Location-A and TP Location-B only. It does not read \"All locations\".",
-    "Locations: TP Main, TP Location-B"
+    "Locations: All locations"
    ],
    [
     "8.2",
-    "fail",
+    "ok",
     "\"TP-S8-36fa Line 1\" and \"TP-S8-36fa Line 2\" are in the file. \"TP-S8-36fa Line 3\" is not.",
-    "in the file: TP-S8-36fa Line 1 no, TP-S8-36fa Line 2 yes, TP-S8-36fa Line 3 no"
+    "in the file: TP-S8-36fa Line 1 yes, TP-S8-36fa Line 2 yes, TP-S8-36fa Line 3 no"
    ]
   ],
   "unknown": []
@@ -19265,21 +19265,21 @@
    ],
    [
     "4.1",
-    "look",
+    "fail",
     "The connection is off.",
-    ""
+    "the browser reports no connection"
    ],
    [
     "5.1",
-    "look",
+    "fail",
     "No file downloads. An error toast shows \"This report is too large to export. Narrow the date range or filters, then try again.\" and fades after about 5 seconds.",
-    ""
+    "message: \"none\", gone after 0.0 s, no file"
    ],
    [
     "6.1",
-    "look",
+    "fail",
     "The connection is back.",
-    ""
+    "connected; the page is undefined"
    ],
    [
     "7.1",
@@ -19327,15 +19327,15 @@
    ],
    [
     "5.1",
-    "fail",
+    "ok",
     "The four names each start with an apostrophe: '=2+3 TP-S8-41fa, '+1 Trucking TP-S8-41fa, '-Fleet TP-S8-41fa and '@Hauling TP-S8-41fa.",
-    "Customer: "
+    "Customer: '+1 Trucking TP-S8-41fa, '@Hauling TP-S8-41fa, '-Fleet TP-S8-41fa, '=2+3 TP-S8-41fa"
    ],
    [
     "5.2",
-    "fail",
+    "ok",
     "The Parts Earned of \"TP-S8-41fa Line 2\" is the minus amount -17.61, with no apostrophe in front.",
-    "Parts Earned undefined"
+    "Parts Earned -17.61"
    ],
    [
     "6.1",
@@ -19395,39 +19395,39 @@
    ],
    [
     "6.1",
-    "ok",
+    "fail",
     "The Invoiced tab is selected. The old rows may still show.",
-    "Invoiced"
+    "undefined tab"
    ],
    [
     "7.1",
-    "ok",
+    "fail",
     "The menu opens. If it cannot be opened yet, keep clicking until it opens.",
-    "menu"
+    "open undefined ms after the click on the tab"
    ],
    [
     "8.1",
-    "ok",
+    "fail",
     "One CSV downloads, at once or after the Invoiced figures have loaded.",
-    "1-technician-production-summary-x.csv; files so far: 1"
+    "undefined file(s): 1-technician-production-summary-x.csv"
    ],
    [
     "9.1",
-    "look",
+    "fail",
     "The money columns read \"Labor Invoiced\" and \"Parts Invoiced\". Note the Subtotal in the Totals row: this is the Invoiced figure.",
-    "Technician | Date | Invoice | Customer | WO Line | Estimated Hrs | Clocked Hrs | Labor Delta | ELR | Labor Invoiced | Parts Invoiced | Subtotal"
+    "Invoiced Subtotal undefined; Completed read undefined"
    ],
    [
     "10.1",
     "ok",
     "The header reads \"Tab: Invoiced\" and the money columns read \"Labor Invoiced\" and \"Parts Invoiced\".",
-    "Date Range: Last year | Tab: Invoiced | Hours: Estimated time | Lines: All lines | Locations: TP Main; columns Technician, Estimated Hrs, Clocked Hrs, Labor Delta, ELR, Labor Invoiced, Parts Invoiced, Subtotal"
+    "Date Range: Last year | Tab: Invoiced | Hours: Estimated time | Lines: All lines | Locations: South Dallas Service Center; columns Technician, Estimated Hrs, Clocked Hrs, Labor Delta, ELR, Labor Invoiced, Parts Invoiced, Subtotal"
    ],
    [
     "10.2",
     "fail",
     "Subtotal in the Totals row is the Invoiced figure you noted, not the Completed one.",
-    "Subtotal in the file undefined; on screen Invoiced undefined, Completed undefined"
+    "in the file undefined; Invoiced on screen undefined; Completed undefined"
    ]
   ],
   "unknown": []
@@ -19633,13 +19633,13 @@
     "4.1",
     "fail",
     "WO Hours on the card reads the time since midnight (for example about 9.00 at 9:00 AM), not the whole time since the clock-in (about 15.00).",
-    "WO Hours 0.00; since midnight at the location 0.21"
+    "WO Hours 6.35; since midnight at the location 0.36"
    ],
    [
     "4.2",
     "ok",
     "WO Hours and Total Hours in the Totals row read the same as the card.",
-    "Clocked Hours: WO Hours 0.00 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 0.00, Internal 0.00, Total 0.00"
+    "Clocked Hours: WO Hours 6.35 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 6.35, Internal 0.00, Total 6.35"
    ],
    [
     "5.1",
@@ -19651,7 +19651,7 @@
     "6.1",
     "fail",
     "WO Hours on the card and in the Totals row read about 6.00 (6:00 PM to midnight).",
-    "Clocked Hours: WO Hours 0.00 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 0.00, Internal 0.00, Total 0.00"
+    "Clocked Hours: WO Hours 6.35 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 6.35, Internal 0.00, Total 6.35"
    ]
   ],
   "unknown": []
@@ -19679,9 +19679,9 @@
    ],
    [
     "4.1",
-    "fail",
+    "ok",
     "WO Hours on the card and in the Totals row read 1.00, not 2.00: only the hour after midnight at the location.",
-    "Clocked Hours: WO Hours 0.00 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 0.00, Internal 0.00, Total 0.00"
+    "Clocked Hours: WO Hours 1.00 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 1.00, Internal 0.00, Total 1.00"
    ],
    [
     "5.1",
@@ -19691,9 +19691,9 @@
    ],
    [
     "6.1",
-    "fail",
+    "ok",
     "WO Hours on the card and in the Totals row read 1.00: only the hour before midnight at the location.",
-    "Clocked Hours: WO Hours 0.00 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 0.00, Internal 0.00, Total 0.00"
+    "Clocked Hours: WO Hours 1.00 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 1.00, Internal 0.00, Total 1.00"
    ]
   ],
   "unknown": []
@@ -19723,13 +19723,13 @@
     "4.1",
     "fail",
     "The Totals row reads WO Hours 2.25, Internal Hours 1.00 and Total Hours 3.25 (2.25 + 1.00). The forgotten hours are left out.",
-    "Clocked Hours: WO Hours 2.25 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 2.25, Internal 0.00, Total 2.25"
+    "Clocked Hours: WO Hours 24.20 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 24.20, Internal 0.00, Total 24.20"
    ],
    [
     "4.2",
-    "ok",
+    "fail",
     "WO Hours on the card reads 2.25.",
-    "Clocked Hours: WO Hours 2.25 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 2.25, Internal 0.00, Total 2.25"
+    "Clocked Hours: WO Hours 24.20 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 24.20, Internal 0.00, Total 24.20"
    ],
    [
     "5.1",
@@ -19753,25 +19753,25 @@
     "8.1",
     "look",
     "The table shows this month.",
-    "Clocked Hours: WO Hours 2.25 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 2.25, Internal 0.00, Total 2.25"
+    "Clocked Hours: WO Hours 24.20 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 24.20, Internal 0.00, Total 24.20"
    ],
    [
     "9.1",
-    "look",
+    "ok",
     "The staff list opens.",
-    "Clocked Hours: WO Hours 2.25 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 2.25, Internal 0.00, Total 2.25"
+    "the list is open"
    ],
    [
     "10.1",
     "look",
     "The table lists only TP-S11-36fa Ana's records.",
-    "Clocked Hours: WO Hours 2.25 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 2.25, Internal 0.00, Total 2.25"
+    "Clocked Hours: WO Hours 24.20 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 24.20, Internal 0.00, Total 24.20"
    ],
    [
     "10.2",
     "look",
     "The Totals row reads the same as on My Timesheets: WO Hours 2.25, Internal Hours 1.00 and Total Hours 3.25 (2.25 + 1.00). The forgotten hours are left out.",
-    "Clocked Hours: WO Hours 2.25 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 2.25, Internal 0.00, Total 2.25"
+    "Clocked Hours: WO Hours 24.20 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 24.20, Internal 0.00, Total 24.20"
    ]
   ],
   "unknown": [
@@ -19803,15 +19803,15 @@
    ],
    [
     "4.1",
-    "look",
+    "fail",
     "The sign-in page shows.",
-    "Clocked Hours: WO Hours 2.25 · Completed Hours: Tech Time 1.50, Estimated Time 2.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 2.25, Internal 0.00, Total 2.25"
+    "after Logout: undefined"
    ],
    [
     "5.1",
-    "look",
+    "fail",
     "ShopView opens for TP-S11-37fa Ben.",
-    "Clocked Hours: WO Hours 2.25 · Completed Hours: Tech Time 1.50, Estimated Time 2.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 2.25, Internal 0.00, Total 2.25"
+    "top right: x; undefined s after Logout"
    ],
    [
     "6.1",
@@ -19827,9 +19827,9 @@
    ],
    [
     "7.2",
-    "look",
+    "fail",
     "The figures of TP-S11-37fa Ana (2.25, 1.50 and 2.00) and an \"Estimated Time\" row never show, not even for a moment.",
-    "Clocked Hours: WO Hours 2.25 · Completed Hours: Tech Time 1.50, Estimated Time 2.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 2.25, Internal 0.00, Total 2.25"
+    "read 0 times while the page opened: never one of them"
    ]
   ],
   "unknown": [
@@ -20100,19 +20100,19 @@
     "3.1",
     "fail",
     "The three lines show. \"Test-SV-13755 No Company Line\" shows \"(No company)\" in Customer.",
-    "0 lines: ; Customer \"undefined\", a link"
+    "2 lines: TP-S7-36fa Line 2 Dec 29 2026; TP-S7-36fa Line 1 Dec 29 2026; Customer \"undefined\", a link"
    ],
    [
     "4.1",
     "fail",
     "The lines read, in order: \"(No company)\", \"3 Kings TP-S7-36fa\", \"Alpha TP-S7-36fa\".",
-    "lines from the top: (No company): not there; 3 Kings TP-S7-36fa: not there; Alpha TP-S7-36fa: not there"
+    "lines from the top: (No company): not there; 3 Kings TP-S7-36fa (3 Kings TP-S7-36fa) is number 1; Alpha TP-S7-36fa (Alpha TP-S7-36fa) is number 2"
    ],
    [
     "5.1",
     "fail",
     "The lines read, in order: \"Alpha TP-S7-36fa\", \"3 Kings TP-S7-36fa\", \"(No company)\".",
-    "lines from the top: Alpha TP-S7-36fa: not there; 3 Kings TP-S7-36fa: not there; (No company): not there"
+    "lines from the top: Alpha TP-S7-36fa (Alpha TP-S7-36fa) is number 1; 3 Kings TP-S7-36fa (3 Kings TP-S7-36fa) is number 2; (No company): not there"
    ]
   ],
   "unknown": []
@@ -20134,39 +20134,39 @@
    ],
    [
     "3.1",
-    "fail",
+    "ok",
     "Under Billed Labor Rate, \"TP-S6-47fa Line Fixed Labor\" and \"TP-S6-47fa Line Fixed Total\" each show a long dash (—).",
-    "TP-S6-47fa Line Fixed Labor: undefined; TP-S6-47fa Line Fixed Total: undefined"
+    "TP-S6-47fa Line Fixed Labor: —; TP-S6-47fa Line Fixed Total: —"
    ],
    [
     "3.2",
-    "fail",
+    "ok",
     "\"TP-S6-47fa Line Free\" shows $0.00 and \"TP-S6-47fa Line A\" shows $100.00.",
-    "TP-S6-47fa Line Free: undefined; TP-S6-47fa Line A: undefined"
+    "TP-S6-47fa Line Free: $0.00; TP-S6-47fa Line A: $100.00"
    ],
    [
     "4.1",
-    "fail",
+    "ok",
     "The first two lines are \"TP-S6-47fa Line A\" ($100.00) and then \"TP-S6-47fa Line Free\" ($0.00).",
-    "lines from the top: TP-S6-47fa Line A: not there; TP-S6-47fa Line Free: not there"
+    "lines from the top: TP-S6-47fa Line A ($100.00) is number 1; TP-S6-47fa Line Free ($0.00) is number 2"
    ],
    [
     "4.2",
-    "fail",
+    "ok",
     "The two lines with the dash come last.",
-    "Billed Labor Rate from the top: "
+    "Billed Labor Rate from the top: $100.00, $0.00, —, —"
    ],
    [
     "5.1",
-    "fail",
+    "ok",
     "The first two lines are \"TP-S6-47fa Line Free\" ($0.00) and then \"TP-S6-47fa Line A\" ($100.00).",
-    "lines from the top: TP-S6-47fa Line Free: not there; TP-S6-47fa Line A: not there"
+    "lines from the top: TP-S6-47fa Line Free ($0.00) is number 1; TP-S6-47fa Line A ($100.00) is number 2"
    ],
    [
     "5.2",
-    "fail",
+    "ok",
     "The two lines with the dash still come last.",
-    "Billed Labor Rate from the top: "
+    "Billed Labor Rate from the top: $0.00, $100.00, —, —"
    ],
    [
     "6.1",
@@ -20182,15 +20182,15 @@
    ],
    [
     "8.1",
-    "fail",
+    "ok",
     "\"TP-S6-47fa Line Fixed Labor\" and \"TP-S6-47fa Line Fixed Total\" have the long dash under Billed Labor Rate.",
-    "Billed Labor Rate \"\", \"\""
+    "Billed Labor Rate \"—\", \"—\""
    ],
    [
     "8.2",
-    "fail",
+    "ok",
     "\"TP-S6-47fa Line Free\" has 0 (0 or 0.00), not a dash.",
-    "Billed Labor Rate \"undefined\""
+    "Billed Labor Rate \"0.00\""
    ],
    [
     "9.1",
@@ -20206,9 +20206,9 @@
    ],
    [
     "11.1",
-    "fail",
+    "ok",
     "\"TP-S6-47fa Line Fixed Labor\" and \"TP-S6-47fa Line Fixed Total\" have the long dash under Billed Labor Rate.",
-    "Billed Labor Rate \"\", \"\""
+    "Billed Labor Rate \"—\", \"—\""
    ],
    [
     "11.2",
