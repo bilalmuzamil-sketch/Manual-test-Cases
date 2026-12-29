@@ -6931,3 +6931,12 @@ Never copy the private code into this public repository.
 - The QA site sleeps mid-run. If a screen check finds nothing, look at the screenshot first (it may show "Environment Sleeping"); wake it with the toggleQaEnv call and run again. Open one page at a time after the chats finish; wait up to 25 s for the button.
 - A failed message: answer the send request with status 500 in the browser (`route.fulfill`), as a follow-up in an existing chat. Say in the comment that it was done on purpose.
 - Same request, several work orders: ShopCoach asks or doesn't ask at random, and one wording can fail while others pass. Try at least 3 different jobs, 3 times each, before saying a ShopCoach fix works.
+
+### §CE — Taxes, Ship To and "can this tax be deleted" by API (proven 29 Dec 2026, Staging)
+- All taxes: `GET /api/taxes?pagination[rowsPerPage]=5000` (any other paging key silently stops at 100). `isDeletable` = the trash icon in Settings > Taxes.
+- Work order tax: `POST /api/work-orders/{id}/tax {"tax":{"id":<taxId>}}`; `{}` clears. A body without `tax` answers 200 and changes nothing.
+- Ship To: `POST /api/work-orders/{id}/ship-to {mode:'saved', ship_to_address_id}` · `{mode:'customer'}` · one-off with `tax_id`. Saved address: `POST /api/customers/{id}/ship-to-addresses` and `/{addr}/change` (`update_open_document_ids:[..]` = "Update All"). Default: `POST /api/customers/{id}/default-ship-to {default_ship_to_address_id}`.
+- Customer tax: `customers/change` with `tax:{id}` or null. Vendor: `POST /api/parts-catalogue/change-vendor {vendor_id, tax_id, credit_term, credit_limit, name}` (sends to QuickBooks, 1.5 s extra on Staging). Change customer: `POST /api/work-orders/change-customer {work_order_id, company_id, customer_id}`.
+- Tax dates: public API `GET /api/v1/taxes/{id}` -> `updated_at`; customer tax `PATCH /api/v1/customers/{id} {tax_id}`.
+- Moving a default tax: do it in the second Staging test company, never in the shared one.
+- Film captions: `window.__qaCaption('')` before a page change (the text is remembered across pages); set `transform:none` to move the box off the field being shown; wait 3 s before closing or the end is missing.

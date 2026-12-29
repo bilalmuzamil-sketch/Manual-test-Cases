@@ -1,0 +1,2 @@
+import {start} from '/tmp/t78/lb.mjs'; import {mk} from '/tmp/t78/fn.mjs'; import {shotWithRects} from '/home/user/Manual-test-Cases/build/testing-tools/mark_rects.mjs'; const s=await start({dpr:2,vp:{width:1600,height:1000}}); const p=s.page; const {T,pick}=mk(s);
+await s.goto(`/workorders/${s.R.wo.main}/lines`,2500,'[data-test-id="select_ship_to"]'); console.log(await pick('Y')); await p.mouse.move(800,700); await p.waitForTimeout(600); await shotWithRects(p,'/tmp/t78/ev/c2.png',{ship:{sel:'[data-test-id="select_ship_to"]'}},2); await s.close();
