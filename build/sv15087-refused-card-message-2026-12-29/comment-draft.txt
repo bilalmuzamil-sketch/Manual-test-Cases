@@ -1,0 +1,41 @@
+{panel:bgColor=#E3FCEF|borderColor=#00875A}
+*OVERALL QA STATUS: PASSED*
+Tested on staging ([staging.portal.shopview.com|https://staging.portal.shopview.com]) on 29 December 2026, shop *ZZAUTOTEST SV12577 US Shop*.
+{panel}
+
+When adding a card is refused, the customer now sees why straight away. The red message shows directly above the *Add Payment Method* button they clicked, under that location only.
+
+h3. Before and now
+
+!1-laptop-before-and-now.png|width=900,height=508!
+_Small laptop (page 1366 x 650). Before: no message in view after the click. Now: the message is right above the button._
+
+!2-phone-before-and-now.png|width=640,height=591!
+_Phone (iPhone 12 Pro size, 390 x 664). Before: only "Contact support." could be seen. Now: the whole message._
+
+h3. What was checked
+
+||#||Check||Result||
+|1|Small laptop, 1366 x 650, cards off at *ZZ US California*: the whole message is in view above the clicked button, without scrolling. Not at the top of the page, not under *ZZ US Texas*. 2 of 2 tries|PASSED|
+|2|Phone: 390 x 664 (2 of 2) and iPhone 12 Pro size (2 of 2)|PASSED|
+|3|Cards switched back on: the card setup page opens at both locations, on laptop and phone. If the message was showing, it goes away on the next click|PASSED|
+|4|Cards off at both locations: the message moves to the location just clicked, and there is never more than one. Clicking the same button again works too|PASSED|
+|5|Button half cut off at the bottom of the screen, or scrolled behind the page header while waiting: the page moves just enough to show the whole message|PASSED|
+|6|Other sizes: Pixel 7, iPad Mini, 1440 x 700, 1440 x 800 and 1920 x 1080|PASSED|
+|7|Customer with no saved cards at a location, and a customer with cards at two different shops|PASSED|
+|8|The shop's own login adding a card for the customer, at both locations|PASSED|
+|9|Other reasons: lost connection and a server error (both made on purpose in the browser) also show above the clicked button|PASSED|
+|10|Screen readers: the message is marked as an alert, so it is announced|PASSED|
+|11|The message is gone after a reload or after opening another page|PASSED|
+|12|Other messages still work: "Payment method added successfully." at the top, a declined card on the card form, cancelling the form, and removing a card|PASSED|
+
+!3-only-under-the-clicked-location.png|width=480,height=548!
+_ZZ US California was refused first, then ZZ US Texas was clicked. Only ZZ US Texas shows the message._
+
+The "before" pictures are from staging on 28 December, before the fix. Production couldn't be used: our test shop there can't take card payments.
+
+Phone and tablet sizes were checked in Chrome's phone view, not on real devices.
+
+Phone and tablet sizes were checked in Chrome's phone view, not on real devices.
+
+*Accept Credit/Debit Cards* is ticked again at both locations.
