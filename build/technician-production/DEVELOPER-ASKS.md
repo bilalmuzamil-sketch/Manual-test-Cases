@@ -12,4 +12,4 @@ Post in it: `chat.postMessage` with channel C0D0689QH8F, thread_ts 1798525569.92
 | 2c | 29 Dec | Word when the SV-15130 fix is on the test site | 10008394, 10008395 | open |
 | 3 | 29 Dec | At least a day's notice before the report goes to staging | the 39 tests in "To be Run On Staging" (folder 10000232) | open |
 
-Also asked by the QA lead himself in the channel (29 Dec): Accounting Hub on sv13755.
+Also asked by the QA lead himself, in the channel and in this thread (29 Dec): Accounting Hub on sv13755. Open. Not needed by a Technician Production test of ours.
