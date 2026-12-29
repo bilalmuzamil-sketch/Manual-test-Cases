@@ -1,0 +1,28 @@
+{panel:title=PASSED SO FAR: everything except one check|borderColor=#14823C|titleBGColor=#D9F2E0|bgColor=#F3FBF5}
+Tested on Staging ([staging.portal.shopview.com|https://staging.portal.shopview.com]) on 28 and 29 December 2026. Nothing failed. The one open check is impersonating a customer from the portal's Team Tools; I need the permission asked for in the comment above.
+{panel}
+
+*What this means:* when a shop deactivates or deletes a staff member, or takes the Customer Portal permission off their role, that person loses the shop's portal on their next click or refresh. Before, they still saw every customer's invoices.
+
+h3. Before and after
+
+!SV-14855-1-before-and-after.png|width=720,height=683!
+_Before (Production): a deactivated staff member refreshes the page and still sees all customers' invoices. After (Staging): the same steps lead to the sign-in page._
+
+!SV-14855-2-staff-who-is-also-a-customer.png|width=720,height=608!
+_A staff member who is also a customer: 14 invoices of all customers while they are staff, then only their own company's 1 invoice after they are deactivated._
+
+h3. What I checked
+
+||#||Check||Result||
+|1|Active staff open Invoices, Payments and Manage Requests|{color:#14823C}*PASSED*{color}: everything opens as before|
+|2|Deactivate them while the portal is open|{color:#14823C}*PASSED*{color}: the next click signs them out, and so does a refresh|
+|3|Activate them again|{color:#14823C}*PASSED*{color}: they are back in after opening the portal from ShopView|
+|4|Take the Customer Portal permission off their role, then put it back|{color:#14823C}*PASSED*{color}: signed out and refused, then back in|
+|5|Delete them while the portal is open|{color:#14823C}*PASSED*{color}: the next click signs them out|
+|6|29 staff-only pages and 7 changes, tried by former staff|{color:#14823C}*PASSED*{color}: no page opens and every change is refused|
+|7|Former staff who are also customers|{color:#14823C}*PASSED*{color}: they stay signed in and see only their own company|
+|8|One of a customer's two companies turns off portal access|{color:#14823C}*PASSED*{color}: its invoices, estimates and requests close; the other company still works|
+|9|A customer of two shops|{color:#14823C}*PASSED*{color}: each shop shows only its own requests, and a shop that turned access off is gone from the list|
+|10|Impersonate staff from the ShopView Team Tools|{color:#14823C}*PASSED*{color}: active staff open the portal in the right shop, deactivated staff are refused|
+|11|Impersonate a customer from the portal's Team Tools|{color:#B25E00}*NOT CHECKED YET*{color}: waiting for the permission|

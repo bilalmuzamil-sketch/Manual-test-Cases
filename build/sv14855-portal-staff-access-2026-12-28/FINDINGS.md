@@ -35,3 +35,4 @@ Asked Stefan V. and Nemanja in comment 85121, ticket moved to Blocked. Reminder 
 
 ## 29 Dec 05:06 UTC
 Permission not granted yet. The QA lead is waiting on this ticket, so an interim results comment (what passed, one check open) is prepared; it is not an overall PASSED. Reminder every hour for the permission.
+Posted 85122 (results so far, 11 rows, 2 pictures, sizes read back 720x683 and 720x608). When part 5 is done: edit 85122 to the final verdict with a dated note.
