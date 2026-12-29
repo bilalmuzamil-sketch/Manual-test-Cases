@@ -236,3 +236,6 @@ SV-15219 comment: the same in a second message ("Tech found ... Add them all", 1
 
 **Filed (nineteenth):** the DPF-deletion refusal goes by words: restoring a DPF is refused 7 of 7, "remove the DPF and install a straight pipe" and EGR delete are planned 4 of 4 (S2-77513, S2-77518). Annotation check: 5 marks viewed full size, clean.
 Questions about the open plan: comment on SV-15166 ("List the parts on this plan", "Summarize the plan", "Which parts do I need to order?" not answered before Add). History questions are switched off on purpose (SV-13883). Price questions are out of scope.
+
+**Filed (twentieth):** the price-hiding rule also runs on new lines: "Charge 4 batteries and load test" becomes "[amount removed] batteries" on the plan, the work order and the customer's estimate, 6 of 6 (S2-77531, S2-77532). Found by running the rule over 73 shop sentences here first. Annotation check: 3 marks viewed full size, clean.
+Passed, batch 98: "Replace broken/cracked/dead/leaking/stuck ..." keep the part name, fault goes to the description.
