@@ -1,0 +1,11 @@
+// MY records on staging for the tests reworded on 24 to 26 Dec. Arg: w | tax
+import { v43 } from './v43lib.mjs'; const k = await v43('v43-46-seed'), { log, done, step, api, q, P, keep, rd, first, T } = k;
+const BC = { city: 'Kelowna', state_or_province: 'British Columbia', country_code: 'CA' };
+const cust = async (n, x = {}) => first(q.ok('customer ' + n, await api('POST', 'customers/create', { name: P + n, credit_term: 'Net 7', credit_limit: 100000, address_1: '1100 Ellis Street', postal_code: 'V1Y 1Z1', ...BC, ...x })).d);
+const sav = async (co, name, st, pc, x = {}) => q.ok('address', await api('POST', `customers/${co}/ship-to-addresses`, { name, address_1: st, address_2: null, postal_code: pc, ...BC, phone: null, tax_id: null, ...x })).d.id;
+const est = async (c, y) => { const w = await q.wo(c); if (y) q.ok('ship', await api('POST', `work-orders/${w}/ship-to`, { mode: 'saved', ship_to_address_id: y })); return w; };
+await step('seed', async () => { const L = r => r.d?.collection || r.d || []; const tx = L(await api('GET', 'taxes?search=Test-SV-13430')).filter(t => /^Test-SV-13430/.test(t.name)); log('my taxes', tx.map(t => t.name + '=' + JSON.stringify(t.rates || '').match(/"percentage":"?([\d.]+)/)?.[1]).slice(0, 12)); const t12 = tx.find(t => /"percentage":"?12\b/.test(JSON.stringify(t))); log('12% tax', t12?.name);
+  for (const n of ['W1', 'W2']) { const c = await cust(n + ' Shop'), y = await sav(c, P + n + ' Yard', n === 'W1' ? '113 Orchard Road' : '114 Orchard Road', 'V1Y 2A4'); keep(n, { c, y, w: await est(c, y) }); }
+  { const c = await cust('W3 Shop'); await sav(c, P + 'W3 Okanagan Lakeshore Heavy Equipment Marshalling Yard North Gate', '602 Pandosy Street', 'V1Y 1C2', { tax_id: t12?.id || null }); await sav(c, 'Test-SV-13430_OKANAGANLAKESHOREHEAVYEQUIPMENTMARSHALLINGYARD&\'"#', '702 Pandosy Street', 'V1Y 1C3', { tax_id: t12?.id || null }); keep('W3', { c, w: await est(c), tax: t12?.name }); }
+  { const AB = { city: 'Calgary', state_or_province: 'Alberta' }, c = await cust('W4 Marine'), a = await sav(c, P + 'W4 Calgary Yard', '7220 Fisher Street SE', 'T2H 2H8', AB), b = await sav(c, P + 'W4 Penticton job site', '2150 Dartmouth Drive', 'V2A 7W6', { city: 'Penticton', tax_id: t12?.id || null }); keep('W4', { c, a, b }); }
+  log('made', Object.keys(rd()).filter(x => x[0] === 'W')); }); await done();

@@ -100,3 +100,4 @@ related to customer portal in the LAST". 4. Sign-ins for qb1 and sv13430 (not a 
    **29 Dec, 05:35 UTC: the sign-ins for sv13755 and for staging have both ended** (`sso_required`, same as a nonsense value). Asked the QA lead for a new one for sv13755; staging is needed for Sales by Technician only.
 
 27. **(29 Dec) Signal given.** All 553 tests sorted: 119 reworded after our check and 4 new still need the screen; waits for a sign-in to sv13755. `build/ship-to-bv/ALL-TESTS-CHECK-2026-12-29.md`.
+28. **(29 Dec) Done on STAGING** (QA lead: "The Branch for SHip To is staging"). Four new tests seen as written, the reworded ones seen, five points to correct, nothing written. Waits for one yes. `build/ship-to-bv/ALL-TESTS-CHECK-2026-12-29.md`. Next job: the 82 Sales by Technician tests, run 90, sv13755.

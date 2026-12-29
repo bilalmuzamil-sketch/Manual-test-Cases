@@ -1251,3 +1251,9 @@ The last line says when WE checked; another session may reword the set-up later 
 
 ## L0119 — 2026-12-29 — "Is everything verified?": compare the text at the check with the text now, for every test
 On 28 Dec only the tests reworded that same day were counted, and 119 reworded on 24 to 26 Dec were missed. Run build/ship-to-bv/checked_since_change.py <run> <out.json> --walked <file>: it finds the version where the check line first stood and compares its text with today's (changed and changed back = same). About 110 seconds for 550 tests: run it in the background.
+
+## L0120 — 2026-12-29 — Which site for which feature: Ship To = staging, sv13755 = Technician Production only
+QA lead, 29 Dec 2026: 'Note the QA branch sv13755 is for technician production. The Branch for SHip To is staging'. Ship To screen checks go to staging (BR=staging), never sv13755, even when that build carries the Ship To code. Shared settings on staging (Legacy invoice layout, Remit To): make the records first, change for the shortest time, put back, read again.
+
+## L0121 — 2026-12-29 — A list in the app can be up to 30 seconds old: read twice before calling a state wrong
+Staging v26.52.4-487fd3d, 29 Dec 2026, Settings > Taxes: a tax whose only work order was just deleted still showed Delete greyed out when the page was opened again within 30 seconds, and was right after that. The same the other way round: a tax just taken into use still looked free. The page asks for its list again only when the last one is over 30 seconds old (app default for most lists), without any message. So a first reading that contradicts the test proves nothing: wait 30 seconds or reload the page, read again. A hand tester who comes back quickly meets it too (C10007805, 7806, 7807, 7820, 7821, 7829). Script: build/ship-to-bv/probe/v43_50_tax.mjs (wo, del, del2, wait).

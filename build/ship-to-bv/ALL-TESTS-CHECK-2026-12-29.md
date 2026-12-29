@@ -18,4 +18,23 @@ Tool: `checked_since_change.py` (compares the text when our check line was writt
 Of these, already seen on screen by us and recorded: the API page words (`OBSERVED-UI-LABELS-sv13430.md`, w121 to w129: C10005782, 5784, 7814), "Delete Address" (C10005825, 6562), no red "!" icon and the blue + and x inside the field (C10005813, 5818 to 5821).
 Still to walk: the four new ones, 5538/5539/5593/5637/5723/7851/7899 to 7901 (shortened steps), 5765/7834 (icon beside the gear), 5594, 5698/6539 (records only a developer can prepare), 5812, 5895, 6551, 7912, and the New Line step per kind of page.
 
-**Blocked:** the sign-in for sv13755 has ended. Records script for the four new tests is ready: `probe/v43_41_seed.mjs ph`, then `v43_14_inv.mjs pPH11,…`, `v43_42_print.mjs`; group print as in `probe/w73_ahprint.mjs`.
+## Result on STAGING, 29 Dec, v26.52.4-487fd3d (same version 06:07 and 06:38 UTC)
+QA lead, 29 Dec: "The Branch for SHip To is staging". So the site is staging, not sv13755; the line above that asked for sv13755 is superseded. Nothing was written to TMS. List: `seen-on-staging-2026-12-29.json`. Records: ours, "Test-SV-13430 ...".
+
+| Seen | Result |
+|---|---|
+| New C10008661, 8662, 8663, 8664 | as written: phone in one piece, nothing cut (S2-76467, S2-76468, P2-3483, P2-3484, group print of S-76469 and S-76470). The app writes the phone "(250) 555 - 0131", the tests "(250) 555-0131" |
+| The added sentence about the "New Line" window (86) | that window has an X and it closes |
+| C10005538, 5539, 5637, 5723, 5765, 5782, 5784, 5812, 5813, 5818 to 5821, 5825, 5895, C10006551, 6562, C10007814, 7834, 7851, 7899 to 7901 | the new words match the screen, except the points below |
+| Settings > Taxes, Delete greyed out or not (code of this part is new in this version) | right after a second reading, all states; see point 5 |
+
+**Points found (nothing changed):**
+1. C10005593 step 2: on a phone the Customer card is not there until the pencil at the top right of the work order box is tapped. That instruction was taken out on 26 Dec; C10005634 and C10005829 still have it.
+2. C10005536, 5673, 5722, C10007814: the step says "Confirmation window"; the window is titled "Delete Address" (Chris, 24 Dec: the title stays).
+3. C10005637 set-up: a closing quote is missing after the name ending in #.
+4. C10007850, 7851, 7899, 7900, 7901 set-up: names "the script named in this feature's setup notes"; the notes file (`SETUP-NOTES.md` of the test-writing session) names no script and a hand tester has neither.
+5. Settings > Taxes keeps its list for 30 seconds. Coming back sooner shows the old state of Delete: C10007805, 7806, 7807, 7820, 7821, 7829 can look failed. Reload the page, or wait. Not new in this version (L0121).
+
+**Not looked at today:** C10005594, 5698, C10006539 (records only a developer can prepare; only their set-up words changed) and C10007838, 7839, 7905, 7906, 7912 (developer-only checks).
+**QA site against staging:** the program of sv13755 on 28/29 Dec (6efa9de) and staging (487fd3d) differ in three files, all about how the app works out whether a tax may be deleted. All 159 tests above were also run on staging by the running session (26 and 28 Dec).
+**Settings:** Legacy invoice layout on staging was on for about two minutes and is off again, read at 06:38 UTC. sv13755: Remit To and Legacy put back and read.

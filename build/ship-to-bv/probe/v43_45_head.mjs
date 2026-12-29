@@ -1,0 +1,4 @@
+// what stands at the top right of the page, and what the profile menu and the Invoice settings hold (looks only)
+import { v43 } from './v43lib.mjs'; const k = await v43('v43-45'), { page, log, done, step, T, shot, build } = k; await build();
+await step('head', async () => { const h = await page.locator('header button:visible, .q-header button:visible').evaluateAll(e => e.map(x => [(x.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 3), x.getAttribute('data-test-id'), Math.round(x.getBoundingClientRect().x)])); log('header', JSON.stringify(h)); await page.locator('header button:visible, .q-header button:visible').last().click(); await page.waitForTimeout(1300); log('menu', T((await page.locator('.q-menu:visible').allInnerTexts()).join('|')).replace(/\S+@\S+/g, '<mail>').slice(0, 400)); });
+await done();
