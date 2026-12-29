@@ -1,0 +1,2335 @@
+{
+ "PR-S1-03": {
+  "tms_id": 10006571,
+  "title": "Tasks shows only parts from the active location",
+  "kept": 10006572,
+  "kept_key": "PR-S1-04",
+  "verdict": "LOOK",
+  "add": "step 3: Nothing for \"PR-S1-4 South\" is listed.",
+  "reason": "Same set-up and tab; only the look at the other location in the first direction is missing.",
+  "added_to": [
+   "PR-S1-04"
+  ]
+ },
+ "PR-S1-05": {
+  "tms_id": 10006573,
+  "title": "Tasks shows four tabs in order and opens on Requested",
+  "kept": 10007672,
+  "kept_key": "PR-D-02",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 2 has the four tabs, their order and Requested selected. The tabs directly under the title are in 10007671 step 2, and a View-only user opens the four tabs in 10006709; both stay.",
+  "added_to": []
+ },
+ "PR-S1-10": {
+  "tms_id": 10006578,
+  "title": "A part with no sell price on an unapproved line shows on Requested",
+  "kept": 10006579,
+  "kept_key": "PR-S1-11",
+  "verdict": "LOOK",
+  "add": "precondition 1: add 'See Financial Data' and 'See Labor Details' to the role. step 3: \"PR-S1-11-CAP\" shows an empty Cost, an empty Sell Price and a blank Margin.",
+  "reason": "The kept test already has a part with no cost and no sell price on an unapproved line. Without the two rights the cells are blank for another reason (comment of 27 Dec, item 28).",
+  "added_to": [
+   "PR-S1-11"
+  ]
+ },
+ "PR-S1-14": {
+  "tms_id": 10006582,
+  "title": "An ordered part stays on Receive after its work order is invoiced",
+  "kept": 10008426,
+  "kept_key": "PR-F6-1-16",
+  "verdict": "LOOK",
+  "add": "precondition: Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+  "reason": "Steps 3 and 4 show the ordered part of an invoiced, unpaid work order on Receive; only the setting is not named. 10006583 step 18 shows it again after Create invoice.",
+  "added_to": [
+   "PR-F6-1-16"
+  ]
+ },
+ "PR-S1-20": {
+  "tms_id": 10006588,
+  "title": "The work order number on a row opens the work order",
+  "kept": 10006634,
+  "kept_key": "PR-S1-66",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 1 to 6 and 8 make the same clicks in the vendor grouping and the work order opens; the link depends on Work orders → View, which both roles have.",
+  "added_to": []
+ },
+ "PR-S1-26": {
+  "tms_id": 10006594,
+  "title": "Only the Receive tab has a Status column",
+  "kept": 10007687,
+  "kept_key": "PR-D-17",
+  "verdict": "LOOK",
+  "add": "steps 2, 3 and 4: There is no \"Status\" column. step 5: A \"Status\" column shows.",
+  "reason": "The kept test already opens the four tabs in this order.",
+  "added_to": [
+   "PR-D-17"
+  ]
+ },
+ "PR-S1-35": {
+  "tms_id": 10006603,
+  "title": "Overdue 20 days shows after more than 20 days",
+  "kept": 10006602,
+  "kept_key": "PR-S1-34",
+  "verdict": "LOOK",
+  "add": "precondition: Have a third work order for customer \"PR-S1-34 Late\" with one approved line holding part \"PR-S1-34-LATE\" (quantity 1, vendor \"PR-S1-34 Vendor\", cost $10.00, sell price $20.00), ordered with its \"Order\" button 21 calendar days before today, counted in the location's time zone, and not received. step 3, replace: All the work order groups are listed. step 4: \"PR-S1-34-LATE\" (21 days) shows \"Overdue 20 days\", not \"Overdue 10 days\".",
+  "reason": "One more record and one more row to read after the same clicks.",
+  "added_to": [
+   "PR-S1-34"
+  ]
+ },
+ "PR-S1-36": {
+  "tms_id": 10006604,
+  "title": "With ordering required, approval alone does not start the Overdue clock",
+  "kept": 10006602,
+  "kept_key": "PR-S1-34",
+  "verdict": "LOOK",
+  "add": "preconditions: Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone. Have a work order for customer \"PR-S1-34 Approved\" with one line holding part \"PR-S1-34-APPR\" (quantity 1, vendor \"PR-S1-34 Vendor\", cost $10.00, sell price $20.00), approved 12 calendar days before today and ordered with its \"Order\" button 3 calendar days before today, not received. step 3, replace: All the work order groups are listed. step 4: \"PR-S1-34-APPR\" shows no Overdue pill: the clock started when it was ordered 3 days ago, not at approval 12 days ago.",
+  "reason": "One more record and one more row to read after the same clicks.",
+  "added_to": [
+   "PR-S1-34"
+  ]
+ },
+ "PR-S1-41": {
+  "tms_id": 10006609,
+  "title": "A partly received part shows its remaining count and Overdue pill",
+  "kept": 10006606,
+  "kept_key": "PR-S1-38",
+  "verdict": "LOOK",
+  "add": "precondition 5: quantity 3 in place of quantity 2. step 11, replace: \"PR-S1-38-HOSE\" shows \"2 remaining\" and still shows \"Overdue 10 days\": the original order date is kept.",
+  "reason": "With 1 of 2 received, received and remaining are both 1, so the kept test passes an app that shows the wrong one next to Overdue. 1 of 3 tells them apart. No new click.",
+  "added_to": [
+   "PR-S1-38"
+  ]
+ },
+ "PR-S1-43": {
+  "tms_id": 10006611,
+  "title": "With 51 work order groups the second page holds the last group",
+  "kept": 10006614,
+  "kept_key": "PR-S1-46",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same 51 work orders: 50 groups on the first page (step 3), one group on the next (step 4).",
+  "added_to": []
+ },
+ "PR-S1-54": {
+  "tms_id": 10006622,
+  "title": "Group By chip reads Work Order and offers Work Order then Vendor",
+  "kept": 10007692,
+  "kept_key": "PR-D-22",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 2-4: the chip reads Work Order, the menu offers Work Order then Vendor, and the chip then reads Vendor.",
+  "added_to": []
+ },
+ "PR-S1-57": {
+  "tms_id": 10006625,
+  "title": "The X on the Group By chip returns it to Work Order",
+  "kept": 10007692,
+  "kept_key": "PR-D-22",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 6-7: the x shows on hover, and clicking it groups by work order again.",
+  "added_to": []
+ },
+ "PR-S1-58": {
+  "tms_id": 10006626,
+  "title": "Hovering the Group By chip on Work Order shows no X",
+  "kept": 10007692,
+  "kept_key": "PR-D-22",
+  "verdict": "LOOK",
+  "add": "step 7: With the pointer still on the chip, no \"x\" shows on it.",
+  "reason": "After the x is clicked the pointer is already on the chip and the chip reads Work Order, so no extra hover step is needed.",
+  "added_to": [
+   "PR-D-22"
+  ]
+ },
+ "PR-S1-61": {
+  "tms_id": 10006629,
+  "title": "Requested tab columns are in order and PO shows a dash",
+  "kept": 10007675,
+  "kept_key": "PR-D-05",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 3 has the same columns in the same order, the dash in PO and the blank Margin for a part with no cost and no sell price.",
+  "added_to": []
+ },
+ "PR-S1-62": {
+  "tms_id": 10006630,
+  "title": "Receive tab shows the PO number and PO Created after it",
+  "kept": 10007678,
+  "kept_key": "PR-D-08",
+  "verdict": "LOOK",
+  "add": "step 4: The \"PO\" cell of \"PR-D-08 Hose\" shows its purchase order's number.",
+  "reason": "Column order, PO Created and Status are in step 4; the PO number shown in the row is not.",
+  "added_to": [
+   "PR-D-08"
+  ]
+ },
+ "PR-S1-68": {
+  "tms_id": 10006636,
+  "title": "An open group's row stays pinned under the header while scrolling",
+  "kept": 10007686,
+  "kept_key": "PR-D-16",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 6 and 7: the open group row stays pinned under the headers and the next group row takes its place.",
+  "added_to": []
+ },
+ "PR-S1-75": {
+  "tms_id": 10006643,
+  "title": "Tooltip on an unchanged Requested row that lacks a sell price",
+  "kept": 10007696,
+  "kept_key": "PR-D-26",
+  "verdict": "LOOK",
+  "add": "precondition, change the part to: \"with no cost and no sell price entered\" (now: cost $10.00, no sell price). No step or result changes.",
+  "reason": "The dropped part has no cost either and the tooltip names only Sell Price, which proves a missing cost is not asked for (S1-R21). 10006641 keeps the case with a cost.",
+  "added_to": [
+   "PR-D-26"
+  ]
+ },
+ "PR-S1-83": {
+  "tms_id": 10006651,
+  "title": "An edit saved on the work order shows on Tasks",
+  "kept": 10006652,
+  "kept_key": "PR-S1-84",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Saved quantity 4 on the work order (step 4), then a fresh load of Tasks shows Qty 4 (step 8); in both tests the list loads after the save (comment of 27 Dec, item 29).",
+  "added_to": []
+ },
+ "PR-S1-85": {
+  "tms_id": 10006653,
+  "title": "Tasks shows a PO line cost to five decimals",
+  "kept": 10006656,
+  "kept_key": "PR-S1-88",
+  "verdict": "LOOK",
+  "add": "precondition 5: the draft PO line cost is $25.12345 (the work order part cost stays $25.00). step 4, replace: The hose shows cost $25.12345, the cost on its PO line with all five decimals, not the work order's $25.00.",
+  "reason": "Same cell, same tab, same draft PO; only the value changes. Later steps type 27.00 and are not touched.",
+  "added_to": [
+   "PR-S1-88"
+  ]
+ },
+ "PR-S1-98": {
+  "tms_id": 10006666,
+  "title": "A partly received part's number cannot be edited on Receive",
+  "kept": 10007313,
+  "kept_key": "PR-S14-04",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Kept steps 3 to 5: \"1 remaining\", the same message, and no field opens.",
+  "added_to": []
+ },
+ "PR-S1-110": {
+  "tms_id": 10006678,
+  "title": "Vendor groups have + Add Part only on the Inventory tab",
+  "kept": 10007700,
+  "kept_key": "PR-D-30",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 7 and 9: no + Add Part under the vendor group on Auth To Order, and one under the vendor group on Inventory.",
+  "added_to": []
+ },
+ "PR-S1-117": {
+  "tms_id": 10006685,
+  "title": "Add Part to Inventory refuses a number already at this location",
+  "kept": 10007351,
+  "kept_key": "PR-S14-42",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Kept steps 11 to 20: same Add Part to Inventory, same refusal, nothing added.",
+  "added_to": []
+ },
+ "PR-S1-123": {
+  "tms_id": 10006691,
+  "title": "The Tasks ⋮ Audit Log lists Tasks actions with PO changes",
+  "kept": 10006700,
+  "kept_key": "PR-S1-132",
+  "verdict": "LOOK",
+  "add": "step 11, replace: The menu holds \"Audit Log\" only. step 12, replace: The Purchase Orders Audit Log opens with Search and the columns Event, User, PO, Details, Date and Time, newest first. The newest entry records the order of \"PR-S1-132-HOSE\" with you and the date and time.",
+  "reason": "Same menu and log after the same order; only more to look at.",
+  "added_to": [
+   "PR-S1-132"
+  ]
+ },
+ "PR-S1-124": {
+  "tms_id": 10006692,
+  "title": "Tasks toolbar shows Search left and the buttons in order on the right",
+  "kept": 10007674,
+  "kept_key": "PR-D-04",
+  "verdict": "LOOK",
+  "add": "step 2: There is no \"New PO\" button in the toolbar.",
+  "reason": "Everything else is in step 2, including the blue Add Part and the Drafts count.",
+  "added_to": [
+   "PR-D-04"
+  ]
+ },
+ "PR-S1-134": {
+  "tms_id": 10006702,
+  "title": "Opening a group does not move or resize any column",
+  "kept": 10007682,
+  "kept_key": "PR-D-12",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 5-7 prove no column moves. The line between groups and the light background are in 10007681 steps 3-4, which stays.",
+  "added_to": []
+ },
+ "PR-S1-136": {
+  "tms_id": 10006704,
+  "title": "Headers show in full and Sell Price amounts are centred",
+  "kept": 10007697,
+  "kept_key": "PR-D-27",
+  "verdict": "LOOK",
+  "add": "step 2: Every column header shows in full, on up to two lines; \"Work Order\" and \"Part Number\" stay on one line.",
+  "reason": "The centred Sell Price is in step 3; the headers are on the same screen. Both tests wait for SV-14295.",
+  "added_to": [
+   "PR-D-27"
+  ]
+ },
+ "PR-S1-142": {
+  "tms_id": 10006710,
+  "title": "No Parts Yet group on Receive opens + Add Part with no destination",
+  "kept": 10008329,
+  "kept_key": "PR-F5-4-49",
+  "verdict": "LOOK",
+  "add": "step 2, replace: The Receive tab opens; its groups are closed, except a \"No Parts Yet\" group. step 3, replace: A group shows open, labelled with the PO number and \"No Parts Yet\". step 4, replace: The add-part row opens for that PO, with vendor \"PR-F5-4-49 Vendor\" and Destination empty.",
+  "reason": "The word \"open\" is missing, and kept step 2 \"with its groups closed\" goes against S1-R18 and S1-R49, which keep this group open.",
+  "added_to": [
+   "PR-F5-4-49"
+  ]
+ },
+ "PR-S1-144": {
+  "tms_id": 10006712,
+  "title": "A part with a $0.00 cost shows $0.00 on Auth To Order",
+  "kept": 10006580,
+  "kept_key": "PR-S1-12",
+  "verdict": "LOOK",
+  "add": "precondition 6: the approved line also holds part \"PR-S1-12-CLIP\" (description \"PR-S1-12 Clip\", quantity 1, vendor \"PR-S1-12 Vendor\", cost $0.00, sell price $5.00), not ordered. step 3, replace: The work order group is listed with a count of 2 parts. step 4, replace the first line: Only \"PR-S1-12-HOSE\" and \"PR-S1-12-CLIP\" are listed. The Cost cell of the hose shows \"No cost yet\"; the Cost cell of the clip shows $0.00, not \"No cost yet\".",
+  "reason": "One more record and one more cell to read; steps 5 to 8 touch only the hose.",
+  "added_to": [
+   "PR-S1-12"
+  ]
+ },
+ "PR-S2-02": {
+  "tms_id": 10006714,
+  "title": "Only the ticked parts are ordered from Tasks",
+  "kept": 10006833,
+  "kept_key": "PR-S4-09",
+  "verdict": "LOOK",
+  "add": "step 3: The order is recorded at once, with no review screen, and a message confirms it.",
+  "reason": "Ticked against not ticked is there. Several ticked parts of one job in one order, with the rest left, is in 10006772 steps 5 to 7, which must stay.",
+  "added_to": [
+   "PR-S4-09"
+  ]
+ },
+ "PR-S2-04": {
+  "tms_id": 10006716,
+  "title": "Confirmation toast when one Order places parts on two POs",
+  "kept": 10006715,
+  "kept_key": "PR-S2-03",
+  "verdict": "LOOK",
+  "add": "step 7, replace: One message names what was ordered on each PO, with an \"Open PO\" link for each of the two POs.",
+  "reason": "Same two work orders of one vendor ordered with the same clicks.",
+  "added_to": [
+   "PR-S2-03"
+  ]
+ },
+ "PR-S2-05": {
+  "tms_id": 10006717,
+  "title": "A job part and an inventory part from one vendor go on separate POs",
+  "kept": 10006718,
+  "kept_key": "PR-S2-06",
+  "verdict": "LOOK",
+  "add": "No line in 10006718. In 10006742 (stays) step 10, replace: The PO lists only \"PR-S2-30-FILTER\" Ordered 5 and \"PR-S2-30-HOSE\" Ordered 4, each with Destination \"Inventory\".",
+  "reason": "10006718 step 15 proves the job part and the stock part are on different POs. What the stock PO holds and its Destination are never looked at there. The row's own Order on the Inventory tab stays in 10006744 and 10006745.",
+  "added_to": [
+   "PR-S2-06",
+   "PR-S2-30"
+  ]
+ },
+ "PR-S2-53": {
+  "tms_id": 10006765,
+  "title": "The bar counts ticked parts in collapsed groups",
+  "kept": 10006763,
+  "kept_key": "PR-S2-51",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "All ticked parts in a closed group: step 4. Closed and open groups mixed: 10007693 step 6, \"5 parts selected, 3 in collapsed groups\". 10007693 must stay.",
+  "added_to": []
+ },
+ "PR-S2-54": {
+  "tms_id": 10006766,
+  "title": "The bar count when every ticked part is in an open group",
+  "kept": 10007693,
+  "kept_key": "PR-D-23",
+  "verdict": "LOOK",
+  "add": "Add to 10007931 step 5: The bar reads \"1 part selected\" and does not mention collapsed groups. Nothing to add to 10007693.",
+  "reason": "Kept step 5 proves \"2 parts selected\" with no mention of collapsed groups; the wording for one part is only loosely in 10007931, which stays.",
+  "added_to": [
+   "PR-TP-A-12"
+  ]
+ },
+ "PR-S2-55": {
+  "tms_id": 10006767,
+  "title": "Ordering one part shows a toast with Open PO at the bottom right",
+  "kept": 10006713,
+  "kept_key": "PR-S2-01",
+  "verdict": "LOOK",
+  "add": "step 5, replace: The toast shows at the bottom right and reads \"Ordered 1 part on PO [noted PO number] (PR-S2-1 Vendor).\", with \"Open PO [noted PO number]\". It is the noted PO number, not a new one.",
+  "reason": "Same one-part order from its row; only the words and place of the toast are missing.",
+  "added_to": [
+   "PR-S2-01"
+  ]
+ },
+ "PR-S2-59": {
+  "tms_id": 10006771,
+  "title": "Saving a draft PO again as a Draft does not place it",
+  "kept": 10006808,
+  "kept_key": "PR-S3-36",
+  "verdict": "LOOK",
+  "add": "step 3, replace: The \"New Purchase Order\" window opens with the PO's number and the \"PR-S3-36 Belt\" line, quantity 2.",
+  "reason": "Same clicks; only the line kept in the reopened window is missing.",
+  "added_to": [
+   "PR-S3-36"
+  ]
+ },
+ "PR-S3-12": {
+  "tms_id": 10006784,
+  "title": "A work order's PO number is the work order's number",
+  "kept": 10006786,
+  "kept_key": "PR-S3-14",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "First order from the row gives \"Awaiting\" (step 3) and the one PO has the work order's number (step 6), with alternate numbering off in both.",
+  "added_to": []
+ },
+ "PR-S3-13": {
+  "tms_id": 10006785,
+  "title": "A part sale's PO number is the part sale's number",
+  "kept": 10006820,
+  "kept_key": "PR-S3-48",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 7: one PO, numbered with the part sale's number, alternate numbering off in both. If the first order had given it another number, this step fails.",
+  "added_to": []
+ },
+ "PR-S3-25": {
+  "tms_id": 10006797,
+  "title": "Alternate purchase order numbering switch sits below the Parts switches",
+  "kept": 10007723,
+  "kept_key": "PR-D-53",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 4: the three switches and Alternate purchase order numbering directly below them.",
+  "added_to": []
+ },
+ "PR-S3-33": {
+  "tms_id": 10006805,
+  "title": "A Draft with no vendor and no lines shows both missing items",
+  "kept": 10008228,
+  "kept_key": "PR-F5-2-03",
+  "verdict": "LOOK",
+  "add": "precondition: Have a fourth Draft PO saved for this test with no vendor and no lines. Note its number as the fourth PO. step 1: The toolbar shows the \"Drafts\" button with a count. step 2: The fourth PO's Missing column reads \"Vendor Missing\" and \"Parts Missing\".",
+  "reason": "One more record in the same window; no new click.",
+  "added_to": [
+   "PR-F5-2-03"
+  ]
+ },
+ "PR-S3-41": {
+  "tms_id": 10006813,
+  "title": "Add Part on PO detail starts the Destination at Inventory",
+  "kept": 10006726,
+  "kept_key": "PR-S2-14",
+  "verdict": "LOOK",
+  "add": "step 5: The \"PR-S2-14-HOSE\" line shows Destination \"Inventory\".",
+  "reason": "Window start (step 1) and Draft state (step 5) are there; the saved line's Destination is not.",
+  "added_to": [
+   "PR-S2-14"
+  ]
+ },
+ "PR-S3-44": {
+  "tms_id": 10006816,
+  "title": "A part put on a reserved Draft goes to the job's existing PO",
+  "kept": 10006817,
+  "kept_key": "PR-S3-45",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same set-up and clicks; step 7 (saved on the work order's PO), step 10 (found by the work order's number) and step 11 (both parts listed).",
+  "added_to": []
+ },
+ "PR-S4-19": {
+  "tms_id": 10006843,
+  "title": "Order Details Complete in the Tasks window clears the flag",
+  "kept": 10006853,
+  "kept_key": "PR-S4-29",
+  "verdict": "LOOK",
+  "add": "step 10: The PO is not counted on the \"Drafts\" button (or there is no \"Drafts\" button). The toolbar shows its other buttons, including \"Quick Receive\". step 11, replace the first line: The PO holds \"PR-S4-29 Radiator\", quantity 1, as \"Ordered\".",
+  "reason": "Same clicks to the end; only the toolbar and the state are missing.",
+  "added_to": [
+   "PR-S4-29"
+  ]
+ },
+ "PR-S5-07": {
+  "tms_id": 10006860,
+  "title": "A placed PO has no Discard Draft",
+  "kept": 10007434,
+  "kept_key": "PR-S16-03",
+  "verdict": "LOOK",
+  "add": "step 3: The page has no \"Discard Draft\" button, and \"Undo Placement\" is offered.",
+  "reason": "Step 4 lists the whole menu (no Discard Draft in it); the page-level Discard Draft and Undo Placement are not stated in the kept test.",
+  "added_to": [
+   "PR-S16-03"
+  ]
+ },
+ "PR-S5-08": {
+  "tms_id": 10006861,
+  "title": "Without Delete permission, Discard Draft and Delete PO are not offered",
+  "kept": 10007435,
+  "kept_key": "PR-S16-04",
+  "verdict": "LOOK",
+  "add": "step 6: \"Add Part\" is shown on the Draft PO page.",
+  "reason": "Both missing buttons are proven (steps 4, 7, 8). The dropped draft had no vendor and no lines, but S5-N3/S16-R2 depend only on the right; \"Choose a vendor\" on such a draft is in 10006822 step 2.",
+  "added_to": [
+   "PR-S16-04"
+  ]
+ },
+ "PR-S5-21": {
+  "tms_id": 10006874,
+  "title": "With ordering off, a removed part goes back to Receive",
+  "kept": 10006916,
+  "kept_key": "PR-S5-63",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Kept steps 1, 2, 5, 6 and 7 are the same confirmation, message and Receive tab listing, with ordering off.",
+  "added_to": []
+ },
+ "PR-S5-26": {
+  "tms_id": 10006879,
+  "title": "Without Delete permission there is no Remove Item on a placed line",
+  "kept": 10007438,
+  "kept_key": "PR-S16-07",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 3: \"Remove Item\" is not offered on a placed, unreceived stock line without the Delete right; \"Ordered\" is only the starting state (placed PO).",
+  "added_to": []
+ },
+ "PR-S5-34": {
+  "tms_id": 10006887,
+  "title": "Delete PO sits in the PO's menu after Expand and Collapse All Rows",
+  "kept": 10007434,
+  "kept_key": "PR-S16-03",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 4: \"Expand All Rows\", \"Collapse All Rows\" and \"Delete PO\", in that order; same rights, same kind of PO.",
+  "added_to": []
+ },
+ "PR-S5-39": {
+  "tms_id": 10006892,
+  "title": "Cancel in the Delete PO confirmation changes nothing",
+  "kept": 10007434,
+  "kept_key": "PR-S16-03",
+  "verdict": "LOOK",
+  "add": "step 6: The line \"PR-S16-3 Air Filter\" still shows \"Ordered\".",
+  "reason": "Steps 5-6 already open the confirmation and cancel it; only the line status is missing.",
+  "added_to": [
+   "PR-S16-03"
+  ]
+ },
+ "PR-S6-10": {
+  "tms_id": 10006926,
+  "title": "Receiving fewer than ordered offers Cancel and leaves 1 remaining",
+  "kept": 10006960,
+  "kept_key": "PR-S6-44",
+  "verdict": "LOOK",
+  "add": "step 6: \"Cancel\" is offered on the \"PR-S6-44 Filter\" line for the 1 not received.\nstep 8: Its Status column reads \"1 remaining\" with \"Cancel\" under it.",
+  "reason": "Same short receipt. The \"1 of 2 received\" tooltip is in 10006593 step 5, which must stay.",
+  "added_to": [
+   "PR-S6-44"
+  ]
+ },
+ "PR-S6-12": {
+  "tms_id": 10006928,
+  "title": "Receive on a Purchase Orders row opens the receive window",
+  "kept": 10008261,
+  "kept_key": "PR-F5-3-12",
+  "verdict": "LOOK",
+  "add": "step 4: The window opens over the Purchase Orders list with \"PR-F5-3-12 Filter\" ticked.",
+  "reason": "Same entry point. Closing with \"Cancel\" from a row is in 10007412 step 5 and 10008263 step 8, which must stay.",
+  "added_to": [
+   "PR-F5-3-12"
+  ]
+ },
+ "PR-S6-26": {
+  "tms_id": 10006942,
+  "title": "Receive Parts lets staff fill in a missing inventory part number",
+  "kept": 10007320,
+  "kept_key": "PR-S14-11",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same fill, receipt, search and PO detail. Only safe while 10007624 (opened from the PO) stays, and it should stay.",
+  "added_to": []
+ },
+ "PR-S8-04": {
+  "tms_id": 10007016,
+  "title": "Receive Later is not offered without the Receive later right",
+  "kept": 10007466,
+  "kept_key": "PR-S16-35",
+  "verdict": "LOOK",
+  "add": "precondition 1, add to the role: 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit' and 'Work order lines → Create & Edit'",
+  "reason": "The kept user has few rights, so the missing Receive Later proves less there: with the other rights added, only Receive later is missing. The Tasks half (no Receive Later on the row) is in 10007467 step 3, which stays.",
+  "added_to": [
+   "PR-S16-35"
+  ]
+ },
+ "PR-S9-02": {
+  "tms_id": 10007029,
+  "title": "Cost notice on a work-order line after a cost edit on Receive",
+  "kept": 10007028,
+  "kept_key": "PR-S9-01",
+  "verdict": "LOOK",
+  "add": "step 2: The notice \"Updating the cost also updates the sell price.\" shows under the line.",
+  "reason": "CHANGE THE KEPT TEST to 10007028: same $60.00 to $66.00 on an ordinary customer. 10008015 lowers a cost for a tier customer and does not say where the notice shows. Same line as for 10007656, add it once.",
+  "added_to": [
+   "PR-S9-01"
+  ]
+ },
+ "PR-S9-12": {
+  "tms_id": 10007039,
+  "title": "A mistyped cost reprices and the price fix is in the history",
+  "kept": 10007380,
+  "kept_key": "PR-S15-24",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Reprice at receipt, override and both history entries are in the kept test; a cost typed lower follows the same rule in 10007030 step 5 (cost $2.00 to $1.00).",
+  "added_to": []
+ },
+ "PR-S9-50": {
+  "tms_id": 10007077,
+  "title": "Same-number vendor invoices from before release stay separate",
+  "kept": 10007599,
+  "kept_key": "PR-INV-049",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 2 and 3: two rows with the same number, each with its own PO, nothing merged.",
+  "added_to": []
+ },
+ "PR-S9-51": {
+  "tms_id": 10007078,
+  "title": "Editing a pre-release vendor invoice without changing its number saves",
+  "kept": 10007600,
+  "kept_key": "PR-INV-049-2",
+  "verdict": "LOOK",
+  "add": "step 6: The vendor invoice shows the new invoice date.",
+  "reason": "Same date edit on the same kind of old record; the kept test proves the save and that no duplicate-number message shows.",
+  "added_to": [
+   "PR-INV-049-2"
+  ]
+ },
+ "PR-S10-02": {
+  "tms_id": 10007090,
+  "title": "A receipt saves with no freight without opening the freight box",
+  "kept": 10007113,
+  "kept_key": "PR-S10-25",
+  "verdict": "LOOK",
+  "add": "step 1: \"+ Add Freight\" shows under the parts list.",
+  "reason": "The kept test saves a job receipt without freight and reads its total in the list. The vendor invoice page with no Freight row is in 10007204 step 1, which must stay.",
+  "added_to": [
+   "PR-S10-25"
+  ]
+ },
+ "PR-S10-10": {
+  "tms_id": 10007098,
+  "title": "Freight links are hidden without See Financial Data",
+  "kept": 10007040,
+  "kept_key": "PR-S9-13",
+  "verdict": "LOOK",
+  "add": "step 1: \"+ Add Freight\" and \"+ Record Carrier Invoice\" do not show under the parts list, while \"PR-S9-13 Brake Pad\" and \"Receive Parts (1)\" do.",
+  "reason": "Same role, same way in, same screen.",
+  "added_to": [
+   "PR-S9-13"
+  ]
+ },
+ "PR-S10-13": {
+  "tms_id": 10007101,
+  "title": "$20.00 split across three lines leaves the first line a cent lower",
+  "kept": 10007103,
+  "kept_key": "PR-S10-15",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same rounding, same direction (first line lower), same screen: kept step 4 is the harder case. The one-cent case is also in 10008277 step 10.",
+  "added_to": []
+ },
+ "PR-S10-17": {
+  "tms_id": 10007105,
+  "title": "Editing a vendor invoice does not split the freight again",
+  "kept": 10008495,
+  "kept_key": "PR-F6-3-19",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Kept step 6 is the same rule and stricter: there a wrong new split would show ($30.00 and $0.00), while with $5.00 and $5.00 it would look the same.",
+  "added_to": []
+ },
+ "PR-S10-38": {
+  "tms_id": 10007126,
+  "title": "Adding to a saved vendor invoice adds the freight to its own",
+  "kept": 10007182,
+  "kept_key": "PR-S13-09",
+  "verdict": "LOOK",
+  "add": "preconditions, replace the two work order lines: Have a work order for a customer created for this test, \"PR-S13-09 Customer\", with two approved part lines, \"PR-S13-09 Radiator\" (cost $200.00, quantity 1) and \"PR-S13-09 Pads\" (cost $150.00, quantity 1), both ordered from \"PR-S13-09 Vendor\", so that they sit on one placed purchase order. The radiator is then received and the pads are not.\nstep 13: The dialog reads \"Vendor invoice PR-S13-09-INV from PR-S13-09 Vendor already exists. These parts will be added to it.\"\nstep 15: Both the radiator and the pads are listed.",
+  "reason": "Lost as it stands: here both parts are on ONE PO, while every other \"Add to Vendor Invoice\" test uses another PO (S13-R4: \"including on another PO\"). Safe if the kept test's parts go on one PO; the other-PO case stays in 10007180 and 10007183.",
+  "added_to": [
+   "PR-S13-09"
+  ]
+ },
+ "PR-S11-16": {
+  "tms_id": 10007143,
+  "title": "The Freight row has no ⋮ on an invoiced work order",
+  "kept": 10007149,
+  "kept_key": "PR-S11-22",
+  "verdict": "LOOK",
+  "add": "step 1: The Freight row on the \"Lines\" tab shows $15.00 and has no ⋮.",
+  "reason": "Same invoiced work order with a Freight line; more rights than the dropped test, so a stronger check (S11-R25).",
+  "added_to": [
+   "PR-S11-22"
+  ]
+ },
+ "PR-S11-27": {
+  "tms_id": 10007154,
+  "title": "The Processing Fee is worked out with the Freight line included",
+  "kept": 10007979,
+  "kept_key": "PR-TP-C-16",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "A fee worked out without Freight would read $21.72, or $21.60 if its tax were left out too, not $23.22, so the kept test catches the same fault.",
+  "added_to": []
+ },
+ "PR-S11-30": {
+  "tms_id": 10007157,
+  "title": "A part sale's total includes the Freight line and its tax",
+  "kept": 10007156,
+  "kept_key": "PR-S11-29",
+  "verdict": "LOOK",
+  "add": "preconditions: Make sure this location's sales tax rate is 8% and parts are taxable.\nstep 1: The part sale total reads $64.80: parts $50.00 (2 × $25.00) + Freight $10.00 + 8% tax $4.80.\nstep 2: The invoice total reads $64.80, the same as the part sale.",
+  "reason": "Same part sale, no new click; the figures check: ($50.00 + $10.00) × 1.08 = $64.80.",
+  "added_to": [
+   "PR-S11-29"
+  ]
+ },
+ "PR-S13-26": {
+  "tms_id": 10007199,
+  "title": "Tax and vendor charges show as soon as Receive Parts opens",
+  "kept": 10007202,
+  "kept_key": "PR-S13-29",
+  "verdict": "LOOK",
+  "add": "step 5: Receive Parts opens with a \"Tax\" row, a \"+ Vendor charge\" link and Total $100.00. There is no info icon beside the \"+ Vendor charge\" link.\nstep 6: A charge row appears with a name box, an amount box and a trash icon.",
+  "reason": "The first reviewer's proof is circular: it rests on 10007754, which is dropped too. The tooltip, Tax and \"+ Vendor charge\" are really in 10007707 steps 5, 7 and 8, which stays; only \"no info icon\" is nowhere else.",
+  "added_to": [
+   "PR-S13-29"
+  ]
+ },
+ "PR-S13-28": {
+  "tms_id": 10007201,
+  "title": "A vendor charge saves with no tax",
+  "kept": 10007170,
+  "kept_key": "PR-S11-43",
+  "verdict": "LOOK",
+  "add": "step 4: Tax reads $0.00 and Total reads $65.00 ($60.00 + $0.00 tax + $5.00).",
+  "reason": "The kept receipt also saves a vendor charge with no tax (total $75.00), but nowhere says that Tax itself reads $0.00.",
+  "added_to": [
+   "PR-S11-43"
+  ]
+ },
+ "PR-S13-30": {
+  "tms_id": 10007203,
+  "title": "Without See Financial Data there is no tax or vendor charge",
+  "kept": 10006969,
+  "kept_key": "PR-S6-53",
+  "verdict": "LOOK",
+  "add": "step 5: \"+ Add Freight\", \"+ Record Carrier Invoice\" and \"+ Vendor charge\" do not show under the parts list.",
+  "reason": "Money rows and columns are in kept step 5; the \"+ Vendor charge\" link is not named there.",
+  "added_to": [
+   "PR-S6-53"
+  ]
+ },
+ "PR-S13-39": {
+  "tms_id": 10007212,
+  "title": "A paid share's additional invoice above the printed total is held",
+  "kept": 10008025,
+  "kept_key": "PR-A2-11",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same two shares, same edit, same amounts and hold; the kept test only adds the dates.",
+  "added_to": []
+ },
+ "PR-S13-55": {
+  "tms_id": 10007228,
+  "title": "Typing a cost removes the Cost missing highlight",
+  "kept": 10007963,
+  "kept_key": "PR-TP-B-17",
+  "verdict": "LOOK",
+  "add": "step 3: The empty Cost box of \"PR-TP-B-17 Hose\" has an amber outline.\nstep 4: The amber outline goes away too.",
+  "reason": "Same box and same clearing; the amber outline is not named in the kept test.",
+  "added_to": [
+   "PR-TP-B-17"
+  ]
+ },
+ "PR-S13-65": {
+  "tms_id": 10007238,
+  "title": "Received By shows the receiver's full name as plain text",
+  "kept": 10007237,
+  "kept_key": "PR-S13-64",
+  "verdict": "LOOK",
+  "add": "preconditions, change the \"PR-S13-64-A\" line: Have vendor invoice \"PR-S13-64-A\" from \"PR-S13-64 Vendor\" saved by you, with the note \"PR-S13-64 check box 3 dented on arrival\".\nstep 2: The \"Received By\" cell of the \"PR-S13-64-A\" row shows your full name as plain text, with no initials circle.",
+  "reason": "Same list and row, one more column to read. The only other test (10007617) is on hold and does not say \"no initials circle\".",
+  "added_to": [
+   "PR-S13-64"
+  ]
+ },
+ "PR-S13-74": {
+  "tms_id": 10007247,
+  "title": "QB Unexported keeps the vendor invoice's own status",
+  "kept": 10007235,
+  "kept_key": "PR-S13-62",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "10007235 step 7: the invoice \"keeps its own status (Unpaid) with its QB Unexported badge\".",
+  "added_to": []
+ },
+ "PR-S13-88": {
+  "tms_id": 10007261,
+  "title": "Lowering an inventory line's quantity moves stock once",
+  "kept": 10007067,
+  "kept_key": "PR-S9-40",
+  "verdict": "LOOK",
+  "add": "step 6: \"Vendor Invoice 94001 saved.\" shows.\nstep 9: The stock went down once by 2 (10 − 2), not twice to 6.",
+  "reason": "10 lowered to 8 proves the single stock movement; only the saved message is missing.",
+  "added_to": [
+   "PR-S9-40"
+  ]
+ },
+ "PR-S13-106": {
+  "tms_id": 10007279,
+  "title": "No accounting alert on a vendor invoice not yet sent",
+  "kept": 10007254,
+  "kept_key": "PR-S13-81",
+  "verdict": "LOOK",
+  "add": "step 2: No blue alert about QuickBooks or Accounting Hub shows.",
+  "reason": "Same unpaid vendor invoice with neither system connected, same step.",
+  "added_to": [
+   "PR-S13-81"
+  ]
+ },
+ "PR-S13-111": {
+  "tms_id": 10007284,
+  "title": "A date in a closed period cannot be saved",
+  "kept": 10006922,
+  "kept_key": "PR-S6-06",
+  "verdict": "LOOK",
+  "add": "step 8 (first line becomes): \"This can't be saved because November 2026 is closed in Accounting. Choose a date in an open period, or ask your accounting administrator to reopen November 2026.\" shows.\nstep 8: Nothing saves.",
+  "reason": "Same closed month and refusal; the kept test gives only the first half of the message. That nothing was saved shows in its steps 8-10.",
+  "added_to": [
+   "PR-S6-06"
+  ]
+ },
+ "PR-S13-112": {
+  "tms_id": 10007285,
+  "title": "A held vendor invoice stops its month from closing",
+  "kept": 10007510,
+  "kept_key": "PR-S18-18",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 1: closing is refused and the vendor invoice held with \"Line cost missing\" is in the blocking list; same Accounting Hub location set-up.",
+  "added_to": []
+ },
+ "PR-S13-134": {
+  "tms_id": 10007307,
+  "title": "Of two old vendor invoices with one number, the newer takes the new part",
+  "kept": 10008113,
+  "kept_key": "PR-S9-62",
+  "verdict": "LOOK",
+  "add": "step 5: Three rows for vendor invoice 96202 still show.",
+  "reason": "Steps 2, 6 and 8 prove the same rule with a harder record (one more, paid). Receiving from Tasks with this question is in 10007180, which stays.",
+  "added_to": [
+   "PR-S9-62"
+  ]
+ },
+ "PR-S13-135": {
+  "tms_id": 10007308,
+  "title": "Vendor invoice page lists every PO, work order and part sale",
+  "kept": 10007175,
+  "kept_key": "PR-S13-02",
+  "verdict": "LOOK",
+  "add": "step 10: Each line shows its \"Qty Received\": radiator 1, pads 1, filter 4.",
+  "reason": "POs, destinations and total are in the kept test; \"Qty Received\" on each line is not (its heading is in 10007174 step 11).",
+  "added_to": [
+   "PR-S13-02"
+  ]
+ },
+ "PR-S13-136": {
+  "tms_id": 10007309,
+  "title": "Without See Financial Data, Edit Vendor Invoice shows no core charge to change",
+  "kept": 10007263,
+  "kept_key": "PR-S13-90",
+  "verdict": "LOOK",
+  "add": "preconditions, replace the vendor invoice line: Have vendor invoice \"PR-S13-90-INV\" from \"PR-S13-90 Vendor\" for 1 \"PR-S13-90 Alternator\" at $150.00 with its core at $40.00, invoice date 12/01/2026, due date 12/31/2026, unpaid, in an open period.\nstep 1: The page lists the alternator and its core row, with no money amounts.\nstep 2: There is no \"Core Charge\" box and no core amount shows.\nstep 4, the action reads: Change the alternator's line description to \"PR-S13-90 new description\".",
+  "reason": "Same role and form, but the kept invoice has no core, so its records must change. Move the reference PRD Validation Q5 to the kept test.",
+  "added_to": [
+   "PR-S13-90"
+  ]
+ },
+ "PR-S15-05": {
+  "tms_id": 10007361,
+  "title": "A partly received PO and a PO with no lines stay listed",
+  "kept": 10007412,
+  "kept_key": "PR-S15-56",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "The PO with no lines is in the kept test, the partly received PO in 10007373 steps 5 and 9.",
+  "added_to": []
+ },
+ "PR-S15-09": {
+  "tms_id": 10007365,
+  "title": "PO history hides money from users without See Financial Data",
+  "kept": 10007462,
+  "kept_key": "PR-S16-31",
+  "verdict": "LOOK",
+  "add": "precondition 1, add to the role: 'Vendor and order management → Create & Edit'. step 2: The PO is listed with no Total cost value shown. step 4: The cost-change event shows who made it and when.",
+  "reason": "The dropped test's user can edit POs and still must see no money. Adding that right to the kept role is safe: the view-only user is in 10007374.",
+  "added_to": [
+   "PR-S16-31"
+  ]
+ },
+ "PR-S15-30": {
+  "tms_id": 10007386,
+  "title": "Work order Audit Log records a part being added to a PO",
+  "kept": 10007377,
+  "kept_key": "PR-S15-21",
+  "verdict": "LOOK",
+  "add": "step 3: The part shows Awaiting with its PO number.\nstep 8: An \"Added to PO\" entry shows for \"PR-S15-21-BP\", with your name, the date and time, no PO number before and the PO number after.",
+  "reason": "Same order and same Audit Log, one more entry to read.",
+  "added_to": [
+   "PR-S15-21"
+  ]
+ },
+ "PR-S15-37": {
+  "tms_id": 10007393,
+  "title": "PO detail shows each vendor order's placement and delivery state",
+  "kept": 10008038,
+  "kept_key": "PR-A2-25",
+  "verdict": "LOOK",
+  "add": "step 4: PO detail shows again. The \"PR-A2-25 Napa\" vendor order shows its line \"PR-A2-25-A\", placement Ordered and delivery Fulfilled. The \"PR-A2-25 Parts Co\" vendor order shows its line \"PR-A2-25-B\", placement Ordered, not fulfilled.",
+  "reason": "Receive is opened from PO detail there and returns to it (S6-R25), so the vendor orders can be read in step 4 with no new click.",
+  "added_to": [
+   "PR-A2-25"
+  ]
+ },
+ "PR-S15-47": {
+  "tms_id": 10007403,
+  "title": "A view-only user cannot tick POs",
+  "kept": 10007374,
+  "kept_key": "PR-S15-18",
+  "verdict": "LOOK",
+  "add": "step 1: No row has a tick box and there is no header checkbox. The PO's \"Receive\" button shows.",
+  "reason": "Same list without purchasing Create & Edit; S15-R29 gives every row its Receive button.",
+  "added_to": [
+   "PR-S15-18"
+  ]
+ },
+ "PR-S15-57": {
+  "tms_id": 10007413,
+  "title": "Receive is disabled on an inventory PO with no vendor",
+  "kept": 10006967,
+  "kept_key": "PR-S6-51",
+  "verdict": "LOOK",
+  "add": "precondition: Have another inventory PO created for this test for vendor \"PR-S6-51 Vendor\" with one line \"PR-S6-51 Belt\" (quantity 1), ordered.\nstep 2: The PO for \"PR-S6-51 Vendor\" shows an enabled \"Receive\" button.",
+  "reason": "Disabled button and tooltip are there; the enabled button on a stock PO that has a vendor is not.",
+  "added_to": [
+   "PR-S6-51"
+  ]
+ },
+ "PR-S15-S01": {
+  "tms_id": 10007415,
+  "title": "An old fully received PO is found by its exact PO number",
+  "kept": 10007430,
+  "kept_key": "PR-S15-S16",
+  "verdict": "LOOK",
+  "add": "step 2: \"PR-S15-S16-A\" shows 2 received.",
+  "reason": "Same global search by the noted number on the same kind of old PO; only the received count is missing.",
+  "added_to": [
+   "PR-S15-S16"
+  ]
+ },
+ "PR-S15-S09": {
+  "tms_id": 10007423,
+  "title": "Vendor invoices already in Accounting Hub stay unchanged after release",
+  "kept": 10007518,
+  "kept_key": "PR-S18-26",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 2 and 3: the Accounting Hub bill matches the before picture in number, date, line and total, and there is only one.",
+  "added_to": []
+ },
+ "PR-S16-02": {
+  "tms_id": 10007433,
+  "title": "Create & Edit user receives a placed inventory PO line",
+  "kept": 10007357,
+  "kept_key": "PR-S15-01",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "The kept test receives the stock PO in full and finds it again; \"Receive\" on PO detail is in 10006923 steps 3 and 4, and the vendor invoice with its total in the list in 10007249 step 18. The proposed extra step is not needed.",
+  "added_to": []
+ },
+ "PR-S16-05": {
+  "tms_id": 10007436,
+  "title": "Delete Vendor Invoice is not offered without Delete permission",
+  "kept": 10007292,
+  "kept_key": "PR-S13-119",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same user without the Delete right, same unpaid invoice; the extra See Financial Data can't give a Delete right.",
+  "added_to": []
+ },
+ "PR-S16-06": {
+  "tms_id": 10007437,
+  "title": "Delete Vendor Invoice is offered to a user with Delete permission",
+  "kept": 10007289,
+  "kept_key": "PR-S13-116",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "The menu, words and Cancel are in the kept test. The role is NOT the same as claimed (this one has no See Financial Data), but 10007461 steps 3 and 4 show the action to that role.",
+  "added_to": []
+ },
+ "PR-S16-08": {
+  "tms_id": 10007439,
+  "title": "Remove Item on a placed PO line is offered with Delete permission",
+  "kept": 10006877,
+  "kept_key": "PR-S5-24",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Remove Item offered with the Delete right, confirmed, line leaves the PO: steps 1-2 of the kept test. The one difference (it is the only line on the PO) is in 10008230 steps 1-2, which must stay.",
+  "added_to": []
+ },
+ "PR-S16-13": {
+  "tms_id": 10007444,
+  "title": "Quick Receive is disabled without Vendor and order management Create & Edit",
+  "kept": 10006986,
+  "kept_key": "PR-S6-70",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same greyed-out button, same tooltip, same missing right: kept steps 1-2.",
+  "added_to": []
+ },
+ "PR-S16-14": {
+  "tms_id": 10007445,
+  "title": "Order parts user orders a work-order part and undoes the placement",
+  "kept": 10006896,
+  "kept_key": "PR-S5-43",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Two halves, each in a test that stays: the undo in 10006896 steps 1-7 (same Order parts right, one right fewer), the ordering in 10006576 steps 4-7 (same role). Undoing a lone part is in 10006897. Both 10006576 and 10006897 must stay.",
+  "added_to": []
+ },
+ "PR-S16-18": {
+  "tms_id": 10007449,
+  "title": "Receive Parts without See Financial Data records quantities only",
+  "kept": 10006969,
+  "kept_key": "PR-S6-53",
+  "verdict": "LOOK",
+  "add": "step 5: The line shows Part Number, Description and Qty Ordered 2.\nstep 5: No Freight amount shows. \"+ Add Freight\", \"+ Record Carrier Invoice\" and \"+ Vendor charge\" do not show under the parts list.",
+  "reason": "Same role and receipt; the three links, the freight amount and the visible columns are not named in the kept test.",
+  "added_to": [
+   "PR-S6-53"
+  ]
+ },
+ "PR-S17-01": {
+  "tms_id": 10007469,
+  "title": "A received vendor invoice makes one QuickBooks bill with the same total",
+  "kept": 10008357,
+  "kept_key": "PR-F5-5-34",
+  "verdict": "LOOK",
+  "add": "step 13: The Vendor Invoices list shows \"F5534-INV\" with Total Cost $150.00 and no \"QB Unexported\" badge. step 14: It is the only bill with that number and is for \"PR-F5-5-34 Vendor\". step 15: The parts $120.00 are on the mapped parts account and the tax $10.00 is on the mapped tax account.",
+  "reason": "Same Canadian company and same flow; the kept bill also has freight and a charge. The accounts, the list row and the vendor are missing.",
+  "added_to": [
+   "PR-F5-5-34"
+  ]
+ },
+ "PR-S17-17": {
+  "tms_id": 10007485,
+  "title": "Two vendor invoices on one PO make two QuickBooks bills",
+  "kept": 10007249,
+  "kept_key": "PR-S13-76",
+  "verdict": "LOOK",
+  "add": "step 19: The note on each of the two bills shows the same PO number, the one of this test's purchase order.",
+  "reason": "Same two receipts on one PO and the same QuickBooks look; only the PO number in the note is missing (S17-R11).",
+  "added_to": [
+   "PR-S13-76"
+  ]
+ },
+ "PR-S17-24": {
+  "tms_id": 10007492,
+  "title": "Deleting a vendor invoice paid in QuickBooks is refused before anything changes",
+  "kept": 10007286,
+  "kept_key": "PR-S13-113",
+  "verdict": "LOOK",
+  "add": "step 3: The row of \"PR-S13-113-INV\" shows no \"QB Unexported\" badge.",
+  "reason": "The proposed filter step would be a new click, but it is not needed: the row itself shows a QB Unexported badge when it is there (S17-R4), so its absence can be read on the row already in view.",
+  "added_to": [
+   "PR-S13-113"
+  ]
+ },
+ "PR-S18-06": {
+  "tms_id": 10007498,
+  "title": "Open Accounting Hub settings goes to Accounting settings and back",
+  "kept": 10007499,
+  "kept_key": "PR-S18-07",
+  "verdict": "LOOK",
+  "add": "step 3: The breadcrumbs read \"Vendor Invoices › Vendor Invoice PRS18-7-88607 › Accounting settings\".",
+  "reason": "The kept test already clicks the button and returns through the breadcrumb (steps 3 and 6).",
+  "added_to": [
+   "PR-S18-07"
+  ]
+ },
+ "PR-S18-11": {
+  "tms_id": 10007503,
+  "title": "Other Vendor Charges is set beside Freight in Accounting settings",
+  "kept": 10007507,
+  "kept_key": "PR-S18-15",
+  "verdict": "LOOK",
+  "add": "step 3: The Other Vendor Charges account setting is next to the Freight account setting.",
+  "reason": "The kept test already opens the same settings page.",
+  "added_to": [
+   "PR-S18-15"
+  ]
+ },
+ "PR-S18-12": {
+  "tms_id": 10007504,
+  "title": "Other Vendor Charges is a row after Freight in the QuickBooks Accounts section",
+  "kept": 10007108,
+  "kept_key": "PR-S10-20",
+  "verdict": "LOOK",
+  "add": "step 3: An \"Other Vendor Charges\" row shows directly after the \"Freight account\" row, not under \"Advanced mapping\".",
+  "reason": "Same three clicks to the same section.",
+  "added_to": [
+   "PR-S10-20"
+  ]
+ },
+ "PR-S18-21": {
+  "tms_id": 10007513,
+  "title": "Delete Vendor Invoice is not offered when its period is closed",
+  "kept": 10008315,
+  "kept_key": "PR-F5-4-33",
+  "verdict": "LOOK",
+  "add": "step 3: The menu lists \"History\".",
+  "reason": "Same closed month and role; the kept test does not say that \"History\" is still in the menu.",
+  "added_to": [
+   "PR-F5-4-33"
+  ]
+ },
+ "PR-S19-06": {
+  "tms_id": 10007528,
+  "title": "API: a part on a split work order reads the new job and keeps its original",
+  "kept": 10008005,
+  "kept_key": "PR-TP-D-14",
+  "verdict": "LOOK",
+  "add": "step 2: \"original_source\" also still shows the original PO. The vendor invoice number is unchanged.",
+  "reason": "Same split and same address; the kept line is split twice, so keeping its original is the harder case.",
+  "added_to": [
+   "PR-TP-D-14"
+  ]
+ },
+ "PR-INV-001": {
+  "tms_id": 10007534,
+  "title": "Parts menu still names the parts catalog Part Library",
+  "kept": 10006569,
+  "kept_key": "PR-S1-01",
+  "verdict": "LOOK",
+  "add": "Precondition 1, replace: Sign in as a user whose role has 'Part Library and Inventory → View' and 'Vendor and order management → View'.",
+  "reason": "Both results are in step 1 of the kept test, but its user has no Part Library right, and S16-R11 shows only what existing permissions allow, so the \"Part Library\" entry may not show at all without this line.",
+  "added_to": [
+   "PR-S1-01"
+  ]
+ },
+ "PR-INV-003": {
+  "tms_id": 10007536,
+  "title": "Part History records Received after an inventory receipt",
+  "kept": 10007382,
+  "kept_key": "PR-S15-26",
+  "verdict": "LOOK",
+  "add": "step 10, replace the first result: Part History opens for \"PR-S15-26-A\" and lists a \"Received\" entry for this receipt of 2.",
+  "reason": "Same clock icon after a stock receipt; the kept test does not name the event.",
+  "added_to": [
+   "PR-S15-26"
+  ]
+ },
+ "PR-INV-004": {
+  "tms_id": 10007538,
+  "title": "Ordering a work-order part shows Awaiting and the PO shows Ordered",
+  "kept": 10006786,
+  "kept_key": "PR-S3-14",
+  "verdict": "LOOK",
+  "add": "step 2, replace: Both parts show \"Auth To Order\" with a blue \"Order\" button. step 6: Its \"Order Status\" reads \"Ordered\".",
+  "reason": "The status before the order and the PO's Order Status are missing; both are on screens already open.",
+  "added_to": [
+   "PR-S3-14"
+  ]
+ },
+ "PR-INV-004-2": {
+  "tms_id": 10007539,
+  "title": "A partly received PO shows Partial Delivery",
+  "kept": 10007664,
+  "kept_key": "PR-INV-091",
+  "verdict": "LOOK",
+  "add": "step 3: Its \"Order Status\" reads \"Ordered\".",
+  "reason": "Step 9 proves Partial Delivery after a short receipt on the same kind of PO; only the status before it is missing.",
+  "added_to": [
+   "PR-INV-091"
+  ]
+ },
+ "PR-INV-006": {
+  "tms_id": 10007543,
+  "title": "A work order's PO number is the work order number",
+  "kept": 10006786,
+  "kept_key": "PR-S3-14",
+  "verdict": "LOOK",
+  "add": "step 1: Its number starts with \"S\", then the location's shop number, a dash and a sequence number. step 6, replace the second line: Its PO number is exactly the work order's number.",
+  "reason": "The format of the number is only in the dropped test.",
+  "added_to": [
+   "PR-S3-14"
+  ]
+ },
+ "PR-INV-008": {
+  "tms_id": 10007546,
+  "title": "PO numbers given before the deployment stay the same after it",
+  "kept": 10007417,
+  "kept_key": "PR-S15-S03",
+  "verdict": "LOOK",
+  "add": "step 2: The PO number is still the work order's number, S2-48293.",
+  "reason": "Step 2 proves the noted number stays. The stock PO half is in 10007421 step 1, which stays.",
+  "added_to": [
+   "PR-S15-S03"
+  ]
+ },
+ "PR-INV-008-2": {
+  "tms_id": 10007547,
+  "title": "Turning on alternate numbering does not renumber an existing PO",
+  "kept": 10006800,
+  "kept_key": "PR-S3-28",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 6: the existing PO still has the work order's own number after the switch is on (and saved, which the dropped test forgets).",
+  "added_to": []
+ },
+ "PR-INV-010": {
+  "tms_id": 10007550,
+  "title": "Download and Print of the vendor copy need only Part Library view",
+  "kept": 10006789,
+  "kept_key": "PR-S3-17",
+  "verdict": "LOOK",
+  "add": "No line in 10006789. In 10007451 (stays) precondition 1, add: The role does not have 'Vendor and order management → Create & Edit' or 'Part sales → Create & Edit'.",
+  "reason": "Buttons shown and the download are in 10006789, but Print is never clicked. 10007451 clicks Print with the same two rights, but does not rule out the others that also allow it (28 Dec comment, item 108).",
+  "added_to": [
+   "PR-S3-17",
+   "PR-S16-20"
+  ]
+ },
+ "PR-INV-010-2": {
+  "tms_id": 10007551,
+  "title": "Send Email of the vendor copy works with Part Library Create & Edit",
+  "kept": 10006790,
+  "kept_key": "PR-S3-18",
+  "verdict": "LOOK",
+  "add": "precondition 3, replace: Have a vendor created for this test, \"PR-S3-18 Vendor\", with one contact whose email address you can read. step 3: The vendor's contact is already ticked. step 4: The email window closes.",
+  "reason": "Same right and same clicks; the ticked contact and the closing window are missing.",
+  "added_to": [
+   "PR-S3-18"
+  ]
+ },
+ "PR-INV-013": {
+  "tms_id": 10007553,
+  "title": "Each Auth To Order part has a blue Order button that orders only it",
+  "kept": 10006829,
+  "kept_key": "PR-S4-05",
+  "verdict": "LOOK",
+  "add": "step 1, replace the second line: \"PR-S4-5 Thermostat\" still shows \"Auth To Order\" with its blue \"Order\" button.",
+  "reason": "Same click; only the status word of the other part is missing.",
+  "added_to": [
+   "PR-S4-05"
+  ]
+ },
+ "PR-INV-013-2": {
+  "tms_id": 10007554,
+  "title": "A work-order part with no vendor can still be ordered",
+  "kept": 10006830,
+  "kept_key": "PR-S4-06",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 1 clicks \"Order\" on a part with no vendor and it shows \"Awaiting\".",
+  "added_to": []
+ },
+ "PR-INV-017": {
+  "tms_id": 10007560,
+  "title": "Deleting a work order with parts on order also deletes its PO",
+  "kept": 10006881,
+  "kept_key": "PR-S5-28",
+  "verdict": "LOOK",
+  "add": "step 2: \"Delete\" is in the work order's ⋮ menu. A plain confirmation asks whether to delete the work order.\nstep 2: After confirming, the work order no longer shows in the Work Orders list.",
+  "reason": "Kept test only says \"Delete the work order\"; it does not state the menu, the plain confirmation or the Work Orders list.",
+  "added_to": [
+   "PR-S5-28"
+  ]
+ },
+ "PR-INV-019": {
+  "tms_id": 10007562,
+  "title": "Deleting the only ordered part removes its PO line and the PO",
+  "kept": 10006882,
+  "kept_key": "PR-S5-29",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same warning text, same role without the Delete right, part gone, line stays, no PO listed: kept steps 1, 2 and 4.",
+  "added_to": []
+ },
+ "PR-INV-019-2": {
+  "tms_id": 10007563,
+  "title": "Deleting one of two ordered parts leaves the PO with the other",
+  "kept": 10006883,
+  "kept_key": "PR-S5-30",
+  "verdict": "LOOK",
+  "add": "precondition: \"PR-S5-30 Clamp\" has quantity 4 and \"PR-S5-30 Hose\" quantity 1.\nstep 5: \"PR-S5-30 Clamp\" still shows quantity 4.",
+  "reason": "All there except the untouched part's quantity (4) on the PO.",
+  "added_to": [
+   "PR-S5-30"
+  ]
+ },
+ "PR-INV-019-3": {
+  "tms_id": 10007564,
+  "title": "Cancel on the delete warning keeps the ordered part and its PO line",
+  "kept": 10006884,
+  "kept_key": "PR-S5-31",
+  "verdict": "LOOK",
+  "add": "step 2: The warning closes.\nstep 3: The PO is still listed in Purchase Orders with \"Ordered\".",
+  "reason": "Part and PO line unchanged after Cancel are there; the PO row's own \"Ordered\" status in the list is not. The warning text is in 10006882.",
+  "added_to": [
+   "PR-S5-31"
+  ]
+ },
+ "PR-INV-020": {
+  "tms_id": 10007566,
+  "title": "A partly received inventory PO line offers Cancel, not removal",
+  "kept": 10006872,
+  "kept_key": "PR-S5-19",
+  "verdict": "LOOK",
+  "add": "precondition 4: the PO has a second line, \"PR-S5-19 Belt\" (quantity 1, cost $25.00), nothing received. step 1: The \"PR-S5-19 Belt\" line offers \"Remove Item\".",
+  "reason": "The partly received line is there; the untouched line beside it on the same PO is not (10006877 has a PO with nothing received at all).",
+  "added_to": [
+   "PR-S5-19"
+  ]
+ },
+ "PR-INV-028": {
+  "tms_id": 10007571,
+  "title": "Core rows on Receive Parts show the work order's OK or Not OK read-only",
+  "kept": 10006983,
+  "kept_key": "PR-S6-67",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "\"OK · returned\" read-only is kept step 2; \"Not OK · charged\" read-only is 10007731 step 3, on a Receive window opened from Purchase Orders. 10007731 must stay.",
+  "added_to": []
+ },
+ "PR-INV-028-2": {
+  "tms_id": 10007572,
+  "title": "An environmental-fee row on Receive Parts cannot be ticked on its own",
+  "kept": 10006983,
+  "kept_key": "PR-S6-67",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Kept step 3 is the same try on the same row; the part itself being tickable shows in its step 2.",
+  "added_to": []
+ },
+ "PR-INV-029": {
+  "tms_id": 10007573,
+  "title": "Due date comes from invoice date and vendor terms, read-only",
+  "kept": 10006984,
+  "kept_key": "PR-S6-68",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same Net 30, same 12/06/2026, no Due date on Receive, 01/05/2027 read-only: kept steps 4, 5 and 10.",
+  "added_to": []
+ },
+ "PR-INV-029-2": {
+  "tms_id": 10007574,
+  "title": "Changing the invoice date recalculates the due date",
+  "kept": 10007263,
+  "kept_key": "PR-S13-90",
+  "verdict": "LOOK",
+  "add": "step 1: The due date reads 12/31/2026.\nstep 5: The due date is still read-only.",
+  "reason": "CHANGE THE KEPT TEST to 10007263, which changes the date, saves and reads the new due date with the same rights (no See Financial Data). 10006984 never saves.",
+  "added_to": [
+   "PR-S13-90"
+  ]
+ },
+ "PR-INV-029-3": {
+  "tms_id": 10007575,
+  "title": "Changing the vendor recalculates the due date from the new terms",
+  "kept": 10007274,
+  "kept_key": "PR-S13-101",
+  "verdict": "LOOK",
+  "add": "precondition: \"PR-S13-101 Napa\" has credit terms Net 30 and \"PR-S13-101 Fleet\" Net 15. The vendor invoice is dated 12/06/2026, in an open accounting period.\nstep 1: The due date reads 01/05/2027 (12/06/2026 + 30 days).\nstep 4: The due date reads 12/21/2026 (12/06/2026 + 15 days).",
+  "reason": "CHANGE THE KEPT TEST to 10007274, which changes only the vendor on an unpaid vendor invoice and saves. 10006984 changes date and vendor together and never saves.",
+  "added_to": [
+   "PR-S13-101"
+  ]
+ },
+ "PR-INV-031": {
+  "tms_id": 10007576,
+  "title": "Received inventory goes once into the part's default bin",
+  "kept": 10007043,
+  "kept_key": "PR-S9-16",
+  "verdict": "LOOK",
+  "add": "precondition: The only bin of \"PR-S9-16 Spark Plug\" at this location is its default bin \"PR-S9-16 Bin A\", holding the 6.\nstep 5: Bin \"PR-S9-16 Bin A\" holds 8 (6 + 2): the 2 were added once.",
+  "reason": "CHANGE THE KEPT TEST to 10007043. 10006955 has a part with two bins and one with none, never the usual part with a single bin and stock in it. 10007043 receives exactly that from the same screen and only lacks the bin.",
+  "added_to": [
+   "PR-S9-16"
+  ]
+ },
+ "PR-INV-033": {
+  "tms_id": 10007578,
+  "title": "A part made inactive after ordering can still be received",
+  "kept": 10006959,
+  "kept_key": "PR-S6-43",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Retired after ordering, received, still retired, one copy only: kept steps 4, 6 and 10.",
+  "added_to": []
+ },
+ "PR-INV-040": {
+  "tms_id": 10007586,
+  "title": "Receive Later is offered to a user with the Receive later right",
+  "kept": 10007014,
+  "kept_key": "PR-S8-02",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "The arrow beside \"Receive\" and the menu with \"Receive Later\": kept steps 1-2.",
+  "added_to": []
+ },
+ "PR-INV-040-2": {
+  "tms_id": 10007587,
+  "title": "Receive Later is not offered without the Receive later right",
+  "kept": 10007466,
+  "kept_key": "PR-S16-35",
+  "verdict": "LOOK",
+  "add": "precondition 1, add to the role: 'Work orders → Create & Edit' and 'Work order lines → Create & Edit' (same line as for 10007016)",
+  "reason": "Step 1 already proves a plain Receive with no arrow and no Receive Later; only the stronger role is missing.",
+  "added_to": [
+   "PR-S16-35"
+  ]
+ },
+ "PR-INV-041": {
+  "tms_id": 10007589,
+  "title": "With Require Receiving on, the line completes but the work order waits",
+  "kept": 10007667,
+  "kept_key": "PR-INV-093",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "CHANGE THE KEPT TEST to 10007667 (steps 3-6: same rights, \"Complete\" on the line, window does not insist, after a reload the line is complete and the work order is not). In 10007013 a technician completes the line, not this office user. Safe only while 10007667 stays.",
+  "added_to": []
+ },
+ "PR-INV-045": {
+  "tms_id": 10007594,
+  "title": "A receipt cannot change a cost once the work order is invoiced",
+  "kept": 10007055,
+  "kept_key": "PR-S9-28",
+  "verdict": "LOOK",
+  "add": "step 5: Receive Parts stays open with 92801 and the cost $66.00 still entered.",
+  "reason": "Same refusal when the job is invoiced while Receive Parts is open; only \"with the entries\" is missing.",
+  "added_to": [
+   "PR-S9-28"
+  ]
+ },
+ "PR-INV-047": {
+  "tms_id": 10007595,
+  "title": "Receiving stock sets Avg Cost to the weighted average at the location",
+  "kept": 10007043,
+  "kept_key": "PR-S9-16",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same weighted average on the same kind of receipt with other numbers: kept step 5.",
+  "added_to": []
+ },
+ "PR-INV-051": {
+  "tms_id": 10007602,
+  "title": "Staff without See Financial Data can receive and see no money values",
+  "kept": 10007603,
+  "kept_key": "PR-INV-051-2",
+  "verdict": "LOOK",
+  "add": "step 6: No cost, sell price, tax, subtotal or total shows anywhere in it. Qty Ordered 2 and Qty Received show for \"PR-INV-51b Pad\".",
+  "reason": "CHANGE THE KEPT TEST to 10007603: same role (no Work orders → View), same path and same receipt. 10006969's user has Work orders → View.",
+  "added_to": [
+   "PR-INV-051-2"
+  ]
+ },
+ "PR-INV-054": {
+  "tms_id": 10007605,
+  "title": "Waiting On Parts keeps its name and shows N Parts Waiting or a dash",
+  "kept": 10007023,
+  "kept_key": "PR-S12-01",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same column, link texts and dash. The role with only \"Order parts\" (no purchasing Create & Edit) is in 10007025, which clicks the link.",
+  "added_to": []
+ },
+ "PR-INV-054-2": {
+  "tms_id": 10007606,
+  "title": "Waiting On Parts is plain text for staff who cannot receive",
+  "kept": 10007024,
+  "kept_key": "PR-S12-02",
+  "verdict": "LOOK",
+  "add": "preconditions, replace the sign-in line: Sign in as a user whose role has 'Work orders → Create & Edit' and 'Vendor and order management → View', and no 'Work orders → Order parts' and no 'Vendor and order management → Create & Edit'.",
+  "reason": "The dropped user can edit work orders but not receive; the kept user can only view. An app that ties the link to editing work orders would pass the kept test. View-only stays covered in 10008438.",
+  "added_to": [
+   "PR-S12-02"
+  ]
+ },
+ "PR-INV-054-3": {
+  "tms_id": 10007607,
+  "title": "Waiting On Parts column defaults stay as before in both views",
+  "kept": 10007023,
+  "kept_key": "PR-S12-01",
+  "verdict": "LOOK",
+  "add": "preconditions: Sign in as a user who has never changed the columns of the Work Orders list or of Tech View (keep the same rights).\nstep 4: It is the second column, right after \"Status\".",
+  "reason": "The list default is already checked; the Tech View position is not, and both need a user with untouched columns. \"Second, after Status\" is what the staging before pictures record.",
+  "added_to": [
+   "PR-S12-01"
+  ]
+ },
+ "PR-INV-054-4": {
+  "tms_id": 10007608,
+  "title": "The phone's Work Orders list has no Waiting On Parts column",
+  "kept": 10007026,
+  "kept_key": "PR-S12-04",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same phone list, same result: the work order shows and the column does not.",
+  "added_to": []
+ },
+ "PR-INV-057": {
+  "tms_id": 10007610,
+  "title": "Vendor Bill Export has one row per vendor invoice line with its PO",
+  "kept": 10007244,
+  "kept_key": "PR-S13-71",
+  "verdict": "LOOK",
+  "add": "preconditions, replace the filter line: Have two inventory parts created for this test, \"PR-S13-71 Filter\" (quantity 2 at cost $20.00) and \"PR-S13-71 Hose\" (quantity 1 at cost $30.00), both on one placed inventory purchase order to \"PR-S13-71 Vendor\".\nstep 2, replace the first result: One row per part line shows that line's purchase order: filters $40.00 (2 × $20.00) with tax $2.00 and hose $30.00 with tax $1.50, both with the first purchase order's number, and belt $10.00 with tax $0.50 with the second's.",
+  "reason": "Lost as it stands: here TWO lines are on ONE PO; the kept test has one line per PO, so an export with one row per PO would pass it. Safe with a second line on the first PO.",
+  "added_to": [
+   "PR-S13-71"
+  ]
+ },
+ "PR-INV-057-2": {
+  "tms_id": 10007611,
+  "title": "Vendor Bill Export needs Reports access",
+  "kept": 10007245,
+  "kept_key": "PR-S13-72",
+  "verdict": "LOOK",
+  "add": "step 1: The top menu shows \"Parts\" but no \"Reports\".",
+  "reason": "\"Cannot be opened\" does not say that Reports is missing from the top menu.",
+  "added_to": [
+   "PR-S13-72"
+  ]
+ },
+ "PR-INV-061": {
+  "tms_id": 10007614,
+  "title": "A paid vendor invoice's header fields carry the paid tooltip",
+  "kept": 10007265,
+  "kept_key": "PR-S13-92",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "The kept test checks the tooltip on all three header fields, not only the number.",
+  "added_to": []
+ },
+ "PR-INV-061-2": {
+  "tms_id": 10007615,
+  "title": "A closed-period vendor invoice's header fields carry the closed-period tooltip",
+  "kept": 10007266,
+  "kept_key": "PR-S13-93",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "The kept test checks the closed-period tooltip on all three header fields.",
+  "added_to": []
+ },
+ "PR-INV-061-3": {
+  "tms_id": 10007616,
+  "title": "Edit Vendor Invoice is disabled on a paid invoice for staff without money rights",
+  "kept": 10007264,
+  "kept_key": "PR-S13-91",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same role, same paid invoice, same disabled button and tooltip.",
+  "added_to": []
+ },
+ "PR-INV-063-2": {
+  "tms_id": 10007619,
+  "title": "A vendor invoice held for export review still shows in Vendor Bill Export",
+  "kept": 10007232,
+  "kept_key": "PR-S13-59",
+  "verdict": "LOOK",
+  "add": "step 8: The row of \"PR-S13-59-B\" shows its line's PO number.",
+  "reason": "The held vendor invoice is in the export in the kept test, but not that its row carries the PO number; the badge is in 10007231 step 8 and 10007235 step 6.",
+  "added_to": [
+   "PR-S13-59"
+  ]
+ },
+ "PR-INV-064": {
+  "tms_id": 10007620,
+  "title": "A vendor credit stays open on Credits until it is applied",
+  "kept": 10008242,
+  "kept_key": "PR-F5-2-18",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "An unused credit listed on Credits with \"Unapplied\": kept step 3.",
+  "added_to": []
+ },
+ "PR-INV-065": {
+  "tms_id": 10007622,
+  "title": "A part number is read-only once any of the line is received",
+  "kept": 10007313,
+  "kept_key": "PR-S14-04",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same lock and tooltip in Receive Parts; S6-R25 makes that screen the same from every entry, and 10007623 checks a locked number opened from the Purchase Orders list. \"Partial Delivery\" is in 10007540 step 3.",
+  "added_to": []
+ },
+ "PR-INV-066-2": {
+  "tms_id": 10007625,
+  "title": "On a closed Internal work order a filled part number is read-only",
+  "kept": 10007326,
+  "kept_key": "PR-S14-17",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Kept steps 4, 9 and 12 have the same lock on Tasks, in Receive Parts and on PO detail; S6-R25 makes the screen the same from the PO list.",
+  "added_to": []
+ },
+ "PR-INV-066-4": {
+  "tms_id": 10007627,
+  "title": "An inventory part's description is read-only on its PO line",
+  "kept": 10007318,
+  "kept_key": "PR-S14-09",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Kept step 8 has the read-only description of an inventory line in Receive Parts, the same screen from every entry (S6-R25, S6-R37).",
+  "added_to": []
+ },
+ "PR-INV-066-5": {
+  "tms_id": 10007628,
+  "title": "A vendor part's description is read-only once the work order is invoiced",
+  "kept": 10007623,
+  "kept_key": "PR-INV-065-2",
+  "verdict": "LOOK",
+  "add": "step 4: The description \"PR-INV-65b Hose\" shows as read-only text, not a field.",
+  "reason": "Only a look when Receive Parts opens; the hover step the first reviewer proposed is not needed.",
+  "added_to": [
+   "PR-INV-065-2"
+  ]
+ },
+ "PR-INV-067": {
+  "tms_id": 10007629,
+  "title": "A second inventory part with the same number at the location is refused",
+  "kept": 10007346,
+  "kept_key": "PR-S14-37",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same window, message and single part left.",
+  "added_to": []
+ },
+ "PR-INV-067-2": {
+  "tms_id": 10007630,
+  "title": "A number matching an inactive part shows the same inactive message",
+  "kept": 10007348,
+  "kept_key": "PR-S14-39",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same action; the kept test gives the message word for word. The attached before picture shows only the empty window, so its last step can't be judged anyway.",
+  "added_to": []
+ },
+ "PR-INV-069": {
+  "tms_id": 10007632,
+  "title": "A PO with two vendors is one row with first vendor and +1",
+  "kept": 10007392,
+  "kept_key": "PR-S15-36",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same one row, \"+1\" and tooltip.",
+  "added_to": []
+ },
+ "PR-INV-070": {
+  "tms_id": 10007633,
+  "title": "A PO stays on the list until fully received",
+  "kept": 10007357,
+  "kept_key": "PR-S15-01",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Leaving the list and search are in the kept test; a PO with one line received and one waiting stays listed in 10008038 step 6; \"Partial Delivery\" and \"Fulfilled\" are in 10007540 steps 3 and 11.",
+  "added_to": []
+ },
+ "PR-INV-071": {
+  "tms_id": 10007634,
+  "title": "Ordered and Partial Delivery rows each show Receive",
+  "kept": 10007664,
+  "kept_key": "PR-INV-091",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Work order PO: steps 4 and 9. Stock PO: 10008261 steps 4 and 8, which stays, click Receive on the row of an ordered and of a partly received stock PO.",
+  "added_to": []
+ },
+ "PR-INV-072": {
+  "tms_id": 10007635,
+  "title": "Staff with view-only purchasing rights cannot tick POs",
+  "kept": 10007374,
+  "kept_key": "PR-S15-18",
+  "verdict": "LOOK",
+  "add": "step 1: No \"Receive Selected\" button shows.",
+  "reason": "Same list and right; only the missing button is not named. It goes straight into 10007374, not into 10007403, which is dropped too.",
+  "added_to": [
+   "PR-S15-18"
+  ]
+ },
+ "PR-INV-072-2": {
+  "tms_id": 10007636,
+  "title": "Staff with purchasing Create & Edit can tick a PO",
+  "kept": 10007400,
+  "kept_key": "PR-S15-44",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Kept steps 1 and 2: the tick box, and \"Receive Selected\" once one PO is ticked.",
+  "added_to": []
+ },
+ "PR-INV-076-2": {
+  "tms_id": 10007642,
+  "title": "View-only purchasing rights cannot add to an inventory PO",
+  "kept": 10007432,
+  "kept_key": "PR-S16-01",
+  "verdict": "LOOK",
+  "add": "precondition 1, add to the role: 'Part Library and Inventory → View'",
+  "reason": "Step 3 proves no usable Receive and Add Part; only the dropped test's role has Part Library View, the right S16-E2 says must not be enough for a stock PO.",
+  "added_to": [
+   "PR-S16-01"
+  ]
+ },
+ "PR-INV-078": {
+  "tms_id": 10007643,
+  "title": "A vendor invoice with no hold posts to QuickBooks when saved",
+  "kept": 10008357,
+  "kept_key": "PR-F5-5-34",
+  "verdict": "LOOK",
+  "add": "step 13: There is no \"Needs Export Review\" badge either. step 14: The bill is there without anyone exporting it by hand.",
+  "reason": "The dropped bill has no tax; a no-tax bill is in 10008358 (Canada) and 10007779 (US), which both stay.",
+  "added_to": [
+   "PR-F5-5-34"
+  ]
+ },
+ "PR-INV-078-2": {
+  "tms_id": 10007644,
+  "title": "A vendor invoice with no hold posts to Accounting Hub when saved",
+  "kept": 10007493,
+  "kept_key": "PR-S18-01",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 7 and 9: no hold badge, exactly one Accounting Hub bill, posted without anyone choosing to post it.",
+  "added_to": []
+ },
+ "PR-INV-084-2": {
+  "tms_id": 10007648,
+  "title": "Open API vendor invoices keep purchase_order_id and purchase_order_number",
+  "kept": 10007524,
+  "kept_key": "PR-S19-02",
+  "verdict": "LOOK",
+  "add": "step 3: \"purchase_order_number\" is the PO's number as ShopView shows it, and \"purchase_order_id\" belongs to it.",
+  "reason": "For a vendor invoice with one PO, the kept test does not check purchase_order_id or the number's value.",
+  "added_to": [
+   "PR-S19-02"
+  ]
+ },
+ "PR-INV-087": {
+  "tms_id": 10007651,
+  "title": "Receiving more than ordered keeps the ordered quantity on the PO",
+  "kept": 10006961,
+  "kept_key": "PR-S6-45",
+  "verdict": "LOOK",
+  "add": "step 10: The line shows Ordered 3, Received 4 and Outstanding 0.",
+  "reason": "Only the three PO detail figures are missing. The message with \"0 already received\" on a stock PO is in 10007950 step 4, which must stay.",
+  "added_to": [
+   "PR-S6-45"
+  ]
+ },
+ "PR-INV-089": {
+  "tms_id": 10007653,
+  "title": "Settings Work Orders keeps its three Parts switches",
+  "kept": 10007723,
+  "kept_key": "PR-D-53",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 4: the same three names and Alternate purchase order numbering below them.",
+  "added_to": []
+ },
+ "PR-INV-043": {
+  "tms_id": 10007656,
+  "title": "Receiving at a new cost keeps the line's margin",
+  "kept": 10007028,
+  "kept_key": "PR-S9-01",
+  "verdict": "LOOK",
+  "add": "step 2: Sell changes from $90.00 to $99.00 ($66.00 × 1.5).\nstep 2: The notice \"Updating the cost also updates the sell price.\" shows under the line.",
+  "reason": "Same $60.00 to $66.00 receipt; the price change and notice inside the window are missing.",
+  "added_to": [
+   "PR-S9-01"
+  ]
+ },
+ "PR-INV-043-2": {
+  "tms_id": 10007657,
+  "title": "Typing the first cost on Receive Parts replaces a sell price typed before",
+  "kept": 10007037,
+  "kept_key": "PR-S9-10",
+  "verdict": "LOOK",
+  "add": "step 2: Sell changes from $85.00 to $75.00 ($50.00 + 50%).",
+  "reason": "Same record and same cost; only the Sell box changing at once is missing.",
+  "added_to": [
+   "PR-S9-10"
+  ]
+ },
+ "PR-INV-080": {
+  "tms_id": 10007660,
+  "title": "A failed send to Accounting Hub keeps the receipt and can be sent again",
+  "kept": 10008225,
+  "kept_key": "PR-F5-1-50",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Steps 3, 5, 9 and 10 prove the message, the kept receipt, the resend and exactly one bill of $8.00, with the exact words the dropped test lacks.",
+  "added_to": []
+ },
+ "PR-D-03": {
+  "tms_id": 10007673,
+  "title": "Design: Auth To Order tab is hidden when ordering is not required",
+  "kept": 10006574,
+  "kept_key": "PR-S1-06",
+  "verdict": "LOOK",
+  "add": "step 3: The three tabs show in this order, left to right: \"Requested\", \"Inventory\", \"Receive\", with no gap where \"Auth To Order\" would be.",
+  "reason": "Tabs and the missing tab are in step 3; the order and the \"no gap\" look are not.",
+  "added_to": [
+   "PR-S1-06"
+  ]
+ },
+ "PR-D-07": {
+  "tms_id": 10007677,
+  "title": "Design: Inventory tab shows its columns in order",
+  "kept": 10006743,
+  "kept_key": "PR-S2-31",
+  "verdict": "LOOK",
+  "add": "step 4: \"PR-S2-31-FILTER\" shows 2 under \"Total Qty\", 4 under \"Min\" and 10 under \"Max\".",
+  "reason": "Column order and the missing Group By are there; that each number is under its own header is not.",
+  "added_to": [
+   "PR-S2-31"
+  ]
+ },
+ "PR-D-10": {
+  "tms_id": 10007680,
+  "title": "Design: A work order group row shows its number, vehicle and count",
+  "kept": 10006633,
+  "kept_key": "PR-S1-65",
+  "verdict": "LOOK",
+  "add": "precondition 5: part \"PR-S1-65-BELT\" has quantity 2. step 3, replace the work order group line: The work order group row reads the noted work order number, a dot, the vehicle, a dot and \"2 parts\", in that order. The number is a blue link.",
+  "reason": "Order of the row, blue link and \"2 parts\" counting lines and not units are missing. Opening the work order from the group's number is in 10006580 step 8 and 10006700 step 8, which both stay.",
+  "added_to": [
+   "PR-S1-65"
+  ]
+ },
+ "PR-D-24": {
+  "tms_id": 10007694,
+  "title": "Design: Checkboxes are indented by level and show a minus when partly ticked",
+  "kept": 10006762,
+  "kept_key": "PR-S2-50",
+  "verdict": "LOOK",
+  "add": "step 4: The header's checkbox is in its own cell left of \"Work Order\"; the group row's checkbox is one step to the right of it, and the part's checkbox one step to the right of the group row's. Also in 10006763 (stays) step 6: The header checkbox shows a minus too.",
+  "reason": "Kept groups hold one part each, so a partly ticked group never shows there; 10006763 has it. Kept step 1 asks for the part level while all groups are still closed, where it can't be seen.",
+  "added_to": [
+   "PR-S2-50",
+   "PR-S2-51"
+  ]
+ },
+ "PR-D-28": {
+  "tms_id": 10007698,
+  "title": "Design: A partly received part shows remaining count with Cancel under it",
+  "kept": 10006593,
+  "kept_key": "PR-S1-25",
+  "verdict": "LOOK",
+  "add": "step 4: Every other cell on the row stays on one line (browser window 1440 pixels wide, 100% zoom).",
+  "reason": "Remaining count, Cancel under it and the tooltip are there; the one-line rule for the other cells (S1-R39) is not.",
+  "added_to": [
+   "PR-S1-25"
+  ]
+ },
+ "PR-D-29": {
+  "tms_id": 10007699,
+  "title": "Design: Messages after an action on Tasks show at the bottom right",
+  "kept": 10006713,
+  "kept_key": "PR-S2-01",
+  "verdict": "LOOK",
+  "add": "step 5, beside the line for 10006767: The toast is at the bottom right corner of the page, not at the top and not in the middle. \"PR-S2-1-BELT\" leaves the \"Auth To Order\" tab. Also in 10006715 step 7: The message shows at the bottom right of the page.",
+  "reason": "The dropped test orders from the bar, the kept one from the row, so the place of the message is also looked at in 10006715, which orders from the bar. Leaving the tab after a bar order is in 10006833 step 3.",
+  "added_to": [
+   "PR-S2-01",
+   "PR-S2-03"
+  ]
+ },
+ "PR-D-33": {
+  "tms_id": 10007703,
+  "title": "Design: Drafts button is hidden when no purchase order is a draft",
+  "kept": 10006803,
+  "kept_key": "PR-S3-31",
+  "verdict": "LOOK",
+  "add": "step 1, replace: The toolbar shows \"Group By\", \"Assignee\", \"Quick Receive\", \"Add Part\" and \"⋮\". There is no \"Drafts\" button and no empty gap between \"Assignee\" and \"Quick Receive\". Use the browser at 1440 pixels wide, 100% zoom.",
+  "reason": "The missing button is there; ⋮ and the \"no gap\" look are not.",
+  "added_to": [
+   "PR-S3-31"
+  ]
+ },
+ "PR-D-35": {
+  "tms_id": 10007705,
+  "title": "Design: Receive Parts from a PO keeps the Purchase Order Details card",
+  "kept": 10007731,
+  "kept_key": "PR-D-79",
+  "verdict": "LOOK",
+  "add": "step 3: The window is titled \"Purchase Order\" followed by the purchase order number. The receiving fields and parts sit to the right of the card, as in the design picture \"flow3-3-6-receive-from-a-po-the-purchase-order-details-card-stays.png\".",
+  "reason": "The card and its fields are in step 3; the title and the layout are not. The reviewer named 10006928 for the title, but that one is proposed for removal too.",
+  "added_to": [
+   "PR-D-79"
+  ]
+ },
+ "PR-D-40": {
+  "tms_id": 10007710,
+  "title": "Design: Quick Receive sits left of Add Part and beside Inventory Search",
+  "kept": 10007674,
+  "kept_key": "PR-D-04",
+  "verdict": "LOOK",
+  "add": "Add to 10007728 (design test that already opens Inventory), step 6: A \"Quick Receive\" button sits next to \"Search\", as in the design picture \"flow20-20-10-inventory-a-quick-receive-button-next-to-search.png\" (attach it). Nothing to add to 10007674.",
+  "reason": "The Tasks half is in 10007674 step 2. The Inventory look is not in it; 10007666 step 1 only says where the button is, outside the design folder.",
+  "added_to": [
+   "PR-D-58"
+  ]
+ },
+ "PR-D-45": {
+  "tms_id": 10007715,
+  "title": "Design: Purchase Orders ⋮ sits right of New PO with Audit Log first",
+  "kept": 10007394,
+  "kept_key": "PR-S15-38",
+  "verdict": "LOOK",
+  "add": "step 1: The \"⋮\" sits directly right of the blue \"New PO\" button, as in the attached design picture \"flow9-9-6-purchase-orders-the-after-new-po-opens-audit-log.png\".",
+  "reason": "The menu is in the kept test and \"no Drafts button\" in 10006804 step 3; only the exact place and look are missing.",
+  "added_to": [
+   "PR-S15-38"
+  ]
+ },
+ "PR-D-48": {
+  "tms_id": 10007718,
+  "title": "Design: Vendor Invoices shows Note on hover and ⋮ right after the last column",
+  "kept": 10007237,
+  "kept_key": "PR-S13-64",
+  "verdict": "LOOK",
+  "add": "preconditions: Use a desktop browser window 1440 pixels wide, at 100% browser zoom.\nstep 2: The Note column shows only the word \"Note\", not the note's text, and stays narrow.",
+  "reason": "The note is in the kept test and the ⋮ place in 10007239 step 2; the narrow column is in neither.",
+  "added_to": [
+   "PR-S13-64"
+  ]
+ },
+ "PR-D-56": {
+  "tms_id": 10007726,
+  "title": "Design: Esc on a filled Add Part row asks to discard it",
+  "kept": 10008208,
+  "kept_key": "PR-F5-1-31",
+  "verdict": "LOOK",
+  "add": "step 9: Tasks still shows the \"Requested\" tab, with its toolbar.",
+  "reason": "Question, both buttons, Keep Editing and Discard Part are there; the state of Tasks after discarding is not.",
+  "added_to": [
+   "PR-F5-1-31"
+  ]
+ },
+ "PR-D-57": {
+  "tms_id": 10007727,
+  "title": "Design: Waiting On Parts shows a blue N Parts Waiting link",
+  "kept": 10007023,
+  "kept_key": "PR-S12-01",
+  "verdict": "LOOK",
+  "add": "preconditions, replace the sign-in line: Sign in as a user whose role has 'Work orders → Create & Edit', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data', and no 'Work orders → Order parts'. The records below are made by a user with full rights.\nstep 2: The blue link looks as in the attached design picture \"flow10-10-1-work-orders-list-the-waiting-on-parts-column-when-staff-turn.png\".",
+  "reason": "Two things are missing: the picture comparison, and the role with purchasing Create & Edit but no \"Order parts\". No other test of the link has that role (S16-R20 lets either right receive).",
+  "added_to": [
+   "PR-S12-01"
+  ]
+ },
+ "PR-D-70": {
+  "tms_id": 10007741,
+  "title": "Design: Receive Parts and Total Cost are written with capital letters",
+  "kept": 10007711,
+  "kept_key": "PR-D-41",
+  "verdict": "LOOK",
+  "add": "step 3: Above the part row, the heading reads \"Receive Parts\", with a capital \"P\". Also add to 10007731 step 3: Above the parts table, the heading reads \"Receive Parts\", with a capital \"P\".",
+  "reason": "The first reviewer's line is about the button; the check is about the heading, in two windows. \"Total Cost\" on Purchase Orders is in 10007690 step 2, which stays.",
+  "added_to": [
+   "PR-D-41",
+   "PR-D-79"
+  ]
+ },
+ "PR-D-71": {
+  "tms_id": 10007742,
+  "title": "Design: Receive Parts has Destination and PO columns",
+  "kept": 10006938,
+  "kept_key": "PR-S6-22",
+  "verdict": "LOOK",
+  "add": "precondition: Use a desktop browser window 1440 pixels wide, at 100% browser zoom.\nattachment: add main-receive-modal-from-po-1440.png",
+  "reason": "Every column and row result is in kept step 6; only the 1440 px window and the design picture are missing.",
+  "added_to": [
+   "PR-S6-22"
+  ]
+ },
+ "PR-D-81": {
+  "tms_id": 10007750,
+  "title": "Design: The PO column tooltip on Tasks says a dash until the part is on a PO",
+  "kept": 10008210,
+  "kept_key": "PR-F5-1-33",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Step 2 reads the same tooltip, word for word, on the same tab.",
+  "added_to": []
+ },
+ "PR-D-82": {
+  "tms_id": 10007751,
+  "title": "Design: A Tasks search with no match says No parts match your search",
+  "kept": 10006599,
+  "kept_key": "PR-S1-31",
+  "verdict": "LOOK",
+  "add": "step 2: The message is in an information box, in place of the groups.",
+  "reason": "Text and button are there on the same tab; the box and its place are not.",
+  "added_to": [
+   "PR-S1-31"
+  ]
+ },
+ "PR-D-85": {
+  "tms_id": 10007754,
+  "title": "Design: The + Vendor charge link has its own tooltip and no info icon",
+  "kept": 10007202,
+  "kept_key": "PR-S13-29",
+  "verdict": "LOOK",
+  "add": "step 5: The \"+ Vendor charge\" link is blue and there is no info icon beside it.\nstep 6: A charge row appears with a name box, an amount box and a trash icon, as in the attached design picture \"flow3-3-3-vendor-charge-and-discount-vendor-charge-a-negative-amount-i.png\".",
+  "reason": "Its proof rests on 10007199, which is dropped too. Safe with the 10007199 lines plus the link's colour and the picture; the tooltip is in 10007707 step 7, which must stay.",
+  "added_to": [
+   "PR-S13-29"
+  ]
+ },
+ "PR-INV-058-2": {
+  "tms_id": 10007778,
+  "title": "A line with no core gets no Core Charge box on Edit Vendor Invoice",
+  "kept": 10007612,
+  "kept_key": "PR-INV-058",
+  "verdict": "LOOK",
+  "add": "precondition 3, add a second line with no core: \"PR-INV-58 Filter\" (quantity 1, cost $20.00). step 3: \"PR-INV-58 Filter\" shows no \"Core Charge\" box and no way to add a core.",
+  "reason": "One more line on the same edit form; the kept totals are compared with the noted total, so they stay right.",
+  "added_to": [
+   "PR-INV-058"
+  ]
+ },
+ "PR-S15-S21": {
+  "tms_id": 10007792,
+  "title": "With ordering off, a part left at Auth To Order before release is on Receive",
+  "kept": 10007996,
+  "kept_key": "PR-TP-D-05",
+  "verdict": "LOOK",
+  "add": "precondition 1, add: Do the steps on the deployment day. step 4: Its row shows no \"Overdue\" pill (its clock starts on the deployment day).",
+  "reason": "Same setting, same kind of part, same tab and group already open.",
+  "added_to": [
+   "PR-TP-D-05"
+  ]
+ },
+ "PR-S16-38": {
+  "tms_id": 10007794,
+  "title": "Delete permission removed before confirming: the PO stays",
+  "kept": 10007995,
+  "kept_key": "PR-TP-D-04",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "Same right taken away while the question is open, same message, PO still there. The kept PO is a job's, not stock; Delete PO has one right for both (S16-R19). Move the reference PRD Validation Q8 to the kept test.",
+  "added_to": []
+ },
+ "PR-S3-53": {
+  "tms_id": 10007797,
+  "title": "A Draft with a line missing its destination shows Destination Missing",
+  "kept": 10008228,
+  "kept_key": "PR-F5-2-03",
+  "verdict": "LOOK",
+  "add": "precondition: Have a third Draft PO saved for this test for \"PR-F5-2-03 Vendor\" with one line \"PR-F5-2-03 Hose\" (quantity 1), whose Destination box was cleared before it was saved with \"Save as Draft\". Note its number as the third PO. step 2: The third PO's Missing column reads \"Destination Missing\", and neither \"Vendor Missing\" nor \"Parts Missing\".",
+  "reason": "One more record in the same window; no new click.",
+  "added_to": [
+   "PR-F5-2-03"
+  ]
+ },
+ "PR-TP-A-01": {
+  "tms_id": 10007920,
+  "title": "Switching Require Ordering Parts off says which parts move to Receive",
+  "kept": 10007921,
+  "kept_key": "PR-TP-A-02",
+  "verdict": "LOOK",
+  "add": "step 3: The confirmation is titled \"Turn off Require Ordering Parts?\". It says \"Approved work-order parts and authorized part-sale parts that haven't been ordered move to the Receive tab, keeping their quantities. Their Overdue clock starts today.\" It does not say \"Parts already on a work order keep the state they are in.\"",
+  "reason": "Same clicks and same confirmation; the title and the text are missing.",
+  "added_to": [
+   "PR-TP-A-02"
+  ]
+ },
+ "PR-TP-A-18": {
+  "tms_id": 10007937,
+  "title": "A stock part added on a work order's PO goes on its own new inventory PO",
+  "kept": 10008180,
+  "kept_key": "PR-F5-1-02",
+  "verdict": "LOOK",
+  "add": "step 6: The number starts with \"I\" and is not this PO's number. This PO still lists only \"PR-F5-1-02 Radiator\". step 14, replace: The first new PO is listed as a Draft with vendor \"PR-F5-1-02 Vendor\". step 15, replace: It has one line, \"PR-F5-1-02 Filter\", Ordered 4, Destination \"Inventory\", State \"Draft\".",
+  "reason": "Same clicks up to opening the new PO; only looks are missing.",
+  "added_to": [
+   "PR-F5-1-02"
+  ]
+ },
+ "PR-TP-C-28": {
+  "tms_id": 10007991,
+  "title": "A vendor invoice with one cost missing totals the costs that are known",
+  "kept": 10007230,
+  "kept_key": "PR-S13-57",
+  "verdict": "LOOK",
+  "add": "preconditions, replace the vendor invoice line: Have vendor invoice \"PR-S13-57-INV\" saved from \"PR-S13-57 Vendor\" for 1 \"PR-S13-57 Radiator\" at $100.00 and 2 of part \"PR-S13-57 Filter\" with a blank cost, held as \"Line cost missing\".\nstep 1: Total reads $100.00, the one cost that is known.\nstep 2: The filter's empty Cost box shows \"Cost missing\" under it.\nstep 3, replace: \"Cost missing\" goes away. Total reads $130.00 ($100.00 + 2 × $15.00).\nstep 6, replace: The row's status reads Unpaid, total $130.00.",
+  "reason": "Same page and steps; only a second line with a known cost is added. No other result of the kept test depends on the whole invoice having no cost.",
+  "added_to": [
+   "PR-S13-57"
+  ]
+ },
+ "PR-TP-D-09": {
+  "tms_id": 10008000,
+  "title": "With no accounting connected, a new vendor invoice never shows QB Unexported",
+  "kept": 10007489,
+  "kept_key": "PR-S17-21",
+  "verdict": "LOOK",
+  "add": "precondition 2, add: \"and not connected to Accounting Hub\". step 6: It shows as Unpaid, $9.00.",
+  "reason": "Steps 4 and 6 prove no QuickBooks message, badge or Retry; the kept precondition rules out only QuickBooks.",
+  "added_to": [
+   "PR-S17-21"
+  ]
+ },
+ "PR-A2-12": {
+  "tms_id": 10008023,
+  "title": "New PO adds a part to a job for staff who cannot edit work order lines",
+  "kept": 10006781,
+  "kept_key": "PR-S3-09",
+  "verdict": "LOOK",
+  "add": "precondition 1, add: The role does not have 'Work order lines → Create & Edit'.",
+  "reason": "Same clicks and results; without this line the kept test does not prove the change in item 90 of the 28 Dec comment (that right is no longer needed).",
+  "added_to": [
+   "PR-S3-09"
+  ]
+ },
+ "PR-A2-24": {
+  "tms_id": 10008037,
+  "title": "QB Unexported report: no Export buttons without purchasing Create & Edit",
+  "kept": 10008519,
+  "kept_key": "PR-F6-3-43",
+  "verdict": "LOOK",
+  "add": "precondition, add: Have a second vendor invoice from \"PR-F6-3-43 Vendor\", \"PR-F6-3-43-B\", unpaid, that could not be sent to QuickBooks because the Freight account was not mapped. step 5: \"PR-F6-3-43-B\" is also listed, with neither \"Export\" nor \"Mark as Exported\".",
+  "reason": "Same role and same report. The kept test is on the Vendors tab, where the PO says these rows are listed.",
+  "added_to": [
+   "PR-F6-3-43"
+  ]
+ },
+ "PR-A2-31": {
+  "tms_id": 10008044,
+  "title": "Add Part on a PO offers only the job's approved lines",
+  "kept": 10006814,
+  "kept_key": "PR-S3-42",
+  "verdict": "LOOK",
+  "add": "precondition 6, replace: Have a work order created for this test for customer \"PR-S3-42 Customer\", with two approved lines, \"PR-S3-42 Line A\" and \"PR-S3-42 Line B\", a line \"PR-S3-42 Line C\" waiting for approval, a line \"PR-S3-42 Line D\" declined, a line \"PR-S3-42 Line E\" completed, and no PO yet. Note its number. step 6: It lists \"PR-S3-42 Line A\" and \"PR-S3-42 Line B\". It does not list \"PR-S3-42 Line C\", \"PR-S3-42 Line D\" or \"PR-S3-42 Line E\".",
+  "reason": "Same window and question; \"has 2 lines\" then also proves that only approved lines are counted. The title should say two approved lines.",
+  "added_to": [
+   "PR-S3-42"
+  ]
+ },
+ "PR-S1-146": {
+  "tms_id": 10008105,
+  "title": "A placed PO's parts are highlighted on the Receive tab",
+  "kept": 10006806,
+  "kept_key": "PR-S3-34",
+  "verdict": "LOOK",
+  "add": "step 2, replace: The Receive tab is shown with its groups closed. step 6: The group that holds \"PR-S3-34 Belt\" is open, and its row is highlighted in amber, fading out over about two seconds.",
+  "reason": "Same clicks on the same kind of Draft; only the highlight is missing.",
+  "added_to": [
+   "PR-S3-34"
+  ]
+ },
+ "PR-F5-2-20": {
+  "tms_id": 10008244,
+  "title": "A partly credited part offers only the quantity left to credit",
+  "kept": 10006915,
+  "kept_key": "PR-S5-62",
+  "verdict": "LOOK",
+  "add": "precondition: The paid work order also has \"PR-S5-62 Hose\" (quantity 3) from \"PR-S5-62 Vendor\", received. 1 of the 3 was already credited to the customer with \"Issue Credit\".\nstep 4: \"PR-S5-62 Hose\" is in the list with quantity 2 (3 − 1).",
+  "reason": "Same list in the same window; only one more part on the paid work order.",
+  "added_to": [
+   "PR-S5-62"
+  ]
+ },
+ "PR-F5-3-16": {
+  "tms_id": 10008265,
+  "title": "Quick Receive leaves out jobs with nothing approved to receive on",
+  "kept": 10007253,
+  "kept_key": "PR-S13-80",
+  "verdict": "REPEAT",
+  "add": "",
+  "reason": "The kept list has the same three jobs (approved, waiting for approval, part sale not authorized) and more.",
+  "added_to": []
+ },
+ "PR-F5-4-07": {
+  "tms_id": 10008290,
+  "title": "The Sales report counts the Freight line in Adjustments",
+  "kept": 10007083,
+  "kept_key": "PR-S9-56",
+  "verdict": "LOOK",
+  "add": "precondition: Make sure the \"Adjustments\" column is shown on the report.",
+  "reason": "Same column, same Freight line. The kept test does not say the column must be shown.",
+  "added_to": [
+   "PR-S9-56"
+  ]
+ },
+ "PR-F5-5-22": {
+  "tms_id": 10008345,
+  "title": "A Found part shows no Cost Pending in the Sales report",
+  "kept": 10008344,
+  "kept_key": "PR-F5-5-21",
+  "verdict": "LOOK",
+  "add": "precondition: Have a work order for \"PR-F5-5-21 Found Customer\" with one part, \"PR-F5-5-21 Bracket\" (quantity 1, Source \"Found\", price $30.00), no labor, no shop supplies and no tax, invoiced today for $30.00.\nstep 3: The work order for \"PR-F5-5-21 Found Customer\" is listed with revenue $30.00.\nstep 4: On that row \"Cost Pending\" does not show in Parts Cost, Parts Margin, Profit or Margin.",
+  "reason": "Same report and day: one more invoiced job and its row to read.",
+  "added_to": [
+   "PR-F5-5-21"
+  ]
+ },
+ "PR-F5-5-32": {
+  "tms_id": 10008355,
+  "title": "A job part taken from stock with no cost shows Cost Pending in Sales",
+  "kept": 10008344,
+  "kept_key": "PR-F5-5-21",
+  "verdict": "LOOK",
+  "add": "precondition: Have an inventory part \"PR-F5-5-21 Bulb\" with 2 in stock, both received with a blank cost, and no other stock.\nprecondition: Have a work order for \"PR-F5-5-21 Stock Customer\" with 1 \"PR-F5-5-21 Bulb\" picked from that stock at $0.00 (price $20.00), no labor, no shop supplies and no tax, invoiced today for $20.00.\nstep 3: The work order for \"PR-F5-5-21 Stock Customer\" is listed with revenue $20.00.\nstep 4: On that row Parts Cost, Parts Margin, Profit and Margin each show \"Cost Pending\". Profit does not show $20.00.",
+  "reason": "Same report and day: one more invoiced job and its row to read.",
+  "added_to": [
+   "PR-F5-5-21"
+  ]
+ },
+ "PR-F6-4-07": {
+  "tms_id": 10008547,
+  "title": "Without See Financial Data, Add Part on a stock PO has no Core field",
+  "kept": 10008272,
+  "kept_key": "PR-F5-3-23",
+  "verdict": "LOOK",
+  "add": "precondition: add 'Part Library and Inventory → View' to the role.\nstep 1: A part and a quantity can be entered. There is no \"Core\" field and no \"Cost\" field.",
+  "reason": "Same window for the same kind of user; needs one more right in the role line so a part can be picked.",
+  "added_to": [
+   "PR-F5-3-23"
+  ]
+ },
+ "PR-F6-4-32": {
+  "tms_id": 10008573,
+  "title": "The vendor invoice page shows QB Unexported with its reason and Retry",
+  "kept": 10008575,
+  "kept_key": "PR-F6-4-33",
+  "verdict": "LOOK",
+  "add": "step 1: The \"PR-F6-4-33-INV\" row shows the \"QB Unexported\" badge, with \"Freight Account Needed\" and \"Retry\" under it. step 2: The page shows \"Freight Account Needed\" under the badge. It does not say \"Failed\" or \"Blocked\". Its status reads Unpaid, with no \"Posted\" beside it.",
+  "reason": "Same record state; the kept test already opens the list and the page before Retry. The reviewer left out the list-row line.",
+  "added_to": [
+   "PR-F6-4-33"
+  ]
+ },
+ "PR-F8-1-24": {
+  "tms_id": null,
+  "title": "After 3 of 5 are ordered on Tasks, the work order orders the other 2",
+  "kept": "PR-S1-89",
+  "verdict": "DRAFT-MERGE",
+  "add": "PR-S1-89 already ends on the work order with quantity 2 \"Awaiting\" and quantity 1 with a blue \"Order\" button. Add one last step: click that button.",
+  "draft": true
+ },
+ "PR-F8-2-02": {
+  "tms_id": null,
+  "title": "Deleting a payment opens every vendor invoice it covered again",
+  "kept": "PR-F8-2-01",
+  "verdict": "DRAFT-MERGE",
+  "add": "In the set-up of PR-F8-2-01 the deleted payment covers two vendor invoices: add \"PR-F8-2-01-INV2\" ($40.00, any other part) and make the payment $100.00. No step is added: the search in step 7 lists both. Paying both again needs one extra tick before \"New payment\" (steps 16-18, $160.00).",
+  "draft": true
+ },
+ "PR-F8-3-16": {
+  "tms_id": null,
+  "title": "A credit for the rest of a vendor discount fills in no tax",
+  "kept": 10008507,
+  "verdict": "DRAFT-MERGE",
+  "add": "Same discount, amounts and steps up to the credit total. Give the vendor in 10008507 a tax rate of 10% (its invoice then totals $20.00: $200.00 - $200.00 + $20.00 tax; correct the set-up and step 2) and make the pump an inventory part with 1 in stock.",
+  "draft": true
+ },
+ "PR-F8-3-38": {
+  "tms_id": null,
+  "title": "US QuickBooks: the blue message for a tax-only change names no QuickBooks",
+  "kept": 10008363,
+  "verdict": "DRAFT-MERGE",
+  "add": "Same location, invoice and step (Tax $5.00 changed on a paid US QuickBooks invoice). Add the blue message to the existing step and one step before it that types 3.00.",
+  "draft": true
+ },
+ "PR-F8-3-40": {
+  "tms_id": null,
+  "title": "Canada QuickBooks: a tax-only change keeps the full blue message",
+  "kept": 10008479,
+  "verdict": "DRAFT-MERGE",
+  "add": "Same location, invoice and step (Tax $5.00 changed on a paid Canadian QuickBooks invoice). Add the blue message to the existing step and one step before it that types 3.00. Canada stays its own test beside the US one.",
+  "draft": true
+ },
+ "PR-F8-3-42": {
+  "tms_id": null,
+  "title": "Sales By Customer shows the known margin beside Cost Pending",
+  "kept": "PR-F5-5-25",
+  "verdict": "DRAFT-MERGE",
+  "add": "Same report, same three steps. Add this draft's record to the other test's set-up as a second row (a $200.00-cost part sold for $300.00 and a part with no cost sold for $200.00, invoiced today) and check both rows in step 3. Take over the \"around midday\" line of this draft too.",
+  "draft": true
+ },
+ "PR-F8-3-43": {
+  "tms_id": null,
+  "title": "Sales By Representative shows the known margin beside Cost Pending",
+  "kept": "PR-F5-5-26",
+  "verdict": "DRAFT-MERGE",
+  "add": "Same report, same three steps. Add this draft's record to the other test's set-up as a second row (a $200.00-cost part sold for $300.00 and a part with no cost sold for $200.00, invoiced today) and check both rows in step 3. Take over the \"around midday\" line of this draft too.",
+  "draft": true
+ },
+ "PR-F8-3-44": {
+  "tms_id": null,
+  "title": "Sales By Tier shows the known margin beside Cost Pending",
+  "kept": 10008350,
+  "verdict": "DRAFT-MERGE",
+  "add": "Same report, same three steps. Add this draft's record to the other test's set-up as a second row (a $200.00-cost part sold for $300.00 and a part with no cost sold for $200.00, invoiced today) and check both rows in step 3. Take over the \"around midday\" line of this draft too.",
+  "draft": true
+ },
+ "PR-F8-3-45": {
+  "tms_id": null,
+  "title": "Sales By Category shows the known margin beside Cost Pending",
+  "kept": 10008351,
+  "verdict": "DRAFT-MERGE",
+  "add": "Same report, same three steps. Add this draft's record to the other test's set-up as a second row (a $200.00-cost part sold for $300.00 and a part with no cost sold for $200.00, invoiced today) and check both rows in step 3. Take over the \"around midday\" line of this draft too.",
+  "draft": true
+ },
+ "PR-F8-3-46": {
+  "tms_id": null,
+  "title": "Service Advisor Analysis shows the known margin beside Cost Pending",
+  "kept": "PR-F5-5-24",
+  "verdict": "DRAFT-MERGE",
+  "add": "Same report, same three steps. Add this draft's record to the other test's set-up as a second row (a $200.00-cost part sold for $300.00 and a part with no cost sold for $200.00, invoiced today) and check both rows in step 3. Take over the \"around midday\" line of this draft too.",
+  "draft": true
+ },
+ "PR-F8-3-48": {
+  "tms_id": null,
+  "title": "Internal Work Orders shows the known parts cost beside Cost Pending",
+  "kept": 10008480,
+  "verdict": "DRAFT-MERGE",
+  "add": "Same report, same tab, same steps. Add a second comeback work order with its own technician, holding a $200.00 part and a part with no cost.",
+  "draft": true
+ }
+}

@@ -1,5 +1,7 @@
 # PO and Receiving (Fast, Flexible Purchase Orders and Receiving): project state
 
+- **29 Dec 2026, 10:45 UTC: QA lead said YES to all three** ("Yes, do all three for PO and Receiving. But all the test cases should be in their relevant folders"): remove the 198, correct, add the 112. Work folder `ninth-list-2026-12-29/` (WORK.json = what each test needs, BRIEF.md, 9 writers G1-G9 -> out/; then an independent check of every removal, gate, TMS write with Rules 138/142/161/34/140). Folder moves are part of it; the 31 tests on hold for SV-14295 go to a folder of their own.
+
 - **29 Dec 2026, 10:00 UTC, SIZE REVIEW DONE** (`size-review-2026-12-29/SIZE-REVIEW.md`): 198 of 1,714 tests can go, 1,516 stay, 214 have a confirmed mistake (19 already fixed in the eighth list), 112 of the 123 new drafts are worth adding. WAITS for the QA lead's yes: remove and correct, then the eighth list. Nothing changed in TMS.
 - **29 Dec 2026, 09:00 UTC, HOLD LIFTED:** the QA lead moved to PO and Receiving. His order: check all the test cases, see if they are good, and say whether the high number (1,714 in TMS, 1,679 in run 99, no result yet) is a mistake or the feature really needs it. Work in `size-review-2026-12-29/`.
 
