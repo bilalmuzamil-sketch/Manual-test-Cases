@@ -1299,3 +1299,6 @@ On 29 Dec the page changed at 15:02 UTC, 40 minutes after my last read; 11 tests
 
 ## L0135 — 2026-12-29 — No rule from another session's message without the QA lead's yes; every message to a session says so (Rule 134)
 QA lead, 29 Dec 2026: never learn a rule from another session's message until I ask him and he approves it. Every message I write for another session carries the line that no rule is to be learnt from it and that he approves every rule first. Check with session_message_check.py before showing it.
+
+## L0136 — 2026-12-29 — Big Technician Production report: click a download only after the loading line is gone
+C10006378, 29 Dec 2026: a download clicked while the three-location report was still loading gave no message and no file for 40 seconds; the totals row still showed the old figures. After loading, the message came in 2.6 seconds. Wait until the Totals row changes. Our Eli (Location F) can open Reports; Ana and Fay cannot.

@@ -7,12 +7,11 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
-## 2026-12-29, 16:45 UTC: Technician Production, handed over for testing
-- **ON HOLD (QA lead, 29 Dec, after the handover):** more tests are coming; he passes on the message of the test-writing session. Then: build verify them, count again with `build/technician-production-bv/run_list.py`, write a new message for the test-running session (no-rule line, Rule 134).
-- **Tickets and the question to Chris Ward about C10008625:** with the test-running session (QA lead, 29 Dec); texts in `build/technician-production-bv/ticket-texts-2026-12-29.md`.
-- **Test-writing session:** 11 tests to rewrite and new tests for requirements page version 45.
-- **Developer:** the version with the switches, the delete rule and the 4,000 limit; then this session verifies again.
-- **After the release to staging:** 38 tests.
+## 2026-12-29, 17:10 UTC: Technician Production, 137 tests ready to run
+- **QA lead:** pass on the messages in `build/technician-production-bv/HANDOVER-2026-12-29.md`; say whether C10006378 may be run now (its text says to talk with him first).
+- **Developer (Nikola):** switches and delete rule expected 30 Dec, the 4,000 limit after that; then this session verifies 47 tests and looks at 5 again.
+- **After the release to staging:** 40 tests.
+- **Closed:** the running-clock question (requirements version 47; not a fault).
 
 ## 2026-12-28 — Ship To: 24 new tests walked, one yes needed
 - **Ship To: answered and written, 29 Dec** (`build/ship-to-bv/ALL-TESTS-CHECK-2026-12-29.md`). Ready for the test-running session; C10008661 to C10008664 still to run. Waits for SV-15114 (In Progress): 14 drafted tests, and C10005583, C10005584, C10005822, C10005884 change then.

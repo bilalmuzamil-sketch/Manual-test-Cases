@@ -1,6 +1,6 @@
 # Technician Production: ticket texts, 29 Dec 2026
 
-**Update, 16:30 UTC:** the requirements page is now version 45. Texts 1 and 2: the quoted rules are unchanged in it. **Text 3 is WITHDRAWN:** its rule (S4-E5c) was removed. Tickets are filed by the test-running session, not by this one (QA lead, 29 Dec).
+**Update, 16:30 UTC:** the requirements page is now version 45. Text 1: the quoted rules are unchanged in it. **Text 2 is WITHDRAWN (17:05 UTC):** version 47 (S11-E1b) says that a range ending before today leaves a running clock out until the clock-out. **Text 3 is WITHDRAWN:** its rule (S4-E5c) was removed. Tickets are filed by the test-running session, not by this one (QA lead, 29 Dec).
 
 **Nothing here is filed or sent.** Each one was seen on the QA site on 29 Dec 2026, version v26.52.5-1bc8dfc, and compared with the requirements page as it reads today (version 44). Searched in Jira on 29 Dec 2026: no ticket for any of the three.
 Shape when filed: Story Defect, priority Medium, under the story named, linked "relates to" that story, one picture added.
@@ -31,7 +31,7 @@ Shape when filed: Story Defect, priority Medium, under the story named, linked "
 
 ---
 
-## Text 2: a clock running since yesterday
+## Text 2, WITHDRAWN: a clock running since yesterday
 **Title:** Technician Production - My Timesheets Leaves Yesterday's Hours of a Running Clock Out of "Yesterday"
 **Story:** SV-14146 (Technician Production - My Timesheets summary)
 
