@@ -58,3 +58,5 @@ Only the title got "LLM: " or "Functional: " in front; status and parent checked
 | SV-15224 | SV-15148 | same behaviour: a skipped request is not mentioned; Chris ruled on it there |
 
 **Update 29 December:** SV-15252 and SV-15253 were made Obsolete by Ahtasham himself; 8 of the 10 remain proposed.
+
+**QA lead, 29 December 2026:** teammates mark their own tickets the way they want, so the proposed list above is dropped; do not close or ask again. All our ShopCoach tickets that are not Obsolete are assigned to Joe Lynch, and new ones go to him too.

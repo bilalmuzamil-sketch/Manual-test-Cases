@@ -3,7 +3,8 @@
 usage: shopcoach_bug.py bug.json   {"title": "...", "body": wiki text, "image": path, "dup_words": ["..",".."], "relates": ["SV-.."]}
 Prints ShopCoach tickets of the last 45 days containing any dup word and STOPS unless --go is given. Title gets "LLM: Shop Coach: " or "Functional: Shop Coach: " by kind (QA lead, 29 Dec 2026)."""
 import json,subprocess,sys,re
-B='https://shopview.atlassian.net/rest/api/2'; ST='557058:17189c93-b223-4b4c-8efe-c508356d0492'; CH,TS='C09C14ESM6Z','1798456546.825439'
+B='https://shopview.atlassian.net/rest/api/2'; ST='712020:aeca752b-ffe8-4165-80de-461d7eb74e83'  # Joe Lynch (QA lead, 29 Dec 2026; was Stefan)
+CH,TS='C09C14ESM6Z','1798456546.825439'
 def c(*a):
     o=subprocess.run(['curl','-s','--compressed','-m','90','-w','\n%{http_code}',*a],capture_output=True,text=True).stdout; b,_,s=o.rpartition('\n'); return s,(json.loads(b) if b.strip() else {})
 J=lambda m,u,b: c('-X',m,'-H','Content-Type: application/json; charset=utf-8','-d',json.dumps(b),u)
