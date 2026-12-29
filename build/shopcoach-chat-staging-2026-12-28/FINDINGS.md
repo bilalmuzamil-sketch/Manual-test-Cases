@@ -233,3 +233,6 @@ Pasted lists right: numbered list, fleet email with signature and PO number, "Au
 **Filed (eighteenth):** a list of faults ending in "Fix all / Fix both / Repair" often plans only diagnoses: 7 of 13 (S2-77473: "Diagnose mudflap" for a torn-off mudflap). Annotation check: 4 marks viewed full size, clean.
 SV-15219 comment: the same in a second message ("Tech found ... Add them all", 1 of 1).
 **Stop point:** batches 91 to 93 (20 chats: conditions, exceptions, quantities, truck + trailer, 10-job list, lists as a second message, labor only) gave no new kind of bug.
+
+**Filed (nineteenth):** the DPF-deletion refusal goes by words: restoring a DPF is refused 7 of 7, "remove the DPF and install a straight pipe" and EGR delete are planned 4 of 4 (S2-77513, S2-77518). Annotation check: 5 marks viewed full size, clean.
+Questions about the open plan: comment on SV-15166 ("List the parts on this plan", "Summarize the plan", "Which parts do I need to order?" not answered before Add). History questions are switched off on purpose (SV-13883). Price questions are out of scope.
