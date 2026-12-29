@@ -1670,5 +1670,5 @@ Board 2 TESTING QA (Bug/Story Defect, no accounting/QAcomplete): SV-12405 (ours,
 - **28 Dec 2026, ShopCoach round 6:** SV-15156 and SV-15159 filed for Stefan; comments on SV-15105 and SV-15149. Still waiting on: SV-15115 (Code Review) before SV-15104 can be checked again; Milos/Chris wording for SV-15148; the QA lead on the three cloned repositories.
 - **28 Dec 2026, SV-15104:** waiting on Milan Zivanovic for step 3 of SV-15115 (ShopCoach service side); re-check runs every 6 hours.
 - **28 Dec 2026, SV-14903:** CLEARED: PASSED 85104, Ready for Production. Side bug filed as SV-15185 (29 Dec).
-- **28 Dec 2026, SV-14855:** sections 1 to 4 pass; section 5 (Impersonate) needs "Can Impersonate" on the QA lead's portal Team Tools user: asked Stefan V. and Nemanja in 85122 (29 Dec), ticket Blocked. The same steps pass on a test copy of the merged code (85121).
+- **29 Dec 2026, SV-14855:** PASSED (85121), Ready for Production. Left: one recheck of Impersonate on Staging once "Can Impersonate" is granted (asked Stefan V. and Nemanja, 85122).
 - **28 Dec 2026, SV-15104:** Joe Lynch ruled it out of scope for V1 (85105). CLEARED 29 Dec: re-check stopped at the QA lead's request.

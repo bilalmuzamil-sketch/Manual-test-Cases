@@ -1,8 +1,7 @@
-{panel:title=WHAT PASSED|borderColor=#14823C|titleBGColor=#D9F2E0|bgColor=#F3FBF5}
-Everything that passed is in this comment. The one thing still open is in the last comment below.
-Tested on Staging ([staging.portal.shopview.com|https://staging.portal.shopview.com]) on 28 and 29 December 2026. Nothing failed.
+{panel:title=OVERALL QA STATUS: PASSED|borderColor=#14823C|titleBGColor=#D9F2E0|bgColor=#F3FBF5}
+Every check passed. Tested on Staging ([staging.portal.shopview.com|https://staging.portal.shopview.com]) on 28 and 29 December 2026. One part, impersonating from the portal's Team Tools, was checked on a test copy of the merged code instead of on Staging. The last comment says what to recheck there.
 {panel}
-_Updated on 29 December 2026: the results are now in this comment, and the open item is in the last one._
+_Updated on 29 December 2026: overall result added, and how the impersonate part was checked._
 
 *What this means:* when a shop deactivates or deletes a staff member, or takes the Customer Portal permission off their role, that person loses the shop's portal on their next click or refresh. Before, they still saw every customer's invoices.
 
@@ -28,9 +27,12 @@ h3. What I checked
 |9|A customer of two shops|{color:#14823C}*PASSED*{color}: each shop shows only its own requests, and a shop that turned access off is gone from the list|
 |10|Impersonate staff from the ShopView Team Tools|{color:#14823C}*PASSED*{color}: active staff open the portal in the right shop, deactivated staff can't be impersonated|
 
-h3. Impersonating from the portal's Team Tools: passed on a test copy
+h3. Impersonating from the portal's Team Tools
 
-I can't click *Impersonate* on Staging yet (see the last comment). So I ran the portal's merged code on a separate test copy with its own test data. This part was *not* done on the Staging site.
+My user has no permission for the *Impersonate* action in the portal's Team Tools on Staging. So this part was checked on a test copy, *not on the Staging site*:
+# I ran the portal's merged code on a separate test copy, with its own test data.
+# I impersonated each kind of person below and looked at which shop opened and which invoices they saw.
+# I ran the same steps on the code from before the fix, to be sure the check really shows the problem.
 
 ||Who is impersonated||Before the fix||With the fix||
 |Active customer, clicked at shop A, then at shop B|Opens in the clicked shop|{color:#14823C}*PASSED*{color}: opens in the clicked shop|

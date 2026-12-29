@@ -43,3 +43,7 @@ The permission can't be self-granted, so the real code was run locally: develop 
 - Own test, click > link > page: customer opens in shop A or B as clicked; active staff open; deactivated and deleted staff refused with "... does not have portal access. Enable portal access on their contact record first."; deactivated staff who is a customer sees only their own invoice.
 - Control on the code before the fix (b0d5372f): deactivated, deleted and staff+customer all opened with all invoices. So the test can fail.
 Comments reordered at the QA lead's request: 85121 = what passed, 85122 = what is still open (the click on Staging). Ticket Blocked.
+
+## Result (29 Dec 05:21 UTC): PASSED, approved by the QA lead
+"Yes, mark SV-14855 as Passed and move it". 85121 = green result with how the impersonate part was checked; 85122 = what to recheck on Staging. Label QAcomplete, QA assignee Mudassir unchanged. Moved Blocked > Ready to Fix > In Progress > Code Review > TESTING QA > QA Complete > Ready for Production (Blocked has no direct way).
+Gate: app v26.52.4-8ce4030 and portal files unchanged, both comments read back (17 rows, 2 pictures with sizes).

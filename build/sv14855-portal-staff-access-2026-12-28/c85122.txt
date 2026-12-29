@@ -1,14 +1,11 @@
-{panel:title=WHAT IS STILL OPEN: one click on Staging|borderColor=#B25E00|titleBGColor=#FFF0D9|bgColor=#FFFAF2}
-Everything that passed is in the comment above. Nothing failed.
+{panel:title=TO RECHECK ON STAGING: Impersonate in the portal's Team Tools|borderColor=#B25E00|titleBGColor=#FFF0D9|bgColor=#FFFAF2}
+This passed on a test copy of the merged code (see the comment above). It still has to be clicked once on the Staging site. It doesn't hold up the ticket.
 {panel}
-_Updated on 29 December 2026: the results moved to the comment above._
+_Updated on 29 December 2026: the ticket is passed, and this is the recheck that remains._
 
-[~accountid:712020:b60d0335-ad52-459c-b20c-490448734cda] [~accountid:712020:8f740284-c818-4164-82d3-e6f98ccbba71]
+*What to recheck,* in the [portal's Team Tools on Staging|https://staging.teamtools.portal.shopview.com]:
+# Impersonate an active customer. The portal opens in the right shop.
+# Impersonate an active staff member. The portal opens in the right shop, with all customers' invoices.
+# Impersonate a deactivated staff member who isn't a customer. It's refused, with a message about enabling portal access.
 
-*What's left:* part 5 of the test plan, clicking *Impersonate* on the Staging site itself. The same steps already pass on a test copy of the merged code.
-
-*Why I'm blocked:* in the [portal's Team Tools on Staging|https://staging.teamtools.portal.shopview.com], the user *Bilal Muzamil* shows Permissions: None, so there is no *Impersonate* action.
-
-*What I need:* please give *Bilal Muzamil* the permission *Can Impersonate* there: open {{Users}}, then Bilal Muzamil, then the action to manage permissions. Nemanja's user can grant it.
-
-Once it's on, I'll do the clicks and finish the ticket.
+*What I need for it:* [~accountid:712020:b60d0335-ad52-459c-b20c-490448734cda] [~accountid:712020:8f740284-c818-4164-82d3-e6f98ccbba71] please give the user *Bilal Muzamil* the permission *Can Impersonate* there: open {{Users}}, then Bilal Muzamil, then the action to manage permissions. Nemanja's user can grant it. I'll recheck as soon as it's on and write the result here.
