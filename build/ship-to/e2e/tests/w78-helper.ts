@@ -1,6 +1,6 @@
 // w78.ts — helpers for the SV-15078 test (tax "can be deleted" refresh): all taxes with flags, public API reading with last-updated date, making many taxes, timed calls. Used by tests/164…
 import fs from 'fs'; import * as H from '../st.js'; import { APIH } from '../../../bill-to/e2e/fixtures/boot.js';
-export const EV = '/home/user/w78/evidence'; export const KEYF = '/tmp/qa-openapi/sv15078-key';
+export const EV = process.env.W78_EV || '/tmp/claude-0/sv15078b'; export const KEYF = '/tmp/qa-openapi/sv15078-key';
 export const col = (j: any): any[] => { const d = j?.data ?? j; return Array.isArray(d) ? d : d?.collection ?? d?.work_orders ?? d?.customers ?? d?.items ?? []; };
 export type T = { id: string; name: string; isDefault: boolean; isDeletable: boolean; rates: any[]; isEnabledLabor: boolean; isEnabledParts: boolean; isEnabledShopSupplies: boolean };
 export async function taxes(s: any): Promise<T[]> { return col((await H.call(s, '/api/taxes?pagination%5BrowsPerPage%5D=5000')).j); }

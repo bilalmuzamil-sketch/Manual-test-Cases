@@ -564,3 +564,13 @@
 - **A mark copied from an earlier picture can miss** when a window has one field more or less (Edit Customer of 10005788): look at every hand-made picture before posting.
 - **"the new work order was not found in the list" in one repeat of 10006539** was the list being slow under load: alone it passed.
 - In search words: run all Ship To tests again, second full run, the same result is posted twice in the test run, duplicate result, mark beside the thing in a QuickBooks picture, whole transaction list picture.
+
+## L1018 — 2026-12-29 — A speed fix is proved with BEFORE and AFTER on two sites that hold the same amount of data (SV-15078)
+**Tags:** #performance #before-after #taxes #qa-site #evidence #sv15078 #sign-in
+- **The QA lead's order:** a round that "actually tells us where it was before the fix and where it is now after the fix", with "the same number of taxes on the QA branch too", and before and after pictures. My first comment (28 Dec) only had the "after" with yesterday's Staging times beside it: not enough. For every fix of speed: a site WITHOUT the fix and one WITH it, same company, same amount of data, same steps, same day, and a picture of both the same number of seconds after the click.
+- **Result:** 578 taxes; Ship To change 6.6 s before, 0.45 s after; Edit Customer 7.0 / 0.9; seven at the same moment 57.6 / 3.0 s (this is what Staging had: 51.6 s), one of 28 saves got a 502 after 30 s before the fix. With 15 taxes both are fast: the positive control. Nine uses of a tax give the same trash icon on both.
+- **Scripts:** `ship-to/e2e/tests/173-before-after.spec.ts` (N=, PIC=), `165` (PART=ab REP=3), `174-same-rules.spec.ts`, `175-tidy-taxes.spec.ts`; pictures `run70/pics_15078_ba.py`, comment `run70/comment_15078_ba.py` (run with /usr/bin/python3). 578 taxes are made in one to two minutes; about 20 minutes in all.
+- **A Save click in the first seconds after Edit Customer opens has no effect:** count the time only from the click that really sends the save.
+- **One sign-in value opens Staging and every QA site:** when a site answers 401 with its own file, try the newest value of another site (`/tmp/qa-cookies/staging-sso.txt`) before asking for a new one. 302 to sleep.qa = asleep (L0992).
+- In search words: prove a performance fix, before and after pictures, same number of taxes, QA site sign-in expired but Staging works.
+
