@@ -1,0 +1,8 @@
+import {start} from '../q/ql.mjs'; const s=await start('st',{dpr:1,vp:{width:1280,height:1000},tag:'k'}); const o=await s.tab(s.W['es_a'].id); const p=o.p; await p.getByText('Approve',{exact:true}).first().waitFor({timeout:30000}); await p.waitForTimeout(1500);
+const act=()=>p.evaluate(()=>{const e=document.activeElement; const r=e.getBoundingClientRect(); return [e.tagName,(e.getAttribute('aria-label')||e.innerText||e.value||e.placeholder||'').trim().slice(0,46),e.getAttribute('data-test-id')||'',getComputedStyle(e).outlineStyle+' '+getComputedStyle(e).boxShadow.slice(0,24)].join(' | ')});
+const dlg=()=>p.evaluate(()=>[...document.querySelectorAll('.q-dialog,[role=dialog]')].filter(e=>e.getBoundingClientRect().width).map(e=>e.innerText.replace(/\s+/g,' ').slice(0,160)));
+const sh=n=>p.screenshot({path:`/tmp/coach/n/kb_${n}.png`});
+const box=p.getByPlaceholder(/Reply to ShopCoach|Tell ShopCoach/).first(); await box.click(); await p.keyboard.type('first line'); await p.keyboard.down('Shift'); await p.keyboard.press('Enter'); await p.keyboard.up('Shift'); await p.keyboard.type('second line'); console.log('box',JSON.stringify(await box.inputValue()));
+await p.keyboard.press('Escape'); await p.waitForTimeout(700); console.log('after Escape dialogs',await dlg(),'url',p.url().slice(-40)); await sh('esc');
+const ke=p.getByText('Keep editing').last(); if(await ke.count()){ await ke.click(); await p.waitForTimeout(500); console.log('kept',JSON.stringify(await box.inputValue())); }
+await box.fill(''); const L=[]; await box.focus(); for(let i=0;i<30;i++){ await p.keyboard.press('Shift+Tab'); L.push(await act()); } console.log(L.join('\n')); process.exit(0)

@@ -357,3 +357,14 @@ Recall: shopcoach customer brings part, supply, plural → SV-15201 (Obsolete), 
 - Seen, not filed (LLM, the reply says it): "Put them back together" after splitting alternator and belt also joins the horn, 2 of 2 (S2-82247, 82254); right 2 of 2 on other jobs (82255, 82256).
 
 Next (round 16): partWords rule in other places (shared parts between jobs with "battery/batteries", part tags); Approve on Add with parts changed after approval; two shops (location switch) with an open plan; plans on trailers and units without year or make; History after Undo and in the portal. Prefixes used up to ep_a; next eq_.
+
+## Round 16 (29 December 2026; Staging v26.52.5-15cfb97) - no new bug
+Recall: shopcoach shared part, keyboard, saved line compare → SV-15250 (shared parts), 15276 (one wheel end), 15209 (hours of other drafts) already cover what was seen.
+- Right: 179 saved jobs compared with the plan they came from: every part, number, Estimated and Tech the same (only the unit is added to the name, "Coolant (gallon)"); tool `round16/match.py`.
+- Right: 241 changes by message checked for jobs changed without a word: nothing beyond SV-15209 and parts taken off by hand earlier; tool `round16/silent.py`.
+- Right: parts for another axle stay on their own job (axles 2 and 3 / 4, drives / 1, drives / 5; S2-82264 to 82267, 82269); trailer, trailer without a year, skid steer (82261, 82262, 82263); batteries named in two jobs are planned once (82259).
+- Right on screen, keyboard only: Shift+Enter makes a new line; Escape asks to keep or discard a typed message and keeps it; every control is reached with Tab and has a name; hours: Escape puts the old value back, Tab and Enter save, letters get "Enter decimal hours, for example 1.5." (S2-82270, 82271).
+- Right: price, labor rate, discount, technician, urgent, approval, note and PO asked in the chat are refused politely, nothing is changed (S2-82273 to 82276); tire size as a part name replaces the old part (82276); work order History shows "Built with ShopCoach", the line and each part.
+- Seen: "Tech needs 20 minutes more" on 1.5 h gives 2 h (rounded up to a quarter hour, the reply says 2 h; S2-82272).
+
+Next (round 17): when Staging gets a new ShopCoach version, re-check our open functional tickets first; otherwise longer real shop conversations, a unit with a long history, and the portal copy of the estimate. Prefixes used up to et_e; next eu_.
