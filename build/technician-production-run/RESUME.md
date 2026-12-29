@@ -1,3 +1,5 @@
+> **29 Dec 2026 — the final round is prepared, not started: read `final/README.md`. Start only after the QA lead's green signal: `final/start.sh --check`, then `final/start.sh`.**
+
 # RESUME — Technician Production, TMS run 90, test site sv13755 (state 27 Dec 2026 02:15 UTC)
 
 > **29 Dec 2026, 07:50 UTC: his NEW order, PAUSED before it began:** run ALL Technician Production tests and make a separate new status page, at the same time as the final Ship To run, with separate workers. This ends the earlier "wait for the build verification". Resume on his word: new sign-in for sv13755 (ended), site v26.52.3-6efa9de; own worktree and one worker for this job; tests read fresh (439 in the run, 76 new since 28 Dec without scripts: 10008579 to 10008652, 10008665, 10008666); 39 wait for Staging; at most 3 lanes beside Ship To. Own marker/round, so the old results stay. Records that must not be touched: SITE-FACTS (29 Dec).
