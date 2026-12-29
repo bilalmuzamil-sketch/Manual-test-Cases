@@ -2,7 +2,7 @@
 
 ## 29 Dec 2026, 07:50 UTC: PAUSED on the QA lead's word ("Save the state and Pause here, let me prepare a few things first and then you can resume")
 **His order (29 Dec 07:35 UTC), not started:** run ALL Ship To tests again as the FINAL run before the release, with a NEW status page ("Ship To final tests before release"), at the same time as all Technician Production tests, each job with its own workers.
-**Done:** 10005698, 10006539, 10007902 saved as Passed on his yes (results 123909 to 123911): the second run is 545 of 545 Passed; page Bk8f1iJd… refreshed data in report/repeat (upload it: datasets still version 9).
+**Done:** 10005698, 10006539, 10007902 saved as Passed on his yes (results 123909 to 123911): the second run is 545 of 545 Passed; page Bk8f1iJd… refreshed data in report/repeat (uploaded, tests version 10; shows 545 Passed and the 4 new tests as not run; page shared with the company: uploads need shared_live "org").
 **To resume:**
 1. Needs from him: new sign-ins for Staging (and QA sites) and QuickBooks (all ended 29 Dec 07:40 UTC, every saved one tried: 401). Staging is now v26.52.4-487fd3d.
 2. Four NEW tests in run 70 (10008661 to 10008664) and wording changed by another session on 29 Dec (`run70/changes-1229/wording-changed-by-others.txt`): rebuild `e2e/cases/*.json` from the fresh `run70/sections`, correct the scripts where the words changed, make scripts for the four.
