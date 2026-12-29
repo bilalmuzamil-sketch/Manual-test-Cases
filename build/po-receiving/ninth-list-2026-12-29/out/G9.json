@@ -1,0 +1,2871 @@
+[
+ {
+  "key": "PR-S15-S10",
+  "tms_id": 10007424,
+  "title": "Receive Later used before release is kept",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work orders → Receive later' and 'See Financial Data'.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+   "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
+   "Have a vendor created for this test, \"PR-S15-S10 Vendor\".",
+   "On staging, before the feature was deployed there, work order S2-48306 was made for customer \"PR-S15-S10 Customer\" with part \"PR-S15-S10-BP\", quantity 2, cost $40.00, ordered from \"PR-S15-S10 Vendor\", nothing received, and \"Receive Later\" used on it. The screenshot of the work order is attached to this test."
+  ],
+  "steps": [
+   "Open work order S2-48306.",
+   "Go to \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Expand the group."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"PR-S15-S10-BP\" still shows it is to be received later, quantity 2 outstanding, as in the screenshot."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order's group is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S15-S10-BP\" shows the \"Awaiting Vendor Invoice\" label with quantity 2."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13728 (S15-R8) SV-13715 (S1-R5)",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The setting 'Require Ordering Parts' no longer has to be on, because this part was already ordered before the deployment, and the work order is now named.",
+  "sources": [
+   "S1-R15",
+   "S5-R14",
+   "S15-R8",
+   "staging-before-2026-12-21 manifest"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment any, at the deployment any, when the test is run any. 'Require Receiving Parts Before Completion' has to be on when the test is run. This record's order was made with ordering on, so nothing has to be set for the deployment itself."
+ },
+ {
+  "key": "PR-S15-S11",
+  "tms_id": 10007425,
+  "title": "Deleting a release-day PO sends its work-order part back to Auth To Order",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
+   "Sign in as the user \"PR-S15-S11 Tester\" (role \"PR-S15-S11 Role\") whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+   "Do the steps more than 11 days after the deployment day. Until then 'Require Ordering Parts' stays off for the whole staging company: it is one setting, not one per location.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on. Turn it on if it is still off.",
+   "Have a vendor created for this test, \"PR-S15-S11 Vendor\".",
+   "On staging, before the feature was deployed there, work order S2-48307 was made for customer \"PR-S15-S11 Customer\" with one approved line holding vendor part \"PR-S15-S11-A\", quantity 2, cost $10.00, ordered from \"PR-S15-S11 Vendor\" on PO S2-48307, nothing received."
+  ],
+  "steps": [
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open PO S2-48307.",
+   "Click \"⋮\" on PO detail.",
+   "Click \"Delete PO\".",
+   "Click \"Delete PO\" in the confirmation.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Auth To Order\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S15-S11-A\" in \"Search\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens and lists PO S2-48307."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "PO detail opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The menu shows \"Expand All Rows\", \"Collapse All Rows\" and \"Delete PO\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A confirmation says \"1 unreceived line will be removed. Received lines and their vendor invoices stay.\" with \"Cancel\" and \"Delete PO\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The PO is deleted and is no longer on the list, while the Purchase Orders list itself still shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Auth To Order tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"PR-S15-S11-A\" is listed in the group for \"PR-S15-S11 Customer\" with quantity 2 and an \"Order\" button."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"No parts match your search.\" shows: \"PR-S15-S11-A\" is not on this tab."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13718 (S5-R14 S5-R13) SV-13728 (S15-R31 S15-R5) PRD Validation Q3",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now says when to do it: more than 11 days after the deployment, once 'Require Ordering Parts' is on again, because with the setting off the part would go to Receive instead of Auth To Order.",
+  "sources": [
+   "S5-R14",
+   "S1-R15",
+   "comment 27 Dec items 1 and 13"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment any (the part is already ordered), at the deployment any (off is fine), when the test is run ON, so after the tests that need it off are finished (more than 11 days after the deployment day). S15-R31 (release-day PO rule) is replaced by S5-R14 in the PO's comment of 27 Dec, item 1; the results here already follow S5-R14."
+ },
+ {
+  "key": "PR-S15-S12",
+  "tms_id": 10007426,
+  "title": "Deleting a release-day PO sends its part-sale part back to Auth To Order",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
+   "Sign in as the user \"PR-S15-S12 Tester\" (role \"PR-S15-S12 Role\") whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Part sales → Create & Edit' and 'See Financial Data'; the app also gives it 'Part sales → View', which it adds with 'Part sales → Create & Edit'.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+   "Do the steps more than 11 days after the deployment day. Until then 'Require Ordering Parts' stays off for the whole staging company: it is one setting, not one per location.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on. Turn it on if it is still off.",
+   "Have a vendor created for this test, \"PR-S15-S12 Vendor\".",
+   "On staging, before the feature was deployed there, part sale P2-3106 was made for customer \"PR-S15-S12 Customer\", authorized, with vendor part \"PR-S15-S12-A\", quantity 2, cost $10.00, ordered from \"PR-S15-S12 Vendor\" on PO P2-3106, nothing received."
+  ],
+  "steps": [
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open PO P2-3106.",
+   "Click \"⋮\" on PO detail.",
+   "Click \"Delete PO\".",
+   "Click \"Delete PO\" in the confirmation.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Auth To Order\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S15-S12-A\" in \"Search\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens and lists PO P2-3106."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "PO detail opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The menu shows \"Expand All Rows\", \"Collapse All Rows\" and \"Delete PO\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A confirmation says \"1 unreceived line will be removed. Received lines and their vendor invoices stay.\" with \"Cancel\" and \"Delete PO\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The PO is deleted and is no longer on the list, while the Purchase Orders list itself still shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Auth To Order tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"PR-S15-S12-A\" is listed in the group for the part sale of \"PR-S15-S12 Customer\" with quantity 2 and an \"Order\" button."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"No parts match your search.\" shows: \"PR-S15-S12-A\" is not on this tab."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13718 (S5-R14 S5-R13) SV-13728 (S15-R31 S15-R5) PRD Validation Q3",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now says when to do it: more than 11 days after the deployment, once 'Require Ordering Parts' is on again, because with the setting off the part would go to Receive instead of Auth To Order.",
+  "sources": [
+   "S5-R14",
+   "S1-R15",
+   "comment 27 Dec items 1 and 13"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment any (the part is already ordered), at the deployment any (off is fine), when the test is run ON, so after the tests that need it off are finished (more than 11 days after the deployment day). S15-R31 (release-day PO rule) is replaced by S5-R14 in the PO's comment of 27 Dec, item 1; the results here already follow S5-R14."
+ },
+ {
+  "key": "PR-S15-S13",
+  "tms_id": 10007427,
+  "title": "Deleting a release-day PO with an inventory line puts nothing on Tasks",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
+   "Sign in as the user \"PR-S15-S13 Tester\" (role \"PR-S15-S13 Role\") whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data'.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+   "Have a vendor created for this test, \"PR-S15-S13 Vendor\".",
+   "On staging, before the feature was deployed there, inventory PO I2-1684 was made for \"PR-S15-S13 Vendor\" with one line \"PR-S15-S13-A\", quantity 2, cost $10.00, ordered, nothing received. No inventory part \"PR-S15-S13-A\" exists at the location, so it has no Min quantity."
+  ],
+  "steps": [
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open PO I2-1684.",
+   "Click \"⋮\" on PO detail.",
+   "Click \"Delete PO\".",
+   "Click \"Delete PO\" in the confirmation.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S15-S13-A\" in \"Search\".",
+   "Click the \"Inventory\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens and lists PO I2-1684."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "PO detail opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The menu shows \"Expand All Rows\", \"Collapse All Rows\" and \"Delete PO\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A confirmation says \"1 unreceived line will be removed. Received lines and their vendor invoices stay.\" with \"Cancel\" and \"Delete PO\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The PO is deleted and is no longer on the list, while the Purchase Orders list itself still shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"No parts match your search.\" shows: \"PR-S15-S13-A\" is not on this tab."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Inventory tab opens with \"PR-S15-S13-A\" still in \"Search\" and shows \"No parts match your search.\""
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13718 (S5-R14 S5-R13) SV-13728 (S15-R31 S15-R5) PRD Validation Q3",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The setting 'Require Ordering Parts' no longer has to be on, because the only part is an inventory line and the setting is about work-order and part-sale parts.",
+  "sources": [
+   "S1-R15",
+   "S5-R14"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment any, at the deployment any, when the test is run any. "
+ },
+ {
+  "key": "PR-S15-S15",
+  "tms_id": 10007429,
+  "title": "A legacy multi-vendor PO keeps its identity when one vendor is received",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+   "Have two vendors created for this test, \"PR-S15-S15 Napa\" and \"PR-S15-S15 Parts Co\".",
+   "On staging, before the feature was deployed there, work order S2-48308 was made for customer \"PR-S15-S15 Customer\". Its PO S2-48308 holds two lines, \"PR-S15-S15-A\" quantity 1 cost $30.00 from \"PR-S15-S15 Napa\" and \"PR-S15-S15-B\" quantity 2 cost $20.00 from \"PR-S15-S15 Parts Co\", both ordered, nothing received. The screenshot of PO detail is attached to this test."
+  ],
+  "steps": [
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click \"Receive\" on the row of PO S2-48308.",
+   "Choose vendor \"PR-S15-S15 Napa\".",
+   "Type \"PR-S15-S15-INV\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open PO S2-48308.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-S15-S15-INV\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens and lists PO S2-48308 once."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "A window titled \"Purchase Order S2-48308\" opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Only \"PR-S15-S15-A\" is ticked for this vendor invoice."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The number shows."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "PO S2-48308 is still listed once, with the same number."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-S15-S15-A\" shows 1 received on \"PR-S15-S15-INV\"; \"PR-S15-S15-B\" still shows quantity 2, not received, from \"PR-S15-S15 Parts Co\".",
+     "No new PO number was created."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"PR-S15-S15-INV\" is listed with $30.00 (1 × $30.00)."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "It lists only \"PR-S15-S15-A\", quantity 1."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13728 (S15-R15)",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The setting 'Require Ordering Parts' no longer has to be on, the PO is named, and the vendor invoice is now opened, because the list shows only its total and not its parts.",
+  "sources": [
+   "S1-R15",
+   "S5-R14",
+   "S15-R15",
+   "comment 27 Dec item 39",
+   "comment 28 Dec item 149"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment any, at the deployment any, when the test is run any. "
+ },
+ {
+  "key": "PR-S15-S16",
+  "tms_id": 10007430,
+  "title": "A completed PO from before release keeps its number and vendor invoice",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+   "Have a vendor created for this test, \"PR-S15-S16 Vendor\".",
+   "On staging, before the feature was deployed there, inventory PO I2-1686 was made for \"PR-S15-S16 Vendor\" with one line \"PR-S15-S16-A\", quantity 2, cost $10.00, fully received on vendor invoice \"PR-S15-S16-INV\". The screenshot is attached to this test (its vendor invoice page shows the PO as I-1686)."
+  ],
+  "steps": [
+   "Type I2-1686 in the global search.",
+   "Open it.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\")."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "PO I2-1686 is found."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "PO detail shows I2-1686, \"PR-S15-S16 Vendor\", \"PR-S15-S16-A\" quantity 2 with 2 received, and vendor invoice \"PR-S15-S16-INV\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-S15-S16-INV\" is listed with $20.00 (2 × $10.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13728 (S15-R1 S15-R15)",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The PO is now named, and the page must also show that 2 were received.",
+  "sources": [
+   "S15-R1",
+   "S15-R15",
+   "staging-before-2026-12-21 picture PR-S15-S16"
+  ],
+  "covers": [
+   {
+    "from": "PR-S15-S01",
+    "step": "step 1: an old fully received PO is found by its exact number; step 2: PO detail shows the same number, its vendor, its part and the received count (2 instead of 1)"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment any, at the deployment any, when the test is run any. "
+ },
+ {
+  "key": "PR-S17-19",
+  "tms_id": 10007487,
+  "title": "QuickBooks Canada: a credit leaves a bill from before release as it was",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' (the records were made as \"Admin Shopview\").",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time). Its books are in the QuickBooks Canada test company \"STAGING Canada\".",
+   "On staging, before the feature was deployed there, 2 \"PR-S17-19 Pulley\" at $33.00 each were received from vendor \"PR-S17-19 Vendor\" on vendor invoice \"PRS17-19-LEGACY\", with no tax, and went to QuickBooks.",
+   "Have the \"before\" picture of bill \"PRS17-19-LEGACY\" in the QuickBooks company \"STAGING Canada\" attached to this test, taken before the deployment.",
+   "Have access to the QuickBooks company \"STAGING Canada\"."
+  ],
+  "steps": [
+   "Open vendor invoice \"PRS17-19-LEGACY\".",
+   "Choose \"Create Credit\".",
+   "Enter a credit of $33.00 for 1 \"PR-S17-19 Pulley\".",
+   "Save the credit.",
+   "In QuickBooks, in \"STAGING Canada\", open the bill \"PRS17-19-LEGACY\" of \"PR-S17-19 Vendor\".",
+   "In QuickBooks, in \"STAGING Canada\", open the vendor credits of \"PR-S17-19 Vendor\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The vendor invoice shows total $66.00 (2 × $33.00)."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Create Credit opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The credit shows $33.00."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The credit saves as its own record linked to \"PRS17-19-LEGACY\"; the parts are not received again."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Bill \"PRS17-19-LEGACY\" still totals $66.00.",
+     "It has the same date and the same lines as in the \"before\" picture."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "A separate vendor credit of $33.00 exists with \"PRS17-19-LEGACY\" in its memo."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13730 (S17-R6) SV-13731 (S18-R4)",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The location and the QuickBooks company are now named, and the old bill must also keep its date and lines, not only its total.",
+  "sources": [
+   "S17-R6",
+   "S18-R4",
+   "staging-before-2026-12-21 manifest"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "Open bill PRS17-19-LEGACY ($66.00, vendor PR-S17-19 Vendor) in the QuickBooks company \"STAGING Canada\", take a picture with date, lines and total, and attach it in place of the Accounting Hub picture.",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment any, at the deployment any, when the test is run any. One country only: the old bill can only be made before the deployment, and the only staging location whose QuickBooks company is proved is Staging Heavy Duty - 9919 (Canada). The vendor invoice has $0.00 tax, so the country's tax does not come into it, and S17-R6 names no country. The old attached Accounting Hub picture (04) is to be replaced by the QuickBooks one. In refs, S17-R6 now stands under SV-13730 and S18-R4 under SV-13731."
+ },
+ {
+  "key": "PR-INV-002",
+  "tms_id": 10007535,
+  "title": "Inventory's Under-supplied filter lists only the part below its minimum",
+  "preconditions": [
+   "Sign in as a user whose role has 'Part Library and Inventory → View'.",
+   "Have two inventory parts created for this test: \"PR-INV-2 Low Filter\" (part number PRINV2-LOW) with 1 in stock and a minimum of 4, and \"PR-INV-2 Full Filter\" (part number PRINV2-FULL) with 10 in stock and a minimum of 4."
+  ],
+  "steps": [
+   "Click \"Inventory\" in the Parts left navigation (top menu \"Parts\").",
+   "Click \"Supply\".",
+   "Choose \"Under-supplied\".",
+   "Type \"PR-INV-2\" in the list's search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Inventory list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The menu shows \"Under-supplied\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The filter shows \"Supply: Under-supplied\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-INV-2 Low Filter\" is listed (1 in stock, minimum 4).",
+     "\"PR-INV-2 Full Filter\" is not listed (10 in stock, minimum 4)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R1), INV-02",
+  "folder": "What must not change",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The result is now written in words instead of compared with a picture from before the release, so the test can run anywhere and leaves the staging folder.",
+  "sources": [
+   "S1-R1",
+   "INV-02",
+   "staging-before-2026-12-21 picture PR-INV-002"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-INV-009",
+  "tms_id": 10007548,
+  "title": "Inventory PO numbers keep their own series at each location",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+   "Have a vendor created for this test, \"PR-INV-9 Vendor\", and an inventory part \"PR-INV-9 Clamp\" (part number PRINV9-CL, cost $2.00) at this location.",
+   "On staging, before the feature was deployed there, inventory PO I2-1716 was made at this location for \"PR-INV-9 Vendor\". The \"before\" screenshot attached to this test shows it on the Purchase Orders list."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
+   "Click \"New PO\".",
+   "Choose \"PR-INV-9 Vendor\" as the vendor.",
+   "Choose \"PR-INV-9 Clamp\" in the line's part number.",
+   "Type 1 in \"Quantity\".",
+   "Click \"Add\".",
+   "Click \"Save & Close\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The New Purchase Order window opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The vendor shows \"PR-INV-9 Vendor\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The line shows \"PR-INV-9 Clamp\" with cost $2.00 and destination Inventory."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Quantity\" shows 1."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The \"PR-INV-9 Clamp\" line, quantity 1, moves into the parts table below the line fields."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The PO saves and its row shows on the list.",
+     "The new PO's number starts with \"I2-\" and is higher than I2-1716."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-6941 (S3-R2 S3-R12), INV-09",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The number from before the deployment, I2-1716, is now written in the test, so the comparison with a picture is gone.",
+  "sources": [
+   "S3-R2",
+   "S3-R12",
+   "INV-09",
+   "staging-before-2026-12-21 picture PR-INV-009/03"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment any, at the deployment any, when the test is run any. Stays on staging because the number made before the deployment (I2-1716) is what the new number is held against."
+ },
+ {
+  "key": "PR-INV-009-2",
+  "tms_id": 10007549,
+  "title": "Inventory PO numbers keep their own series at the second location",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at Staging Lethbridge - 4310 (time zone America/Edmonton, Mountain Time).",
+   "Have a vendor created for this test, \"PR-INV-9b Vendor\", and an inventory part \"PR-INV-9b Clamp\" (part number PRINV9B-CL, cost $2.00) at this location.",
+   "On staging, before the feature was deployed there, inventory PO I3-821 was made at this location for \"PR-INV-9b Vendor\". The \"before\" screenshot attached to this test shows it on the Purchase Orders list."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
+   "Click \"New PO\".",
+   "Choose \"PR-INV-9b Vendor\" as the vendor.",
+   "Choose \"PR-INV-9b Clamp\" in the line's part number.",
+   "Type 1 in \"Quantity\".",
+   "Click \"Add\".",
+   "Click \"Save & Close\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The New Purchase Order window opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The vendor shows \"PR-INV-9b Vendor\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The line shows \"PR-INV-9b Clamp\" with cost $2.00 and destination Inventory."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Quantity\" shows 1."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The \"PR-INV-9b Clamp\" line, quantity 1, moves into the parts table below the line fields."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The PO saves and its row shows on the list.",
+     "The new PO's number starts with \"I3-\" and is higher than I3-821."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-6941 (S3-R2 S3-R12), INV-09",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The number from before the deployment, I3-821, is now written in the test, so the comparison with a picture is gone.",
+  "sources": [
+   "S3-R2",
+   "S3-R12",
+   "INV-09",
+   "staging-before-2026-12-21 picture PR-INV-009-2/03"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment any, at the deployment any, when the test is run any. Stays on staging because the number made before the deployment (I3-821) is what the new number is held against. Lethbridge's time zone is the one the manifest gives for staging."
+ },
+ {
+  "key": "PR-INV-014-3",
+  "tms_id": 10007557,
+  "title": "Without the Order parts right a work order part has no Order button",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Work order lines → Create & Edit', but not 'Work orders → Order parts' or 'Vendor and order management → Create & Edit'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a work order created for this test for the customer \"PR-INV-14c Customer\", with one approved line holding the vendor part \"PR-INV-14c Pad\" (part number PRINV14C-PAD, vendor \"PR-INV-14c Vendor\", quantity 1), not ordered."
+  ],
+  "steps": [
+   "Open the work order."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens on its Lines tab.",
+     "\"PR-INV-14c Pad\" shows \"Auth To Order\" and has no \"Order\" button."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13729 (S16-R1), INV-14",
+  "folder": "Preserve page permissions and financial visibility",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The old staging work order would no longer be waiting to be ordered after the deployment, so the test now uses a new work order and says in words what shows. It can run anywhere.",
+  "sources": [
+   "S16-R1",
+   "S16-R4",
+   "S1-R15",
+   "comment 27 Dec item 13"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Work order S2-48333 is no longer used. 'Require Ordering Parts' has to be on while the test runs; if it is run on staging, do it after the tests that need the setting off. The Parts tab does not show for this role, so the test looks at the Lines tab."
+ },
+ {
+  "key": "PR-INV-015",
+  "tms_id": 10007558,
+  "title": "A part on a line that is not approved can't be ordered from the work order",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a work order created for this test for the customer \"PR-INV-15 Customer\", with two lines: one that is not approved, holding the vendor part \"PR-INV-15 Strut\" (part number PRINV15-STR, vendor \"PR-INV-15 Vendor\", quantity 1, cost $20.00, sell price $30.00), and one that is approved, holding the vendor part \"PR-INV-15 Mount\" (part number PRINV15-MNT, vendor \"PR-INV-15 Vendor\", quantity 1, cost $20.00, sell price $30.00), not ordered."
+  ],
+  "steps": [
+   "Open the work order.",
+   "Click the \"Parts\" tab.",
+   "Click \"⋮\" on the \"PR-INV-15 Strut\" row."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"PR-INV-15 Strut\" shows \"Quoted\" and has no \"Order\" button.",
+     "\"PR-INV-15 Mount\" shows \"Auth To Order\" and a blue \"Order\" button."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The menu opens and has no choice to order the part."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13717 (S4-R3 S4-R15), INV-15",
+  "folder": "Hold estimates and confirm actual placement",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The old staging work order would no longer be waiting to be ordered after the deployment, so the test now uses a new work order and says in words what shows on each row. It can run anywhere.",
+  "sources": [
+   "S4-R3",
+   "S4-R15",
+   "S1-R17",
+   "S1-R15",
+   "comment 27 Dec item 13"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Work order S2-48334 is no longer used. 'Require Ordering Parts' has to be on while the test runs; if it is run on staging, do it after the tests that need the setting off. S4-R3 and S4-R15 are added to refs: the results prove them."
+ },
+ {
+  "key": "PR-INV-016",
+  "tms_id": 10007559,
+  "title": "Turning on Order parts in a role still turns on See Financial Data",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings → App Settings'."
+  ],
+  "steps": [
+   "Click the profile button at the right end of the top bar.",
+   "Click \"Settings\" in the profile menu.",
+   "Click \"Roles & Permissions\" in the left navigation.",
+   "Click \"Create Custom Role\".",
+   "Type \"PR-INV-16 Role\" as the role name.",
+   "In the Work orders section, turn on \"Order parts\".",
+   "Click \"Cancel\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The profile menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The settings pages open with their left navigation."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Roles & Permissions opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The new role form opens with every permission off."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The role name shows \"PR-INV-16 Role\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Order parts\" is on.",
+     "\"See Financial Data\" turned on by itself."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The form closes and \"PR-INV-16 Role\" is not on the list of roles."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13714 SV-13729, INV-16",
+  "folder": "Preserve page permissions and financial visibility",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The result is now written in words instead of compared with a picture from before the release, so the test can run anywhere and leaves the staging folder.",
+  "sources": [
+   "INV-16",
+   "staging-before-2026-12-21 picture PR-INV-016"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The form is left with \"Cancel\" (its button in the staging picture), so no test role stays behind. SV-13729 is added to refs because the test now sits in that story's folder."
+ },
+ {
+  "key": "PR-INV-017-2",
+  "tms_id": 10007561,
+  "title": "A work order with received parts still cannot be deleted",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Work orders → Delete'.",
+   "Have a work order created for this test for the customer \"PR-INV-17b Customer\", with the vendor part \"PR-INV-17b Pump\" (part number PRINV17B-PMP, vendor \"PR-INV-17b Vendor\", quantity 1) received on vendor invoice PR-INV-17b-1 and not returned."
+  ],
+  "steps": [
+   "Open the work order.",
+   "Open the work order's ⋮ menu.",
+   "Click \"Delete\".",
+   "Click \"Cancel\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens with \"PR-INV-17b Pump\" on its line."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "A confirmation reads \"Cannot delete a work order with staged parts. Parts would need to be returned.\"",
+     "Its \"Delete\" button cannot be clicked."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The confirmation closes.",
+     "The work order is still there with \"PR-INV-17b Pump\" on its line."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13718 (S5-R7), INV-17",
+  "folder": "What must not change",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The message is now written out, and the step that clicked \"Delete\" is gone because that button cannot be clicked.",
+  "sources": [
+   "S5-R7",
+   "INV-17",
+   "staging-before-2026-12-21 picture PR-INV-017-2/03 and manifest"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Leaves staging: the record can be made after the release and the results are in words, so S2-48335 is not needed."
+ },
+ {
+  "key": "PR-INV-035",
+  "tms_id": 10007581,
+  "title": "A PO line can still be ordered with a decimal quantity",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Have a vendor \"PR-INV-35 Vendor\" and an inventory part \"PR-INV-35 Coolant\" (part number PRINV35-CL, cost $12.00) created for this test."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
+   "Click \"New PO\".",
+   "Choose \"PR-INV-35 Vendor\" as the vendor.",
+   "Choose \"PR-INV-35 Coolant\" in the line's part number.",
+   "Type 1.3 in \"Quantity\".",
+   "Click \"Add\".",
+   "Click \"Save & Close\".",
+   "Click the new PO's row."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The New Purchase Order window opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The vendor shows \"PR-INV-35 Vendor\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The line shows \"PR-INV-35 Coolant\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Quantity\" shows 1.3."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The \"PR-INV-35 Coolant\" line, quantity 1.3, moves into the parts table below the line fields."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The PO saves with no error and its row shows on the list."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "PO detail opens with the \"PR-INV-35 Coolant\" line at quantity 1.3 and total cost $15.60 (1.3 × $12.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13714, INV-35",
+  "folder": "What must not change",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The result is now written in words instead of compared with a picture from before the release, so the test can run anywhere and leaves the staging folder.",
+  "sources": [
+   "INV-35",
+   "staging-before-2026-12-21 picture PR-INV-035/04"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "PO detail may show the quantity as 1.30, as in the staging picture; it is the same quantity."
+ },
+ {
+  "key": "PR-INV-035-2",
+  "tms_id": 10007582,
+  "title": "A decimal quantity can still be received and shows on the vendor invoice",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Have a vendor created for this test, \"PR-INV-35b Vendor\", with no default tax.",
+   "Have an inventory PO created for this test for \"PR-INV-35b Vendor\", with one placed line: \"PR-INV-35b Coolant\" (part number PRINV35B-CL), quantity 1.3, cost $12.00."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
+   "On the PO's row, click \"Receive\".",
+   "Type \"PR-INV-35b-2\" in \"Vendor Invoice #\".",
+   "Type the current date in \"Invoice Date\" as MM/DD/YYYY.",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Click vendor invoice PR-INV-35b-2."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts opens with \"PR-INV-35b Coolant\" already ticked, Qty Ordered 1.3 and Qty Received 1.3."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Vendor Invoice #\" shows PR-INV-35b-2."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Invoice Date\" shows the date."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The receipt saves with no error."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The vendor invoice page opens.",
+     "The \"PR-INV-35b Coolant\" line shows quantity 1.3 and $15.60 (1.3 × $12.00).",
+     "The vendor invoice's total is $15.60."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13714 SV-13719 (S6-R3), INV-35",
+  "folder": "Receive actual quantities in one flow",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The step that ticked the part is gone, because the part is already ticked when Receive Parts opens, and the amounts are now written out ($15.60) instead of compared with a picture.",
+  "sources": [
+   "S6-R3",
+   "S13-R10",
+   "INV-35"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The vendor invoice number is now PR-INV-35b-2 because PR-INV-35b-1 is already used on staging. PO I2-1698 is no longer needed. S6-R3 is added to refs: step 3 proves it."
+ },
+ {
+  "key": "PR-INV-036",
+  "tms_id": 10007583,
+  "title": "PO and receipt dates still follow the location's time zone",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging.",
+   "Sign in as the user \"PR-INV-36 Tester\" whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+   "Set the computer's time zone to Asia/Karachi and do the test between 00:00 and 11:00 Karachi time, so the computer's date is one day ahead of the location's date.",
+   "Have a vendor \"PR-INV-36 Vendor\" with credit terms Net 7 and an inventory part \"PR-INV-36 Filter\" (part number PRINV36-FLT, cost $8.00) created for this test.",
+   "Have vendor invoice PR-INV-36-C from \"PR-INV-36 Vendor\", received on staging on a day before the deployment, at midday location time, and the \"before\" screenshot of its row on the Vendor Invoices list."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
+   "Click \"New PO\".",
+   "Choose \"PR-INV-36 Vendor\" as the vendor.",
+   "Choose \"PR-INV-36 Filter\" in the line's part number.",
+   "Type 1 in \"Quantity\".",
+   "Click \"Add\".",
+   "Click \"Save & Close\".",
+   "On the new PO's row, click \"Receive\".",
+   "Type \"PR-INV-36-2\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Type \"PR-INV-36\" in the list's search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The New Purchase Order window opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The vendor shows \"PR-INV-36 Vendor\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The line shows \"PR-INV-36 Filter\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Quantity\" shows 1."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The \"PR-INV-36 Filter\" line, quantity 1, moves into the parts table below the line fields."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The PO saves; its \"Created on\" shows the location's local date, not the computer's date."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Receive Parts opens and \"PR-INV-36 Filter\" is already ticked.",
+     "\"Invoice Date\" starts on the location's local date."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Vendor Invoice #\" shows PR-INV-36-2."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "PR-INV-36-2 is listed. Its Date Received and Invoice Date are the location's local date and its Due Date is 7 days later. None of them follows the computer's date.",
+     "PR-INV-36-C is listed with the same Date Received, Invoice Date and Due Date as in the \"before\" screenshot."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13714, INV-36",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The step that ticked the part is gone, because the part is already ticked when Receive Parts opens, and the vendor invoice number is a new one because the old one is already used.",
+  "sources": [
+   "S6-R3",
+   "S6-R38",
+   "S13-R10",
+   "INV-36",
+   "staging-before-2026-12-21 manifest"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "On a day before the deployment, at midday Mountain Time, receive 1 \"PR-INV-36 Filter\" ($8.00) from \"PR-INV-36 Vendor\" on vendor invoice PR-INV-36-C at Staging Heavy Duty - 9919, and take a picture of its row on Vendor Invoices with Date Received, Invoice Date and Due Date.",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment any, at the deployment any, when the test is run any. 13 steps: it follows one PO from order to vendor invoice, so it is not split. The screen may show the local date as \"Today\" next to a row made that day. If PR-INV-36-C is not made before the deployment, take out the last precondition and the second result of step 13; the rest of the test then needs no staging record and belongs in \"What must not change\"."
+ },
+ {
+  "key": "PR-INV-037",
+  "tms_id": 10007584,
+  "title": "A PO cost of 1,000 or more keeps its comma grouping",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Have a vendor \"PR-INV-37 Vendor\" and an inventory part \"PR-INV-37 Engine\" (part number PRINV37-ENG) created for this test."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
+   "Click \"New PO\".",
+   "Choose \"PR-INV-37 Vendor\" as the vendor.",
+   "Choose \"PR-INV-37 Engine\" in the line's part number.",
+   "Type 56522 in the line's \"Cost\".",
+   "Click the line's \"Quantity\" field."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The New Purchase Order window opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The vendor shows \"PR-INV-37 Vendor\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The line shows \"PR-INV-37 Engine\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Cost\" shows the typed digits."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The cursor moves to \"Quantity\".",
+     "\"Cost\" shows $56,522.00000, with a comma after 56."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13714, INV-37",
+  "folder": "What must not change",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The result is now written in words instead of compared with a picture from before the release, so the test can run anywhere and leaves the staging folder.",
+  "sources": [
+   "INV-37",
+   "S6-R22",
+   "staging-before-2026-12-21 picture PR-INV-037/01"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The correction kept \"56,522.00\" with two decimals. The staging picture of the same steps shows \"$ 56,522.00000\" with five, so a two-decimal result would have failed a right screen. The five decimals are used here."
+ },
+ {
+  "key": "PR-INV-038",
+  "tms_id": 10007585,
+  "title": "A work-order part with a $0.00 sell price can still be received",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Have a work order created for this test for the customer \"PR-INV-38 Customer\", not invoiced, with the vendor part \"PR-INV-38 Bulb\" (part number PRINV38-BLB, vendor \"PR-INV-38 Vendor\", quantity 1, cost $4.00, sell price $0.00) ordered on its PO and not received."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
+   "Type the work order's number in the list's search.",
+   "On the PO's row, click \"Receive\".",
+   "Type \"PR-INV-38-1\" in \"Vendor Invoice #\".",
+   "Type the current date in \"Invoice Date\" as MM/DD/YYYY.",
+   "Click \"Receive Parts (1)\".",
+   "Open the work order from \"Work Orders\" in the top menu.",
+   "Click the \"Parts\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order's PO is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Receive Parts opens with \"PR-INV-38 Bulb\" already ticked: Cost $4.00000, Sell $0.00."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Vendor Invoice #\" shows PR-INV-38-1."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Invoice Date\" shows the date.",
+     "\"Receive Parts (1)\" can be clicked."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The receipt saves with no question."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"PR-INV-38 Bulb\" shows \"Received\" and its sell price is still $0.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13719 (S6-R46), INV-38",
+  "folder": "Receive actual quantities in one flow",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The step that ticked the part is gone, because the part is already ticked when Receive Parts opens, the picture comparison is now a result in words, and the sell price is now checked on the work order, where it can be seen.",
+  "sources": [
+   "S6-R3",
+   "S6-R46",
+   "INV-38"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Work order S2-48337 is not needed any more. The rights to edit work orders and lines were taken out: no step edits them."
+ },
+ {
+  "key": "PR-INV-040-3",
+  "tms_id": 10007588,
+  "title": "With Require Receiving off a work order part has a plain Receive button",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Work orders → Receive later' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+   "Have a work order created for this test for the customer \"PR-INV-40c Customer\", with the vendor part \"PR-INV-40c Pump\" (part number PRINV40C-PMP, vendor \"PR-INV-40c Vendor\", quantity 1) ordered on its PO and not received."
+  ],
+  "steps": [
+   "Open the work order.",
+   "Click the \"Parts\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"PR-INV-40c Pump\" shows \"Awaiting\" and a plain blue \"Receive\" button.",
+     "The button has no arrow and there is no \"Receive Later\" on the row."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13721 (S8-R4), INV-40",
+  "folder": "Receive when a packing slip comes before the vendor invoice",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The result is now written in words instead of compared with a picture from before the release, so the test can run anywhere and leaves the staging folder.",
+  "sources": [
+   "S8-R4",
+   "INV-40",
+   "staging-before-2026-12-22b manifest (PR-INV-040-3)"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Setting needed when it is run: 'Require Receiving Parts Before Completion' off. 'Require Ordering Parts' any."
+ },
+ {
+  "key": "PR-INV-041-3",
+  "tms_id": 10007591,
+  "title": "With Require Receiving off a line completes with a part not received",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+   "Have a work order created for this test for the customer \"PR-INV-41c Customer\", with one approved line, its work done, holding the vendor part \"PR-INV-41c Pump\" (part number PRINV41C-PMP, vendor \"PR-INV-41c Vendor\", quantity 1) ordered on its PO and not received.",
+   "The unit on the work order already has a VIN/Serial #, so no window asks for it."
+  ],
+  "steps": [
+   "Open the work order.",
+   "Click the \"Lines\" tab.",
+   "Click \"Complete\" on the line.",
+   "Reload the page."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Lines tab shows the line with a \"Complete\" button."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"1 line completed.\" shows.",
+     "No message or choice about \"PR-INV-41c Pump\" shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The work order shows \"Complete\".",
+     "\"PR-INV-41c Pump\" is still not received."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13721 (S8-R4), INV-41",
+  "folder": "Receive when a packing slip comes before the vendor invoice",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The result is now written in words instead of compared with a picture from before the release, so the test can run anywhere and leaves the staging folder.",
+  "sources": [
+   "S8-R4",
+   "INV-41",
+   "staging-before pictures PR-INV-041-3/03 and 04"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Setting needed when it is run: 'Require Receiving Parts Before Completion' off. 'Require Ordering Parts' any. Work orders S2-48339 and S2-48340 are not needed any more."
+ },
+ {
+  "key": "PR-INV-049-2",
+  "tms_id": 10007600,
+  "title": "Editing an older shared-number vendor invoice without changing its number saves",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging.",
+   "Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+   "On staging, before the feature was deployed there, two work orders were made for the customer \"PR-INV-49b Customer\", S2-48344 and S2-48345, each with one part from \"PR-INV-49b Vendor\" received under the same vendor invoice number PR-INV-49b-1, which saved two vendor invoices. Both are unpaid, in an open accounting period."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-INV-49b-1\" in the list's search.",
+   "Click the first row.",
+   "Click \"Edit Vendor Invoice\".",
+   "Change the invoice date to the day before its current date.",
+   "Click \"Save Vendor Invoice\".",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Type \"PR-INV-49b-1\" in the list's search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Two rows are listed with number PR-INV-49b-1."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The vendor invoice page opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The page turns into the edit form."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The invoice date field shows the value typed."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice PR-INV-49b-1 saved.\" shows.",
+     "The vendor invoice shows the new invoice date.",
+     "No duplicate-number question or block appears."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Still two separate rows are listed with number PR-INV-49b-1."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R25), INV-49",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "After saving, the vendor invoice must also show the new date, and the two work orders are now named.",
+  "sources": [
+   "S9-R25",
+   "S13-R16",
+   "staging-before-2026-12-21 manifest"
+  ],
+  "covers": [
+   {
+    "from": "PR-S9-51",
+    "step": "steps 1 and 2: the list opens and the old shared-number vendor invoice is found; step 3: it opens; step 4: the edit form opens; step 5: the date field shows the day before; step 6: it saves with the new date and no message about the number already existing"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment any, at the deployment any, when the test is run any. "
+ },
+ {
+  "key": "PR-INV-049-3",
+  "tms_id": 10007601,
+  "title": "Older vendor invoices with -1 and -2 numbers keep their numbers and export rows",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Reports → View' and 'See Financial Data'.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+   "On staging, before the feature was deployed there, two vendor invoices were received on 12/21/2026 from \"PR-INV-49c Vendor\": PR-INV-49c-88412-1 on PO I2-1699 and PR-INV-49c-88412-2 on PO I2-1700, $10.00 each.",
+   "Have the \"Vendor Bill\" export file for 12/21/2026 to 12/21/2026 attached to this test, made on staging before the deployment."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-INV-49c-88412\" in the list's search.",
+   "Click \"Reports\" in the top menu.",
+   "Click \"Export Reports\" in the left menu.",
+   "Choose \"Vendor Bill\" in \"Report Name\".",
+   "Choose \"Custom\" in \"Date Range\".",
+   "Choose 12/21/2026 in \"Start\".",
+   "Choose 12/21/2026 in \"End\".",
+   "Click \"Export\".",
+   "Open the downloaded file."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Both PR-INV-49c-88412-1 and PR-INV-49c-88412-2 are listed with those exact numbers."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Reports page opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"Export Report\" window opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Report Name\" shows \"Vendor Bill\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Start\" and \"End\" show."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Start\" shows 12/21/2026."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"End\" shows 12/21/2026."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "A file downloads."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "One row shows PR-INV-49c-88412-1 with its PO I2-1699 and $10.00.",
+     "One row shows PR-INV-49c-88412-2 with its PO I2-1700 and $10.00.",
+     "Both rows read the same as in the attached file from before the deployment."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R25), INV-49",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The export dates and the two rows to look for are now written out, because no export file from before the deployment was attached.",
+  "sources": [
+   "S9-R25",
+   "staging-before-2026-12-21 picture PR-INV-049-3/01"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "Before the deployment, at Staging Heavy Duty - 9919: Reports → \"Export Reports\" → \"Vendor Bill\" → \"Custom\" 12/21/2026 to 12/21/2026 → \"Export\". Attach the file and check how it writes the PO number and amount of the two PR-INV-49c-88412 rows.",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment any, at the deployment any, when the test is run any. PO numbers and amounts come from the staging picture of Vendor Invoices. If the file writes the PO as I-1699, use the spelling in the file once it is made."
+ },
+ {
+  "key": "PR-INV-063",
+  "tms_id": 10007618,
+  "title": "Inventory Value and Vendor Bill Export keep their layouts",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Reports → View' and 'See Financial Data'.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+   "Have the \"Vendor Bill\" export file for 12/21/2026 to 12/21/2026 attached to this test, made on staging before the deployment."
+  ],
+  "steps": [
+   "Open the Inventory Value report in Reports (top menu \"Reports\").",
+   "Set \"As of\" to 12/21/2026, with \"All categories\" and \"All vendors\".",
+   "Click \"Export Reports\" in the left menu.",
+   "Choose \"Vendor Bill\" in \"Report Name\".",
+   "Choose \"Custom\" in \"Date Range\".",
+   "Choose 12/21/2026 in \"Start\".",
+   "Choose 12/21/2026 in \"End\".",
+   "Click \"Export\".",
+   "Open the downloaded file."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Inventory Value report opens with the filters \"As of\", \"Category\" and \"Vendor\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The columns are, in this order: Part #, Description, Category, Vendor, Total Cost.",
+     "A \"Totals\" row shows at the bottom."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The \"Export Report\" window opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Report Name\" shows \"Vendor Bill\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Start\" and \"End\" show."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Start\" shows 12/21/2026."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"End\" shows 12/21/2026."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "A file downloads."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "It has the same columns in the same order as the attached file from before the deployment.",
+     "Extra rows for freight or vendor charges may be there."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R31), INV-63",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The report's filters and columns are now written out, and the export has fixed dates and is held against a file made before the deployment, because no such file was attached.",
+  "sources": [
+   "S13-R31",
+   "S13-R15",
+   "INV-63",
+   "staging-before-2026-12-21 picture PR-INV-063/01"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "The same \"Vendor Bill\" file as for PR-INV-049-3 (12/21/2026 to 12/21/2026, Staging Heavy Duty - 9919), attached to this test as well.",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment any, at the deployment any, when the test is run any. Not split, as the brief says one object per test, but these are two separate checks. Recommended split: (1) steps 1 and 2, Inventory Value, a test of its own in \"What must not change\" with no staging side; (2) steps 3 to 9, Vendor Bill Export, stays here. Once the file is made, its column names can be written into step 9, and then this part can leave staging too."
+ },
+ {
+  "key": "PR-INV-074",
+  "tms_id": 10007637,
+  "title": "The Purchase Orders list still opens newest first",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View'.",
+   "Have three inventory POs for \"PR-INV-74 Vendor\", made for this test one after the other and not received: the first at least one day before the other two, then the second, then the third. Write down their numbers in that order."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
+   "Type \"PR-INV-74 Vendor\" in the list's search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The three POs are listed newest first: the third PO is above the second, and the second is above the first."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13714, INV-74",
+  "folder": "What must not change",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The order of the POs is now written in words instead of compared with a picture from before the release, so the test can run anywhere with POs made for it.",
+  "sources": [
+   "INV-74",
+   "staging-seed-2026-12-28 picture PR-INV-074/01"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The correction kept the staging POs I2-1730, I2-1705, I2-1704 and I2-1703. The folder rule goes further: nothing here needs a record from before the deployment, so the test has its own POs and leaves staging. On staging those four can be used as they are (from the top I2-1730, I2-1705, I2-1704, I2-1703)."
+ },
+ {
+  "key": "PR-INV-074-2",
+  "tms_id": 10007638,
+  "title": "The Purchase Orders search finds a PO by note and number, not by Ordered By",
+  "preconditions": [
+   "Sign in as the user \"PR-INV-74b Tester\" whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
+   "Have an inventory PO made for this test by \"PR-INV-74b Tester\" for \"PR-INV-74b Vendor\", with the note \"PR-INV-74b Rush note\", not received."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
+   "Type \"PR-INV-74b Rush note\" in the list's search.",
+   "Replace the search with \"PR-INV-74b Tester\".",
+   "Replace the search with the PO number."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "This test's PO is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "This test's PO is not listed: \"No orders match the search \"PR-INV-74b Tester\".\" shows, as today."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "This test's PO is listed."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13714, INV-74",
+  "folder": "What must not change",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The results are now written in words, and the search by the name in Ordered By now says that nothing is found, because that is what the picture from before the release shows.",
+  "sources": [
+   "INV-74",
+   "staging-before-2026-12-21 pictures PR-INV-074-2/01, 02, 03"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The correction said each search lists the PO. Picture 02 of 21 Dec shows the opposite for the Ordered By name: \"No orders match the search \"PR-INV-74b Tester\".\" With \"The PO is listed\" the test would fail on an unchanged app. No document asks for a change here. If the QA lead would rather not hold the app to \"finds nothing\", take out step 4 and the test still stands."
+ },
+ {
+  "key": "PR-INV-074-3",
+  "tms_id": 10007639,
+  "title": "The Purchase Orders search finds a PO by status, not by total or date",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Have an inventory PO made for this test on an earlier day for \"PR-INV-74c Vendor\", status Ordered, not received, with a total of $437.19 (1 × $437.19)."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
+   "Type \"437.19\" in the list's search.",
+   "Replace the search with the PO's date as the list shows it.",
+   "Replace the search with \"Ordered\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "This test's PO is not listed, as today."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "This test's PO is not listed, as today."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "This test's PO is listed, with \"Ordered\" in \"Order Status\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13714, INV-74",
+  "folder": "What must not change",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The results are now written in words, and the searches by total and by date now say that the PO is not found, because that is what the pictures from before the release show.",
+  "sources": [
+   "INV-74",
+   "staging-before-2026-12-21 pictures PR-INV-074-3/01, 02, 03"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The correction said each search lists the PO. Pictures 01 and 02 of 21 Dec show the opposite: \"No orders match the search \"437.19\".\" and the same for \"Dec 21, 2026\". Only \"Ordered\" lists POs. With \"The PO is listed\" the test would fail on an unchanged app. The PO is made on an earlier day because the list writes \"Today\" for a new one. If the QA lead would rather not hold the app to \"finds nothing\", take out steps 3 and 4."
+ },
+ {
+  "key": "PR-INV-075",
+  "tms_id": 10007640,
+  "title": "The Work Order Audit Log is unchanged",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging.",
+   "Sign in as a user whose role has 'Work orders → View' and 'View History Logs'.",
+   "Use a role that already has 'View History Logs', for example the built-in Admin role: the role editor no longer shows that switch, so a role made today cannot be given it.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+   "On staging, before the feature was deployed there, work order S2-48350 was made for customer \"PR-INV-75 Customer\" on 12/21/2026, with part \"PR-INV-75 Belt\" (part number PRINV75-BLT) ordered. Nothing has changed on it since."
+  ],
+  "steps": [
+   "Open work order S2-48350.",
+   "Click \"⋮\" on the work order.",
+   "Click \"Audit Log\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The menu opens with \"Audit Log\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Work Order Audit Log opens with the columns Event, User, Line, Details, Date and Time.",
+     "It lists the five entries of 12/21/2026, newest first: Part ordered, Part price changed, Part requested, Line created, Created."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13728 (S15-R23), INV-75",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The work order, the way to its Audit Log and the five entries are now written out, so no picture has to be compared.",
+  "sources": [
+   "S15-R23",
+   "staging-before-2026-12-21 picture PR-INV-075/02"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment any (the part is already ordered), at the deployment any, when the test is run any. Stays on staging because it proves that a log written before the deployment reads the same after it. The deployment itself must not add an entry to this work order."
+ },
+ {
+  "key": "PR-INV-081",
+  "tms_id": 10007645,
+  "title": "With bookkeeping off nothing is sent to QuickBooks",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at a location that is connected to a QuickBooks test company (Canada or US) and that nobody else is using for a QuickBooks test at the same time.",
+   "Make sure bookkeeping is turned off in this location's QuickBooks settings. Turn it on again after the test.",
+   "Have an inventory PO created for this test at this location for \"PR-INV-81 Vendor\", with one placed line: \"PR-INV-81 Filter\" (part number PRINV81-FLT, quantity 1, cost $8.00).",
+   "Have access to that QuickBooks test company."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
+   "On the PO's row, click \"Receive\".",
+   "Type \"PR-INV-81-1\" in \"Vendor Invoice #\".",
+   "Type the current date in \"Invoice Date\" as MM/DD/YYYY.",
+   "Click \"Receive Parts (1)\".",
+   "In the QuickBooks test company, search the bills for \"PR-INV-81-1\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts opens with \"PR-INV-81 Filter\" already ticked."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Vendor Invoice #\" shows PR-INV-81-1."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Invoice Date\" shows the date."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "No bill is found, while the company's other bills still list."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13714 SV-13730, INV-81",
+  "folder": "Keep QuickBooks bills complete and recoverable",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The step that ticked the part is gone, because the part is already ticked when Receive Parts opens, and the comparison with a picture is gone, because no such picture exists and the search in QuickBooks already proves the rule.",
+  "sources": [
+   "S6-R3",
+   "INV-81",
+   "staging-before-2026-12-21 manifest"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "One test for both countries: nothing is sent, so the tax or company of the country cannot make a difference. If run on staging, do not use Staging Heavy Duty - 9919 (its bookkeeping must stay on) and do not use PO I2-1706. SV-13730 is added to refs because the test now sits in that story's folder."
+ },
+ {
+  "key": "PR-INV-085",
+  "tms_id": 10007649,
+  "title": "Global search still finds a PO by vendor and part number",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
+   "Have an inventory PO made for this test for \"PR-INV-85 Vendor\", with one line \"PR-INV-85 Filter\" (part number PRINV85-FLT, quantity 1), not received. Write down its number."
+  ],
+  "steps": [
+   "Type \"PRINV85-FLT\" in the global search at the top of the page.",
+   "Replace the search with \"PR-INV-85 Vendor\".",
+   "Replace the search with the PO number."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "This test's PO shows in the results under \"Purchase orders\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "This test's PO shows in the results under \"Purchase orders\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "This test's PO shows in the results under \"Purchase orders\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13714 SV-13728, INV-85",
+  "folder": "Find POs and trace purchasing history",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The result is now written in words instead of compared with a picture from before the release, so the test can run anywhere and leaves the staging folder.",
+  "sources": [
+   "INV-85",
+   "staging-before-2026-12-21 pictures PR-INV-085/01, 02, 03"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The searches by part name and by the name in Ordered By stay in their own test (TMS 10007650), which is not on the delete list. SV-13728 is added to refs because the test now sits in that story's folder."
+ },
+ {
+  "key": "PR-INV-088",
+  "tms_id": 10007652,
+  "title": "Purchase Orders and Vendor Invoices show only this location's records",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', with access to two locations.",
+   "Have two inventory POs for \"PR-INV-88 Vendor\" made for this test and not received, one at the first location and one at the second. Write down their numbers.",
+   "Have two more inventory POs for \"PR-INV-88 Vendor\" made for this test and fully received: one at the first location on vendor invoice PR-INV-88-1, and one at the second location on vendor invoice PR-INV-88-2.",
+   "Work at the first location."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
+   "Type \"PR-INV-88 Vendor\" in the list's search.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Type \"PR-INV-88\" in the list's search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The first location's PO is listed.",
+     "The second location's PO is not listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "PR-INV-88-1 is listed.",
+     "PR-INV-88-2 is not listed."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13714, INV-88",
+  "folder": "What must not change",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "Each location now also has a PO that is not received, because a fully received PO leaves the Purchase Orders list and could never show there, and the results are in words, so the test can run anywhere.",
+  "sources": [
+   "S15-R28",
+   "INV-88",
+   "staging-before-2026-12-21 pictures PR-INV-088/01, 02 and PR-INV-009-2/03"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The correction kept the staging POs I2-1713 (Heavy Duty) and I3-819 (Lethbridge). Nothing here needs a record from before the deployment, so the test has its own records and leaves staging; on staging those two can be used as they are."
+ },
+ {
+  "key": "PR-INV-090",
+  "tms_id": 10007655,
+  "title": "A part with no part number cannot be received and adds nothing to Inventory",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'Part Library and Inventory → View'.",
+   "Have a work order created for this test for the customer \"PR-INV-90 Customer\", with a vendor part that has no part number, described \"PR-INV-90 Custom Bracket\" (vendor \"PR-INV-90 Vendor\", quantity 1), ordered on its PO and not received."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
+   "Type the work order's number in the list's search.",
+   "On the PO's row, click \"Receive\".",
+   "Type \"PR-INV-90-1\" in \"Vendor Invoice #\".",
+   "Type the current date in \"Invoice Date\" as MM/DD/YYYY.",
+   "Hover over \"Receive Parts (1)\".",
+   "Click \"Cancel\".",
+   "Confirm that you want to discard.",
+   "Click \"Inventory\" in the Parts left navigation.",
+   "Search Inventory for \"PR-INV-90 Custom Bracket\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order's PO is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Receive Parts opens with \"PR-INV-90 Custom Bracket\" already ticked and an empty part number box.",
+     "\"Missing part number\" shows in red at the box."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Vendor Invoice #\" shows PR-INV-90-1."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Invoice Date\" shows the date."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Receive Parts (1)\" cannot be clicked.",
+     "The tooltip reads \"Enter a part number for every ticked part.\""
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "A question asks \"Discard entered details?\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Receive Parts closes and the Purchase Orders list still shows the work order's PO: nothing was received."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Inventory list opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "No inventory part is found for it."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13719 (S6-R38), INV-90",
+  "folder": "Receive actual quantities in one flow",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The step that ticked the part is gone, because the part is already ticked when Receive Parts opens. The results are in words, and \"Cancel\" now shows the question about leaving with details typed in.",
+  "sources": [
+   "S6-R3",
+   "S6-R38",
+   "comment 28 Dec item 75",
+   "INV-90"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Work order S2-48357 is not needed any more. The word \"greyed out\" is replaced by \"cannot be clicked\" (item 153: buttons are white, not grey)."
+ },
+ {
+  "key": "PR-INV-094",
+  "tms_id": 10007668,
+  "title": "Pick does not change the line's total or the work order's Total",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Pick parts' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Picking Inventory Parts' is on.",
+   "Have an inventory part created for this test, \"PR-INV-94 Wiper\" (part number PRINV94-WP, sell price $25.00), with at least 1 in stock.",
+   "Have a work order created for this test for the customer \"PR-INV-94 Customer\", with one approved line that has $350.00 of labor and \"PR-INV-94 Wiper\" from inventory, quantity 1, not yet picked."
+  ],
+  "steps": [
+   "Open the work order.",
+   "Write down the work order's Total.",
+   "On the \"PR-INV-94 Wiper\" row, click \"Pick\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens and \"PR-INV-94 Wiper\" shows \"In Stock\" and a \"Pick\" button.",
+     "The line's total is $375 ($350 labor + $25 wiper)."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "You have the amount."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-INV-94 Wiper\" is picked: its \"Pick\" button is gone and it shows \"Received\".",
+     "The line's total is still $375.",
+     "The work order's Total is the same as the amount you wrote down."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R50)",
+  "folder": "What must not change",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The amounts are now written out and compared inside the test itself, so no picture from before the release is needed and the test can run anywhere.",
+  "sources": [
+   "S1-R50",
+   "S1-R17",
+   "comment 28 Dec item 142",
+   "staging-before-2026-12-21 pictures PR-INV-094/01, 02"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The correction kept staging work order S2-48361 with Total $432.34. That total holds the staging location's tax, and nothing here needs a record from before the deployment, so the test has its own work order and leaves staging; on staging S2-48361 can be used as it is ($375 and $432.34 before and after Pick). 'Require Ordering Parts' any."
+ },
+ {
+  "key": "PR-INV-095",
+  "tms_id": 10007669,
+  "title": "A received vendor part and a picked stock part both show Received",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Picking Inventory Parts' is on.",
+   "Have a work order created for this test for the customer \"PR-INV-95 Customer\", with one approved line holding the vendor part \"PR-INV-95 Pump\" (part number PRINV95-PMP, vendor \"PR-INV-95 Vendor\", quantity 1) received on vendor invoice PR-INV-95-1, and the inventory part \"PR-INV-95 Wiper\" (part number PRINV95-WP, quantity 1) picked."
+  ],
+  "steps": [
+   "Open the work order.",
+   "Click the \"Parts\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"PR-INV-95 Pump\" shows \"Received\".",
+     "\"PR-INV-95 Wiper\" shows \"Received\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R17)",
+  "folder": "What must not change",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The result is now written in words instead of compared with a picture from before the release, so the test can run anywhere and leaves the staging folder.",
+  "sources": [
+   "S1-R17",
+   "comment 28 Dec item 142",
+   "staging-before-2026-12-22b manifest"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Work order S2-48352 is not needed any more. The Parts tab needs Order parts and See Financial Data, so those two rights stay; the others were taken out."
+ },
+ {
+  "key": "PR-INV-096",
+  "tms_id": 10007670,
+  "title": "Create Return takes the restocking fee off the total and adds no tax",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Have vendor invoice PR-INV-96-1 received for this test from \"PR-INV-96 Vendor\" (a vendor that charges tax), with one inventory line \"PR-INV-96 Filter\" (part number PRINV96-FLT, quantity 1, cost $100.00)."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" in the Parts left navigation (top menu \"Parts\").",
+   "Click vendor invoice PR-INV-96-1.",
+   "Click \"Create Return\".",
+   "Type 1 in \"Qty To Return\" for \"PR-INV-96 Filter\".",
+   "Type $15.00 in \"Restocking Fee\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The vendor invoice page opens with \"Create Return\" and \"Create Credit\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Create Return opens with \"PR-INV-96 Vendor\" locked and \"PR-INV-96 Filter\" listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Qty To Return\" shows 1."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Restocking Fee\" shows $15.00.",
+     "\"Total restocking fee\" reads $15.00.",
+     "\"Total\" reads $85.00 (1 × $100.00 − $15.00). No tax is added."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13720 (S7-R8)",
+  "folder": "What must not change",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The result is now written in words instead of compared with a picture from before the release, so the test can run anywhere and leaves the staging folder.",
+  "sources": [
+   "S7-R8",
+   "staging-before-2026-12-21 picture PR-INV-096/04"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Country not named: the picture shows that Create Return adds no tax even for a vendor that charges tax, so the tax of the country does not come into it."
+ },
+ {
+  "key": "PR-S14-48",
+  "tms_id": 10007787,
+  "title": "The duplicate part number message shows the number as it is saved",
+  "preconditions": [
+   "Sign in as a user whose role has 'Part Library and Inventory → View' and 'Part Library and Inventory → Create & Edit'.",
+   "Have an inventory part \"PR-S14-48-AB12\", description \"PR-S14-48 Seal\", created for this test at the location you work at."
+  ],
+  "steps": [
+   "Click \"Inventory\" in the Parts left navigation (top menu \"Parts\").",
+   "Click \"New Inventory Part\".",
+   "Type \"pr-s14-48 ab*12\" as the part number.",
+   "Type \"PR-S14-48 Seal Copy\" as the description.",
+   "Save the part."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Inventory list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The new part form opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The part number field shows \"pr-s14-48 ab*12\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The description field shows \"PR-S14-48 Seal Copy\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "A red message reads \"PR-S14-48-AB12 already exists at this location. Please try to resolve this.\"",
+     "The part is not saved."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13727 (S14-N3 S14-R11)",
+  "folder": "Keep confirmed alternate part numbers searchable",
+  "tail": "drop",
+  "pictures_add": [],
+  "changed": "The message is now written out word for word instead of compared with a picture from before the release, so the test can run anywhere and leaves the staging folder.",
+  "sources": [
+   "S14-N3",
+   "S14-R11",
+   "staging-before-2026-12-22 picture PR-S14-48"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "In its new folder this test is close to TMS 10007347 (PR-S14-38), which types the same kind of number and looks only at the end of the message; this one proves the full message and the saved spelling. The second part of the correction (10007346 and 10007629: \"The message starts with …\") is about tests that are not in this group and still has to be done there."
+ },
+ {
+  "key": "PR-TP-D-05",
+  "tms_id": 10007996,
+  "title": "With ordering off, release keeps the part's quantity and records no order",
+  "preconditions": [
+   "Use the staging environment. Do the steps on the deployment day, after the feature is deployed to staging; the deployment day plays the release day.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+   "Make sure 'Require Ordering Parts' (Settings → Work Orders) was turned off just before the feature was deployed to staging and has stayed off since. It is one setting for the whole staging company, not per location.",
+   "Have a vendor created for this test, \"PR-TP-D-05 Vendor\".",
+   "On staging, before the feature was deployed there and with 'Require Ordering Parts' on, work order S2-49074 was made for customer \"PR-TP-D-05 Customer\" with one approved line holding vendor part \"PR-TP-D-05-A\" (quantity 3, cost $25.00, vendor \"PR-TP-D-05 Vendor\"), not ordered."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-TP-D-05\" in Search.",
+   "Expand the group.",
+   "Click the work order number on the group.",
+   "Click \"⋮\" on the work order.",
+   "Click \"Audit Log\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order's group is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-TP-D-05-A\" is listed with quantity 3.",
+     "Its row shows no \"Overdue\" pill (its clock starts on the deployment day)."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The menu shows \"Audit Log\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Audit Log opens with the entries from before the deployment.",
+     "There is no \"Part ordered\" entry for \"PR-TP-D-05-A\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R15 S1-R29) SV-13728 (S15-R32 S15-R10)",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now also checks that the part is not marked Overdue, and it has to be done on the deployment day, because the pill comes after 10 days.",
+  "sources": [
+   "S1-R7",
+   "S1-R15",
+   "S1-R29",
+   "S15-R10",
+   "S15-R32",
+   "comment 27 Dec item 13"
+  ],
+  "covers": [
+   {
+    "from": "PR-S15-S21",
+    "step": "step 1: Tasks opens on Requested; step 2: the Receive tab opens; step 3: the work order's group is listed; step 4: the part left at Auth To Order before the deployment is listed on Receive with no \"Overdue\" pill"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "Turn 'Require Ordering Parts' off for the whole staging company just before the deployment and leave it off.",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment ON while the record was made (done), then turned OFF just before the deployment, OFF at the deployment, OFF when the test is run, on the deployment day. It then has to stay off until at least 11 days after the deployment day for the test about the Overdue pill (TMS 10007793); the tests that need it ON come after that. Work order S2-48460 of the removed test is not needed any more. The step to the Audit Log may need the 'View History Logs' right on staging: use the built-in Admin role if the entry is missing from the menu."
+ },
+ {
+  "key": "PR-S9-62",
+  "tms_id": 10008113,
+  "title": "A matching receipt goes to the newest first-saved invoice that can take parts",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+   "On staging, before the feature was deployed there, have three vendor invoices numbered 96202 from \"PR-S9-62b Vendor\", one for each of three work orders' POs: S2-62698 of \"PR-S9-62b Customer F\" (part \"PR-S9-62b Pad\"), S2-62699 of \"PR-S9-62b Customer G\" (part \"PR-S9-62b Belt\") and S2-62701 of \"PR-S9-62b Customer H\" (part \"PR-S9-62b Cap\"). Each was first saved in a receipt of its own, in that order: F first, G second, H last. They were made on 12/28/2026.",
+   "The one for F has the latest invoice date, is unpaid, and was edited after the other two were saved. The one for G is unpaid. The one for H is paid in full.",
+   "Do not change or receive on these three records before the test: vendor invoices like these cannot be made after the deployment. Do not use the ones numbered 96201: they were all first saved in the same receipt, so none of them is the newest.",
+   "After the deployment, have a work order created for \"PR-S9-62b Customer J\" with \"PR-S9-62b Hose\" (quantity 1, cost $15.00) ordered from \"PR-S9-62b Vendor\", on a placed PO.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-62b Hose\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 96202.",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Add to Vendor Invoice\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Type 96202 in the list's search.",
+   "Open the vendor invoice 96202 that shows the PO of \"PR-S9-62b Customer G\".",
+   "Click \"Vendor Invoices\" in the breadcrumbs.",
+   "Open the vendor invoice 96202 that shows the PO of \"PR-S9-62b Customer F\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 96202."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The confirmation \"Add to vendor invoice 96202?\" opens with \"Cancel\" and \"Add to Vendor Invoice\".",
+     "It reads \"Vendor invoice 96202 from PR-S9-62b Vendor (PO …) already exists. These parts will be added to it.\", with the PO number noted for \"PR-S9-62b Customer G\".",
+     "It does not name the PO of F (first saved earlier, although edited last and with a later invoice date) or of H (paid)."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Three rows for vendor invoice 96202 still show."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "It shows \"PR-S9-62b Belt\" and \"PR-S9-62b Hose\" at $15.00."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "It still has only \"PR-S9-62b Pad\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R25), SV-13726 (S13-R72 S13-R10 S13-R4)",
+  "folder": "To be Run On Staging",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The list must now also still show three vendor invoices 96202, which proves that no extra one was made and none went away.",
+  "sources": [
+   "S9-R25",
+   "S13-R4",
+   "S13-R10",
+   "S13-R72",
+   "comment 27 Dec item 51"
+  ],
+  "covers": [
+   {
+    "from": "PR-S13-134",
+    "step": "the question \"Add to vendor invoice …?\" that names the PO of the newest first-saved invoice and not the one edited last: step 2; adding to it: step 3; the same number of rows still shows: step 6; the new part with its cost is on the newer invoice: step 7; the older, last edited invoice has only its own part: step 9; the way in from Tasks → Receive: TMS 10007180, which stays"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Run order, 'Require Ordering Parts': before the deployment any, at the deployment any, when the test is run any. Receiving from Tasks with the same question, which the removed test also did, is in TMS 10007180, which stays. The staging records PR-S13-134-PRE (S2-62702, S2-62703) are not needed any more."
+ }
+]

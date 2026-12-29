@@ -15,6 +15,7 @@ for n in range(1,10):
         for k in x.get('keep_after_all') or []: keep[k['from']]=k['why']
         for k in x.get('covers') or []: cov[k['from']].append((x['key'],k.get('step')))
     if os.path.exists(f'out/G{n}-new.json'): NEW+=json.load(open(f'out/G{n}-new.json'))
+exec(open('extra.py').read())
 inv={str(d['tms_id']):k for k,d in D.items() if d['tms_id']}; keep={inv.get(str(k),k):v for k,v in keep.items()}; cov={inv.get(str(k),k):v for k,v in cov.items()}
 drop={k:d for k,d in D.items() if k not in keep}
 for k,d in drop.items():
@@ -52,7 +53,7 @@ for c in EL+NEW:
     g=G.get(c['key']); d=dict(c); 
     if g: d.update({f:g[f] for f in FL}); d['folder']=g['folder'].split(' > ')[-1]
     fo=(d.get('folder') or d['folder_path']).split(' > ')[-1]
-    if 'HOLD' in d['automation']: fo=HOLD if 'SV-14295' in d['automation'] else DEV
+    if 'HOLD' in d['automation'] and fo!=STG: fo=HOLD if 'SV-14295' in d['automation'] else DEV
     if fo not in FO and fo!=HOLD: bad.append((c['key'],'folder?',fo))
     out.append({**{f:d[f] for f in FL},'key':c['key'],'action':'create','tms_id':None,'folder':fo,'tail':'','pictures_add':d.get('pictures_add') or [],'pictures':d.get('pictures') or [],'why':d.get('why') or d.get('changed') or '','src':'new','held':'HOLD' in d['automation']})
 rem=[{'key':k,'tms_id':d['tms_id'],'title':d['title'],'kept':d.get('kept_key'),'covers':cov.get(k)} for k,d in drop.items() if not d.get('draft')]
@@ -61,9 +62,14 @@ for c in out:
     t=' '.join([c['title']]+c['preconditions']+c['steps']+[r for x in c['expected'] for r in x['results']])
     if re.search(r'\b1000\d{4}\b',t): bad.append((c['key'],'test number in the text'))
     if c['folder']==STG and not re.search('(?i)staging',t): bad.append((c['key'],'staging folder without staging in the text'))
-    if c['folder'] not in (STG,DEV) and re.search('(?i)staging',t): bad.append((c['key'],'staging named outside the staging folder',c['folder']))
-    if c['title'].startswith('Design')!=(c['folder']=='Design — how it looks') : bad.append((c['key'],'design folder/title',c['folder'],c['title']))
+    if c['folder'] not in (STG,DEV) and re.search('(?i)staging',t.replace('a developer can do this on staging','')): bad.append((c['key'],'staging named outside the staging folder',c['folder']))
+    if c['folder']!=HOLD and c['title'].startswith('Design')!=(c['folder']=='Design — how it looks') : bad.append((c['key'],'design folder/title',c['folder'],c['title']))
 json.dump({'cases':out,'remove':rem,'keep_after_all':keep,'covers':cov},open('NINTH-LIST.json','w'),ensure_ascii=False,indent=1)
 U=[c for c in out if c['action']=='update']
 print('text or refs changed',sum(bool(c['changed_fields']) for c in U),'moved',sum(c['folder']!=c['from_folder'] for c in U),'new',len(out)-len(U),'remove',len(rem),'kept after all',len(keep),keep)
 print('moves',collections.Counter((c['from_folder'],c['folder']) for c in U if c['folder']!=c['from_folder']).most_common()); print('PROBLEMS',len(bad)); [print(' ',b) for b in bad[:60]]
+
+ids=lambda r:set(re.findall(r'S\d+-[A-Z]+\d+[a-z]?|INV-\d+|Q\d+|SV-\d+',r)); before=set().union(*(ids(b['refs']) for b in B.values())); A={k:b for k,b in B.items() if k not in drop}; A.update({c['key']:c for c in out}); after=collections.defaultdict(list)
+for k,c in A.items():
+    for x in ids(c['refs']): after[x].append(k)
+lost=sorted(before-set(after)); print('requirement ids no test names any more',len(lost),[(x,[k for k,b in B.items() if x in ids(b['refs'])]) for x in lost])

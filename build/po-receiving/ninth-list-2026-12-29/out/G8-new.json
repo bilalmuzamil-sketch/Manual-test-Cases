@@ -1,0 +1,103 @@
+[
+ {
+  "key": "PR-N9-8-01",
+  "tms_id": null,
+  "title": "QuickBooks settings: a chosen Freight Item is saved and still shows",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings → App Settings'.",
+   "Work at a location connected to a QuickBooks test company (Administration › Integrations › QuickBooks shows it connected).",
+   "Have an item created for this test in that QuickBooks test company, \"PR-N9-8-01 Freight\", with its own income account, that ShopView already offers in its item lists.",
+   "Make sure \"Fee Item\" is mapped to another item, and \"Freight Item\" is not set."
+  ],
+  "steps": [
+   "Click the profile button at the right end of the top bar.",
+   "Click \"Settings\" in the profile menu.",
+   "Click \"QuickBooks\" under \"Integrations\" in the left navigation.",
+   "Open the Fees & Discounts Items panel.",
+   "Choose \"PR-N9-8-01 Freight\" in \"Freight Item\".",
+   "Click \"Save\".",
+   "Refresh the page.",
+   "Open the Fees & Discounts Items panel.",
+   "Set \"Freight Item\" back to not set.",
+   "Click \"Save\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The profile menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The settings pages open with their left navigation."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The QuickBooks settings page opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Freight Item\" shows after \"Discount Item\", with no item chosen."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Freight Item\" shows \"PR-N9-8-01 Freight\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The settings save with no error message."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The QuickBooks settings page opens again."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"Freight Item\" still shows \"PR-N9-8-01 Freight\".",
+     "\"Fee Item\" still shows the item it had."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"Freight Item\" shows no chosen item."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The settings save with no error message."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R22)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "",
+  "pictures_add": [
+   "flow4-4-4-quickbooks-freight-account-in-accounts-freight-income-in-adv.png"
+  ],
+  "changed": "New: no test chose a Freight Item, saved it and looked at it again.",
+  "sources": [
+   "S11-R22: \"Freight Item is a row in the Fees & Discounts Items panel on Administration › Integrations › QuickBooks, after Discount Item. Until a client sets it, the Freight line exports as the client's existing Fee Item.\""
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Exporting on the chosen item is in 10007160, and on the Fee Item when none is set in 10007161. No separate US and Canada tests: only a choice on a ShopView settings page is saved, with no tax, amount or bill, so the country cannot change the result. The setting belongs to the location, so the test puts it back at the end. The design shows older names in the picture (\"Freight income\")."
+ }
+]

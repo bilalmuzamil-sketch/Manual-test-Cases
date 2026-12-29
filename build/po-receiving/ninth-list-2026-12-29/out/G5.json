@@ -1,0 +1,3243 @@
+[
+ {
+  "key": "PR-S9-15",
+  "tms_id": 10007042,
+  "title": "A filled-in inventory cost can be changed on Receive",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
+   "Have a vendor created for this test, \"PR-S9-15 Vendor\", with no default tax.",
+   "Have an inventory part created for this test, \"PR-S9-15 Air Filter\", with no category, Fixed Sell Price off and 0 in stock at this location.",
+   "Have an inventory PO for \"PR-S9-15 Vendor\", placed, with 10 × \"PR-S9-15 Air Filter\" at cost $8.00.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-15 Air Filter\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 91501.",
+   "In the Cost box of \"PR-S9-15 Air Filter\", replace $8.00000 with 8.50.",
+   "In Qty Received of \"PR-S9-15 Air Filter\", type 9.",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
+   "Click \"PR-S9-15 Air Filter\" in the Inventory list.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
+   "Open the PO that holds \"PR-S9-15 Air Filter\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 91501."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box takes the change and shows $8.50000.",
+     "The notice \"Updating the cost updates the part’s Avg Cost and its sell price from the pricing matrix.\" appears."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Qty Received shows 9 and the line Total reads $76.50 (9 × $8.50)."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The quantity in stock reads 9.",
+     "Avg Cost reads $8.50.",
+     "Sell Price reads $12.75 ($8.50 + 50%)."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The line \"PR-S9-15 Air Filter\" shows cost $8.50.",
+     "The History panel under the lines still shows the line ordered at $8.00.",
+     "The PO shows \"Partial Delivery\" (9 of 10 received)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R32)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost box now reads with five decimals, because Receive Parts shows every unit cost that way.",
+  "sources": [
+   "S6-R22",
+   "S9-R32"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "PO detail keeps two decimals (comment 1105199142 item 17: \"Cost $6.00\")."
+ },
+ {
+  "key": "PR-S9-16",
+  "tms_id": 10007043,
+  "title": "Avg Cost is the weighted average of stock at the location",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Have a vendor created for this test, \"PR-S9-16 Vendor\", with no default tax.",
+   "Have an inventory part created for this test, \"PR-S9-16 Spark Plug\", with 6 in stock at this location at an Avg Cost of $8.00 (received at $8.00 on an earlier inventory PO from \"PR-S9-16 Vendor\").",
+   "The only bin of \"PR-S9-16 Spark Plug\" at this location is its default bin, \"PR-S9-16 Bin A\", which holds the 6.",
+   "Have a second inventory PO for \"PR-S9-16 Vendor\", placed, with 2 × \"PR-S9-16 Spark Plug\" at cost $12.00.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-16 Spark Plug\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 91601.",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
+   "Click \"PR-S9-16 Spark Plug\" in the Inventory list."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 91601."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The quantity in stock reads 8.",
+     "Avg Cost reads $9.00 ((6 × $8.00 + 2 × $12.00) ÷ 8 = $72.00 ÷ 8), not the simple average $10.00.",
+     "Bin \"PR-S9-16 Bin A\" holds 8 (6 + 2): the 2 were added once."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R32), SV-13719 (S6-R4), INV-31, INV-47",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The part now has one named bin, and the last step also checks that the received units went into it once.",
+  "sources": [
+   "S6-R4",
+   "S9-R32"
+  ],
+  "covers": [
+   {
+    "from": "PR-INV-031",
+    "step": "Step 5: quantity in stock 8 and bin \"PR-S9-16 Bin A\" 8 (6 + 2), added once; receipt from the Purchase Orders row in the preconditions and step 2."
+   },
+   {
+    "from": "PR-INV-047",
+    "step": "Step 5: quantity 8 and Avg Cost $9.00, the weighted average (only its refs were in this packet)."
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S9-17",
+  "tms_id": 10007044,
+  "title": "Inventory sell price follows the part category's pricing matrix",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
+   "Have a vendor created for this test, \"PR-S9-17 Vendor\", with no default tax.",
+   "Have a part category created for this test, \"PR-S9-17 Filters\", whose pricing matrix \"PR-S9-17 Matrix\" marks up every cost from $0.00 to $1,000.00 by Markup % 40.",
+   "Have an inventory part created for this test, \"PR-S9-17 Cabin Filter\", in category \"PR-S9-17 Filters\", Fixed Sell Price off, 0 in stock.",
+   "Have an inventory PO for \"PR-S9-17 Vendor\", placed, with 2 × \"PR-S9-17 Cabin Filter\" at cost $9.00.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-17 Cabin Filter\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 91701.",
+   "In the Cost box of \"PR-S9-17 Cabin Filter\", replace $9.00000 with 10.00.",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
+   "Click \"PR-S9-17 Cabin Filter\" in the Inventory list."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 91701."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box shows $10.00000."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts closes with no error message.",
+     "No question about the sell price appears before it closes."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Avg Cost reads $10.00.",
+     "Sell Price reads $14.00 ($10.00 + 40% from the category's matrix), not $15.00 from the General Matrix."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R32)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost box now reads with five decimals, because Receive Parts shows every unit cost that way.",
+  "sources": [
+   "S6-R22",
+   "S9-R32"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S9-18",
+  "tms_id": 10007045,
+  "title": "An inventory part with a Fixed Sell Price keeps its sell price",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
+   "Have a vendor created for this test, \"PR-S9-18 Vendor\", with no default tax.",
+   "Have an inventory part created for this test, \"PR-S9-18 Wiper\", with a Fixed Sell Price of $25.00 and 0 in stock.",
+   "Have an inventory PO for \"PR-S9-18 Vendor\", placed, with 3 × \"PR-S9-18 Wiper\" at cost $9.00.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-18 Wiper\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 91801.",
+   "In the Cost box of \"PR-S9-18 Wiper\", replace $9.00000 with 10.00.",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
+   "Click \"PR-S9-18 Wiper\" in the Inventory list."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 91801."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box shows $10.00000.",
+     "The notice \"Updating the cost updates the part’s Avg Cost.\" appears."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Avg Cost reads $10.00.",
+     "Sell Price still reads $25.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R32)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost box now reads with five decimals, because Receive Parts shows every unit cost that way.",
+  "sources": [
+   "S6-R22",
+   "S9-R32"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S9-24",
+  "tms_id": 10007051,
+  "title": "A cost typed just before clicking Receive Parts is the one saved",
+  "preconditions": [
+   "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Have a vendor created for this test, \"PR-S9-24 Vendor\", with no default tax.",
+   "Have an inventory part created for this test, \"PR-S9-24 Gasket\", with no other stock at this location.",
+   "Have an inventory PO for \"PR-S9-24 Vendor\", placed, with 10 × \"PR-S9-24 Gasket\" at cost $8.00.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-24 Gasket\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 92401.",
+   "In the Cost box of \"PR-S9-24 Gasket\", replace $8.00000 with 8.50.",
+   "Straight away, click \"Receive Parts (1)\" without clicking anywhere else first.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
+   "Click \"PR-S9-24 Gasket\" in the Inventory list.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice 92401."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 92401."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box shows the 8.50 you typed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Avg Cost reads $8.50, not $8.00."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The line \"PR-S9-24 Gasket\" shows cost $8.50000 and the vendor invoice totals $85.00 (10 × $8.50)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R32)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Step 2 no longer names a format while the cursor is still in the box, and the saved vendor invoice shows the unit cost with five decimals.",
+  "sources": [
+   "S6-R22",
+   "PO answer, question 34 on the PO and Receiving question page (vendor invoice page and Edit Vendor Invoice show five decimals)",
+   "S9-R32"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Step 9 was not in the packet: the vendor invoice page also shows five decimals (question 34)."
+ },
+ {
+  "key": "PR-S9-26",
+  "tms_id": 10007053,
+  "title": "A received cost keeps up to five decimals on the job's part",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Have a vendor created for this test, \"PR-S9-26 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S9-26 Customer\", with part lines \"PR-S9-26 Clip\" (quantity 7, cost $1.00, price $2.00) and \"PR-S9-26 Pin\" (quantity 1, cost $1.00, price $2.00).",
+   "Order those parts from \"PR-S9-26 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-26 Clip\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 92601.",
+   "In the Cost box of \"PR-S9-26 Clip\", replace $1.00000 with 1.23456.",
+   "In the Cost box of \"PR-S9-26 Pin\", replace $1.00000 with 1.235.",
+   "Click \"Receive Parts (2)\".",
+   "Open the work order for \"PR-S9-26 Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 92601."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box shows $1.23456."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Cost box shows $1.23500."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"PR-S9-26 Clip\" shows cost $1.23456, not $1.23.",
+     "\"PR-S9-26 Pin\" shows cost $1.235, not $1.24."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R33 S9-R34), PRD Validation Q71",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost box now reads with five decimals, because Receive Parts shows every unit cost that way.",
+  "sources": [
+   "S6-R22",
+   "comment 1105199142 item 2"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The work order in step 5 keeps $1.235 as it was: S6-R22 is about Receive Parts only."
+ },
+ {
+  "key": "PR-S9-27",
+  "tms_id": 10007054,
+  "title": "On an invoiced work order a filled cost is read-only on Receive",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Invoicing & payments → View'.",
+   "Work at one location where your role has these permissions.",
+   "Make sure Settings → Work Orders → \"Require Receiving Parts Before Completion\" is off.",
+   "Have a vendor created for this test, \"PR-S9-27 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S9-27 Customer\", with a part line \"PR-S9-27 Brake Pad\" (quantity 1, cost $60.00, price $90.00).",
+   "Order \"PR-S9-27 Brake Pad\" from \"PR-S9-27 Vendor\" so it sits on a placed PO that is not yet received.",
+   "Have the work order invoiced, with an invoice total of $90.00 and no tax.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-27 Brake Pad\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 92701.",
+   "Click \"Receive Parts (1)\".",
+   "Open the work order for \"PR-S9-27 Customer\".",
+   "Click the \"Finance\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 92701.",
+     "The Cost of \"PR-S9-27 Brake Pad\" shows $60.00000 and cannot be edited.",
+     "The note \"Read-only: its work order is invoiced or paid.\" shows by it."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Receive Parts closes with no error message.",
+     "The receipt at the existing $60.00 cost saves."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-S9-27 Brake Pad\" shows as received with cost $60.00 and price $90.00."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The issued invoice still totals $90.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R30 S9-R9)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The read-only cost now reads with five decimals, and the issued invoice is checked on the Finance tab, where it shows.",
+  "sources": [
+   "S6-R22",
+   "S9-R30",
+   "S9-R9"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The invoice total is read on the Finance tab, so that step and the right to see invoices were added."
+ },
+ {
+  "key": "PR-S9-28",
+  "tms_id": 10007055,
+  "title": "A cost change is refused when the work order was invoiced meanwhile",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Make sure Settings → Work Orders → \"Require Receiving Parts Before Completion\" is off.",
+   "Have a vendor created for this test, \"PR-S9-28 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S9-28 Customer\", with a part line \"PR-S9-28 Brake Pad\" (quantity 1, cost $60.00, price $90.00), part number \"PR-S9-28-BP\", with its job line complete so it can be invoiced.",
+   "Order \"PR-S9-28 Brake Pad\" from \"PR-S9-28 Vendor\" so it sits on a placed PO that is not yet received.",
+   "Open the work order in a second browser tab.",
+   "In the first tab, open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-28 Brake Pad\"."
+  ],
+  "steps": [
+   "In the second tab, click the \"Finance\" tab of the work order.",
+   "In the second tab, click \"Create Invoice\".",
+   "Switch to the first tab.",
+   "In \"Vendor Invoice #\", type 92801.",
+   "In the Cost box of \"PR-S9-28 Brake Pad\", replace $60.00000 with 66.00.",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Cancel\".",
+   "Confirm that you want to discard.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Type 92801 in the search.",
+   "Open the work order for \"PR-S9-28 Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Finance tab opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The work order is invoiced for $90.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts is still open."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Vendor Invoice #\" shows 92801."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Cost box shows $66.00000."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The message \"The cost of part PR-S9-28-BP can't be changed because its work order is invoiced or paid. Reload the page and try again.\" shows.",
+     "Receive Parts stays open with 92801 and the cost $66.00000 still entered."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "A question asks \"Discard entered details?\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Receive Parts closes."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "No vendor invoice 92801 is listed; the search box shows 92801."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "\"PR-S9-28 Brake Pad\" still shows \"Awaiting\" with cost $60.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R30), INV-45",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost box reads with five decimals, \"Create Invoice\" is reached through the Finance tab, and the refused receipt must keep what was typed.",
+  "sources": [
+   "S6-R22",
+   "S9-R30",
+   "section 8 message"
+  ],
+  "covers": [
+   {
+    "from": "PR-INV-045",
+    "step": "Refusal message, window open and entries kept: step 6. No vendor invoice saved: step 11. Invoiced in the second tab while Receive Parts is open: steps 1 and 2."
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "In the deleted test the cost was typed before the work order was invoiced, here after. In both, Receive Parts was opened before the invoice and saved after it, so the check is the same."
+ },
+ {
+  "key": "PR-S9-29",
+  "tms_id": 10007056,
+  "title": "On an invoiced work order a part with no cost takes its first cost",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Invoicing & payments → View'.",
+   "Work at one location where your role has these permissions.",
+   "Make sure Settings → Work Orders → \"Require Receiving Parts Before Completion\" is off.",
+   "Have a vendor created for this test, \"PR-S9-29 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S9-29 Customer\", with part lines \"PR-S9-29 Mirror\" (quantity 1, no cost, price $70.00) and \"PR-S9-29 Cap\" (quantity 1, cost $0.00, price $30.00).",
+   "Order those parts from \"PR-S9-29 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Have the work order invoiced, with an invoice total of $100.00 and no tax.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-29 Mirror\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 92901.",
+   "In the Cost box of \"PR-S9-29 Mirror\", type 45.00.",
+   "In the Cost box of \"PR-S9-29 Cap\", replace $0.00000 with 20.00.",
+   "Click \"Receive Parts (2)\".",
+   "Open the work order for \"PR-S9-29 Customer\".",
+   "Click the \"Finance\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 92901."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box takes the change and shows $45.00000."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Cost box takes the change and shows $20.00000."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"PR-S9-29 Mirror\" shows cost $45.00 and still has price $70.00.",
+     "\"PR-S9-29 Cap\" shows cost $20.00 and still has price $30.00."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The issued invoice still totals $100.00 ($70.00 + $30.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R30 S9-R9)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost boxes read with five decimals, \"no cost\" is written plainly, and the issued invoice is checked on the Finance tab.",
+  "sources": [
+   "S6-R22",
+   "S9-R30",
+   "S9-R9"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The invoice total is read on the Finance tab, so that step and the right to see invoices were added."
+ },
+ {
+  "key": "PR-S9-30",
+  "tms_id": 10007057,
+  "title": "On an invoiced work order a part with no price gets the matrix price",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Invoicing & payments → View'.",
+   "Work at one location where your role has these permissions.",
+   "Make sure Settings → Work Orders → \"Require Receiving Parts Before Completion\" is off.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
+   "Have a vendor created for this test, \"PR-S9-30 Vendor\", with no default tax.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
+   "Have a work order created for this test for customer \"PR-S9-30 Customer\", with part lines \"PR-S9-30 Horn\" (quantity 1, no cost, no price) and \"PR-S9-30 Fuse Kit\" (quantity 1, cost $10.00, price $20.00).",
+   "Order those parts from \"PR-S9-30 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Have the work order invoiced, with an invoice total of $20.00 and no tax.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-30 Horn\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 93001.",
+   "In the Cost box of \"PR-S9-30 Horn\", type 30.00.",
+   "Click \"Receive Parts (2)\".",
+   "Open the work order for \"PR-S9-30 Customer\".",
+   "Click the \"Finance\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 93001."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box shows $30.00000."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S9-30 Horn\" shows cost $30.00 and price $45.00 ($30.00 + 50%)."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The issued invoice still totals $20.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R30 S9-R2)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost box reads with five decimals, \"no cost, no price\" is written plainly, and the issued invoice is checked on the Finance tab.",
+  "sources": [
+   "S6-R22",
+   "S9-R30",
+   "S9-R2"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "\"check\" item confirmed: step 2 is in Receive Parts. The invoice total is read on the Finance tab, so that step and the right to see invoices were added."
+ },
+ {
+  "key": "PR-S9-32",
+  "tms_id": 10007059,
+  "title": "An invoiced and paid part sale can receive its outstanding parts",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Part sales → View' and 'Invoicing & payments → View'.",
+   "Work at one location where your role has these permissions.",
+   "Have a vendor created for this test, \"PR-S9-32 Vendor\", with no default tax.",
+   "Have a part sale created for this test for customer \"PR-S9-32 Customer\", with \"PR-S9-32 Wiper\" (quantity 2, cost $20.00, price $35.00).",
+   "Order \"PR-S9-32 Wiper\" from \"PR-S9-32 Vendor\" so it sits on a placed PO that is not yet received.",
+   "Have the part sale invoiced for $70.00 (2 × $35.00, no tax) and paid in full.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-32 Wiper\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 93201.",
+   "In the Cost box of \"PR-S9-32 Wiper\", replace $20.00000 with 22.00.",
+   "Click \"Receive Parts (1)\".",
+   "Open the part sale for \"PR-S9-32 Customer\".",
+   "Click the \"Finance\" tab.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice 93201."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 93201."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box shows $22.00000."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts closes with no error message.",
+     "The receipt is not refused."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S9-32 Wiper\" shows as received with cost $22.00.",
+     "Its price reads $35.00."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The customer invoice totals $70.00 (2 × $35.00) and shows as paid."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The vendor invoice shows \"PR-S9-32 Wiper\" × 2 at $22.00000, a total of $44.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R36 S9-R9)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Unit costs read with five decimals, the role now has the right to open the part sale, and its invoice is checked on the Finance tab.",
+  "sources": [
+   "S6-R22",
+   "PO answer, question 34 on the PO and Receiving question page (vendor invoice page and Edit Vendor Invoice show five decimals)",
+   "S9-R36",
+   "comment 1105920184 item 78 (cost can be edited on an invoiced part sale)",
+   "S16-R20"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Rights: work order lines is not used on a part sale. Receiving it needs Vendor and order management → Create & Edit (S16-R20), opening it Part sales → View, reading its paid invoice Invoicing & payments → View. The invoice is made and paid in the preconditions."
+ },
+ {
+  "key": "PR-S9-34",
+  "tms_id": 10007061,
+  "title": "Receiving at a new cost puts no price on an internal work order",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+   "Have a vendor created for this test, \"PR-S9-34 Vendor\", with no default tax.",
+   "Have a customer created for this test, \"PR-S9-34 Shop\", marked \"Internal customer\".",
+   "Have an internal work order for \"PR-S9-34 Shop\" with a part line \"PR-S9-34 Lamp\" (quantity 1, cost $40.00).",
+   "Order \"PR-S9-34 Lamp\" from \"PR-S9-34 Vendor\" so it sits on a placed PO that is not yet received.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-34 Lamp\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 93401.",
+   "In the Cost box of \"PR-S9-34 Lamp\", replace $40.00000 with 44.00.",
+   "Click \"Receive Parts (1)\".",
+   "Open the internal work order for \"PR-S9-34 Shop\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 93401."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box shows $44.00000."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S9-34 Lamp\" shows as received with cost $44.00.",
+     "No sell price shows on the line or on the part."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R21)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost box now reads with five decimals, because Receive Parts shows every unit cost that way.",
+  "sources": [
+   "S6-R22",
+   "S9-R21"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S9-40",
+  "tms_id": 10007067,
+  "title": "Lowering Qty Received on an unpaid vendor invoice lowers stock",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Make sure this location has no accounting connection (no QuickBooks and no Accounting Hub).",
+   "Have a vendor created for this test, \"PR-S9-40 Vendor\", with no default tax.",
+   "Have an inventory part created for this test, \"PR-S9-40 Clamp\", with no other stock at this location.",
+   "Have 10 × \"PR-S9-40 Clamp\" received at $5.00 on vendor invoice 94001 from \"PR-S9-40 Vendor\" ($50.00), unpaid."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice 94001.",
+   "Click \"Edit Vendor Invoice\".",
+   "In Qty Received of \"PR-S9-40 Clamp\", replace 10 with 8.",
+   "Click \"Save Vendor Invoice\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
+   "Click \"PR-S9-40 Clamp\" in the Inventory list."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The vendor invoice totals $50.00."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Edit Vendor Invoice opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The line Total reads $40.00 (8 × $5.00)."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice 94001 saved.\" shows.",
+     "The vendor invoice totals $40.00."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The quantity in stock reads 8 (10 − 2): it went down once, not twice to 6.",
+     "Avg Cost reads $5.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R18), SV-13726 (S13-R16 S13-R61)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The saved message is now checked, and the stock result says it may go down only once.",
+  "sources": [
+   "S13-R16",
+   "S13-R61",
+   "S9-R18"
+  ],
+  "covers": [
+   {
+    "from": "PR-S13-88",
+    "step": "Edit form: step 4. Total after the lower quantity: step 5. Saved message: step 6. Stock lowered once: step 9."
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S9-43",
+  "tms_id": 10007070,
+  "title": "Confirm Correction posts a held closed-period correction",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
+   "Work at a location that uses Accounting Hub with Fiscal Period Closure live, where November 2026 is closed and December 2026 is the first open period.",
+   "Have a vendor created for this test, \"PR-S9-43 Vendor\", with no default tax.",
+   "Have an inventory part created for this test, \"PR-S9-43 Rotor\", with no other stock at this location.",
+   "Have 10 × \"PR-S9-43 Rotor\" received at $8.00 on vendor invoice 94301 from \"PR-S9-43 Vendor\", dated November 10, 2026, unpaid, so Avg Cost reads $8.00.",
+   "Have a correction of vendor invoice 94301 from $8.00 to $9.00 saved as \"94301-A1\" and waiting with \"Closed period correction waiting for confirmation\"."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open the ⋮ menu on the \"94301-A1\" row.",
+   "Click \"Confirm Correction\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
+   "Click \"PR-S9-43 Rotor\" in the Inventory list."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Confirm Correction\" and \"Discard Correction\" are offered."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Closed period correction waiting for confirmation\" goes away on the \"94301-A1\" row.",
+     "\"94301-A1\" is listed at $10.00 (10 × $1.00), and \"94301\" still reads $80.00."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Avg Cost reads $9.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R13 S9-R12)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now names the row to open, \"94301-A1\", and says what that row shows after Confirm Correction.",
+  "sources": [
+   "S13-R56",
+   "S13-R16",
+   "S9-R13"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The -A1 number is the suggested one (S13-R16). The link itself cannot be seen on the list, so step 4 now states the two rows."
+ },
+ {
+  "key": "PR-S9-44",
+  "tms_id": 10007071,
+  "title": "Discard Correction asks first and puts the vendor invoice back",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Work at a location that uses Accounting Hub with Fiscal Period Closure live, where November 2026 is closed and December 2026 is the first open period.",
+   "Have a vendor created for this test, \"PR-S9-44 Vendor\", with no default tax.",
+   "Have an inventory part created for this test, \"PR-S9-44 Rotor\", with no other stock at this location.",
+   "Have 10 × \"PR-S9-44 Rotor\" received at $8.00 on vendor invoice 94401 from \"PR-S9-44 Vendor\", dated November 10, 2026, unpaid, so Avg Cost reads $8.00.",
+   "Have a correction of vendor invoice 94401 from $8.00 to $9.00 saved as \"94401-A1\" and waiting with \"Closed period correction waiting for confirmation\"."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open the ⋮ menu on the \"94401-A1\" row.",
+   "Click \"Discard Correction\".",
+   "Click \"Cancel\".",
+   "Open the ⋮ menu on the \"94401-A1\" row again.",
+   "Click \"Discard Correction\".",
+   "Click \"Discard Correction\" in the confirmation.",
+   "Open vendor invoice 94401.",
+   "Click \"History\".",
+   "Click \"Inventory\" in the Parts left navigation.",
+   "Click \"PR-S9-44 Rotor\" in the Inventory list."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Discard Correction\" is offered."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A confirmation reads \"Discard this correction? The vendor invoice goes back to how it was before the correction.\"",
+     "It has \"Cancel\" and \"Discard Correction\" buttons."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The confirmation closes and the \"94401-A1\" row still shows \"Closed period correction waiting for confirmation\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Discard Correction\" is offered."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The confirmation opens again."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The \"94401-A1\" row is no longer listed.",
+     "The Vendor Invoices list still shows vendor invoice 94401."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"PR-S9-44 Rotor\" shows cost $8.00000 and the vendor invoice totals $80.00."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The newest entry says that you discarded the correction, with today's date and time."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "Avg Cost reads $8.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R13)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now names the row to open, \"94401-A1\", opens History to read the entry, and shows the unit cost with five decimals.",
+  "sources": [
+   "S13-R56",
+   "S9-R13",
+   "PO answer, question 34 on the PO and Receiving question page (vendor invoice page and Edit Vendor Invoice show five decimals)",
+   "S15-R19 (newest first)"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The extra click on \"Parts\" before \"Inventory\" was dropped: the left navigation is already there."
+ },
+ {
+  "key": "PR-S9-45",
+  "tms_id": 10007072,
+  "title": "Canada QuickBooks: a paid invoice's closed-month correction is not held",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
+   "Work at a location whose books are in a Canadian QuickBooks test company (Administration › Integrations › QuickBooks shows it connected), with the books closed through November 30, 2026.",
+   "Have a vendor created for this test, \"PR-S9-45 Vendor\", with no default tax.",
+   "Have an inventory part created for this test, \"PR-S9-45 Rotor\", with no other stock at this location.",
+   "Have 10 × \"PR-S9-45 Rotor\" received at $8.00 on vendor invoice 94501 from \"PR-S9-45 Vendor\", dated November 10, 2026, exported to QuickBooks and paid in full with a vendor payment of $80.00."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice 94501.",
+   "Click \"Edit Vendor Invoice\".",
+   "In the Cost box of \"PR-S9-45 Rotor\", replace $8.00000 with 9.00.",
+   "Click \"Save Correction\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
+   "Click \"PR-S9-45 Rotor\" in the Inventory list."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The vendor invoice shows as paid, total $80.00."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Edit Vendor Invoice opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The line Total reads $90.00 (10 × $9.00).",
+     "\"Additional Invoice Number\" shows 94501-A1."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Correction 94501-A1 saved.\" shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Vendor Invoices list opens.",
+     "Vendor invoice 94501-A1 is listed at $10.00 (10 × $1.00). Neither its row nor the row of 94501 shows \"Closed period correction waiting for confirmation\".",
+     "Vendor invoice 94501 still reads Paid, $80.00."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "Avg Cost reads $9.00 straight away."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R13 S9-R12) SV-13726 (S13-R64 S13-R16)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The country of the QuickBooks company is now named.",
+  "sources": [
+   "Rule 158",
+   "comment 1105199142 item 5",
+   "S9-R13",
+   "S13-R64",
+   "PO answer, question 34 on the PO and Receiving question page (vendor invoice page and Edit Vendor Invoice show five decimals)"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Canada only, no US twin: there is no tax on it, and tax is the only thing the sources treat differently by country (comment 1105199142 item 5)."
+ },
+ {
+  "key": "PR-S9-48",
+  "tms_id": 10007075,
+  "title": "Double-clicking Confirm Correction posts the correction once",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
+   "Work at a location that uses Accounting Hub with Fiscal Period Closure live, where November 2026 is closed and December 2026 is the first open period.",
+   "Have a vendor created for this test, \"PR-S9-48 Vendor\", with no default tax.",
+   "Have an inventory part created for this test, \"PR-S9-48 Rotor\", with no other stock at this location.",
+   "Have 10 × \"PR-S9-48 Rotor\" received at $8.00 on vendor invoice 94801 from \"PR-S9-48 Vendor\", dated November 10, 2026, unpaid, so Avg Cost reads $8.00.",
+   "Have a correction of vendor invoice 94801 from $8.00 to $9.00 saved as \"94801-A1\" and waiting with \"Closed period correction waiting for confirmation\"."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open the ⋮ menu on the \"94801-A1\" row.",
+   "Double-click \"Confirm Correction\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
+   "Click \"PR-S9-48 Rotor\" in the Inventory list."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Confirm Correction\" is offered."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "No error message shows, and \"Closed period correction waiting for confirmation\" goes away on the \"94801-A1\" row.",
+     "Exactly one additional vendor invoice of 94801 is listed: \"94801-A1\" at $10.00 (10 × $1.00). There is no \"94801-A2\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Avg Cost reads $9.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R13)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now names the row to open, \"94801-A1\", and says how to see that only one correction was posted.",
+  "sources": [
+   "S13-R56",
+   "S13-R16",
+   "S9-R13"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S9-49",
+  "tms_id": 10007076,
+  "title": "Double-clicking Discard Correction discards once with no error",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
+   "Work at a location that uses Accounting Hub with Fiscal Period Closure live, where November 2026 is closed and December 2026 is the first open period.",
+   "Have a vendor created for this test, \"PR-S9-49 Vendor\", with no default tax.",
+   "Have an inventory part created for this test, \"PR-S9-49 Rotor\", with no other stock at this location.",
+   "Have 10 × \"PR-S9-49 Rotor\" received at $8.00 on vendor invoice 94901 from \"PR-S9-49 Vendor\", dated November 10, 2026, unpaid, so Avg Cost reads $8.00.",
+   "Have a correction of vendor invoice 94901 from $8.00 to $9.00 saved as \"94901-A1\" and waiting with \"Closed period correction waiting for confirmation\"."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open the ⋮ menu on the \"94901-A1\" row.",
+   "Click \"Discard Correction\".",
+   "Double-click \"Discard Correction\" in the confirmation.",
+   "Open vendor invoice 94901.",
+   "Click \"History\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Discard Correction\" is offered."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The confirmation opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The \"94901-A1\" row is no longer listed.",
+     "No error message shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The vendor invoice totals $80.00."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Exactly one entry says that the correction was discarded."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R13)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now names the row to open, \"94901-A1\", and opens History to count the discard entries.",
+  "sources": [
+   "S13-R56",
+   "S9-R13"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S9-56",
+  "tms_id": 10007083,
+  "title": "The Sales report leaves vendor freight out and counts customer freight",
+  "preconditions": [
+   "Sign in as a user whose role has 'Reports → View' and 'See Financial Data'.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Work at one location where your role has these permissions.",
+   "Have a work order created for this test for customer \"PR-S9-56 Customer\", with one part, \"PR-S9-56 Starter\" (quantity 1, cost $100.00, price $150.00), no labor, no other fee, no discount, no shop supplies and no tax. It was received with $10.00 vendor freight and \"Charge freight to customers\" ticked, so it has a $10.00 Freight line, and it was invoiced today for $160.00 ($150.00 + $10.00).",
+   "Make sure the \"Parts Cost\" and \"Adjustments\" columns are shown on the Sales report."
+  ],
+  "steps": [
+   "Click \"Reports\" in the top menu.",
+   "Open the \"Sales\" report.",
+   "Set its dates to today."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Sales report opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order for \"PR-S9-56 Customer\" is listed.",
+     "Its Parts Cost reads $100.00, not $110.00: the vendor freight is not part of the cost.",
+     "Its Adjustments reads $10.00: the customer's Freight line."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R3) SV-13724 (S11-R21)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The two columns must be shown before you read them, nothing else on the job may count as an adjustment, and the test is run around midday so \"today\" is one day.",
+  "sources": [
+   "S9-R3",
+   "S11-R21",
+   "comment 1105199142 item 42"
+  ],
+  "covers": [
+   {
+    "from": "PR-F5-4-07",
+    "step": "Adjustments shows only the Freight line: step 3. Its set-up (columns shown, no other fee, no discount, no tax, midday) is in the preconditions."
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S9-59",
+  "tms_id": 10007086,
+  "title": "A confirmed $0.00 cost is kept apart from a blank cost",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Have a vendor created for this test, \"PR-S9-59 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S9-59 Customer\", with part lines \"PR-S9-59 Free Clip\" (quantity 1, no cost, price $5.00) and \"PR-S9-59 Fan\" (quantity 1, no cost, price $80.00).",
+   "Order those parts from \"PR-S9-59 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-59 Fan\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 95901.",
+   "In the Cost box of \"PR-S9-59 Free Clip\", type 0.00.",
+   "Click \"Receive Parts (2)\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice 95901.",
+   "Click \"Edit Vendor Invoice\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 95901.",
+     "The Cost boxes of \"PR-S9-59 Free Clip\" and \"PR-S9-59 Fan\" are empty, each with an amber border and the hint \"Cost missing\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "That Cost box shows $0.00000 and its amber border goes away."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts closes with no error message: the blank cost of \"PR-S9-59 Fan\" does not stop the save."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The vendor invoice opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-S9-59 Free Clip\" shows cost $0.00000 with no amber border.",
+     "\"PR-S9-59 Fan\" shows an empty Cost box with the amber hint \"Cost missing\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-N3 S13-R70)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The amber hint is now checked while Receive Parts is still open, not after it has closed.",
+  "sources": [
+   "S13-R70",
+   "S9-N3",
+   "S6-R22"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S9-60",
+  "tms_id": 10007087,
+  "title": "A Quick Receive job line saved with no cost takes the matrix price",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
+   "Have a work order created for this test for customer \"PR-S9-60 Customer\", with one approved line. Use \"Quick Receive\" on Tasks to receive the part \"PR-S9-60 Gauge\" (quantity 1) onto it, on vendor invoice 96001 from any vendor, with Cost left blank and Sell Price $18.00."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice 96001.",
+   "Click \"Edit Vendor Invoice\".",
+   "In the Cost box of \"PR-S9-60 Gauge\", type 20.00.",
+   "Click \"Save Vendor Invoice\".",
+   "Open the work order for \"PR-S9-60 Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The vendor invoice shows the line cost missing."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Edit Vendor Invoice opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Cost box shows $20.00000."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice 96001 saved.\" shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-S9-60 Gauge\" shows cost $20.00 and price $30.00 ($20.00 + 50%), not the $18.00 it had before."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R24), SV-13719 (S6-R46)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost box in Edit Vendor Invoice reads with five decimals, and the exact saved message is given.",
+  "sources": [
+   "PO answer, question 34 on the PO and Receiving question page (vendor invoice page and Edit Vendor Invoice show five decimals)",
+   "S9-R24",
+   "S13-R16"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S9-61",
+  "tms_id": 10007088,
+  "title": "A blank or $0.00 received cost never changes a line's price",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Have a vendor created for this test, \"PR-S9-61 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S9-61 Customer\", with part lines \"PR-S9-61 Fan\" (quantity 1, no cost, price $90.00) and \"PR-S9-61 Clip\" (quantity 1, cost $10.00, price $25.00).",
+   "Order those parts from \"PR-S9-61 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-61 Fan\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 96101.",
+   "In the Cost box of \"PR-S9-61 Clip\", replace $10.00000 with 0.00.",
+   "Click \"Receive Parts (2)\".",
+   "Open the work order for \"PR-S9-61 Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 96101."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box shows $0.00000."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S9-61 Fan\" shows no cost and still has price $90.00.",
+     "\"PR-S9-61 Clip\" shows cost $0.00 and still has price $25.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R20 S9-N3)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost box reads with five decimals, and \"no cost\" is written plainly.",
+  "sources": [
+   "S6-R22",
+   "S9-R20",
+   "S9-N3"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-TP-C-03",
+  "tms_id": 10007967,
+  "title": "A $0.00-cost part with no price takes the matrix price at its new cost",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
+   "Have a vendor created for this test, \"PR-TP-C-03 Vendor\", with no default tax.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
+   "Have a work order created for this test for customer \"PR-TP-C-03 Customer\", with part lines \"PR-TP-C-03 Cap\" (quantity 1, cost $0.00, no price) and \"PR-TP-C-03 Clip\" (quantity 1, cost $0.00, price $0.00).",
+   "Order those parts from \"PR-TP-C-03 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-TP-C-03 Cap\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 990003.",
+   "In the Cost box of \"PR-TP-C-03 Cap\", replace $0.00000 with 40.00.",
+   "In the Cost box of \"PR-TP-C-03 Clip\", replace $0.00000 with 20.00.",
+   "Click \"Receive Parts (2)\".",
+   "Open the work order for \"PR-TP-C-03 Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 990003."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box shows $40.00000."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Cost box shows $20.00000."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"PR-TP-C-03 Cap\" shows cost $40.00 and price $60.00 ($40.00 + 50%).",
+     "\"PR-TP-C-03 Clip\" shows cost $20.00 and price $30.00 ($20.00 + 50%)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R1 S9-R2)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost boxes now read with five decimals, because Receive Parts shows every unit cost that way.",
+  "sources": [
+   "S6-R22",
+   "comment 1105199142 item 6"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-TP-C-06",
+  "tms_id": 10007969,
+  "title": "Receiving at a new cost puts no price on a No Charge work order",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-TP-C-06 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-TP-C-06 Customer\", with one approved line holding \"PR-TP-C-06 Lamp\" (quantity 1, cost $40.00, price $60.00), marked \"No Charge\" with a category chosen.",
+   "Have \"PR-TP-C-06 Lamp\" ordered from \"PR-TP-C-06 Vendor\" and not received."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick \"PR-TP-C-06 Lamp\".",
+   "Click \"Receive\".",
+   "Type \"PR-TP-C-06-INV\" in \"Vendor Invoice #\".",
+   "Change the Cost of \"PR-TP-C-06 Lamp\" to 44.00.",
+   "Click \"Receive Parts (1)\".",
+   "Open the work order for \"PR-TP-C-06 Customer\" from \"Work Orders\" in the top menu.",
+   "Click the \"Parts\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-TP-C-06 Lamp\" is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-TP-C-06 Lamp\" is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens with \"PR-TP-C-06 Lamp\" at Cost $40.00000."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-TP-C-06-INV\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Cost reads $44.00000."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The receipt saves and Tasks shows again."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"PR-TP-C-06 Lamp\" is received with cost $44.00.",
+     "No sell price shows on the part: neither the old $60.00 nor $66.00 ($44.00 × $60.00 ÷ $40.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R21)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The costs in Receive Parts now read with five decimals, because Receive Parts shows every unit cost that way.",
+  "sources": [
+   "S6-R22",
+   "S9-R21"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-TP-C-07",
+  "tms_id": 10007970,
+  "title": "A No Charge line stays at $0.00 while the billable line reprices",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+   "Work at one location where your role has these permissions.",
+   "Have a vendor created for this test, \"PR-TP-C-07 Vendor\", with no default tax.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
+   "Have a work order created for this test for customer \"PR-TP-C-07 Customer\", with the part \"PR-TP-C-07 Lamp\" (quantity 1, cost $40.00, price $60.00) on one line and \"PR-TP-C-07 Bulb\" (quantity 1, cost $10.00, price $20.00) on another. The bulb's line was then marked with \"Mark as No Charge\", so the bulb shows $0.00.",
+   "Order those parts from \"PR-TP-C-07 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-TP-C-07 Lamp\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 990007.",
+   "In the Cost box of \"PR-TP-C-07 Lamp\", replace $40.00000 with 44.00.",
+   "In the Cost box of \"PR-TP-C-07 Bulb\", replace $10.00000 with 12.00.",
+   "Click \"Receive Parts (2)\".",
+   "Open the work order for \"PR-TP-C-07 Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 990007."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box shows $44.00000."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Cost box shows $12.00000."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"PR-TP-C-07 Lamp\" shows cost $44.00 and price $66.00 ($44.00 × $60.00 ÷ $40.00).",
+     "\"PR-TP-C-07 Bulb\" shows cost $12.00. Its price still reads $0.00, not $24.00 ($12.00 × $20.00 ÷ $10.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R21 S9-R1)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost boxes now read with five decimals, because Receive Parts shows every unit cost that way.",
+  "sources": [
+   "S6-R22",
+   "S9-R21",
+   "S9-R1"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-TP-C-04",
+  "tms_id": 10008014,
+  "title": "A $0.00-cost part that has a price is priced again when a cost is entered",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
+   "Have a vendor created for this test, \"PR-TP-C-04 Vendor\", with no default tax.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
+   "Have a work order created for this test, not invoiced, for customer \"PR-TP-C-04 Customer\", with a part line \"PR-TP-C-04 Cap\" (quantity 1, cost $0.00, price $30.00).",
+   "Order \"PR-TP-C-04 Cap\" from \"PR-TP-C-04 Vendor\" so it sits on a placed PO that is not yet received.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-TP-C-04 Cap\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 990004.",
+   "In the Cost box of \"PR-TP-C-04 Cap\", replace $0.00000 with 40.00.",
+   "Click \"Receive Parts (1)\".",
+   "Open the work order for \"PR-TP-C-04 Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 990004."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box shows $40.00000."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-TP-C-04 Cap\" shows cost $40.00.",
+     "Its price reads $60.00 ($40.00 + 50%), not the $30.00 it had before."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R1 S9-R2)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost box now reads with five decimals, because Receive Parts shows every unit cost that way.",
+  "sources": [
+   "S6-R22",
+   "comment 1105199142 item 6"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "\"check\" item confirmed: step 2 is in Receive Parts."
+ },
+ {
+  "key": "PR-A2-01",
+  "tms_id": 10008015,
+  "title": "A part on a tier customer's work order is priced by its tier at a new cost",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work orders → Create & Edit', 'Work order lines → Create & Edit' and 'Work orders → Order parts'.",
+   "Work at one location where your role has these permissions.",
+   "Have a pricing tier created for this test, \"PR-A2-01 Fleet\". In the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\"), the Default column marks up every cost from $0.00 to $1,000.00 by Markup % 50, and the \"PR-A2-01 Fleet\" column by Markup % 20.",
+   "Have a vendor created for this test, \"PR-A2-01 Vendor\", with no default tax.",
+   "Have a customer created for this test, \"PR-A2-01 Customer\", with its work order tier set to \"PR-A2-01 Fleet\".",
+   "Have a work order created for this test for \"PR-A2-01 Customer\" with part \"PR-A2-01 Pad\" (quantity 1, cost $60.00, price $72.00, which the tier gave it).",
+   "Order \"PR-A2-01 Pad\" from \"PR-A2-01 Vendor\", nothing received.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-A2-01 Pad\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 240001.",
+   "In the Cost box of \"PR-A2-01 Pad\", replace $60.00000 with 50.00.",
+   "Click \"Receive Parts (1)\".",
+   "Open the work order for \"PR-A2-01 Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 240001."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box shows $50.00000.",
+     "The notice \"Updating the cost also updates the sell price.\" appears."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-A2-01 Pad\" shows cost $50.00 and price $60.00 ($50.00 + 20%), not $75.00 from the Default column."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R1)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost box now reads with five decimals, because Receive Parts shows every unit cost that way.",
+  "sources": [
+   "S6-R22",
+   "comment 1105199142 item 6"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-A2-02",
+  "tms_id": 10008016,
+  "title": "A part on a tier customer's part sale is priced by its tier at a new cost",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part sales → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Have a pricing tier created for this test, \"PR-A2-02 Fleet\". In the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\"), the Default column marks up every cost from $0.00 to $1,000.00 by Markup % 50, and the \"PR-A2-02 Fleet\" column by Markup % 20.",
+   "Have a vendor created for this test, \"PR-A2-02 Vendor\", with no default tax.",
+   "Have a customer created for this test, \"PR-A2-02 Customer\", with its Part Sales tier set to \"PR-A2-02 Fleet\" and its work order tier left on Default.",
+   "Have a part sale created for this test for \"PR-A2-02 Customer\" with part \"PR-A2-02 Pad\" (quantity 1, cost $60.00, price $72.00, which the tier gave it), authorized.",
+   "Order \"PR-A2-02 Pad\" from \"PR-A2-02 Vendor\", nothing received.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-A2-02 Pad\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 240002.",
+   "In the Cost box of \"PR-A2-02 Pad\", replace $60.00000 with 50.00.",
+   "Click \"Receive Parts (1)\".",
+   "Open the part sale for \"PR-A2-02 Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 240002."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box shows $50.00000."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-A2-02 Pad\" shows cost $50.00 and price $60.00 ($50.00 + 20%), not $75.00 from the Default column."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R1)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost box now reads with five decimals, because Receive Parts shows every unit cost that way.",
+  "sources": [
+   "S6-R22",
+   "comment 1105199142 item 6"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-A2-03",
+  "tms_id": 10008017,
+  "title": "A part's first cost is priced by the customer's tier, not Default",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work orders → Create & Edit', 'Work order lines → Create & Edit' and 'Work orders → Order parts'.",
+   "Work at one location where your role has these permissions.",
+   "Have a pricing tier created for this test, \"PR-A2-03 Fleet\". In the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\"), the Default column marks up every cost from $0.00 to $1,000.00 by Markup % 50, and the \"PR-A2-03 Fleet\" column by Markup % 20.",
+   "Have a vendor created for this test, \"PR-A2-03 Vendor\", with no default tax.",
+   "Have a customer created for this test, \"PR-A2-03 Customer\", with its work order tier set to \"PR-A2-03 Fleet\".",
+   "Have a work order created for this test for \"PR-A2-03 Customer\" with part \"PR-A2-03 Hose\" (quantity 1, no cost, no price).",
+   "Order \"PR-A2-03 Hose\" from \"PR-A2-03 Vendor\", nothing received.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-A2-03 Hose\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 240003.",
+   "In the Cost box of \"PR-A2-03 Hose\", type 40.00.",
+   "Click \"Receive Parts (1)\".",
+   "Open the work order for \"PR-A2-03 Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 240003."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Cost box shows $40.00000."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-A2-03 Hose\" shows cost $40.00 and price $48.00 ($40.00 + 20%), not $60.00 from the Default column."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R2)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Cost box now reads with five decimals, because Receive Parts shows every unit cost that way.",
+  "sources": [
+   "S6-R22",
+   "comment 1105199142 item 6"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "\"check\" item confirmed: step 2 is in Receive Parts."
+ },
+ {
+  "key": "PR-S9-63",
+  "tms_id": 10008114,
+  "title": "A closed-period part number change waits for Confirm Correction",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
+   "Work at a location that uses Accounting Hub with Fiscal Period Closure live, where November 2026 is closed and December 2026 is the first open period.",
+   "Have a vendor created for this test, \"PR-S9-63 Vendor\", with no default tax.",
+   "Have two inventory parts with In Stock 0, \"PR-S9-63 Filter\" and \"PR-S9-63 Filter B\".",
+   "Have 2 × \"PR-S9-63 Filter\" received at $20.00 on vendor invoice 96301 from \"PR-S9-63 Vendor\", dated November 10, 2026, total $40.00, paid in full, so In Stock of \"PR-S9-63 Filter\" reads 2."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice 96301.",
+   "Click \"Edit Vendor Invoice\".",
+   "Change the line part number to \"PR-S9-63 Filter B\".",
+   "Click \"Save Vendor Invoice\".",
+   "Open the \"PR-S9-63 Filter\" part from Inventory.",
+   "Open vendor invoice 96301 again.",
+   "Click \"Confirm Correction\".",
+   "Click \"History\".",
+   "Open the \"PR-S9-63 Filter B\" part from Inventory."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The vendor invoice shows as paid, total $40.00."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The page turns into the form."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The line shows \"PR-S9-63 Filter B\" and the total still reads $40.00."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The change saves with \"Closed period correction waiting for confirmation\" and \"Confirm Correction\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "In Stock still reads 2."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"Confirm Correction\" shows."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The \"Closed period correction waiting for confirmation\" reason goes away."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The history shows the old part number \"PR-S9-63 Filter\" and the new one \"PR-S9-63 Filter B\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "In Stock reads 2 (0 + 2)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R13 S9-R12), SV-13726 (S13-R16)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The save button is now named: the total stays $40.00, so it is still \"Save Vendor Invoice\".",
+  "sources": [
+   "S13-R16",
+   "S9-R13"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-F5-5-21",
+  "tms_id": 10008344,
+  "title": "The Sales report shows Cost Pending only when a part's cost is missing",
+  "preconditions": [
+   "Sign in as a user whose role has 'Reports → View' and 'See Financial Data'.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Work at one location where your role has these permissions.",
+   "Have a work order for \"PR-F5-5-21 Customer\" with one part, \"PR-F5-5-21 Clip\" (quantity 1, price $25.00), no labor, no shop supplies and no tax. Its cost was typed as 0.00 on Receive Parts by a user who has 'See Financial Data', and the work order was invoiced today for $25.00.",
+   "Have a work order for \"PR-F5-5-21 Found Customer\" with one part, \"PR-F5-5-21 Bracket\" (quantity 1, Source \"Found\", price $30.00), no labor, no shop supplies and no tax, invoiced today for $30.00.",
+   "Have an inventory part created for this test, \"PR-F5-5-21 Bulb\", with 2 in stock, both received with a blank cost, and no other stock.",
+   "Have a work order for \"PR-F5-5-21 Stock Customer\" with 1 \"PR-F5-5-21 Bulb\" picked from that stock at $0.00 (price $20.00), no labor, no shop supplies and no tax, invoiced today for $20.00."
+  ],
+  "steps": [
+   "Click \"Reports\" in the top menu.",
+   "Open the \"Sales\" report.",
+   "Set its dates to today."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Sales report opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order for \"PR-F5-5-21 Customer\" is listed. Its Parts Cost reads $0.00, its Profit $25.00 ($25.00 − $0.00) and its Margin 100% ($25.00 ÷ $25.00).",
+     "\"Cost Pending\" does not show on that row.",
+     "The work order for \"PR-F5-5-21 Found Customer\" is listed with revenue $30.00. \"Cost Pending\" does not show in its Parts Cost, Parts Margin, Profit or Margin.",
+     "The work order for \"PR-F5-5-21 Stock Customer\" is listed with revenue $20.00. Its Parts Cost, Parts Margin, Profit and Margin each show \"Cost Pending\". Its Profit does not show $20.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R14 S9-N3), PRD Validation Q22",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Two more invoiced jobs are read on the same report: one with a Found part and one with a stock part that never had a cost.",
+  "sources": [
+   "S9-R14",
+   "S9-N3",
+   "comment 1105199142 items 44, 46, 59"
+  ],
+  "covers": [
+   {
+    "from": "PR-F5-5-22",
+    "step": "Step 3, the \"PR-F5-5-21 Found Customer\" row."
+   },
+   {
+    "from": "PR-F5-5-32",
+    "step": "Step 3, the \"PR-F5-5-21 Stock Customer\" row."
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-F5-5-24",
+  "tms_id": 10008347,
+  "title": "Service Advisor Analysis shows Cost Pending for a missing part cost",
+  "preconditions": [
+   "Sign in as a user whose role has 'Reports → View' and 'See Financial Data'.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Work at one location where your role has these permissions.",
+   "Have a user created for this test, \"PR-F5-5-24 Advisor\", who is the service advisor on no other work order invoiced today.",
+   "Have a work order for \"PR-F5-5-24 Customer\" with \"PR-F5-5-24 Advisor\" as its service advisor and with one part, \"PR-F5-5-24 Pump\" (quantity 1, price $200.00), received with a blank cost, and 1 hour of labor sold for $100.00, no shop supplies and no tax, invoiced today for $300.00.",
+   "Have a second user created for this test, \"PR-F5-5-24 Advisor B\", who is the service advisor on no other work order invoiced today.",
+   "Have a work order for \"PR-F5-5-24 Customer B\", with \"PR-F5-5-24 Advisor B\" as its service advisor, holding \"PR-F5-5-24 Starter\" (quantity 1, cost $200.00, sold for $300.00) and \"PR-F5-5-24 Pump B\" (quantity 1, received with a blank cost, sold for $200.00). It has no labor, no shop supplies and no tax, and it was invoiced today for $500.00."
+  ],
+  "steps": [
+   "Click \"Reports\" in the top menu.",
+   "Open the \"Service Advisor Analysis\" report.",
+   "Set its dates to today."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Service Advisor Analysis report opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "On the \"PR-F5-5-24 Advisor\" row, Parts Cost, Parts Profit and Parts Margin each show just \"Cost Pending\", with no amount.",
+     "On the same row, Total Profit shows the labor profit, with \"Cost Pending\" beside it.",
+     "On the same row, Total Margin shows the labor only (labor profit ÷ $100.00 of labor), with \"Cost Pending\" beside it. The $200.00 of the pump is left out.",
+     "On the same row, the revenue and labor columns show amounts, not \"Cost Pending\": the labor revenue is $100.00.",
+     "The \"PR-F5-5-24 Advisor B\" row shows revenue of $500.00 ($300.00 + $200.00).",
+     "On that second row, Parts Cost reads $200.00 with \"Cost Pending\" beside it.",
+     "On that second row, Parts Profit and Total Profit each read $100.00 ($300.00 − $200.00) with \"Cost Pending\" beside it.",
+     "On that second row, Parts Margin and Total Margin each read 33.3% ($100.00 ÷ $300.00), or 33% or 33.33% depending on the decimals shown, with \"Cost Pending\" beside it, not 60% or 20%."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R14 S9-R8)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "A second service advisor is read on the same report: one with a known and a missing cost, whose known amount shows with \"Cost Pending\" beside it.",
+  "sources": [
+   "comment 1105920184 item 134",
+   "PO answer Q155 of 28 Dec 2026",
+   "comment 1105199142 item 59"
+  ],
+  "covers": [
+   {
+    "from": "PR-F8-3-46",
+    "step": "Step 3, the \"PR-F5-5-24 Advisor B\" row."
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-F5-5-25",
+  "tms_id": 10008348,
+  "title": "Sales By Customer shows Cost Pending for a missing part cost",
+  "preconditions": [
+   "Sign in as a user whose role has 'Reports → View' and 'See Financial Data'.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Work at one location where your role has these permissions.",
+   "Have a work order for \"PR-F5-5-25 Customer\" with one part, \"PR-F5-5-25 Pump\" (quantity 1, price $200.00), received with a blank cost, and 1 hour of labor sold for $100.00, no shop supplies and no tax, invoiced today for $300.00.",
+   "Have two part sales with no tax for \"PR-F5-5-25 Customer B\", invoiced today: one with \"PR-F5-5-25 Starter\" (quantity 1, cost $200.00, sold for $300.00) and one with \"PR-F5-5-25 Pump B\" (quantity 1, received with a blank cost, sold for $200.00)."
+  ],
+  "steps": [
+   "Click \"Reports\" in the top menu.",
+   "Open the \"Sales By Customer\" report.",
+   "Set its dates to today."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Sales By Customer report opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "On the \"PR-F5-5-25 Customer\" row, Parts Margin shows just \"Cost Pending\", with no amount.",
+     "On the same row, Margin shows the same amount as Labor Margin, with \"Cost Pending\" beside it.",
+     "On the same row, Margin % shows the labor only (Labor Margin ÷ $100.00 of labor), with \"Cost Pending\" beside it. The $200.00 of the pump is left out.",
+     "On the same row, the revenue and labor columns show amounts, not \"Cost Pending\": the labor revenue is $100.00.",
+     "The \"PR-F5-5-25 Customer B\" row shows revenue of $500.00 ($300.00 + $200.00).",
+     "On that second row, Parts Margin and Margin each read $100.00 ($300.00 − $200.00) with \"Cost Pending\" beside it. Neither shows only \"Cost Pending\", and neither reads $300.00.",
+     "On that second row, Margin % reads 33.3% ($100.00 ÷ $300.00), or 33% or 33.33% depending on the decimals shown, with \"Cost Pending\" beside it, not 60% or 20%."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R14 S9-R8)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "A second customer is read on the same report: one with a known and a missing cost, whose known amount shows with \"Cost Pending\" beside it.",
+  "sources": [
+   "comment 1105920184 item 134",
+   "PO answer Q155 of 28 Dec 2026",
+   "comment 1105199142 item 59"
+  ],
+  "covers": [
+   {
+    "from": "PR-F8-3-42",
+    "step": "Step 3, the \"PR-F5-5-25 Customer B\" row."
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-F5-5-26",
+  "tms_id": 10008349,
+  "title": "Sales By Representative shows Cost Pending for a missing part cost",
+  "preconditions": [
+   "Sign in as a user whose role has 'Reports → View' and 'See Financial Data'.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Work at one location where your role has these permissions.",
+   "Have a user created for this test, \"PR-F5-5-26 Rep\", who is the sales representative on no other invoice today.",
+   "Have a work order for \"PR-F5-5-26 Customer\", with \"PR-F5-5-26 Rep\" as its sales representative and one part, \"PR-F5-5-26 Pump\" (quantity 1, price $200.00), received with a blank cost, and 1 hour of labor sold for $100.00, no shop supplies and no tax, invoiced today for $300.00.",
+   "Have a second user created for this test, \"PR-F5-5-26 Rep B\", who is the sales representative on no other invoice today.",
+   "Have a work order for \"PR-F5-5-26 Customer B\", with \"PR-F5-5-26 Rep B\" as its sales representative, holding \"PR-F5-5-26 Starter\" (quantity 1, cost $200.00, sold for $300.00) and \"PR-F5-5-26 Pump B\" (quantity 1, received with a blank cost, sold for $200.00). It has no labor, no shop supplies and no tax, and it was invoiced today for $500.00."
+  ],
+  "steps": [
+   "Click \"Reports\" in the top menu.",
+   "Open the \"Sales By Representative\" report.",
+   "Set its dates to today."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Sales By Representative report opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "On the \"PR-F5-5-26 Rep\" row, Parts Margin shows just \"Cost Pending\", with no amount.",
+     "On the same row, Margin shows the same amount as Labor Margin, with \"Cost Pending\" beside it.",
+     "On the same row, Margin % shows the labor only (Labor Margin ÷ $100.00 of labor), with \"Cost Pending\" beside it. The $200.00 of the pump is left out.",
+     "On the same row, the revenue and labor columns show amounts, not \"Cost Pending\": the labor revenue is $100.00.",
+     "The \"PR-F5-5-26 Rep B\" row shows revenue of $500.00 ($300.00 + $200.00).",
+     "On that second row, Parts Margin and Margin each read $100.00 ($300.00 − $200.00) with \"Cost Pending\" beside it. Neither shows only \"Cost Pending\", and neither reads $300.00.",
+     "On that second row, Margin % reads 33.3% ($100.00 ÷ $300.00), or 33% or 33.33% depending on the decimals shown, with \"Cost Pending\" beside it, not 60% or 20%."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R14 S9-R8)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "A second sales representative is read on the same report: one with a known and a missing cost, whose known amount shows with \"Cost Pending\" beside it.",
+  "sources": [
+   "comment 1105920184 item 134",
+   "PO answer Q155 of 28 Dec 2026",
+   "comment 1105199142 item 59"
+  ],
+  "covers": [
+   {
+    "from": "PR-F8-3-43",
+    "step": "Step 3, the \"PR-F5-5-26 Rep B\" row."
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-F5-5-27",
+  "tms_id": 10008350,
+  "title": "Sales By Tier shows Cost Pending for a missing part cost",
+  "preconditions": [
+   "Sign in as a user whose role has 'Reports → View' and 'See Financial Data'.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Work at one location where your role has these permissions.",
+   "Have a pricing tier created for this test, \"PR-F5-5-27 Fleet\", used by \"PR-F5-5-27 Customer\" only.",
+   "Have a work order for \"PR-F5-5-27 Customer\" with one part, \"PR-F5-5-27 Pump\" (quantity 1, price $200.00), received with a blank cost, no labor, no shop supplies and no tax, invoiced today for $200.00.",
+   "Have a second pricing tier created for this test, \"PR-F5-5-27 Fleet B\", used by \"PR-F5-5-27 Customer B\" only.",
+   "Have a work order for \"PR-F5-5-27 Customer B\", holding \"PR-F5-5-27 Starter\" (quantity 1, cost $200.00, sold for $300.00) and \"PR-F5-5-27 Pump B\" (quantity 1, received with a blank cost, sold for $200.00). It has no labor, no shop supplies and no tax, and it was invoiced today for $500.00."
+  ],
+  "steps": [
+   "Click \"Reports\" in the top menu.",
+   "Open the \"Sales By Tier\" report.",
+   "Set its dates to today."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Sales By Tier report opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "On the \"PR-F5-5-27 Fleet\" row, Parts Cost, Parts Margin and Parts Margin % each show just \"Cost Pending\", with no amount.",
+     "On the same row, revenue still shows $200.00.",
+     "The \"PR-F5-5-27 Fleet B\" row shows revenue of $500.00 ($300.00 + $200.00).",
+     "On that second row, Parts Cost reads $200.00 with \"Cost Pending\" beside it.",
+     "On that second row, Parts Margin reads $100.00 ($300.00 − $200.00) with \"Cost Pending\" beside it.",
+     "On that second row, Parts Margin % reads 33.3% ($100.00 ÷ $300.00), or 33% or 33.33% depending on the decimals shown, with \"Cost Pending\" beside it, not 60% or 20%."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R14 S9-R8)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "A second tier is read on the same report: one with a known and a missing cost, whose known amount shows with \"Cost Pending\" beside it.",
+  "sources": [
+   "comment 1105920184 item 134",
+   "PO answer Q155 of 28 Dec 2026",
+   "comment 1105199142 item 59"
+  ],
+  "covers": [
+   {
+    "from": "PR-F8-3-44",
+    "step": "Step 3, the \"PR-F5-5-27 Fleet B\" row."
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-F5-5-28",
+  "tms_id": 10008351,
+  "title": "Sales By Category shows Cost Pending for a missing part cost",
+  "preconditions": [
+   "Sign in as a user whose role has 'Reports → View' and 'See Financial Data'.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Work at one location where your role has these permissions.",
+   "Have a part category created for this test, \"PR-F5-5-28 Pumps\", used by \"PR-F5-5-28 Pump\" only.",
+   "Have a work order for \"PR-F5-5-28 Customer\" with one part, \"PR-F5-5-28 Pump\" (quantity 1, price $200.00), received with a blank cost, no labor, no shop supplies and no tax, invoiced today for $200.00.",
+   "Have a second part category created for this test, \"PR-F5-5-28 Engine\", used by \"PR-F5-5-28 Starter\" and \"PR-F5-5-28 Pump B\" only.",
+   "Have a work order for \"PR-F5-5-28 Customer B\", holding \"PR-F5-5-28 Starter\" (quantity 1, cost $200.00, sold for $300.00) and \"PR-F5-5-28 Pump B\" (quantity 1, received with a blank cost, sold for $200.00). It has no labor, no shop supplies and no tax, and it was invoiced today for $500.00."
+  ],
+  "steps": [
+   "Click \"Reports\" in the top menu.",
+   "Open the \"Sales By Category\" report.",
+   "Set its dates to today."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Sales By Category report opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "On the \"PR-F5-5-28 Pumps\" row, Parts Cost, Parts Margin and Parts Margin % each show just \"Cost Pending\", with no amount.",
+     "On the same row, revenue still shows $200.00.",
+     "The \"PR-F5-5-28 Engine\" row shows revenue of $500.00 ($300.00 + $200.00).",
+     "On that second row, Parts Cost reads $200.00 with \"Cost Pending\" beside it.",
+     "On that second row, Parts Margin reads $100.00 ($300.00 − $200.00) with \"Cost Pending\" beside it.",
+     "On that second row, Parts Margin % reads 33.3% ($100.00 ÷ $300.00), or 33% or 33.33% depending on the decimals shown, with \"Cost Pending\" beside it, not 60% or 20%."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R14 S9-R8)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "A second category is read on the same report: one with a known and a missing cost, whose known amount shows with \"Cost Pending\" beside it.",
+  "sources": [
+   "comment 1105920184 item 134",
+   "PO answer Q155 of 28 Dec 2026",
+   "comment 1105199142 item 59"
+  ],
+  "covers": [
+   {
+    "from": "PR-F8-3-45",
+    "step": "Step 3, the \"PR-F5-5-28 Engine\" row."
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-F5-5-41",
+  "tms_id": 10008365,
+  "title": "Canada QuickBooks: a part number change in a closed month is not held",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
+   "Work at a location whose books are in a Canadian QuickBooks test company (Administration › Integrations › QuickBooks shows it connected), with the books closed through November 30, 2026.",
+   "Have a vendor created for this test, \"PR-F5-5-41 Vendor\", with no default tax.",
+   "Have two inventory parts created for this test with no stock at this location, \"PR-F5-5-41 Filter\" and \"PR-F5-5-41 Filter B\".",
+   "Have 2 \"PR-F5-5-41 Filter\" received at $20.00 on vendor invoice \"F5541-INV\" from \"PR-F5-5-41 Vendor\", dated November 10, 2026, exported to QuickBooks and paid in full with a vendor payment of $40.00."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice \"F5541-INV\".",
+   "Click \"Edit Vendor Invoice\".",
+   "Change the line's part number to \"PR-F5-5-41 Filter B\".",
+   "Click \"Save Vendor Invoice\".",
+   "Click \"History\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
+   "Click \"PR-F5-5-41 Filter B\" in the Inventory list."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "It shows Paid, $40.00."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The page turns into the form."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Total still reads $40.00 (2 × $20.00).",
+     "No \"Credit memo number\" or \"Additional Invoice Number\" shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice F5541-INV saved.\" shows.",
+     "The vendor invoice still reads Paid, $40.00. \"Closed period correction waiting for confirmation\" does not show."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The change shows the old part number \"PR-F5-5-41 Filter\" and the new one \"PR-F5-5-41 Filter B\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "In Stock reads 2 straight away."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R13) SV-13726 (S13-R16 S13-R64), PRD Validation Q67",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The country of the QuickBooks company is now named.",
+  "sources": [
+   "Rule 158",
+   "comment 1105199142 item 5",
+   "PO answer Q67",
+   "S13-R16",
+   "S13-R64"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Canada only, no US twin: there is no tax on it, and tax is the only thing the sources treat differently by country (comment 1105199142 item 5)."
+ },
+ {
+  "key": "PR-F6-2-22",
+  "tms_id": 10008469,
+  "title": "Sell Price is read-only on Receive for a part on a Fixed Line Total line",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-F6-2-22 Napa\".",
+   "Have a work order created for this test for customer \"PR-F6-2-22 Customer\" with one approved line set to Fixed Line Total $250.00, with no labor and two parts, \"PR-F6-2-22 Pad\" and \"PR-F6-2-22 Rotor\" (each quantity 1, cost $60.00), both ordered from \"PR-F6-2-22 Napa\" and not received."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Click the Sell Price of \"PR-F6-2-22 Pad\".",
+   "Click the Cost of \"PR-F6-2-22 Pad\".",
+   "Press Esc.",
+   "Tick \"PR-F6-2-22 Pad\".",
+   "Click \"Receive\".",
+   "Click the Sell of \"PR-F6-2-22 Pad\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-F6-2-22 Pad\" and \"PR-F6-2-22 Rotor\" each show Sell Price $125.00, half of $250.00, because their costs are equal."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Nothing opens to type in: the sell price is read-only."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The cost can be typed over."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The cost still reads $60.00000."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-F6-2-22 Pad\" is ticked."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Receive Parts opens with \"PR-F6-2-22 Pad\" at Cost $60.00000 and Sell $125.00."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Nothing can be typed: the Sell is read-only and still reads $125.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R43) SV-13719 (S6-R29) SV-13722 (S9-R20)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The cost reads with five decimals on the Tasks Receive tab and in Receive Parts.",
+  "sources": [
+   "S1-R19",
+   "S6-R22",
+   "comment 1105920184 item 77"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-F6-3-04",
+  "tms_id": 10008480,
+  "title": "Internal Work Orders shows Cost Pending in a technician's Redo parts cost",
+  "preconditions": [
+   "Sign in as a user whose role has 'Reports → View' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Work at one location where your role has these permissions.",
+   "Have a user created for this test, \"PR-F6-3-04 Tech\", who is the only technician on an invoiced work order for \"PR-F6-3-04 Customer\".",
+   "Have a No Charge work order for \"PR-F6-3-04 Customer\" with the category \"Comeback\" and that invoiced work order as its original work order. It holds one part, \"PR-F6-3-04 Pump\" (quantity 1), received with a blank cost, and it was closed today.",
+   "Have a second user created for this test, \"PR-F6-3-04 Tech B\", who is the only technician on an invoiced work order for \"PR-F6-3-04 Customer B\".",
+   "Have a No Charge work order for \"PR-F6-3-04 Customer B\" with the category \"Comeback\" and that invoiced work order as its original work order. It holds \"PR-F6-3-04 Starter\" (quantity 1, cost $200.00) and \"PR-F6-3-04 Pump B\" (quantity 1, received with a blank cost), and it was closed today."
+  ],
+  "steps": [
+   "Click \"Reports\" in the top menu.",
+   "Open the \"Internal Work Orders\" report.",
+   "Set its dates to today.",
+   "Click the \"By technician\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Internal Work Orders report opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The comeback work order for \"PR-F6-3-04 Customer\" is listed.",
+     "On the row of the comeback work order for \"PR-F6-3-04 Customer B\", Parts cost reads $200.00 with \"Cost Pending\" beside it."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-F6-3-04 Tech\" is listed with 1 comeback line.",
+     "On that row, Redo parts cost shows \"Cost Pending\", not $0.00.",
+     "\"PR-F6-3-04 Tech B\" is listed with Redo parts cost $200.00 and \"Cost Pending\" beside it."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-R14 S9-R8)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "A second technician is read on the same report: one with a known and a missing part cost, whose known amount shows with \"Cost Pending\" beside it.",
+  "sources": [
+   "comment 1105920184 item 134",
+   "PO answer Q155 of 28 Dec 2026",
+   "comment 1105199142 item 59"
+  ],
+  "covers": [
+   {
+    "from": "PR-F8-3-48",
+    "step": "Step 3 (Parts cost on the \"PR-F6-3-04 Customer B\" row) and step 4 (\"PR-F6-3-04 Tech B\")."
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-F8-3-03",
+  "tms_id": null,
+  "title": "A cost corrected after invoicing changes the job's profit in the reports",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Reports → View' and 'See Financial Data'.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Work at one location for the whole test.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-F8-3-03 Vendor\", with no default tax.",
+   "Have a pricing tier created for this test, \"PR-F8-3-03 Tier\", used by \"PR-F8-3-03 Customer\" only.",
+   "Have a user created for this test, \"PR-F8-3-03 Rep\", who is the sales representative on no other invoice today.",
+   "Have a part category created for this test, \"PR-F8-3-03 Pumps\", used by \"PR-F8-3-03 Pump\" only.",
+   "Have a work order for customer \"PR-F8-3-03 Customer\", with \"PR-F8-3-03 Rep\" as its sales representative and with one part, \"PR-F8-3-03 Pump\" (quantity 1, cost $80.00, sell price $120.00), no labor, no shop supplies and no tax. The pump was received at $80.00 on vendor invoice \"PR-F8-3-03-INV\" from \"PR-F8-3-03 Vendor\", which is unpaid. The work order was then invoiced today for $120.00."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-3-03-INV\".",
+   "Click \"Edit Vendor Invoice\".",
+   "Change the cost of \"PR-F8-3-03 Pump\" to 93.00.",
+   "Click \"Save Vendor Invoice\".",
+   "Open the work order for \"PR-F8-3-03 Customer\" from \"Work Orders\" in the top menu.",
+   "Click the \"Parts\" tab.",
+   "Click \"Reports\" in the top menu.",
+   "Open the \"Sales\" report for today.",
+   "From \"Reports\", open the \"Sales By Customer\" report for today.",
+   "From \"Reports\", open the \"Sales By Representative\" report for today.",
+   "From \"Reports\", open the \"Sales By Tier\" report for today.",
+   "From \"Reports\", open the \"Sales By Category\" report for today."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "It reads Unpaid, total $80.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The page turns into the form."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The line Total reads $93.00."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Vendor Invoice PR-F8-3-03-INV saved.\" shows.",
+     "It totals $93.00 and no additional vendor invoice is made."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The work order opens. It is still invoiced for $120.00."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-F8-3-03 Pump\" shows cost $93.00 and sell price $120.00.",
+     "Its margin reads 22.5% ($27.00 ÷ $120.00), or 23% if no decimals show."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Reports page opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "On the row of the work order for \"PR-F8-3-03 Customer\", Parts Cost reads $93.00, not $80.00, and Profit reads $27.00 ($120.00 − $93.00), not $40.00.",
+     "Margin reads 22.5% ($27.00 ÷ $120.00), or 23% if no decimals show.",
+     "Revenue still reads $120.00."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The \"PR-F8-3-03 Customer\" row shows Parts Margin $27.00 ($120.00 − $93.00), not $40.00."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The \"PR-F8-3-03 Rep\" row shows Parts Margin $27.00 ($120.00 − $93.00), not $40.00."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The \"PR-F8-3-03 Tier\" row shows Parts Margin $27.00 ($120.00 − $93.00), not $40.00.",
+     "On the same row, Parts Cost reads $93.00, not $80.00."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The \"PR-F8-3-03 Pumps\" row shows Parts Margin $27.00 ($120.00 − $93.00), not $40.00.",
+     "On the same row, Parts Cost reads $93.00, not $80.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13722 (S9-E3 S9-R12 S9-R18) SV-13726 (S13-R61)",
+  "folder": "Price parts at receipt and complete missing costs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The four other profit reports the PO named are now checked after the correction, and the look at the Sales report before it was dropped.",
+  "sources": [
+   "comment 1105920184 item 109",
+   "PO answer R97",
+   "S9-E3",
+   "S13-R61"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "13 steps with two checks that could stand alone: the job and the Sales report (steps 1 to 9), and the four reports that read stored costs (steps 10 to 13). They share one correction, so they are kept together. A new test, so it has no TMS number yet."
+ }
+]

@@ -1,0 +1,202 @@
+[
+ {
+  "key": "PR-N9-6-01",
+  "tms_id": null,
+  "title": "Delete line on a part sale removes only the Freight line",
+  "preconditions": [
+   "Sign in as a user whose role has 'Part sales → View', 'Part sales → Create & Edit', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at one location where your role has these permissions.",
+   "Make sure this location's sales tax rate is 0%.",
+   "Have a vendor created for this test, \"PR-N9-6-01 Vendor\", with no default tax.",
+   "Have a part sale created for this test for customer \"PR-N9-6-01 Customer\", with \"PR-N9-6-01 Wiper\" (quantity 2, cost $20.00, price $25.00), ordered from \"PR-N9-6-01 Vendor\", received on vendor invoice 960101 with $10.00 freight split evenly and \"Charge freight to customers\" ticked. The part sale is not invoiced."
+  ],
+  "steps": [
+   "Open the part sale for \"PR-N9-6-01 Customer\".",
+   "Open the ⋮ on the Freight row.",
+   "Click \"Delete line\".",
+   "Click \"Delete\" in the confirmation.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice 960101."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Freight row reads $10.00.",
+     "The part sale total reads $60.00 (2 × $25.00 + $10.00)."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"Delete line\" is offered."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Are you sure you want to delete this line? This cannot be undone. The vendor invoice keeps its freight.\" shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Freight line removed.\" shows.",
+     "No Freight row is on the part sale.",
+     "\"PR-N9-6-01 Wiper\" is still on the part sale, quantity 2 at $25.00.",
+     "The part sale total reads $50.00 (2 × $25.00)."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Freight still reads $10.00.",
+     "Total still reads $50.00 (2 × $20.00 + $10.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R25 S11-R24 S11-R3)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "New test: deleting the Freight line on a part sale.",
+  "sources": [
+   "S11-R25",
+   "S11-R24",
+   "S11-R3",
+   "design Main.dc.html, \"Delete line\" dialog"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Searched first: Delete line is tested only on a work order (10007141, 10007172); on a part sale only Edit Freight (10007158) and the Taxable box (10008115)."
+ },
+ {
+  "key": "PR-N9-6-02",
+  "tms_id": null,
+  "title": "US QuickBooks: a taxed Freight line is taxed on the customer invoice",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → View', 'Work order lines → Create & Edit', 'Vendor and order management → Create & Edit', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a US location whose books are in a US QuickBooks test company (Administration › Integrations › QuickBooks shows it connected), and you can sign in to that QuickBooks company.",
+   "Make sure this location's sales tax rate is 8% and parts are taxable.",
+   "Make sure \"Freight Item\" is mapped to an item named \"PR-N9-6-02 Freight\" and \"Fee Item\" to another item.",
+   "Have a vendor created for this test, \"PR-N9-6-02 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-N9-6-02 Customer\", who pays sales tax, with a part line \"PR-N9-6-02 Bolt\" (quantity 1, cost $60.00, price $100.00), a whole-job fee \"PR-N9-6-02 Fee\" of $10.00, taxed (added with \"Add Work Order Fee / Discount\"), and no shop supplies.",
+   "Have its part received from \"PR-N9-6-02 Vendor\" on vendor invoice 960201 with $15.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $15.00 Freight line with Taxable ticked, with its job line complete."
+  ],
+  "steps": [
+   "Open the work order for \"PR-N9-6-02 Customer\".",
+   "Click \"Create Invoice\".",
+   "In the QuickBooks test company, open the exported invoice."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Freight row reads $15.00."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The invoice is created for $135.00: part $100.00 + fee $10.00 + Freight $15.00 + 8% tax $10.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The freight is on it once, on the item \"PR-N9-6-02 Freight\", at $15.00.",
+     "The freight line is taxed in the same way as the line of \"PR-N9-6-02 Fee\".",
+     "Tax reads $10.00 (8% of $125.00).",
+     "The invoice total in QuickBooks reads $135.00, the same as the ShopView invoice."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R21 S11-R22 S11-R12)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "New test: a taxed Freight line on the customer invoice in QuickBooks (US).",
+  "sources": [
+   "S11-R21",
+   "S11-R22",
+   "S11-R12"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Searched first: 10007160 and 10007161 use a 0% tax rate, and no other test reads the tax of a customer invoice in QuickBooks. S11-R21 (Freight is taxed at the job's rate) and S11-R22 (exports as the Freight Item, as fee lines do today) state it; that tax and total in QuickBooks equal ShopView's follows from these and S11-R12, and is not written word for word."
+ },
+ {
+  "key": "PR-N9-6-03",
+  "tms_id": null,
+  "title": "Canada QuickBooks: a taxed Freight line is taxed on the customer invoice",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → View', 'Work order lines → Create & Edit', 'Vendor and order management → Create & Edit', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a Canadian location whose books are in a Canadian QuickBooks test company (Administration › Integrations › QuickBooks shows it connected), and you can sign in to that QuickBooks company.",
+   "Make sure this location's sales tax rate is 5% and parts are taxable.",
+   "Make sure \"Freight Item\" is mapped to an item named \"PR-N9-6-03 Freight\" and \"Fee Item\" to another item.",
+   "Have a vendor created for this test, \"PR-N9-6-03 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-N9-6-03 Customer\", who pays sales tax, with a part line \"PR-N9-6-03 Bolt\" (quantity 1, cost $60.00, price $100.00), a whole-job fee \"PR-N9-6-03 Fee\" of $10.00, taxed (added with \"Add Work Order Fee / Discount\"), and no shop supplies.",
+   "Have its part received from \"PR-N9-6-03 Vendor\" on vendor invoice 960301 with $15.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $15.00 Freight line with Taxable ticked, with its job line complete."
+  ],
+  "steps": [
+   "Open the work order for \"PR-N9-6-03 Customer\".",
+   "Click \"Create Invoice\".",
+   "In the QuickBooks test company, open the exported invoice."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Freight row reads $15.00."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The invoice is created for $131.25: part $100.00 + fee $10.00 + Freight $15.00 + 5% tax $6.25."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The freight is on it once, on the item \"PR-N9-6-03 Freight\", at $15.00.",
+     "The freight line is taxed in the same way as the line of \"PR-N9-6-03 Fee\".",
+     "Tax reads $6.25 (5% of $125.00).",
+     "The invoice total in QuickBooks reads $131.25, the same as the ShopView invoice."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R21 S11-R22 S11-R12)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "New test: a taxed Freight line on the customer invoice in QuickBooks (Canada).",
+  "sources": [
+   "S11-R21",
+   "S11-R22",
+   "S11-R12"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Searched first: 10007160 and 10007161 use a 0% tax rate, and no other test reads the tax of a customer invoice in QuickBooks. S11-R21 (Freight is taxed at the job's rate) and S11-R22 (exports as the Freight Item, as fee lines do today) state it; that tax and total in QuickBooks equal ShopView's follows from these and S11-R12, and is not written word for word."
+ }
+]

@@ -1,0 +1,2930 @@
+[
+ {
+  "key": "PR-S1-01",
+  "tms_id": 10006569,
+  "title": "Tasks sits under Supply Chain and Part Library keeps its name",
+  "preconditions": [
+   "Sign in as a user whose role has 'Part Library and Inventory → View' and 'Vendor and order management → View'.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Look at the Parts left navigation.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "A \"Supply Chain\" group is in the left navigation and holds \"Tasks\".",
+     "The parts catalog entry in the same left navigation reads \"Part Library\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Tasks page opens with the title \"Tasks\" at the top."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715, SV-13729 (S1-R1 S16-R11), INV-01",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The user now also has the Part Library right, because without it the \"Part Library\" entry may not show in the menu.",
+  "sources": [
+   "S16-R11",
+   "S1-R1"
+  ],
+  "covers": [
+   {
+    "from": "PR-INV-001",
+    "step": "step 1 (the menu holds \"Part Library\" and \"Tasks\" under \"Supply Chain\")"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-04",
+  "tms_id": 10006572,
+  "title": "Switching location does not carry ticked parts or show the old location",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'. The user can work at two locations.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor named \"PR-S1-4 Vendor\" at both locations.",
+   "At the first location, have a work order for customer \"PR-S1-4 North\" with one approved line holding part \"PR-S1-4-NORTH\" (vendor \"PR-S1-4 Vendor\", quantity 1, cost $10.00, sell price $20.00), not ordered.",
+   "At the second location, have a work order for customer \"PR-S1-4 South\" with one approved line holding part \"PR-S1-4-SOUTH\" (vendor \"PR-S1-4 Vendor\", quantity 1, cost $10.00, sell price $20.00), not ordered.",
+   "Make the first location the active location.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S1-4\" in Search.",
+   "Expand the work order group for \"PR-S1-4 North\".",
+   "Tick \"PR-S1-4-NORTH\".",
+   "Switch the active location to the second location.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S1-4\" in Search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Only the work order group for \"PR-S1-4 North\" is listed.",
+     "Nothing for \"PR-S1-4 South\" is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S1-4-NORTH\" shows in the group."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The part is ticked and a bar with \"Order\" shows above the table."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The second location becomes active."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Tasks opens on the \"Requested\" tab.",
+     "No bar shows: nothing is ticked."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Only the work order group for \"PR-S1-4 South\" is listed.",
+     "Nothing for \"PR-S1-4 North\" is listed."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715, SV-13716 (S1-N1 S1-R1 S2-R13)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Step 3 now also checks that nothing from the other location is listed before the switch.",
+  "sources": [
+   "S1-R1",
+   "S1-N1"
+  ],
+  "covers": [
+   {
+    "from": "PR-S1-03",
+    "step": "steps 1 to 3"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-06",
+  "tms_id": 10006574,
+  "title": "With ordering not required, approved parts go straight to Receive",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work order lines → Create & Edit' and 'Vendor and order management → Create & Edit'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-6 Vendor\".",
+   "Have a work order for customer \"PR-S1-6 Customer\" with one line that is not approved, holding part \"PR-S1-6-HOSE\" (description \"PR-S1-6 Hose\", quantity 2, vendor \"PR-S1-6 Vendor\", cost $25.00, sell price $40.00).",
+   "Open that work order."
+  ],
+  "steps": [
+   "Click \"Approve\" on the line.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S1-6\" in Search.",
+   "Expand the work order group for \"PR-S1-6 Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The line shows as approved; the part shows \"Awaiting\" with \"Receive\" on the work order."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Tasks opens on the \"Requested\" tab.",
+     "Three tabs show in this order, left to right: \"Requested\", \"Inventory\", \"Receive\".",
+     "No \"Auth To Order\" tab shows. The tab row has no gap where \"Auth To Order\" would be, as in the attached design picture \"flow1-1-22-require-ordering-parts-is-off-no-auth-to-order-tab.png\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The work order group for \"PR-S1-6 Customer\" is listed."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"PR-S1-6-HOSE\" is listed on the Receive tab with vendor \"PR-S1-6 Vendor\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R2 S1-R15 S1-R29)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [
+   "flow1-1-22-require-ordering-parts-is-off-no-auth-to-order-tab.png"
+  ],
+  "changed": "The order of the three tabs and the missing gap are now checked. The user also gets the right to receive, because step 1 looks for \"Receive\" on the work order.",
+  "sources": [
+   "S1-R2",
+   "S1-R15",
+   "S16-R20",
+   "S16-R1"
+  ],
+  "covers": [
+   {
+    "from": "PR-D-03",
+    "step": "step 3"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The role had no receiving right at all, so \"Receive\" in step 1 could be missing for the wrong reason. Added \"Vendor and order management → Create & Edit\" (S16-R20); the removed test used it too."
+ },
+ {
+  "key": "PR-S1-11",
+  "tms_id": 10006579,
+  "title": "On an unapproved line, only the part with no sell price is on Tasks",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'See Financial Data' and 'See Labor Details'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-11 Vendor\".",
+   "Have a work order for customer \"PR-S1-11 Customer\" with one line that is not approved, holding part \"PR-S1-11-RAD\" (description \"PR-S1-11 Radiator\", quantity 1, vendor \"PR-S1-11 Vendor\", cost $200.00, sell price $300.00), so the part is Quoted.",
+   "On the same work order, have a second line that is not approved holding part \"PR-S1-11-CAP\" (description \"PR-S1-11 Cap\", quantity 1, vendor \"PR-S1-11 Vendor\", no cost and no sell price).",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Type \"PR-S1-11\" in Search.",
+   "Expand the work order group for \"PR-S1-11 Customer\".",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S1-11\" in Search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The work order group for \"PR-S1-11 Customer\" is listed and counts 1 part."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Only \"PR-S1-11-CAP\" is listed, with an empty Cost, an empty Sell Price and a blank Margin.",
+     "\"PR-S1-11-RAD\" is not listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"No parts match your search.\" shows: the Quoted radiator is not on Auth To Order either."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R29 S1-R17 S1-R30)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The part with no price is now also checked for an empty Cost, an empty Sell Price and a blank Margin, and the title names both parts.",
+  "sources": [
+   "S1-R17",
+   "S1-R29",
+   "S1-R30",
+   "27 Dec comment, item 28"
+  ],
+  "covers": [
+   {
+    "from": "PR-S1-10",
+    "step": "steps 1 to 3"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-12",
+  "tms_id": 10006580,
+  "title": "Radiator awaiting approval is hidden and the approved hose gets its cost",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-12 Vendor\".",
+   "Have a work order for customer \"PR-S1-12 Customer\" with a line that is not approved holding part \"PR-S1-12-RAD\" (description \"PR-S1-12 Radiator\", quantity 1, vendor \"PR-S1-12 Vendor\", cost $200.00, sell price $300.00).",
+   "On the same work order, have an approved line holding part \"PR-S1-12-HOSE\" (description \"PR-S1-12 Hose\", quantity 2, vendor \"PR-S1-12 Vendor\", no cost, sell price $40.00) and part \"PR-S1-12-CLIP\" (description \"PR-S1-12 Clip\", quantity 1, vendor \"PR-S1-12 Vendor\", cost $0.00, sell price $5.00), both not ordered.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S1-12\" in Search.",
+   "Expand the work order group for \"PR-S1-12 Customer\".",
+   "Click the Cost cell of \"PR-S1-12-HOSE\".",
+   "Type 22.50.",
+   "Click \"Save\" on the row.",
+   "Open the work order from the group's number link."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order group is listed with a count of 2 parts."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Only \"PR-S1-12-HOSE\" and \"PR-S1-12-CLIP\" are listed. \"PR-S1-12-RAD\" is not listed.",
+     "The Cost cell of \"PR-S1-12-HOSE\" shows \"No cost yet\".",
+     "The Cost cell of \"PR-S1-12-CLIP\" shows $0.00, not \"No cost yet\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The cell's text is selected so it can be typed over."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The cell shows 22.50 and an amber \"Unsaved\" shows beside the row's Save."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Unsaved\" goes away.",
+     "The Cost shows $22.50."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The work order shows cost $22.50 and sell price $40.00 on the hose part."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-E3 S1-R20 S1-R28 S1-R21 S1-R51 S1-R29)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "A part with a cost of $0.00 is added, to check that it shows $0.00 and not \"No cost yet\".",
+  "sources": [
+   "S1-R20",
+   "PO answer to question 12: \"It shows $0.00.\""
+  ],
+  "covers": [
+   {
+    "from": "PR-S1-144",
+    "step": "step 4"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-18",
+  "tms_id": 10006586,
+  "title": "An approved estimate's part goes to the Auth To Order tab",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View' and 'Work order lines → Create & Edit'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-18 Vendor\".",
+   "Have an estimate for customer \"PR-S1-18 Customer\" with one line holding part \"PR-S1-18-LAMP\" (quantity 1, vendor \"PR-S1-18 Vendor\", cost $10.00, sell price $20.00).",
+   "Open that estimate."
+  ],
+  "steps": [
+   "Click \"Approve\" on the line.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S1-18\" in Search.",
+   "Expand the estimate's group."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The line shows as approved."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The estimate's group is listed."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"PR-S1-18-LAMP\" is listed."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R29)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The title now says what is checked, and a step opens the group, because groups start closed.",
+  "sources": [
+   "S1-R29",
+   "S1-R18"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-22",
+  "tms_id": 10006590,
+  "title": "An empty reserved PO stays visible in Drafts by its number",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Purchase Orders\" under \"Supply Chain\".",
+   "Click \"New PO\".",
+   "Click \"Save as Draft\" without choosing a vendor or adding parts.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Drafts\" button in the toolbar."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The New PO modal opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The draft PO is saved and has a PO number; note it."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Tasks opens on the \"Requested\" tab.",
+     "The toolbar shows \"Drafts (N)\", where N counts the draft POs."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Drafts modal opens.",
+     "A row shows the noted PO number with \"Vendor Missing\" and \"Parts Missing\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715, SV-13716, SV-6941 (S1-R3 S2-N2 S3-R15 S3-R25)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Step 5 now asks for both missing details: the PO has no vendor and no parts.",
+  "sources": [
+   "S3-R15",
+   "S3-R25"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-25",
+  "tms_id": 10006593,
+  "title": "A partly received part shows how many remain with Cancel",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+   "Have a vendor named \"PR-S1-25 Vendor\".",
+   "Have a work order for customer \"PR-S1-25 Customer\" with one approved line holding part \"PR-S1-25-HOSE\" (description \"PR-S1-25 Hose\", quantity 2, vendor \"PR-S1-25 Vendor\", cost $25.00, sell price $40.00), ordered today, with 1 of the 2 received on vendor invoice \"PR-S1-25-INV\".",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S1-25\" in Search.",
+   "Expand the work order group for \"PR-S1-25 Customer\".",
+   "Hover over \"1 remaining\" in the Status column."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order group is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S1-25-HOSE\" shows its original PO number.",
+     "The Status column shows \"1 remaining\" on one line with \"Cancel\" centred under it.",
+     "Every other cell on the row stays on one line.",
+     "No ETA or expected arrival date shows anywhere on the row."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The tooltip reads \"1 of 2 received\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715, SV-13718 (S1-R6 S1-R39 S5-R5)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Step 4 now also checks that every other cell of the row stays on one line, at a fixed window size.",
+  "sources": [
+   "S1-R39",
+   "S1-R6"
+  ],
+  "covers": [
+   {
+    "from": "PR-D-28",
+    "step": "steps 4 and 5"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-31",
+  "tms_id": 10006599,
+  "title": "A search with no match shows a message with Clear Search",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View' and 'Work orders → View'.",
+   "Work at one location for the whole test.",
+   "Have a work order for customer \"PR-S1-31 Customer\" with one line that is not approved, holding part \"PR-S1-31-LAMP\" (quantity 1, no cost and no sell price), so the Requested tab is not empty.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Type \"PR-S1-31-NOMATCH\" in Search.",
+   "Click \"Clear Search\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "An information box in place of the groups reads \"No parts match your search.\" and has a \"Clear Search\" button.",
+     "\"Parts could not be loaded.\" does not show."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The search box is empty and the tab lists its parts again."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-N2 S1-R12)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Step 2 now checks that the message is in a box in place of the groups. A part on Requested is added to the set-up, so that step 3 has something to show.",
+  "sources": [
+   "S1-N2",
+   "S1-R12",
+   "S1-R17"
+  ],
+  "covers": [
+   {
+    "from": "PR-D-82",
+    "step": "step 2"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "S1-R38 (table fits the page) is not added: neither this text nor the removed test looks at it."
+ },
+ {
+  "key": "PR-S1-34",
+  "tms_id": 10006602,
+  "title": "Overdue counts from the order date and shows on Tasks and PO detail only",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone (Settings), so today's date is the same day on every screen. Count all days below in that time zone.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-34 Vendor\".",
+   "Have a work order for customer \"PR-S1-34 Customer\" with one approved line holding part \"PR-S1-34-HOSE\" (quantity 2, vendor \"PR-S1-34 Vendor\", cost $25.00, sell price $40.00), ordered with its \"Order\" button 11 calendar days before today, counted in the location's time zone, and not received.",
+   "Have a second work order for customer \"PR-S1-34 Control\" with one approved line holding part \"PR-S1-34-CTRL\" (quantity 1, vendor \"PR-S1-34 Vendor\", cost $10.00, sell price $20.00), ordered with its \"Order\" button 10 calendar days before today and not received.",
+   "Have a third work order for customer \"PR-S1-34 Late\" with one approved line holding part \"PR-S1-34-LATE\" (quantity 1, vendor \"PR-S1-34 Vendor\", cost $10.00, sell price $20.00), ordered with its \"Order\" button 21 calendar days before today and not received.",
+   "Have a fourth work order for customer \"PR-S1-34 Approved\" with one line holding part \"PR-S1-34-APPR\" (quantity 1, vendor \"PR-S1-34 Vendor\", cost $10.00, sell price $20.00), approved 12 calendar days before today and ordered with its \"Order\" button 3 calendar days before today, not received.",
+   "Approve and place these orders ahead of the test day, on the days named.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S1-34\" in Search.",
+   "Click \"Expand All\".",
+   "Click the PO number on the \"PR-S1-34-HOSE\" row.",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation.",
+   "Type the PO number shown on PO detail in the list's search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "All four work order groups are listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S1-34-HOSE\" (11 days) shows the pill \"Overdue 10 days\" in its Status column.",
+     "\"PR-S1-34-CTRL\" (10 days) shows no Overdue pill.",
+     "\"PR-S1-34-LATE\" (21 days) shows \"Overdue 20 days\", not \"Overdue 10 days\".",
+     "\"PR-S1-34-APPR\" shows no Overdue pill: the clock started when it was ordered 3 days ago, not at approval 12 days ago."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "PO detail opens and the \"PR-S1-34-HOSE\" line shows \"Overdue 10 days\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The PO holding \"PR-S1-34-HOSE\" is listed with no \"Overdue\" pill or flag on its row, although the same part shows \"Overdue 10 days\" on Tasks and PO detail."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R7 S1-R39) SV-13728 (S15-E2)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Two more parts are read in step 4: one ordered 21 days ago (Overdue 20 days) and one approved 12 days ago but ordered 3 days ago (not overdue).",
+  "sources": [
+   "S1-R7",
+   "S1-R39",
+   "S15-E2"
+  ],
+  "covers": [
+   {
+    "from": "PR-S1-35",
+    "step": "step 4, \"PR-S1-34-LATE\""
+   },
+   {
+    "from": "PR-S1-36",
+    "step": "step 4, \"PR-S1-34-APPR\""
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The earlier line \"Note the location's time zone\" is merged into the midday line. The parts must be ordered 21, 11, 10 and 3 days ahead on the new build; nothing is needed on staging before the feature arrives (a PO open on release day starts its clock that day, S1-R7)."
+ },
+ {
+  "key": "PR-S1-38",
+  "tms_id": 10006606,
+  "title": "A partial receipt keeps the order date and the Overdue pill",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Vendor and order management → View', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-38 Vendor\".",
+   "Have a work order for customer \"PR-S1-38 Customer\" with one approved line holding part \"PR-S1-38-HOSE\" (quantity 3, vendor \"PR-S1-38 Vendor\", cost $25.00, sell price $40.00), ordered with its \"Order\" button 11 calendar days before today, counted in the location's time zone, and not received. Place this order ahead of the test day.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S1-38\" in Search.",
+   "Expand the work order group.",
+   "Click \"Receive\" on the \"PR-S1-38-HOSE\" row.",
+   "Type \"PR-S1-38-INV\" in \"Vendor Invoice #\".",
+   "Type 1 in \"Qty Received\".",
+   "Click \"Receive Parts (1)\".",
+   "Expand the work order group (skip this step if it is still open)."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order group is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S1-38-HOSE\" shows \"Overdue 10 days\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens with the part ticked."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PR-S1-38-INV\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Qty Received\" shows 1."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Receive Parts closes and \"Receipt saved\" shows. Tasks is on the \"Receive\" tab."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"PR-S1-38-HOSE\" shows \"2 remaining\" (3 − 1) and still shows \"Overdue 10 days\": the original order date is kept."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R7 S1-R6)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "3 are ordered instead of 2, so that 1 received and 2 remaining cannot be mixed up. Two steps are gone, because saving returns to the same tab and search, and the boxes and the button have their names on the screen.",
+  "sources": [
+   "S1-R7",
+   "S1-R6",
+   "S6-R10",
+   "S6-R38"
+  ],
+  "covers": [
+   {
+    "from": "PR-S1-41",
+    "step": "step 9"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-40",
+  "tms_id": 10006608,
+  "title": "Cancelling the rest of a part clears its Overdue pill",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Vendor and order management → View', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-40 Vendor\".",
+   "Have a work order for customer \"PR-S1-40 Customer\" with one approved line holding part \"PR-S1-40-HOSE\" (description \"PR-S1-40 Hose\", quantity 2, vendor \"PR-S1-40 Vendor\", cost $25.00, sell price $40.00), ordered with its \"Order\" button 11 calendar days before today, counted in the location's time zone, with 1 of the 2 received and 1 still to come. Place this order ahead of the test day.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S1-40\" in Search.",
+   "Expand the work order group.",
+   "Click \"Cancel\" under \"1 remaining\".",
+   "Click \"Cancel\" in the confirmation.",
+   "Type \"PR-S1-40\" in Search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order group is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S1-40-HOSE\" shows \"1 remaining\" and \"Overdue 10 days\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "A confirmation titled \"Cancel the 1 PR-S1-40 Hose not yet received?\" opens with \"The job still needs this 1\" ticked, \"Keep on Order\" and \"Cancel\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The confirmation closes."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"No parts match your search.\" shows: the part and its Overdue pill are gone from Receive."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715, SV-13718 (S1-R7 S5-R5 S5-R6)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The set-up no longer says both \"not received\" and \"1 received\", and step 5 names the part as the window does, with its ticked box.",
+  "sources": [
+   "S5-R5",
+   "S5-R6",
+   "S1-R7"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-48",
+  "tms_id": 10006616,
+  "title": "The sort stays when switching between Requested, Auth To Order and Receive",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View' and 'Work orders → View'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-48 Vendor\".",
+   "Have two work orders for customers \"PR-S1-48 Alpha\" and \"PR-S1-48 Beta\", each with one approved line holding parts \"PR-S1-48-ZZZ\" (Alpha) and \"PR-S1-48-AAA\" (Beta) (vendor \"PR-S1-48 Vendor\", quantity 1, cost $5.00, sell price $10.00), both ordered so they are on Receive, Alpha ordered first.",
+   "On the \"PR-S1-48 Alpha\" work order, have a second line that is not approved holding part \"PR-S1-48-REQ\" (quantity 1, no cost and no sell price), so the Requested tab is not empty.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Part Number\" column header.",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S1-48\" in Search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Part Number\" header shows the sort arrow: the tab is sorted by Part Number."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"PR-S1-48 Beta\" group (\"PR-S1-48-AAA\") is above the \"PR-S1-48 Alpha\" group (\"PR-S1-48-ZZZ\"): the Part Number sort is kept."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R10)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "A part on Requested is added, so there is something to sort in step 2, and step 2 says what to look for.",
+  "sources": [
+   "S1-R10",
+   "28 Dec comment, item 150"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-49",
+  "tms_id": 10006617,
+  "title": "A tab without the sorted column shows oldest first",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'See Financial Data' and 'See Labor Details'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-49 Vendor\".",
+   "Have two work orders for customers \"PR-S1-49 Alpha\" and \"PR-S1-49 Beta\", each with one approved line holding a part (vendor \"PR-S1-49 Vendor\", quantity 1, cost $5.00, sell price $10.00), not ordered; the Alpha part went to Auth To Order first.",
+   "On the \"PR-S1-49 Alpha\" work order, have a second line that is not approved holding part \"PR-S1-49-REQ\" (quantity 1, no cost and no sell price), so the Requested tab is not empty.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Margin\" column header.",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S1-49\" in Search.",
+   "Click the \"Requested\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Margin\" header shows the sort arrow: the tab is sorted by Margin."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"PR-S1-49 Alpha\" group is above the \"PR-S1-49 Beta\" group: this tab has no Margin column, so it shows oldest first."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The \"Margin\" header shows the sort arrow again: the Requested tab is sorted by Margin again."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R10)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "A part on Requested is added, so there is something to sort, steps 2 and 5 say what to look for, and the user can see margins.",
+  "sources": [
+   "S1-R10",
+   "28 Dec comment, item 150",
+   "27 Dec comment, item 28"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Added 'See Labor Details': Margin on Requested needs it (27 Dec comment, item 28)."
+ },
+ {
+  "key": "PR-S1-60",
+  "tms_id": 10006628,
+  "title": "Opening Tasks from the menu again sets Group By back to Work Order",
+  "preconditions": [
+   "Sign in as a user whose role has 'Part Library and Inventory → View' and 'Vendor and order management → View'.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Group By\" chip.",
+   "Click \"Vendor\".",
+   "Click \"Part Library\" in the left navigation.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The chip reads \"Group By: Vendor\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Part Library opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The chip reads \"Group By: Work Order\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R45 S1-R18)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The title now says what is checked, and the user gets the right to open Part Library, which step 4 needs.",
+  "sources": [
+   "S1-R45",
+   "S1-R18",
+   "PRD Review page question 65: \"Opening Tasks from the menu always starts on Work Order\"",
+   "S16-R11"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-65",
+  "tms_id": 10006633,
+  "title": "Groups start collapsed and show number, vehicle and part count",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Part sales → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-65 Vendor\".",
+   "Have a work order for customer \"PR-S1-65 Customer\" on a vehicle (for this case, a 2019 Kenworth T680) with two approved lines holding parts \"PR-S1-65-HOSE\" (quantity 1) and \"PR-S1-65-BELT\" (quantity 2), each with vendor \"PR-S1-65 Vendor\", cost $10.00 and sell price $20.00, not ordered. Note the work order number.",
+   "Have an authorized part sale for customer \"PR-S1-65 Buyer\" with part \"PR-S1-65-PAD\" (vendor \"PR-S1-65 Vendor\", quantity 1, cost $30.00, sell price $50.00), not ordered. Note the part sale number.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S1-65\" in Search.",
+   "Click the arrow on the work order group.",
+   "Click the \"Receive\" tab.",
+   "Click the \"Auth To Order\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Two collapsed groups are listed.",
+     "The work order group row reads the noted work order number, a dot, the vehicle, a dot and \"2 parts\", in that order, as in the attached design picture \"flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png\". The number is a blue link.",
+     "The part sale group shows the noted part sale number and \"PR-S1-65 Buyer\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The group opens and shows \"PR-S1-65-HOSE\" and \"PR-S1-65-BELT\"; the arrow points the other way."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Auth To Order tab opens again with every group collapsed."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R18 S1-R2)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [
+   "flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
+  ],
+  "changed": "Step 3 now checks the order of the words on the group row and the blue link. One part has quantity 2, so \"2 parts\" can only mean two part lines.",
+  "sources": [
+   "S1-R18"
+  ],
+  "covers": [
+   {
+    "from": "PR-D-10",
+    "step": "step 3; opening the work order from the number is in PR-S1-12 step 8 and PR-S1-132 step 8"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-88",
+  "tms_id": 10006656,
+  "title": "An Auth To Order cost edit changes the PO line cost, not the sell price",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-88 Vendor\".",
+   "Have a work order for customer \"PR-S1-88 Customer\" with one approved line holding part \"PR-S1-88-HOSE\" (quantity 2, vendor \"PR-S1-88 Vendor\", cost $25.00, sell price $40.00), on a draft PO for \"PR-S1-88 Vendor\" with line cost $25.12345 (typed in its Cost on Tasks › Auth To Order and saved), while the part on the work order still has cost $25.00. Note the PO number.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S1-88\" in Search.",
+   "Expand the work order group.",
+   "Click the Cost cell of \"PR-S1-88-HOSE\".",
+   "Type 27.00.",
+   "Click \"Save\" on the row.",
+   "Click the PO number on the row.",
+   "Open the work order for \"PR-S1-88 Customer\" from \"Work Orders\" in the top menu.",
+   "Click the \"Parts\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The group is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The hose shows cost $25.12345, the cost on its PO line with all five decimals, not the work order's $25.00."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The text is selected."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The cell shows 27.00."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The row shows cost $27.00000."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "PO detail opens. The hose line shows Cost $27.00 and Total Cost $54.00 (2 × $27.00)."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"PR-S1-88-HOSE\" still shows sell price $40.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715, SV-13716 (S1-R28 S1-R25 S1-R19 S2-R32)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The PO line now starts at $25.12345, to check that Tasks shows the PO cost with all five decimals.",
+  "sources": [
+   "S1-R19",
+   "S1-R28",
+   "27 Dec comment, items 17 and 29"
+  ],
+  "covers": [
+   {
+    "from": "PR-S1-85",
+    "step": "step 4"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-89",
+  "tms_id": 10006657,
+  "title": "Ordering fewer than needed asks to save, then leaves the rest to order",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-89 Vendor\".",
+   "Have a work order for customer \"PR-S1-89 Customer\" with one approved line holding part \"PR-S1-89-HOSE\" (description \"PR-S1-89 Hose\", quantity 3, vendor \"PR-S1-89 Vendor\", cost $25.00, sell price $40.00), not ordered.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S1-89\" in Search.",
+   "Expand the work order group.",
+   "Click the Qty cell of \"PR-S1-89-HOSE\".",
+   "Type 2.",
+   "Click \"Order\" on the row.",
+   "Click \"Save Changes\".",
+   "Open the work order from the group's number link.",
+   "Click the \"Parts\" tab.",
+   "Click \"Order\" in the row with quantity 1."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The group is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The hose shows Qty 3."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The text is selected."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The cell shows 2.",
+     "\"Unsaved\" shows on the row."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "A question says \"You have unsaved changes on 1 line.\" with \"Keep Editing\" and \"Save Changes\".",
+     "Nothing is ordered yet."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "A message says 1 part was ordered and names the PO.",
+     "In the work order group (open it again if it closed) the hose is still listed with Qty 1 (3 needed − 2 ordered) and its own \"Order\" button."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The hose shows as two parts: quantity 2 with status Awaiting, and quantity 1 with a blue \"Order\" button."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "Both rows show \"Awaiting\": quantity 2 and quantity 1, 3 in all."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13716, SV-13715, SV-13717 (S2-R18 S1-R25 S1-R52 S4-R15) PRD Validation Q124 Q130",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "A last step orders the part that was left, from the work order. The step that only looked is now part of the step before it.",
+  "sources": [
+   "S2-R18",
+   "S4-R15",
+   "28 Dec comment, items 116 and 129"
+  ],
+  "covers": [],
+  "keep_after_all": [
+   {
+    "from": "PR-F8-1-24",
+    "why": "Its steps 1 to 3 are now here (steps 9 to 11). Its steps 4 to 9 are proven nowhere: after the rest is ordered on the work order, Tasks › Auth To Order lists nothing and Tasks › Receive lists both rows. That would take 6 more clicks here (17 steps). PR-F8-1-21 checks this only for a part ordered in one go."
+   }
+  ],
+  "staging_before": "",
+  "notes": "PR-F8-1-24 is a draft that is not in TMS yet. If it is dropped all the same, step 11 here still holds."
+ },
+ {
+  "key": "PR-S1-99",
+  "tms_id": 10006667,
+  "title": "A new vendor on Receive moves only that part and keeps the PO number",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-99 Vendor\".",
+   "Have a vendor named \"PR-S1-99 Vendor Two\".",
+   "Have a work order for customer \"PR-S1-99 Customer\" with one approved line holding part \"PR-S1-99-HOSE\" (description \"PR-S1-99 Hose\", quantity 2, vendor \"PR-S1-99 Vendor\", cost $25.00, sell price $40.00), ordered with its \"Order\" button and not received.",
+   "On the same line, have a second part \"PR-S1-99-BELT\" (description \"PR-S1-99 Belt\", quantity 1, vendor \"PR-S1-99 Vendor\", cost $15.00, sell price $30.00), ordered on the same PO and not received. Note the PO number.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Receive\" tab.",
+   "Click the \"Group By\" chip.",
+   "Click \"Vendor\".",
+   "Type \"PR-S1-99\" in Search.",
+   "Expand the \"PR-S1-99 Vendor\" group.",
+   "Choose \"PR-S1-99 Vendor Two\" in the Vendor of \"PR-S1-99-HOSE\".",
+   "Click \"Save\" on the row."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Group By choices open."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The chip reads \"Group By: Vendor\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The \"PR-S1-99 Vendor\" group is listed."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"PR-S1-99-HOSE\" and \"PR-S1-99-BELT\" show, both with the noted PO number."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The new vendor shows."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The \"PR-S1-99 Vendor Two\" group opens with \"PR-S1-99-HOSE\", which still shows the noted PO number and is highlighted in amber, fading out over about two seconds.",
+     "\"PR-S1-99-BELT\" is still under \"PR-S1-99 Vendor\" with the noted PO number."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R43 S1-R56 S1-R45)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The parts are now grouped by vendor and a second part is added, so the tester can see the part move to its new vendor while the other one stays.",
+  "sources": [
+   "S1-R43",
+   "S1-R56",
+   "S1-R45"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-125",
+  "tms_id": 10006693,
+  "title": "Ordering a part makes the user its assignee, with no Assignee column",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'. Note your own name as shown in ShopView.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-125 Vendor\".",
+   "Have a work order for customer \"PR-S1-125 Customer\" with one approved line holding part \"PR-S1-125-HOSE\" (description \"PR-S1-125 Hose\", quantity 2, vendor \"PR-S1-125 Vendor\", cost $25.00, sell price $40.00), not ordered. Set it up with a second user, \"PR-S1-125 Advisor\".",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S1-125\" in Search.",
+   "Expand the work order group.",
+   "Click \"Order\" on the \"PR-S1-125-HOSE\" row.",
+   "Click the \"Receive\" tab.",
+   "Click the \"Assignee\" chip.",
+   "Tick your own name."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab. It has no Assignee column."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The group is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The hose shows; the Auth To Order tab has no Assignee column."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "A toast confirms the order."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Receive tab opens. It has no Assignee column."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Assignee menu opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The work order group with \"PR-S1-125-HOSE\" is still listed: you are its assignee."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R22 S1-R33)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The missing Assignee column is now checked on each tab as it is opened, not on all tabs at once.",
+  "sources": [
+   "S1-R22"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The Inventory tab is not opened in this test, so its columns are not checked here."
+ },
+ {
+  "key": "PR-S1-127",
+  "tms_id": 10006695,
+  "title": "Assignee menu lists Unassigned, staff who can order and current assignees",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'Work orders → View'.",
+   "Have a user \"PR-S1-127 Buyer\" at this location whose role has 'Vendor and order management → Create & Edit'.",
+   "Have a user \"PR-S1-127 Viewer\" at this location whose role has 'Vendor and order management → View' only and who has never worked on a part here.",
+   "Have a work order created for this test for customer \"PR-S1-127 Customer\" with one line that is not approved, holding part \"PR-S1-127 Hose\" (quantity 1, no cost and no sell price), added by a user \"PR-S1-127 Former\". Then change that user's role to 'Vendor and order management → View' only.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Assignee\" chip.",
+   "Tick \"PR-S1-127 Former\".",
+   "Untick \"PR-S1-127 Former\".",
+   "Tick \"Unassigned\".",
+   "Tick \"PR-S1-127 Buyer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab.",
+     "The Assignee chip sits right of Group By."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"Unassigned\" is first.",
+     "\"PR-S1-127 Buyer\" is listed, because that role can order.",
+     "\"PR-S1-127 Former\" is listed, because that user is the assignee of \"PR-S1-127 Hose\".",
+     "\"PR-S1-127 Viewer\" is not listed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The group for \"PR-S1-127 Customer\" is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The filter clears."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Unassigned\" is ticked and the menu stays open."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Both are ticked and the menu stays open."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R33)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The part now has no cost and no sell price, so it is on Requested for certain, and the user can see work orders, which step 3 needs.",
+  "sources": [
+   "S1-R33",
+   "PO answer to question 135",
+   "S16-R11"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-130",
+  "tms_id": 10006698,
+  "title": "The Assignee filter applies on every tab and stays on switch",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'Work orders → View'.",
+   "Have a user \"PR-S1-130 Buyer\" at this location whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-130 Vendor\".",
+   "Have a work order for customer \"PR-S1-130 Mine\" with one approved line holding \"PR-S1-130-A\" (not ordered) and \"PR-S1-130-B\" (ordered, not received). Both were added by \"PR-S1-130 Buyer\", who also ordered \"PR-S1-130-B\".",
+   "Have a work order for customer \"PR-S1-130 Other\" with one approved line holding \"PR-S1-130-C\" (not ordered) and \"PR-S1-130-D\" (ordered, not received). Both were added by a different user, who also ordered \"PR-S1-130-D\".",
+   "Give each part quantity 1, vendor \"PR-S1-130 Vendor\", cost $5.00 and sell price $10.00.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Assignee\" chip.",
+   "Tick \"PR-S1-130 Buyer\".",
+   "Click the \"Auth To Order\" tab.",
+   "Click the \"Inventory\" tab.",
+   "Click the \"Receive\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The chip reads \"Assignee: PR-S1-130 Buyer\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The chip still reads \"Assignee: PR-S1-130 Buyer\".",
+     "The \"PR-S1-130 Mine\" group is listed. The \"PR-S1-130 Other\" group is not listed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The chip still reads \"Assignee: PR-S1-130 Buyer\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The chip still reads \"Assignee: PR-S1-130 Buyer\".",
+     "The \"PR-S1-130 Mine\" group is listed. The \"PR-S1-130 Other\" group is not listed."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R33 S1-R57)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The set-up now has one work order of the chosen user and one of somebody else, so the tester can see that the filter works on Auth To Order and on Receive.",
+  "sources": [
+   "S1-R33",
+   "S1-R22",
+   "S1-R57"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S1-132",
+  "tms_id": 10006700,
+  "title": "Each action on a part is in the work order's and the PO Audit Log",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S1-132 Vendor\".",
+   "Have a work order for customer \"PR-S1-132 Customer\" with one approved line holding part \"PR-S1-132-HOSE\" (description \"PR-S1-132 Hose\", quantity 2, vendor \"PR-S1-132 Vendor\", cost $25.00, sell price $40.00), not ordered.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S1-132\" in Search.",
+   "Expand the work order group.",
+   "Type 26.00 in the Cost cell of \"PR-S1-132-HOSE\".",
+   "Click \"Save\" on the row.",
+   "Click \"Order\" on the row.",
+   "Open the work order from the group's number link.",
+   "Open the work order's Audit Log.",
+   "Close the Audit Log.",
+   "Click the browser's Back button.",
+   "Click the ⋮ menu at the right of the toolbar.",
+   "Click \"Audit Log\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The group is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The hose shows."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Unsaved\" shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The row saves."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "A toast confirms the order."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The work order's Audit Log has an entry for the cost change and one for the order, each with you and the date and time."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The work order shows again."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "Tasks shows again."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The menu holds \"Audit Log\" only."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The Purchase Orders Audit Log opens with Search and the columns Event, User, PO, Details, Date and Time, newest first.",
+     "The newest entry records the order of \"PR-S1-132-HOSE\" with you and the date and time."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715, SV-13728 (S1-R22 S1-R21 S1-R42 S15-R18 S15-R23)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The menu, the columns and the newest entry of the Purchase Orders Audit Log are now checked. A step closes the first Audit Log window before going back.",
+  "sources": [
+   "S1-R42",
+   "S15-R23",
+   "S1-R22"
+  ],
+  "covers": [
+   {
+    "from": "PR-S1-123",
+    "step": "steps 1 to 7, 12 and 13"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "13 steps. The two logs could stand alone as two tests, but together they show one order in both."
+ },
+ {
+  "key": "PR-S1-145",
+  "tms_id": 10007784,
+  "title": "A part still to order keeps the work order from completing and invoicing",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data', and not 'Work orders → Receive later'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
+   "Have a vendor created for this test, \"PR-S1-145 Vendor\".",
+   "Have a work order for customer \"PR-S1-145 Customer\", with the customer's contact set and a unit that has a VIN/Serial #, with one approved line, its work done, holding part \"PR-S1-145-HOSE\" (description \"PR-S1-145 Hose\", quantity 3, vendor \"PR-S1-145 Vendor\", cost $25.00, sell price $40.00).",
+   "On Tasks › Auth To Order, 2 of the 3 hoses were ordered (Qty changed to 2, \"Save\" on the row, then \"Order\") and those 2 were received on vendor invoice \"PR-S1-145-INV\"; the third is still on Auth To Order."
+  ],
+  "steps": [
+   "Open the work order for \"PR-S1-145 Customer\".",
+   "Click the \"Parts\" tab.",
+   "Click the \"Finance\" tab.",
+   "Click \"Create Invoice\".",
+   "Click \"Cancel\" in the window.",
+   "Click the \"Parts\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"PR-S1-145 Hose\" shows as two parts: 2 received, and 1 with a blue \"Order\" button."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Finance tab opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A completion window opens and its own \"Create Invoice\" button is greyed out: the third hose is not received."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The window closes and no invoice was created."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The hose still shows as two parts: 2 received, and 1 with a blue \"Order\" button.",
+     "The work order's status at the top is not \"Complete\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13716 (S2-R18) SV-13721 (S8-R4) PRD Validation Q2 Q124",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now tries to invoice the work order, where the block can be seen. Before, step 4 allowed two different outcomes. The role gets the invoicing rights this needs.",
+  "sources": [
+   "S8-R4",
+   "27 Dec comment, items 11 and 23"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The two corrections disagree. The one checked by the second reviewer (Finance, Create Invoice) is used. The draft one (Complete on the line) is not: that the line completes while the work order waits is already in PR-INV-41 (10007589)."
+ },
+ {
+  "key": "PR-F5-1-31",
+  "tms_id": 10008208,
+  "title": "Closing an Add Part row with details typed asks \"Discard this part?\"",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Work at one location for the whole test.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the blue \"Add Part\" button in the toolbar.",
+   "Type \"PR-F5-1-31 Clamp\" as the description.",
+   "Press Esc.",
+   "Click \"Keep Editing\".",
+   "Click the X on the row.",
+   "Click \"Keep Editing\".",
+   "Click an empty part of the page outside the row.",
+   "Click \"Discard Part\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The add-part row opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The description shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Discard this part?\" opens with \"The details you entered will be lost.\", \"Keep Editing\" and \"Discard Part\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The row is still open with \"PR-F5-1-31 Clamp\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Discard this part?\" opens again."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The row is still open with \"PR-F5-1-31 Clamp\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"Discard this part?\" opens again."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The row closes and no part is added.",
+     "Tasks still shows the \"Requested\" tab, with its toolbar."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R48)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The last step now also checks that Tasks stays on the same tab.",
+  "sources": [
+   "S1-R48",
+   "PRD Review page question 66"
+  ],
+  "covers": [
+   {
+    "from": "PR-D-56",
+    "step": "steps 2 to 9"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-F5-1-33",
+  "tms_id": 10008210,
+  "title": "The PO column header on Tasks explains what the dash means",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'See Financial Data' and 'Part Library and Inventory → View'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Work at one location for the whole test.",
+   "Have a vendor named \"PR-F5-1-33 Vendor\".",
+   "Have a work order for customer \"PR-F5-1-33 Customer\" with one line that is not approved holding \"PR-F5-1-33 Lamp\" (quantity 1, no cost and no sell price), and one approved line holding \"PR-F5-1-33 Hose\" (quantity 1, vendor \"PR-F5-1-33 Vendor\", cost $5.00, sell price $9.00), not ordered, and \"PR-F5-1-33 Belt\" (same details), ordered and not received.",
+   "Have an inventory part \"PR-F5-1-33 Filter\" at this location with Min 4, Max 10, Total Qty 0, vendor \"PR-F5-1-33 Vendor\" and cost $8.00, not on order.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Hover over the \"PO\" column header.",
+   "Click the \"Auth To Order\" tab.",
+   "Hover over the \"PO\" column header.",
+   "Click the \"Inventory\" tab.",
+   "Hover over the \"PO\" column header.",
+   "Click the \"Receive\" tab.",
+   "Hover over the \"PO\" column header."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The tooltip reads \"The purchase order the part is on. A dash until the part is on a PO.\""
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The same tooltip shows."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Inventory tab opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The same tooltip shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The same tooltip shows."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R47)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The lamp now has no cost and no sell price, so it is on Requested for certain, and the user can see the stock part on the Inventory tab.",
+  "sources": [
+   "PO answer to question 135",
+   "27 Dec comment, item 58",
+   "S16-R11"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Added 'Part Library and Inventory → View' for steps 5 and 6, as in the other tests that read the Inventory tab."
+ },
+ {
+  "key": "PR-F5-4-49",
+  "tms_id": 10008329,
+  "title": "+ Add Part under a PO with no parts yet offers approved lines only",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Part sales → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Work at one location for the whole test.",
+   "Have a vendor created for this test, \"PR-F5-4-49 Vendor\".",
+   "Have a PO for \"PR-F5-4-49 Vendor\" placed with \"Order\" on PO detail and no lines. Note its number.",
+   "Have a work order for customer \"PR-F5-4-49 Customer\" with four lines: \"PR-F5-4-49 Line A\" and \"PR-F5-4-49 Line B\" approved, \"PR-F5-4-49 Line C\" waiting for approval and \"PR-F5-4-49 Line D\" Complete. Note its number.",
+   "Have an open work order for customer \"PR-F5-4-49 Waiting\" with one Complete line and one line waiting for approval. Note its number.",
+   "Have a part sale for customer \"PR-F5-4-49 Quote\" that is not authorized. Note its number."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type the noted PO number in Search.",
+   "Click \"+ Add Part\" under the group.",
+   "Type the number of the work order for \"PR-F5-4-49 Waiting\" in Destination.",
+   "Replace it with the number of the part sale for \"PR-F5-4-49 Quote\".",
+   "Choose the work order for \"PR-F5-4-49 Customer\" in Destination.",
+   "Type \"PR-F5-4-49 Clamp\" as the part number.",
+   "Type \"PR-F5-4-49 Clamp\" as the description.",
+   "Type 1 as the quantity.",
+   "Click \"Save\" on the row."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens. Its groups are closed, except \"No Parts Yet\" groups, which are open."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "A group shows open, labelled with the PO number and \"No Parts Yet\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The add-part row opens for that PO, with vendor \"PR-F5-4-49 Vendor\" and Destination empty."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "That work order is not offered: it has no approved line."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "That part sale is not offered: it is not authorized."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Destination shows the work order."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The part number shows."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The description shows."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The quantity shows 1."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "\"Which line is this part for?\" opens and says the work order has 2 lines.",
+     "It lists \"PR-F5-4-49 Line A\" and \"PR-F5-4-49 Line B\". It does not list \"PR-F5-4-49 Line C\" or \"PR-F5-4-49 Line D\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715 (S1-R49 S1-R48 S1-R18) SV-13726 (S13-R9) SV-6941 (S3-R23)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "A \"No Parts Yet\" group opens by itself, so step 2 no longer says that all groups are closed and step 3 checks that it is open.",
+  "sources": [
+   "S1-R18",
+   "S1-R49",
+   "S3-R23",
+   "27 Dec comment, item 22"
+  ],
+  "covers": [
+   {
+    "from": "PR-S1-142",
+    "step": "steps 1 to 4"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-F5-6-04",
+  "tms_id": 10008368,
+  "title": "A job part added on Tasks with no sell price goes to Requested",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a work order for customer \"PR-F5-6-04 Customer\" with one line still waiting for approval. Note its number.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the blue \"Add Part\" button in the toolbar.",
+   "Choose the noted work order in \"Destination\".",
+   "Type \"PR-F5-6-04 Clip\" in \"Description\".",
+   "Type 1 in \"Qty\".",
+   "Click \"Save\".",
+   "Type \"PR-F5-6-04\" in Search.",
+   "Open the group with its arrow.",
+   "Type 2 in the Qty cell of \"PR-F5-6-04 Clip\".",
+   "Point at \"Save\" on the row."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Add Part row opens and \"Sell price\" is empty."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The description shows."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The quantity shows.",
+     "\"Save\" can be clicked, although \"Cost\" and \"Sell price\" are empty."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The part is added and the message ends with \"It is in Requested.\""
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The work order group for \"PR-F5-6-04 Customer\" is listed on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"PR-F5-6-04 Clip\" shows with no sell price."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The quantity shows 2 and the row shows \"Unsaved\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Save\" is greyed out and its tooltip reads \"Still needed: Sell Price.\""
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting for SV-14295, not built yet: a part's sell price decides if it is Requested or Quoted",
+  "refs": "SV-13715 (S1-R48 S1-R21 S1-R29)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Step 9 now changes the quantity: typing a cost would fill in the sell price, and \"Still needed: Sell Price.\" would never show. The order right is gone, because adding a part does not need it.",
+  "sources": [
+   "S1-R31",
+   "S1-R21",
+   "28 Dec comment, item 90"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-F6-1-16",
+  "tms_id": 10008426,
+  "title": "After invoicing, a filled vendor is locked on the Receive tab",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit', 'Part sales → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+   "Work at one location for the whole test.",
+   "Have a vendor created for this test, \"PR-F6-1-16 Vendor\".",
+   "Have a second vendor created for this test, \"PR-F6-1-16 Other Vendor\".",
+   "Have a work order created for this test for customer \"PR-F6-1-16 Job\" with \"PR-F6-1-16 Pad\" (quantity 1, cost $60.00, sell price $90.00) and a part sale created for this test for customer \"PR-F6-1-16 Sale\" with \"PR-F6-1-16 Wiper\" (quantity 1, cost $20.00, sell price $35.00), both parts from \"PR-F6-1-16 Vendor\", ordered and not received. Have the work order invoiced and not paid, and the part sale invoiced and paid in full.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-F6-1-16\" in Search.",
+   "Click \"Expand All\".",
+   "Point the mouse at the Vendor of \"PR-F6-1-16 Pad\".",
+   "Click the Vendor of \"PR-F6-1-16 Pad\".",
+   "Point the mouse at the Vendor of \"PR-F6-1-16 Wiper\".",
+   "Click the Vendor of \"PR-F6-1-16 Wiper\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order group and the part sale group are listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-F6-1-16 Pad\" and \"PR-F6-1-16 Wiper\" show with vendor \"PR-F6-1-16 Vendor\": both still wait to be received, although their jobs are invoiced."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "A tooltip reads \"Locked: this part is already invoiced or paid\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "No vendor can be chosen. It still reads \"PR-F6-1-16 Vendor\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "A tooltip reads \"Locked: this part is already invoiced or paid\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "No vendor can be chosen. It still reads \"PR-F6-1-16 Vendor\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13715, SV-13722 (S1-R43 S1-R29 S9-R30 S9-R36)",
+  "folder": "Gather and follow parts needs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The ordering setting is now named, and step 4 says that ordered parts stay on Receive after their job is invoiced.",
+  "sources": [
+   "S1-R29",
+   "28 Dec comment, item 78"
+  ],
+  "covers": [
+   {
+    "from": "PR-S1-14",
+    "step": "steps 2 to 4"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S2-01",
+  "tms_id": 10006713,
+  "title": "Ordering from Tasks reuses the work order's existing PO",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S2-1 Vendor\".",
+   "Have a work order for customer \"PR-S2-1 Customer\" with two approved lines holding parts \"PR-S2-1-HOSE\" (quantity 1) and \"PR-S2-1-BELT\" (quantity 2), each with vendor \"PR-S2-1 Vendor\", cost $10.00 and sell price $20.00.",
+   "\"PR-S2-1-HOSE\" has already been ordered with its \"Order\" button on the work order. Note its PO number.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S2-1\" in Search.",
+   "Expand the work order group.",
+   "Click \"Order\" on the \"PR-S2-1-BELT\" row.",
+   "Click \"Open PO [noted PO number]\" in the toast."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order group is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The group's parts show."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "A toast shows at the bottom right corner of the page, not at the top and not in the middle.",
+     "It reads \"Ordered 1 part on PO [noted PO number] (PR-S2-1 Vendor).\", with \"Open PO [noted PO number]\". It is the noted PO number, not a new one.",
+     "\"PR-S2-1-BELT\" leaves the \"Auth To Order\" tab."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "PO detail opens for the noted PO and lists both \"PR-S2-1-HOSE\" and \"PR-S2-1-BELT\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13716, SV-13715 (S2-R1 S2-R3 S2-R14 S1-R36)",
+  "folder": "Order work-order parts and inventory",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The full words and the place of the message after ordering are now checked, and that the part leaves the tab. The belt has quantity 2, so \"1 part\" can only mean one part line.",
+  "sources": [
+   "S2-R14",
+   "S1-R36",
+   "S1-R2"
+  ],
+  "covers": [
+   {
+    "from": "PR-S2-55",
+    "step": "steps 5 and 6"
+   },
+   {
+    "from": "PR-D-29",
+    "step": "step 5; ordering from the bar is in PR-S2-03 steps 5 to 7"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S2-03",
+  "tms_id": 10006715,
+  "title": "Parts of two work orders from one vendor go on each work order's PO",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S2-3 Vendor\".",
+   "Have a work order for customer \"PR-S2-3 One\" with one approved line holding part \"PR-S2-3-HOSE\" (description \"PR-S2-3 Hose\", quantity 2, vendor \"PR-S2-3 Vendor\", cost $25.00, sell price $40.00), not ordered.",
+   "Have a work order for customer \"PR-S2-3 Two\" with one approved line holding part \"PR-S2-3-BELT\" (description \"PR-S2-3 Belt\", quantity 2, vendor \"PR-S2-3 Vendor\", cost $25.00, sell price $40.00), not ordered.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S2-3\" in Search.",
+   "Click \"Expand All\".",
+   "Tick \"PR-S2-3-HOSE\".",
+   "Tick \"PR-S2-3-BELT\".",
+   "Click \"Order\" on the bar.",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S2-3\" in Search.",
+   "Click \"Expand All\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Two work order groups are listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Both groups open."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The black bar shows with the count 1."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Two parts are ticked and the bar shows the count 2."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "One message at the bottom right of the page names what was ordered on each PO, with an \"Open PO\" link for each of the two POs.",
+     "Both parts leave the \"Auth To Order\" tab, as in the attached design picture \"flow1-1-2-after-order-the-ordered-lines-leave-auth-to-order-they-show-.png\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Both groups are listed."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"PR-S2-3-HOSE\" shows the PO of the \"PR-S2-3 One\" work order and \"PR-S2-3-BELT\" a different PO, that of \"PR-S2-3 Two\": one PO per work order."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13716, SV-13715 (S2-R14 S2-R16 S1-R36)",
+  "folder": "Order work-order parts and inventory",
+  "tail": "keep",
+  "pictures_add": [
+   "flow1-1-2-after-order-the-ordered-lines-leave-auth-to-order-they-show-.png"
+  ],
+  "changed": "Step 7 now checks the message itself: where it shows, what it names and one link for each PO.",
+  "sources": [
+   "S2-R14",
+   "S2-R16",
+   "S1-R36"
+  ],
+  "covers": [
+   {
+    "from": "PR-S2-04",
+    "step": "step 7"
+   },
+   {
+    "from": "PR-D-29",
+    "step": "steps 5 and 7"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S2-06",
+  "tms_id": 10006718,
+  "title": "Radiator, brake pads and filters from one vendor land on three POs",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'See Financial Data', 'Part sales → Create & Edit' and 'Part Library and Inventory → View'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S2-6 Napa\".",
+   "Have a work order for customer \"PR-S2-6 Customer\" with one approved line holding part \"PR-S2-6-RAD\" (description \"PR-S2-6 Radiator\", quantity 1, vendor \"PR-S2-6 Napa\", cost $200.00, sell price $300.00), not ordered.",
+   "Have an authorized part sale for customer \"PR-S2-6 Buyer\" with part \"PR-S2-6-PADS\" (description \"PR-S2-6 Brake Pads\", quantity 1, vendor \"PR-S2-6 Napa\", cost $40.00, sell price $70.00), not ordered.",
+   "Have an inventory part \"PR-S2-6-FILTER\" tracked at this location, vendor \"PR-S2-6 Napa\", cost $8.00, Min 6, Max 6, Total Qty 0, with no open POs.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S2-6\" in Search.",
+   "Click \"Expand All\".",
+   "Tick \"PR-S2-6-RAD\".",
+   "Tick \"PR-S2-6-PADS\".",
+   "Click \"Order\" on the bar.",
+   "Click the \"Inventory\" tab.",
+   "Type \"PR-S2-6\" in Search.",
+   "Expand the \"PR-S2-6 Napa\" group.",
+   "Tick \"PR-S2-6-FILTER\".",
+   "Click \"Order\" on the bar.",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S2-6\" in Search.",
+   "Click \"Expand All\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order group and the part sale group are listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Both open."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The bar shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Two parts are ticked."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The order is confirmed."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Inventory tab opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The vendor group is listed."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The filter shows Order Qty 6 (6 − 0 = 6)."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The bar shows."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "A toast names a new PO for \"PR-S2-6 Napa\"."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "Three groups are listed."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "The radiator shows the work order's PO, the brake pads the part sale's PO and the filters a third PO: three different PO numbers."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13716 (S2-E4 S2-R14 S2-R23 S2-R11 S2-R9)",
+  "folder": "Order work-order parts and inventory",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Only the requirement list is longer; the text of the test is the same.",
+  "sources": [
+   "S2-R11",
+   "S2-R9"
+  ],
+  "covers": [
+   {
+    "from": "PR-S2-05",
+    "step": "step 15 here (different POs); order quantity 8, what the stock PO holds and its Destination: PR-S2-30 (10006742) steps 4 and 10"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "PR-S2-05 may only go once PR-S2-30 (10006742, group 2) step 10 says that the PO lists only the two stock parts, each with Destination \"Inventory\"."
+ },
+ {
+  "key": "PR-S2-11",
+  "tms_id": 10006723,
+  "title": "The Tasks table is locked while Order is still saving",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Every record below is at your active location.",
+   "Have a vendor named \"PR-S2-11 Vendor\".",
+   "Have a work order for customer \"PR-S2-11 Customer\" with two approved lines holding parts \"PR-S2-11-HOSE\" and \"PR-S2-11-BELT\" (vendor \"PR-S2-11 Vendor\", quantity 1, cost $10.00, sell price $20.00), not ordered.",
+   "Slow the connection down (for example a phone hotspot with a weak signal), so that saving takes a few seconds.",
+   "Start on the Parts page (top menu \"Parts\")."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S2-11\" in Search.",
+   "Expand the work order group.",
+   "Tick \"PR-S2-11-HOSE\".",
+   "Click \"Order\" on the bar.",
+   "Before the order finishes, tick \"PR-S2-11-BELT\".",
+   "Wait until the order finishes.",
+   "Tick \"PR-S2-11-BELT\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order group is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The group's parts show."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The bar shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The order starts."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The table is locked: \"PR-S2-11-BELT\" does not get ticked."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"PR-S2-11-HOSE\" is no longer on the Auth To Order tab. \"PR-S2-11-BELT\" is still listed: only the hose was ordered."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"PR-S2-11-BELT\" is ticked: the table works again."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13716 (S2-R14)",
+  "folder": "Order work-order parts and inventory",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The set-up now slows the connection down, because without it the order is saved before step 7 can be done.",
+  "sources": [
+   "S2-R14",
+   "28 Dec comment, item 143"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ }
+]

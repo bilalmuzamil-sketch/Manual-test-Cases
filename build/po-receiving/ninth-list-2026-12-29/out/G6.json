@@ -1,0 +1,3106 @@
+[
+ {
+  "key": "PR-S10-20",
+  "tms_id": 10007108,
+  "title": "QuickBooks settings show Freight account and Other Vendor Charges rows",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings → App Settings'.",
+   "Work at a location whose books are in a Canadian QuickBooks test company (Administration › Integrations › QuickBooks shows it connected)."
+  ],
+  "steps": [
+   "Click the profile button at the right end of the top bar.",
+   "Click \"Settings\" in the profile menu.",
+   "Click \"QuickBooks\" under \"Integrations\" in the left navigation."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The profile menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The settings pages open with their left navigation."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The QuickBooks settings page opens.",
+     "A \"Freight account\" row shows beside \"Cost of Parts\", under the \"ShopView Accounts\" and \"QuickBooks Accounts\" headings.",
+     "The section shows without opening \"Advanced mapping\".",
+     "An \"Other Vendor Charges\" row shows directly after the \"Freight account\" row, not under \"Advanced mapping\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13723 (S10-R6) SV-13731 (S18-R13)",
+  "folder": "Enter vendor and carrier freight on Receive",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now also checks the \"Other Vendor Charges\" row next to the \"Freight account\" row, and names a Canadian QuickBooks test company.",
+  "sources": [
+   "S10-R6",
+   "S18-R13",
+   "COMMENT-1105199142-2026-12-27 item 5"
+  ],
+  "covers": [
+   {
+    "from": "PR-S18-12",
+    "step": "step 3 (Other Vendor Charges directly after Freight account, not under Advanced mapping); steps 1 and 2 are the same clicks"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The design picture flow4-4-4 draws Other Vendor Charges under Advanced mapping; the PRD (S18-R13) wins, so the test follows it. No US twin: no tax on it; tax is the only thing the sources treat differently by country (27 Dec 2026 comment, item 5)."
+ },
+ {
+  "key": "PR-S10-21",
+  "tms_id": 10007109,
+  "title": "Split evenly freight posts in full to the QuickBooks Freight account",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at a location whose books are in a Canadian QuickBooks test company (Administration › Integrations › QuickBooks shows it connected), and you can sign in to that QuickBooks company.",
+   "Make sure the QuickBooks settings map \"Freight account\" to an account named \"PR-S10-21 Freight\".",
+   "Have a vendor created for this test, \"PR-S10-21 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S10-21 Customer\", with part lines \"PR-S10-21 Bolt\" (quantity 1, cost $20.00, price $30.00) and \"PR-S10-21 Nut\" (quantity 1, cost $20.00, price $30.00) and \"PR-S10-21 Washer\" (quantity 1, cost $20.00, price $30.00).",
+   "Order those parts from \"PR-S10-21 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S10-21 Bolt\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 102101.",
+   "Click \"+ Add Freight\".",
+   "In \"Vendor Freight Amount\", type 30.00.",
+   "Click \"Add Freight\".",
+   "Click \"Receive Parts (3)\".",
+   "In the QuickBooks test company, open the bill for vendor invoice 102101."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 102101."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Add freight\" box opens with \"Split evenly\" selected."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Freight\" becomes clickable."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The box closes and the summary shows Freight $30.00."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The bill has a freight line of $30.00 on the mapped Freight account.",
+     "The parts lines total $60.00 (3 × $20.00) on the Cost of Parts account."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13723 (S10-R16 S10-R2 S10-R7)",
+  "folder": "Enter vendor and carrier freight on Receive",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test names a Canadian QuickBooks test company you can sign in to.",
+  "sources": [
+   "COMMENT-1105199142-2026-12-27 item 5"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "No US twin: no tax on it; tax is the only thing the sources treat differently by country (27 Dec 2026 comment, item 5)."
+ },
+ {
+  "key": "PR-S10-22",
+  "tms_id": 10007110,
+  "title": "Don't split freight posts in full to the QuickBooks Freight account",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at a location whose books are in a Canadian QuickBooks test company (Administration › Integrations › QuickBooks shows it connected), and you can sign in to that QuickBooks company.",
+   "Make sure the QuickBooks settings map \"Freight account\" to an account named \"PR-S10-22 Freight\".",
+   "Have a vendor created for this test, \"PR-S10-22 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S10-22 Customer\", with part lines \"PR-S10-22 Bolt\" (quantity 1, cost $20.00, price $30.00) and \"PR-S10-22 Nut\" (quantity 1, cost $20.00, price $30.00) and \"PR-S10-22 Washer\" (quantity 1, cost $20.00, price $30.00).",
+   "Order those parts from \"PR-S10-22 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S10-22 Bolt\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 102201.",
+   "Click \"+ Add Freight\".",
+   "In \"Vendor Freight Amount\", type 30.00.",
+   "Choose \"Don't split\".",
+   "Click \"Add Freight\".",
+   "Click \"Receive Parts (3)\".",
+   "In the QuickBooks test company, open the bill for vendor invoice 102201."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 102201."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Add freight\" box opens with \"Split evenly\" selected."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Add Freight\" becomes clickable."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Don't split\" is selected."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The box closes and the summary shows Freight $30.00."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The bill has a freight line of $30.00 on the mapped Freight account.",
+     "The parts lines total $60.00 (3 × $20.00) on the Cost of Parts account."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13723 (S10-R16 S10-R2)",
+  "folder": "Enter vendor and carrier freight on Receive",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test names a Canadian QuickBooks test company you can sign in to.",
+  "sources": [
+   "COMMENT-1105199142-2026-12-27 item 5"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "No US twin: no tax on it; tax is the only thing the sources treat differently by country (27 Dec 2026 comment, item 5)."
+ },
+ {
+  "key": "PR-S10-33",
+  "tms_id": 10007121,
+  "title": "A carrier invoice exports to the QuickBooks Freight account",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose books are in a Canadian QuickBooks test company (Administration › Integrations › QuickBooks shows it connected), and you can sign in to that QuickBooks company.",
+   "Make sure the QuickBooks settings map \"Freight account\" to an account named \"PR-S10-33 Freight\".",
+   "Have a vendor created for this test as the carrier, \"PR-S10-33 Carrier\", with no default tax."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Click \"Record Carrier Invoice\".",
+   "In \"Carrier\", choose \"PR-S10-33 Carrier\".",
+   "In \"Invoice number\", type P103301.",
+   "In \"Subtotal\", type 30.00.",
+   "Click \"Save Carrier Invoice\".",
+   "In the QuickBooks test company, open the bill for P103301."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The box opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Carrier\" shows \"PR-S10-33 Carrier\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The invoice number shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The subtotal shows $30.00."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Vendor invoice P103301 is listed."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The bill is from \"PR-S10-33 Carrier\" for $30.00.",
+     "Its line is on the account \"PR-S10-33 Freight\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13723 (S10-R4 S10-R6 S11-R16)",
+  "folder": "Enter vendor and carrier freight on Receive",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test names a Canadian QuickBooks test company you can sign in to.",
+  "sources": [
+   "COMMENT-1105199142-2026-12-27 item 5"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "No US twin: no tax on it; tax is the only thing the sources treat differently by country (27 Dec 2026 comment, item 5)."
+ },
+ {
+  "key": "PR-S10-25",
+  "tms_id": 10007113,
+  "title": "Saving a carrier invoice returns to the open receipt intact",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Have a vendor created for this test, \"PR-S10-25 Vendor\", with no default tax.",
+   "Have a second vendor created for this test as the carrier, \"PR-S10-25 Carrier\", with a default tax of 5%.",
+   "Have a work order created for this test for customer \"PR-S10-25 Customer\", with a part line \"PR-S10-25 Bolt\" (quantity 2, cost $20.00, price $30.00).",
+   "Order \"PR-S10-25 Bolt\" from \"PR-S10-25 Vendor\" so it sits on a placed PO that is not yet received.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S10-25 Bolt\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 102501.",
+   "In Qty Received of \"PR-S10-25 Bolt\", replace 2 with 1.",
+   "Click \"+ Record Carrier Invoice\".",
+   "In \"Carrier\", choose \"PR-S10-25 Carrier\".",
+   "In \"Invoice number\", type P102501.",
+   "In \"Invoice date\", choose today.",
+   "In \"Subtotal\", type 30.00.",
+   "Click \"Save Carrier Invoice\".",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 102501.",
+     "\"+ Add Freight\" shows under the parts list."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Qty Received shows 1."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The carrier box opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Carrier\" shows \"PR-S10-25 Carrier\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The invoice number shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Today's date shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The subtotal shows $30.00."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The carrier box closes and the same receipt shows again.",
+     "\"Vendor Invoice #\" still shows 102501 and Qty Received of \"PR-S10-25 Bolt\" still shows 1."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Vendor Invoices list opens.",
+     "Vendor invoice P102501 from \"PR-S10-25 Carrier\" is listed with a total of $31.50 ($30.00 + 5% tax $1.50). Its row shows no work order, part sale or PO.",
+     "Vendor invoice 102501 from \"PR-S10-25 Vendor\" totals $20.00 (1 × $20.00), with no freight added."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13723 (S10-R1 S10-R3 S10-R4 S10-N2)",
+  "folder": "Enter vendor and carrier freight on Receive",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Step 1 also checks that \"+ Add Freight\" shows under the parts list.",
+  "sources": [
+   "S10-R1"
+  ],
+  "covers": [
+   {
+    "from": "PR-S10-02",
+    "step": "step 1 (number typed, \"+ Add Freight\" under the parts list), step 9 (saves with no freight and no error), steps 10 and 11 (Parts page, list, total $20.00 with no freight added)"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "That the vendor invoice page shows no Freight row when there is no freight stays proven in 10007204 step 1, which must stay."
+ },
+ {
+  "key": "PR-S11-19",
+  "tms_id": 10007146,
+  "title": "The estimate and its PDF show the Freight line as a fee",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Have a vendor created for this test, \"PR-S11-19 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S11-19 Customer\", with part lines \"PR-S11-19 Bolt\" (quantity 1, cost $60.00, price $90.00) and \"PR-S11-19 Nut\" (quantity 1, cost $40.00, price $60.00).",
+   "Order those parts from \"PR-S11-19 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Have its parts received from \"PR-S11-19 Vendor\" on vendor invoice 111901 with $15.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $15.00 Freight line."
+  ],
+  "steps": [
+   "Open the work order for \"PR-S11-19 Customer\".",
+   "Open the work order's estimate.",
+   "Open the estimate PDF."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Freight row reads $15.00."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The estimate shows one Freight line of $15.00, apart from the parts lines.",
+     "The Subtotal reads $165.00 ($90.00 + $60.00 + $15.00 freight)."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The PDF shows one Freight line of $15.00, apart from the parts lines.",
+     "The Subtotal reads $165.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R21)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The estimate and its PDF must each show one Freight line of $15.00, apart from the parts lines.",
+  "sources": [
+   "S11-R21"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S11-20",
+  "tms_id": 10007147,
+  "title": "The customer approval page leaves Freight out of the Price Summary",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Have a vendor created for this test, \"PR-S11-20 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S11-20 Customer\", with a part line \"PR-S11-20 Bolt\" (quantity 1, cost $60.00, price $90.00), plus a second job line waiting for customer approval with a part line \"PR-S11-20 Nut\" (quantity 1, cost $25.00, price $40.00).",
+   "Order \"PR-S11-20 Bolt\" from \"PR-S11-20 Vendor\" so it sits on a placed PO that is not yet received.",
+   "Have its parts received from \"PR-S11-20 Vendor\" on vendor invoice 112001 with $15.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $15.00 Freight line."
+  ],
+  "steps": [
+   "Open the work order for \"PR-S11-20 Customer\".",
+   "Send the waiting job line to the customer for approval.",
+   "Open the customer approval page from the request."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Freight row reads $15.00."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The approval request is sent."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Price Summary lists the job lines.",
+     "The Price Summary has no Freight line.",
+     "Its Subtotal equals the job lines it lists: $40.00 if only the waiting line is listed, $130.00 if both are listed ($90.00 + $40.00). It is never $15.00 higher ($55.00 or $145.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R21)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The Subtotal is now given as exact amounts, so freight wrongly added would show.",
+  "sources": [
+   "S11-R21"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S11-22",
+  "tms_id": 10007149,
+  "title": "Reversing the invoice reverses the Freight line",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Delete', 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Have a vendor created for this test, \"PR-S11-22 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S11-22 Customer\", with a part line \"PR-S11-22 Bolt\" (quantity 1, cost $60.00, price $100.00), no other fee and no shop supplies.",
+   "Order those parts from \"PR-S11-22 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Have its parts received from \"PR-S11-22 Vendor\" on vendor invoice 112201 with $15.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $15.00 Freight line, and then invoiced for $115.00 with no tax and not paid."
+  ],
+  "steps": [
+   "Open the work order for \"PR-S11-22 Customer\".",
+   "Click the \"Finance\" tab.",
+   "Click the \"⋮\" of the invoice.",
+   "Click \"Reverse\".",
+   "Click \"Reverse\" in the confirmation."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The invoice totals $115.00 ($100.00 + $15.00).",
+     "The Freight row on the \"Lines\" tab shows $15.00 and has no ⋮."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Finance tab opens and lists the invoice."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "A menu opens with \"Reverse\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A confirmation opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The invoice is reversed.",
+     "The reversal includes the $15.00 Freight line.",
+     "The reversal totals $115.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R21 S11-R25) SV-13723 (S10-N3)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now names each click of the reversal and checks first that the Freight row on an invoiced job has no ⋮.",
+  "sources": [
+   "S11-R21",
+   "S11-R25",
+   "S10-N3"
+  ],
+  "covers": [
+   {
+    "from": "PR-S11-16",
+    "step": "step 1 (Freight row shows $15.00 and has no ⋮ on an invoiced work order)"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Right for reversing a work order's invoice: 'Work orders → Delete' (custom roles PRD, change of 28 Jun 2026; APP-ACTIONS-PLAYBOOK \"Reverse an invoice\"), not 'Invoicing & payments → Delete'. Tests 10008443, PR-F8-2-05 and PR-F8-3-30 also reverse a work order's invoice and don't name it; PR-F8-1-03 reverses a part sale's invoice and doesn't name 'Part sales → Delete'. No source says on which screen the reversal's lines and total are read; the wording is the confirmed correction's."
+ },
+ {
+  "key": "PR-S11-23",
+  "tms_id": 10007150,
+  "title": "The Customer Invoice Export lists the Freight line as a fee",
+  "preconditions": [
+   "Sign in as a user whose role has 'Reports → View', 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Have a vendor created for this test, \"PR-S11-23 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S11-23 Customer\", with a part line \"PR-S11-23 Bolt\" (quantity 1, cost $60.00, price $100.00) and a whole-job fee \"PR-S11-23 Fee\" of $5.00, not taxed (added with \"Add Work Order Fee / Discount\"), and no shop supplies.",
+   "Order those parts from \"PR-S11-23 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Have its parts received from \"PR-S11-23 Vendor\" on vendor invoice 112301 with $15.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $15.00 Freight line, and then invoiced today for $120.00 with no tax."
+  ],
+  "steps": [
+   "Click \"Reports\" in the top menu.",
+   "Click \"Export Reports\" in the left menu.",
+   "Choose \"Customer Invoice\" in \"Report Name\".",
+   "Choose \"Today\" in \"Date range\".",
+   "Click \"Export\".",
+   "Open the export file."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Export Report\" window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Report Name\" shows \"Customer Invoice\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Date range\" shows \"Today\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The export file downloads."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The invoice for \"PR-S11-23 Customer\" lists Freight $15.00 in the same way and the same columns as \"PR-S11-23 Fee\" $5.00.",
+     "Its total reads $120.00 ($100.00 + $15.00 + $5.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R21)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The job now also has a $5.00 fee, so the Freight line can be compared with a real fee line in the file, and each click of the export is named.",
+  "sources": [
+   "S11-R21"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S11-29",
+  "tms_id": 10007156,
+  "title": "A part sale shows a Freight row after its part lines and on the PDF",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Part sales → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Make sure this location's sales tax rate is 8% and parts are taxable.",
+   "Have a vendor created for this test, \"PR-S11-29 Vendor\", with no default tax.",
+   "Have a part sale created for this test for customer \"PR-S11-29 Customer\", with \"PR-S11-29 Wiper\" (quantity 2, cost $20.00, price $25.00), ordered from \"PR-S11-29 Vendor\", received on vendor invoice 112901 with $10.00 freight split evenly and \"Charge freight to customers\" ticked."
+  ],
+  "steps": [
+   "Open the part sale for \"PR-S11-29 Customer\".",
+   "Create the part sale's invoice.",
+   "Open the invoice PDF."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "A row labelled \"Freight\" shows after \"PR-S11-29 Wiper\", reading $10.00.",
+     "The part sale total reads $64.80: parts $50.00 (2 × $25.00) + Freight $10.00 + 8% tax $4.80."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The invoice shows the Freight row of $10.00.",
+     "The invoice total reads $64.80, the same as the part sale."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The PDF shows the Freight row of $10.00 after the part lines."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R24 S11-R20 S11-R21)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now also checks the tax and the total of the part sale and of its invoice.",
+  "sources": [
+   "S11-R24",
+   "S11-R21"
+  ],
+  "covers": [
+   {
+    "from": "PR-S11-30",
+    "step": "step 1 (part sale total $64.80 with 8% tax on parts and Freight), step 2 (invoice total $64.80)"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The sign-in now has 'Part sales → Create & Edit' instead of the work order line right, which a part sale does not use (S11-R25; as in 10007158)."
+ },
+ {
+  "key": "PR-S11-32",
+  "tms_id": 10007159,
+  "title": "QuickBooks Fees & Discounts Items has a Freight Item row",
+  "preconditions": [
+   "Sign in as a user whose role has 'Settings → App Settings'.",
+   "Work at a location whose books are in a Canadian QuickBooks test company (Administration › Integrations › QuickBooks shows it connected)."
+  ],
+  "steps": [
+   "Click the profile button at the right end of the top bar.",
+   "Click \"Settings\" in the profile menu.",
+   "Click \"QuickBooks\" under \"Integrations\" in the left navigation.",
+   "Open the Fees & Discounts Items panel."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The profile menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The settings pages open with their left navigation."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The QuickBooks settings page opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A \"Freight Item\" row shows after \"Discount Item\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R22)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test names a Canadian QuickBooks test company.",
+  "sources": [
+   "COMMENT-1105199142-2026-12-27 item 5"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "No US twin: no tax on it; tax is the only thing the sources treat differently by country (27 Dec 2026 comment, item 5). Choosing and saving the item is not added: 10007160 uses a mapped Freight Item."
+ },
+ {
+  "key": "PR-S11-33",
+  "tms_id": 10007160,
+  "title": "The QuickBooks customer invoice exports freight on the Freight Item",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → View', 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
+   "Work at a location whose books are in a Canadian QuickBooks test company (Administration › Integrations › QuickBooks shows it connected), and you can sign in to that QuickBooks company.",
+   "Make sure this location's sales tax rate is 0%.",
+   "Make sure \"Freight Item\" is mapped to an item named \"PR-S11-33 Freight\" and \"Fee Item\" to another item.",
+   "Have a vendor created for this test, \"PR-S11-33 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S11-33 Customer\", with a part line \"PR-S11-33 Bolt\" (quantity 1, cost $60.00, price $100.00), no other fee and no shop supplies.",
+   "Order \"PR-S11-33 Bolt\" from \"PR-S11-33 Vendor\" so it sits on a placed PO that is not yet received.",
+   "Have its parts received from \"PR-S11-33 Vendor\" on vendor invoice 113301 with $15.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $15.00 Freight line, with its job line complete."
+  ],
+  "steps": [
+   "Open the work order for \"PR-S11-33 Customer\".",
+   "Click \"Create Invoice\".",
+   "In the QuickBooks test company, open the exported invoice."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Freight row reads $15.00."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The invoice is created for $115.00: part $100.00 + Freight $15.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The $15.00 freight exports on the Freight Item.",
+     "The part line \"PR-S11-33 Bolt\" exports with quantity 1 at $100.00.",
+     "The invoice total in QuickBooks reads $115.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R22 S11-R11)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The tax rate is now 0%, so the invoice total is one exact amount, checked in ShopView and in QuickBooks.",
+  "sources": [
+   "S11-R22",
+   "COMMENT-1105199142-2026-12-27 item 5"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "No US twin: no tax on it; tax is the only thing the sources treat differently by country (27 Dec 2026 comment, item 5). Taxed freight on the QuickBooks customer invoice is drafted for the US and Canada in G6-new.json (PR-N9-6-02, PR-N9-6-03)."
+ },
+ {
+  "key": "PR-S11-34",
+  "tms_id": 10007161,
+  "title": "Without a Freight Item the freight exports on the Fee Item",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → View', 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
+   "Work at a location whose books are in a Canadian QuickBooks test company (Administration › Integrations › QuickBooks shows it connected), and you can sign in to that QuickBooks company.",
+   "Make sure this location's sales tax rate is 0%.",
+   "Make sure \"Freight Item\" is not set and \"Fee Item\" is mapped.",
+   "Have a vendor created for this test, \"PR-S11-34 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S11-34 Customer\", with a part line \"PR-S11-34 Bolt\" (quantity 1, cost $60.00, price $100.00), no other fee and no shop supplies.",
+   "Order \"PR-S11-34 Bolt\" from \"PR-S11-34 Vendor\" so it sits on a placed PO that is not yet received.",
+   "Have its parts received from \"PR-S11-34 Vendor\" on vendor invoice 113401 with $15.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $15.00 Freight line, with its job line complete."
+  ],
+  "steps": [
+   "Open the work order for \"PR-S11-34 Customer\".",
+   "Click \"Create Invoice\".",
+   "In the QuickBooks test company, open the exported invoice."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Freight row reads $15.00."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The invoice is created for $115.00: part $100.00 + Freight $15.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The $15.00 freight exports on the Fee Item.",
+     "The invoice total in QuickBooks reads $115.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R22)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The tax rate is now 0%, so the invoice total is one exact amount, checked in ShopView and in QuickBooks.",
+  "sources": [
+   "S11-R22",
+   "COMMENT-1105199142-2026-12-27 item 5"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "No US twin: no tax on it; tax is the only thing the sources treat differently by country (27 Dec 2026 comment, item 5). Taxed freight on the QuickBooks customer invoice is drafted for the US and Canada in G6-new.json (PR-N9-6-02, PR-N9-6-03)."
+ },
+ {
+  "key": "PR-S11-35",
+  "tms_id": 10007162,
+  "title": "Charge freight to customers is disabled with no Freight or Fee item",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at a location whose books are in a Canadian QuickBooks test company (Administration › Integrations › QuickBooks shows it connected).",
+   "Make sure neither \"Freight Item\" nor \"Fee Item\" is mapped in the QuickBooks settings.",
+   "Have a vendor created for this test, \"PR-S11-35 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S11-35 Customer\", with a part line \"PR-S11-35 Bolt\" (quantity 1, cost $60.00, price $90.00).",
+   "Order \"PR-S11-35 Bolt\" from \"PR-S11-35 Vendor\" so it sits on a placed PO that is not yet received.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S11-35 Bolt\"."
+  ],
+  "steps": [
+   "Click \"+ Add Freight\".",
+   "In \"Vendor Freight Amount\", type 10.00.",
+   "Point at \"Charge freight to customers\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The \"Add freight\" box opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"Charge freight to customers\" shows but is disabled."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "A tooltip reads \"Map a Freight or Fee item in QuickBooks settings to charge freight to customers.\""
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R22)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test names a Canadian QuickBooks test company.",
+  "sources": [
+   "COMMENT-1105199142-2026-12-27 item 5"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "No US twin: no tax on it; tax is the only thing the sources treat differently by country (27 Dec 2026 comment, item 5)."
+ },
+ {
+  "key": "PR-S11-38",
+  "tms_id": 10007165,
+  "title": "Lowering the customer freight leaves the vendor freight posting",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at a location whose books are in a Canadian QuickBooks test company (Administration › Integrations › QuickBooks shows it connected), and you can sign in to that QuickBooks company.",
+   "Make sure the QuickBooks settings map \"Freight account\" to an account named \"PR-S11-38 Freight\".",
+   "Have a vendor created for this test, \"PR-S11-38 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S11-38 Customer\", with part lines \"PR-S11-38 Bolt\" (quantity 1, cost $60.00, price $90.00) and \"PR-S11-38 Nut\" (quantity 1, cost $40.00, price $60.00).",
+   "Order those parts from \"PR-S11-38 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Have its parts received from \"PR-S11-38 Vendor\" on vendor invoice 113801 with $15.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $15.00 Freight line."
+  ],
+  "steps": [
+   "Open the work order for \"PR-S11-38 Customer\".",
+   "Open the ⋮ on the Freight row.",
+   "Click \"Edit Freight\".",
+   "Replace the amount with 10.00.",
+   "Click \"Save\".",
+   "In the QuickBooks test company, open the bill for vendor invoice 113801."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Freight row reads $15.00."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"Edit Freight\" is offered."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The amount shows $15.00."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The amount shows $10.00."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Freight changed to $10.00.\" shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The freight line still reads $15.00 on \"PR-S11-38 Freight\".",
+     "It is on the bill once."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R3 S11-R16 S11-N1 S10-R16)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test names a Canadian QuickBooks test company you can sign in to.",
+  "sources": [
+   "COMMENT-1105199142-2026-12-27 item 5"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "No US twin: no tax on it; tax is the only thing the sources treat differently by country (27 Dec 2026 comment, item 5)."
+ },
+ {
+  "key": "PR-S11-43",
+  "tms_id": 10007170,
+  "title": "A vendor charge stays its own line on the vendor invoice",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-S11-43 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S11-43 Customer\", with a part line \"PR-S11-43 Bolt\" (quantity 1, cost $60.00, price $90.00).",
+   "Order \"PR-S11-43 Bolt\" from \"PR-S11-43 Vendor\" so it sits on a placed PO that is not yet received.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S11-43 Bolt\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 114301.",
+   "Click \"+ Vendor charge\".",
+   "Type Handling as the charge's name.",
+   "Type 5.00 as the charge's amount.",
+   "Click \"+ Add Freight\".",
+   "In \"Vendor Freight Amount\", type 10.00.",
+   "Click \"Add Freight\".",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice 114301.",
+   "Open the work order for \"PR-S11-43 Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "\"Vendor Invoice #\" shows 114301."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "A vendor charge row opens with a name box, an amount box and a trash icon."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The charge name shows Handling."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The charge shows Handling $5.00.",
+     "Tax reads $0.00.",
+     "Total reads $65.00 ($60.00 + $0.00 tax + $5.00)."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The \"Add freight\" box opens with \"Split evenly\" selected."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Add Freight\" becomes clickable."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The summary shows Freight $10.00."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The vendor invoice shows Handling $5.00 as its own line.",
+     "Freight $10.00 shows on its own row.",
+     "The total reads $75.00 ($60.00 + $5.00 + $10.00)."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "No Freight line and no Handling line are on the work order.",
+     "\"PR-S11-43 Bolt\" still has price $90.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R7 S11-R8 S11-R12) SV-13726 (S13-R6)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "After the charge is typed, the test now also checks that Tax stays $0.00 and Total reads $65.00.",
+  "sources": [
+   "S13-R6"
+  ],
+  "covers": [
+   {
+    "from": "PR-S13-28",
+    "step": "steps 2 and 3 (charge row and its name), step 4 (Tax $0.00 and Total with the charge), step 8 (saves), step 11 (saved total $75.00 with the charge as its own line and no tax)"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "12 steps, one flow from the receipt to the job."
+ },
+ {
+  "key": "PR-S11-45",
+  "tms_id": 10007172,
+  "title": "Double-confirming Delete line removes the line once with no error",
+  "preconditions": [
+   "Sign in as a user whose role has 'Work orders → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work at one location where your role has these permissions.",
+   "Have a vendor created for this test, \"PR-S11-45 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S11-45 Customer\", with part lines \"PR-S11-45 Bolt\" (quantity 1, cost $60.00, price $90.00) and \"PR-S11-45 Nut\" (quantity 1, cost $40.00, price $60.00).",
+   "Order those parts from \"PR-S11-45 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Have its parts received from \"PR-S11-45 Vendor\" on vendor invoice 114501 with $15.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $15.00 Freight line."
+  ],
+  "steps": [
+   "Open the work order for \"PR-S11-45 Customer\".",
+   "Open the ⋮ on the Freight row.",
+   "Click \"Delete line\".",
+   "Double-click \"Delete\" in the confirmation."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Freight row reads $15.00."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"Delete line\" is offered."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The confirmation shows \"Are you sure you want to delete this line? This cannot be undone. The vendor invoice keeps its freight.\""
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Freight line removed.\" shows.",
+     "No error message shows.",
+     "\"PR-S11-45 Bolt\" and \"PR-S11-45 Nut\" are still on the work order."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13724 (S11-R25)",
+  "folder": "Show work-order freight and vendor extras",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now names the button, \"Delete\", and gives the exact text of the confirmation.",
+  "sources": [
+   "S11-R25",
+   "design Main.dc.html, \"Delete line\" dialog (buttons Cancel and Delete)"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S13-02",
+  "tms_id": 10007175,
+  "title": "Work order, part sale and inventory POs on one vendor invoice",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Work at one location for the whole test.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-S13-02 Vendor\" with no tax rate.",
+   "Have a work order for a customer created for this test, \"PR-S13-02 Customer\", with an approved part line \"PR-S13-02 Radiator\", cost $300.00, quantity 1, ordered from \"PR-S13-02 Vendor\" so that it sits on a placed purchase order.",
+   "Have a part sale for \"PR-S13-02 Customer\" with an authorized part line \"PR-S13-02 Pads\", cost $160.00, quantity 1, ordered from \"PR-S13-02 Vendor\" so that it sits on a placed purchase order.",
+   "Have an inventory part created for this test, \"PR-S13-02 Filter\", on a placed inventory purchase order to \"PR-S13-02 Vendor\" for quantity 4 at cost $25.00."
+  ],
+  "steps": [
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
+   "Tick the \"PR-S13-02 Radiator\" row.",
+   "Tick the \"PR-S13-02 Pads\" row.",
+   "Tick the \"PR-S13-02 Filter\" row.",
+   "Click \"Receive\".",
+   "Type \"PR-S13-02-INV\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts\".",
+   "Open vendor invoice \"PR-S13-02-INV\" from \"Vendor Invoices\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Receive tab lists the three parts."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The radiator row is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The pads row is ticked."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The filter row is ticked."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Receive Parts opens with the three parts in one table.",
+     "Subtotal reads $560.00 ($300.00 + $160.00 + 4 × $25.00)."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PR-S13-02-INV\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The receipt saves with no error."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The vendor invoice page lists all three POs.",
+     "The radiator line shows the work order, the pads line shows the part sale, and the filter line shows \"Inventory\".",
+     "Total reads $560.00.",
+     "Each line shows its \"Qty Received\": radiator 1, pads 1, filter 4."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R17 S13-R7 S13-R15 S13-R2 S13-R8)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The last step also checks \"Qty Received\" on each line.",
+  "sources": [
+   "S13-R2",
+   "S13-R8"
+  ],
+  "covers": [
+   {
+    "from": "PR-S13-135",
+    "step": "step 10 (all POs, the work order, the part sale, each line's destination and \"Qty Received\", and the total)"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S13-04",
+  "tms_id": 10007177,
+  "title": "Same invoice number from two vendors saves as two vendor invoices",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Work at one location for the whole test.",
+   "Work at a location whose books are in a Canadian QuickBooks test company (Administration › Integrations › QuickBooks shows it connected), and you can sign in to that QuickBooks company.",
+   "Have two vendors created for this test, \"PR-S13-04 Napa\" and \"PR-S13-04 Fleet\", each with no tax rate.",
+   "Have a work order for a customer created for this test, \"PR-S13-04 Customer\", with an approved part line \"PR-S13-04 Radiator\", cost $300.00, quantity 1, ordered from \"PR-S13-04 Napa\" so that it sits on a placed purchase order.",
+   "Have a work order for a customer created for this test, \"PR-S13-04 Customer 2\", with an approved part line \"PR-S13-04 Pads\", cost $160.00, quantity 1, ordered from \"PR-S13-04 Fleet\" so that it sits on a placed purchase order.",
+   "Have vendor invoice \"PR-S13-04-123\" saved from \"PR-S13-04 Napa\" for the radiator."
+  ],
+  "steps": [
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick the \"PR-S13-04 Pads\" row.",
+   "Click \"Receive\".",
+   "Type \"PR-S13-04-123\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts\".",
+   "Go to \"Vendor Invoices\".",
+   "Search \"PR-S13-04-123\".",
+   "In QuickBooks, open the bill for \"PR-S13-04 Napa\".",
+   "In QuickBooks, open the bill for \"PR-S13-04 Fleet\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Receive tab lists the pads."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"PR-S13-04 Pads\" row is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "No \"Add to vendor invoice\" question appears."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The receipt saves with no question about a duplicate."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The list shows two rows numbered \"PR-S13-04-123\": one for \"PR-S13-04 Napa\" at $300.00 and one for \"PR-S13-04 Fleet\" at $160.00."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "QuickBooks shows a bill numbered \"PR-S13-04-123\" for \"PR-S13-04 Napa\" at $300.00."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "QuickBooks shows a separate bill numbered \"PR-S13-04-123\" for \"PR-S13-04 Fleet\" at $160.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R3 S13-R4 S13-R14)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test names a Canadian QuickBooks test company you can sign in to.",
+  "sources": [
+   "COMMENT-1105199142-2026-12-27 item 5"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "No US twin: no tax on it; tax is the only thing the sources treat differently by country (27 Dec 2026 comment, item 5)."
+ },
+ {
+  "key": "PR-S13-09",
+  "tms_id": 10007182,
+  "title": "Adding to a vendor invoice adds the typed tax and freight",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Work at one location for the whole test.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-S13-09 Vendor\" with no tax rate.",
+   "Have a work order for a customer created for this test, \"PR-S13-09 Customer\", with two approved part lines, \"PR-S13-09 Radiator\" (cost $200.00, quantity 1) and \"PR-S13-09 Pads\" (cost $150.00, quantity 1), both ordered from \"PR-S13-09 Vendor\", so that they sit on one placed purchase order.",
+   "Have the radiator received on vendor invoice \"PR-S13-09-INV\" from \"PR-S13-09 Vendor\" with Tax $10.00 and vendor freight $5.00 (Split evenly), total $215.00, not paid. The pads are not received."
+  ],
+  "steps": [
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick the \"PR-S13-09 Pads\" row.",
+   "Click \"Receive\".",
+   "Type \"PR-S13-09-INV\" in \"Vendor Invoice #\".",
+   "Click on \"Tax\".",
+   "Type 2.50.",
+   "Click \"+ Add Freight\".",
+   "Type 3.00 in \"Vendor Freight Amount\".",
+   "Choose \"Split evenly\".",
+   "Click \"Add Freight\".",
+   "Click \"Receive Parts\".",
+   "Click \"Add to Vendor Invoice\".",
+   "Open vendor invoice \"PR-S13-09-INV\" from \"Vendor Invoices\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Receive tab lists the pads."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"PR-S13-09 Pads\" row is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The field shows \"PR-S13-09-INV\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Tax box opens for typing."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Tax shows $2.50."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The freight box opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Vendor Freight Amount\" shows 3.00."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "\"Split evenly\" is chosen."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The receipt summary shows a Freight row of $3.00.",
+     "Total reads $155.50 ($150.00 + $2.50 + $3.00)."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The \"Add to vendor invoice PR-S13-09-INV?\" dialog shows the new total $370.50 ($215.00 + $155.50).",
+     "It reads \"Vendor invoice PR-S13-09-INV from PR-S13-09 Vendor already exists. These parts will be added to it.\""
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "Both the radiator and the pads are listed.",
+     "The summary shows Subtotal $350.00 ($200.00 + $150.00), Tax $12.50 ($10.00 + $2.50), Freight $8.00 ($5.00 + $3.00) and Total $370.50."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R4 S13-R10 S13-R68) SV-13723 (S10-R1)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Both parts now sit on the same purchase order, and the test also checks the text of the question and that both parts are listed.",
+  "sources": [
+   "S13-R4",
+   "S13-R10",
+   "S10-R1"
+  ],
+  "covers": [
+   {
+    "from": "PR-S10-38",
+    "step": "step 6 (saved number typed), steps 9, 10 and 12 (freight added), step 13 (question and its text), step 14 (saves), step 15 (both parts, Freight and Total added up)"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "15 steps, one flow. Parts from another PO stay proven in 10007180 and 10007183, which must stay. Refs: S10-R1 added."
+ },
+ {
+  "key": "PR-S13-17",
+  "tms_id": 10007190,
+  "title": "Bulk receive page refuses a number that cannot take more parts",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Work at one location for the whole test.",
+   "Have a vendor created for this test, \"PR-S13-17 Vendor\".",
+   "Have an inventory part created for this test, \"PR-S13-17 Filter\", on a placed inventory purchase order to \"PR-S13-17 Vendor\" for quantity 5 at cost $30.00.",
+   "Have vendor invoice \"PR-S13-17-INV\" saved from \"PR-S13-17 Vendor\" for another part, total $200.00, and paid in full with a vendor payment of $200.00."
+  ],
+  "steps": [
+   "Go to \"Purchase Orders\".",
+   "Tick the \"PR-S13-17 Filter\" inventory purchase order.",
+   "Click \"Receive Selected\".",
+   "Type \"PR-S13-17-INV\" in \"Vendor Invoice #\" on the vendor card.",
+   "Type today's date in \"Invoice Date\" as MM/DD/YYYY.",
+   "Hover over \"Receive Selected\" at the bottom of the page.",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"PR-S13-17 Filter\" purchase order is ticked."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The bulk receive page opens with the filters."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The field shows \"PR-S13-17-INV\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Invoice Date\" shows today's date."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The button is disabled.",
+     "A tooltip reads \"Vendor invoice PR-S13-17-INV from PR-S13-17 Vendor can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\""
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The 5 filters are still listed as waiting to be received."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R72 S13-R10) SV-13719 (S6-R38)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The button is now expected to be greyed out with the reason in its tooltip, and the invoice date is typed first so that nothing else blocks it.",
+  "sources": [
+   "S13-R72",
+   "S13-R10",
+   "S6-R38",
+   "PO answer Q154 (AMMAR-ANSWERS-2117)",
+   "COMMENT-1105920184-2026-12-28 item 135"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Draft point applied. The PRD messages table says the message shows \"on the bulk receive page\" and the prototype shows it after a click; the PO's later answer (disabled button, reason in the tooltip) wins, as in PR-F8-2-39 and PR-F8-2-40."
+ },
+ {
+  "key": "PR-S13-20",
+  "tms_id": 10007193,
+  "title": "Continue Receiving is not offered on a paid vendor invoice",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\", \"Vendor and order management → Delete\" and \"See Financial Data\" at the location.",
+   "Work at one location for the whole test.",
+   "Have a vendor created for this test, \"PR-S13-20 Vendor\".",
+   "Have an inventory part created for this test, \"PR-S13-20 Radiator\", on a placed inventory purchase order to \"PR-S13-20 Vendor\" for quantity 2 at cost $200.00.",
+   "Have vendor invoice \"PR-S13-20-INV\" saved from \"PR-S13-20 Vendor\" with 1 of the 2 radiators received, total $200.00, and paid in full with a vendor payment of $200.00."
+  ],
+  "steps": [
+   "Go to \"Vendor Invoices\".",
+   "Type \"PR-S13-20-INV\" in the search box.",
+   "Click the row's \"⋮\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The list shows one row for vendor invoice \"PR-S13-20-INV\". Its status reads Paid."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The menu lists \"History\".",
+     "\"Continue Receiving\" is not in the menu.",
+     "\"Delete Vendor Invoice\" is not in the menu."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-N2 S13-E2 S13-N3 S13-R56 S13-R57)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The user now also has the Delete right, so a missing \"Delete Vendor Invoice\" is caused by the payment and not by the role.",
+  "sources": [
+   "S13-R57",
+   "S13-R56"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "Check point confirmed: without the Delete right nobody sees Delete Vendor Invoice (S13-R57)."
+ },
+ {
+  "key": "PR-S13-22",
+  "tms_id": 10007195,
+  "title": "Continue Receiving is not offered on a carrier invoice",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\", \"Vendor and order management → Delete\" and \"See Financial Data\" at the location.",
+   "Work at one location for the whole test.",
+   "Have two vendors created for this test, \"PR-S13-22 Vendor\" and \"PR-S13-22 Carrier\".",
+   "Have an inventory part created for this test, \"PR-S13-22 Radiator\", on a placed inventory purchase order to \"PR-S13-22 Vendor\" for quantity 2 at cost $200.00.",
+   "Have a receipt of 1 radiator on vendor invoice \"PR-S13-22-INV\" with a carrier invoice \"PR-S13-22-FRT\" from \"PR-S13-22 Carrier\" for $30.00 recorded with \"+ Record Carrier Invoice\". Neither invoice is paid."
+  ],
+  "steps": [
+   "Go to \"Vendor Invoices\".",
+   "Type \"PR-S13-22-FRT\" in the search box.",
+   "Click the \"PR-S13-22-FRT\" row's \"⋮\".",
+   "Type \"PR-S13-22-INV\" in the search box.",
+   "Click the \"PR-S13-22-INV\" row's \"⋮\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The list shows the carrier invoice \"PR-S13-22-FRT\" for $30.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Continue Receiving\" and \"Delete Vendor Invoice\" are not in the carrier invoice's menu."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The list shows the parts invoice \"PR-S13-22-INV\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The menu lists \"Continue Receiving\" and \"Delete Vendor Invoice\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-N3 S13-R57)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The user now also has the Delete right, and the parts invoice's menu must list both \"Continue Receiving\" and \"Delete Vendor Invoice\".",
+  "sources": [
+   "S13-R57",
+   "S13-N3",
+   "S13-R56"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S13-29",
+  "tms_id": 10007202,
+  "title": "The trash icon removes a vendor charge",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Work at one location for the whole test.",
+   "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+   "Have a vendor created for this test, \"PR-S13-29 Vendor\" with no tax rate.",
+   "Have a work order for a customer created for this test, \"PR-S13-29 Customer\", with an approved part line \"PR-S13-29 Radiator\", cost $100.00, quantity 1, ordered from \"PR-S13-29 Vendor\" so that it sits on a placed purchase order."
+  ],
+  "steps": [
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick the \"PR-S13-29 Radiator\" row.",
+   "Click \"Receive\".",
+   "Click \"+ Vendor charge\".",
+   "Type \"PR-S13-29 Fee\" as the name.",
+   "Type 8.00 as the amount.",
+   "Click the trash icon on the charge row."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Receive tab lists the radiator."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"PR-S13-29 Radiator\" row is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens with a \"Tax\" row, a blue \"+ Vendor charge\" link and Total $100.00.",
+     "There is no info icon beside the \"+ Vendor charge\" link."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "A charge row appears with a name box, an amount box and a trash icon, as in the attached design picture \"flow3-3-3-vendor-charge-and-discount-vendor-charge-a-negative-amount-i.png\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The name shows \"PR-S13-29 Fee\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Total reads $108.00 ($100.00 + $8.00)."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The charge row is gone.",
+     "Total reads $100.00 again."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R6) SV-13719 (S6-R19)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now also checks the look of the \"+ Vendor charge\" link and of the new charge row.",
+  "sources": [
+   "S13-R6",
+   "S6-R19"
+  ],
+  "covers": [
+   {
+    "from": "PR-S13-26",
+    "step": "step 5 (Tax row, \"+ Vendor charge\" link, no info icon), step 6 (name box, amount box, trash icon); the tooltip is in 10007707 step 7"
+   },
+   {
+    "from": "PR-D-85",
+    "step": "step 5 (blue link, no info icon), step 6 (row as in the attached picture); the tooltip is in 10007707 step 7"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "10007707 must stay. The attached picture still draws the older link \"+ Add Vendor Charge\" with an info icon; only the charge row is compared with it."
+ },
+ {
+  "key": "PR-S13-32",
+  "tms_id": 10007205,
+  "title": "Second location's share confirms against the printed total",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at both locations.",
+   "Use two locations that share the same company books, called the first location and the second location below.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-S13-32 Vendor\" with no tax rate.",
+   "At the first location, have vendor invoice \"PR-S13-32-123\" saved from \"PR-S13-32 Vendor\" for a radiator at $300.00 plus vendor freight $40.00, total $340.00.",
+   "At the second location, have a work order for \"PR-S13-32 Customer\" with part \"PR-S13-32 Pads\", cost $160.00, ordered from \"PR-S13-32 Vendor\" on a placed purchase order."
+  ],
+  "steps": [
+   "At the second location, open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick the \"PR-S13-32 Pads\" row.",
+   "Click \"Receive\".",
+   "Type \"PR-S13-32-123\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts\".",
+   "Open vendor invoice \"PR-S13-32-123\" at the second location.",
+   "Click \"Confirm Location Share\".",
+   "Type 500.00 in \"Printed invoice total\".",
+   "Click \"Confirm Location Share\" in the confirmation.",
+   "Go to \"Vendor Invoices\" at the second location.",
+   "Search \"PR-S13-32-123\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-S13-32 Pads\" shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"PR-S13-32 Pads\" row is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PR-S13-32-123\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"This vendor invoice number is already used at another location.\" shows and the receipt saves."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The invoice shows the \"Needs Export Review\" badge with \"Duplicate invoice number waiting for confirmation\" under it.",
+     "Total reads $160.00."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The confirmation shows the total already recorded, $340.00, and the first location's invoice number \"PR-S13-32-123\", its date and its total $340.00.",
+     "It shows none of the first location's lines."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Printed invoice total\" shows 500.00."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The badge and the reason are gone."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The row's status reads Unpaid ($340.00 + $160.00 = $500.00, not above $500.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-E4 S13-R37 S13-R42 S13-R47 S13-R40 S13-R18 S13-R19)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Step 11 now names the button, \"Confirm Location Share\".",
+  "sources": [
+   "design: button \"Confirm Location Share\" in the confirmation"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "13 steps, one flow."
+ },
+ {
+  "key": "PR-S13-35",
+  "tms_id": 10007208,
+  "title": "A share above the printed total holds only that share",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at both locations.",
+   "Use two locations that share the same company books, called the first location and the second location below.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-S13-35 Vendor\" with no tax rate.",
+   "At the first location, have vendor invoice \"PR-S13-35-123\" saved from \"PR-S13-35 Vendor\" for a radiator at $300.00 plus vendor freight $40.00, total $340.00, status Unpaid.",
+   "At the second location, have a work order for \"PR-S13-35 Customer\" with part \"PR-S13-35 Pads\", cost $200.00, ordered from \"PR-S13-35 Vendor\" on a placed purchase order."
+  ],
+  "steps": [
+   "At the second location, open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick the \"PR-S13-35 Pads\" row.",
+   "Click \"Receive\".",
+   "Type \"PR-S13-35-123\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts\".",
+   "Open vendor invoice \"PR-S13-35-123\" at the second location.",
+   "Click \"Confirm Location Share\".",
+   "Type 500.00 in \"Printed invoice total\".",
+   "Click \"Confirm Location Share\" in the confirmation.",
+   "Go to \"Vendor Invoices\" at the second location.",
+   "Search \"PR-S13-35-123\".",
+   "Hover over the status.",
+   "Go to \"Vendor Invoices\" at the first location.",
+   "Search \"PR-S13-35-123\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-S13-35 Pads\" shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"PR-S13-35 Pads\" row is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PR-S13-35-123\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The receipt saves with the warning."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The vendor invoice page for \"PR-S13-35-123\" opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The confirmation shows $340.00 already recorded."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Printed invoice total\" shows 500.00."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The invoice shows \"$340 of $500 already recorded\".",
+     "The \"Needs Export Review\" badge shows with \"Over the printed total\" under it ($340.00 + $200.00 = $540.00, above $500.00)."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The list shows the \"PR-S13-35-123\" row."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The status reads Pending/Held.",
+     "The tooltip lists \"Over the printed total\"."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "The first location's row still reads Unpaid, total $340.00, with no badge."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R39 S13-R40 S13-R53 S13-R23)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Step 11 now names the button, \"Confirm Location Share\".",
+  "sources": [
+   "design: button \"Confirm Location Share\" in the confirmation"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "16 steps, one flow."
+ },
+ {
+  "key": "PR-S13-37",
+  "tms_id": 10007210,
+  "title": "Shares adding up to less than the printed total do not hold",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at both locations.",
+   "Use two locations that share the same company books, called the first location and the second location below.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-S13-37 Vendor\" with no tax rate.",
+   "At the first location, have vendor invoice \"PR-S13-37-123\" from \"PR-S13-37 Vendor\" totalling $340.00.",
+   "At the second location, have a work order for \"PR-S13-37 Customer\" with part \"PR-S13-37 Pads\", cost $100.00, ordered from \"PR-S13-37 Vendor\" on a placed purchase order."
+  ],
+  "steps": [
+   "At the second location, open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick the \"PR-S13-37 Pads\" row.",
+   "Click \"Receive\".",
+   "Type \"PR-S13-37-123\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts\".",
+   "Open the invoice.",
+   "Click \"Confirm Location Share\".",
+   "Type 500.00 in \"Printed invoice total\".",
+   "Click \"Confirm Location Share\" in the confirmation.",
+   "Go to \"Vendor Invoices\" at the second location.",
+   "Search \"PR-S13-37-123\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-S13-37 Pads\" shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"PR-S13-37 Pads\" row is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PR-S13-37-123\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The receipt saves with the warning."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The vendor invoice page opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The location share confirmation opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Printed invoice total\" shows 500.00."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The badge is gone and the invoice total still reads $100.00."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The row's status reads Unpaid with no \"Needs Export Review\" badge ($340.00 + $100.00 = $440.00, below $500.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R40)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Step 11 now names the button, \"Confirm Location Share\".",
+  "sources": [
+   "design: button \"Confirm Location Share\" in the confirmation"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "13 steps, one flow."
+ },
+ {
+  "key": "PR-S13-40",
+  "tms_id": 10007213,
+  "title": "A third share sees the printed total read-only and can record another",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at all three locations.",
+   "Use three locations that share the same company books, called the first, second and third location below.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-S13-40 Vendor\" with no tax rate.",
+   "At the first location, have vendor invoice \"PR-S13-40-123\" from \"PR-S13-40 Vendor\" totalling $340.00.",
+   "At the second location, have vendor invoice \"PR-S13-40-123\" from \"PR-S13-40 Vendor\" for $160.00, confirmed as a location share with printed total $500.00.",
+   "At the third location, have a work order for \"PR-S13-40 Customer\" with part \"PR-S13-40 Belt\", cost $50.00, ordered from \"PR-S13-40 Vendor\" on a placed purchase order."
+  ],
+  "steps": [
+   "At the third location, open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick the \"PR-S13-40 Belt\" row.",
+   "Click \"Receive\".",
+   "Type \"PR-S13-40-123\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts\".",
+   "Open the invoice.",
+   "Click \"Confirm Location Share\".",
+   "Type 550.00 in \"Different total on this vendor invoice\".",
+   "Click \"Confirm Location Share\" in the confirmation.",
+   "Go to \"Vendor Invoices\" at the third location.",
+   "Search \"PR-S13-40-123\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-S13-40 Belt\" shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"PR-S13-40 Belt\" row is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PR-S13-40-123\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The receipt saves with the warning."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The vendor invoice page opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"Printed invoice total\" shows $500.00 and cannot be typed in.",
+     "It shows $500.00 already recorded ($340.00 + $160.00)."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Different total on this vendor invoice\" shows 550.00."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The invoice shows the \"Needs Export Review\" badge with \"Over the printed total\"."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The third location's row reads Pending/Held, total $50.00.",
+     "The first and second locations' rows keep their status."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R47 S13-R39 S13-R42)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "Step 11 now names the button, \"Confirm Location Share\".",
+  "sources": [
+   "design: button \"Confirm Location Share\" in the confirmation"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "13 steps, one flow."
+ },
+ {
+  "key": "PR-S13-52",
+  "tms_id": 10007225,
+  "title": "Not A Separate Vendor Invoice takes the job cost off a work order",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\", \"Work orders → View\" and \"See Financial Data\" at both locations.",
+   "Use two locations that share the same company books, called the first location and the second location below.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-S13-52 Vendor\".",
+   "At the first location, have vendor invoice \"PR-S13-52-88\" from \"PR-S13-52 Vendor\" saved for any part.",
+   "At the second location, have a work order (not invoiced) for \"PR-S13-52 Customer\" with part \"PR-S13-52 Radiator\", cost $0.00 before receipt, ordered from \"PR-S13-52 Vendor\" and received at $300.00 on vendor invoice \"PR-S13-52-88\", held as \"Duplicate invoice number waiting for confirmation\"."
+  ],
+  "steps": [
+   "Open the work order.",
+   "Open vendor invoice \"PR-S13-52-88\" at the second location.",
+   "Click \"Not A Separate Vendor Invoice\".",
+   "Open the work order again.",
+   "Open \"Tasks\" at the second location.",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The radiator line shows cost $300.00 and is received."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The duplicate reason shows."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The vendor invoice shows the status \"Cancelled: Not A Separate Vendor Invoice\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The radiator line is still on the work order and shows Awaiting, with its received cost of $300.00 taken off."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-S13-52 Radiator\" is listed again with 1 to receive."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R44 S13-R49 S13-R50)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The user can now open the work order.",
+  "sources": [
+   "steps 1 and 4 open the work order"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S13-57",
+  "tms_id": 10007230,
+  "title": "Entering the missing cost clears the Line cost missing hold",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Work at one location for the whole test.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-S13-57 Vendor\" with no tax rate.",
+   "Have vendor invoice \"PR-S13-57-INV\" saved from \"PR-S13-57 Vendor\" for 1 \"PR-S13-57 Radiator\" at $100.00 and 2 of part \"PR-S13-57 Filter\" with a blank cost, held as \"Line cost missing\"."
+  ],
+  "steps": [
+   "Open vendor invoice \"PR-S13-57-INV\" from \"Vendor Invoices\".",
+   "Click \"Edit Vendor Invoice\" (shown beside the reason).",
+   "Type 15.00 in the filter's Cost box.",
+   "Click \"Save Vendor Invoice\".",
+   "Go to \"Vendor Invoices\".",
+   "Search \"PR-S13-57-INV\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The badge shows \"Line cost missing\" with \"Edit Vendor Invoice\" as its next step.",
+     "Total reads $100.00, the one cost that is known."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The page turns into the form.",
+     "The filter's empty Cost box shows \"Cost missing\" under it."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Cost missing\" goes away.",
+     "Total reads $130.00 ($100.00 + 2 × $15.00)."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Vendor Invoice PR-S13-57-INV saved.\" shows.",
+     "The badge and the reason are gone.",
+     "The number \"PR-S13-57-INV\" and the 2 received filters are unchanged."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The row's status reads Unpaid, total $130.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R28 S13-R63 S13-R53 S13-R70)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The vendor invoice now also has a $100.00 radiator, so the test also checks the total while one cost is missing.",
+  "sources": [
+   "S13-R70",
+   "S13-R28"
+  ],
+  "covers": [
+   {
+    "from": "PR-TP-C-28",
+    "step": "step 1 (badge, Total $100.00), step 2 (\"Cost missing\" under the empty Cost box), step 3 (\"Cost missing\" goes away, new total)"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S13-59",
+  "tms_id": 10007232,
+  "title": "A held unposted vendor invoice stays out of balances and A/P reports",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location. The user also has \"Reports → View\" and \"View and Manage AP/AR Data\".",
+   "Work at one location for the whole test.",
+   "Make sure the location uses Accounting Hub with Fiscal Period Closure turned on.",
+   "Have a vendor created for this test, \"PR-S13-59 Vendor\".",
+   "Have vendor invoice \"PR-S13-59-A\" from \"PR-S13-59 Vendor\" for $100.00, dated today, unpaid and posted.",
+   "Have vendor invoice \"PR-S13-59-B\" from \"PR-S13-59 Vendor\" for $40.00, dated today, received on a placed inventory purchase order and saved with a blank cost on one line, held as \"Line cost missing\" and never posted."
+  ],
+  "steps": [
+   "Go to \"Vendor Invoices\".",
+   "Open the \"Status\" filter.",
+   "Choose \"Unpaid\".",
+   "Open the vendor \"PR-S13-59 Vendor\".",
+   "Open the A/P Aging Summary report.",
+   "Open the A/P Aging Detail report.",
+   "Open the A/P Unpaid Invoices report.",
+   "Click \"Export Reports\" in the left menu.",
+   "Choose \"Vendor Bill\" in \"Report Name\".",
+   "Choose \"Today\" in \"Date range\".",
+   "Click \"Export\".",
+   "Open the downloaded file."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Status\" filter opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-S13-59-A\" is listed and \"PR-S13-59-B\" is not."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The balance reads $100.00 (only \"PR-S13-59-A\")."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"PR-S13-59 Vendor\" shows $100.00."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Only \"PR-S13-59-A\" is listed for \"PR-S13-59 Vendor\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Only \"PR-S13-59-A\" is listed for \"PR-S13-59 Vendor\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The \"Export Report\" window opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"Report Name\" shows \"Vendor Bill\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Date range\" shows \"Today\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "A file downloads."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "Both \"PR-S13-59-A\" and \"PR-S13-59-B\" are listed.",
+     "The row of \"PR-S13-59-B\" shows its line's PO number."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R31), INV-63",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now also checks that the held vendor invoice's row in the export shows its PO number, and names each click of the export.",
+  "sources": [
+   "S13-R31",
+   "INV-63"
+  ],
+  "covers": [
+   {
+    "from": "PR-INV-063-2",
+    "step": "step 12 (held vendor invoice is in the Vendor Bill file, with its line's PO number); its \"Needs Export Review\" badge is in 10007231 step 8 and 10007235 step 6"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "12 steps, one record followed through the lists and reports. 10007231 and 10007235 must stay."
+ },
+ {
+  "key": "PR-S13-60",
+  "tms_id": 10007233,
+  "title": "Payment is refused on a held vendor invoice",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location. The user also has \"Invoicing & payments → Create & Edit\" and \"View and Manage AP/AR Data\".",
+   "Work at one location for the whole test.",
+   "Make sure the location uses Accounting Hub with Fiscal Period Closure turned on.",
+   "Have a vendor created for this test, \"PR-S13-60 Vendor\".",
+   "Have vendor invoice \"PR-S13-60-B\" from \"PR-S13-60 Vendor\" for $40.00 held as \"Line cost missing\".",
+   "Have vendor invoice \"PR-S13-60-A\" from \"PR-S13-60 Vendor\" for $100.00, unpaid and not held."
+  ],
+  "steps": [
+   "Click \"Vendors\" in the Parts left navigation (top menu \"Parts\").",
+   "Open \"PR-S13-60 Vendor\".",
+   "Click the \"Unpaid Invoices\" tab.",
+   "Try to choose \"PR-S13-60-B\" for a payment.",
+   "Tick \"PR-S13-60-A\".",
+   "Click \"New payment\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendors page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The vendor page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-S13-60-A\" is listed at $100.00."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S13-60-B\" cannot be chosen or paid while it is held."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"PR-S13-60-A\" is ticked: it can be chosen for the payment."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The payment window opens for $100.00, with \"PR-S13-60-A\" only."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R31 S13-R35)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now names the vendor page, the tab and the button used to start a payment, and the rights needed.",
+  "sources": [
+   "S13-R35",
+   "S13-R31"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "The invoice is ticked before \"New payment\", as in PR-F8-2-02, so the held one is tried on the \"Unpaid Invoices\" tab, before the payment is started. \"New payment\" and the tab name are app labels; no source document names them. PR-F8-2-01, PR-F8-2-02 and 10008570 write the right as \"See AP / AR Data\"; its real name on the role page is \"View and Manage AP/AR Data\"."
+ },
+ {
+  "key": "PR-S13-64",
+  "tms_id": 10007237,
+  "title": "Note column shows Note with the full note on hover",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Work at one location for the whole test.",
+   "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+   "Have a vendor created for this test, \"PR-S13-64 Vendor\".",
+   "Have vendor invoice \"PR-S13-64-A\" from \"PR-S13-64 Vendor\" saved by you, with the note \"PR-S13-64 check box 3 dented on arrival\".",
+   "Have vendor invoice \"PR-S13-64-B\" from \"PR-S13-64 Vendor\" saved with no note."
+  ],
+  "steps": [
+   "Go to \"Vendor Invoices\".",
+   "Type \"PR-S13-64\" in the search box.",
+   "Hover over \"Note\" in the \"PR-S13-64-A\" row."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"PR-S13-64-A\" row shows only the word \"Note\" in the Note column, not the note's text, and the column stays narrow.",
+     "The \"PR-S13-64-B\" row's Note cell is blank.",
+     "The \"Received By\" cell of the \"PR-S13-64-A\" row shows your full name as plain text, with no initials circle.",
+     "The \"PR-S13-64-A\" row's \"⋮\" sits directly after the last column, not pushed to the far right edge of the page."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The full note \"PR-S13-64 check box 3 dented on arrival\" shows."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R55 S13-R58 S13-R56)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now also checks the width of the Note column, the name in \"Received By\" and the place of the row's \"⋮\".",
+  "sources": [
+   "S13-R55",
+   "S13-R58",
+   "S13-R56"
+  ],
+  "covers": [
+   {
+    "from": "PR-S13-65",
+    "step": "step 2 (\"Received By\" shows your full name as plain text, no initials circle)"
+   },
+   {
+    "from": "PR-D-48",
+    "step": "step 2 (only the word \"Note\", narrow column, \"⋮\" directly after the last column), step 3 (full note on hover)"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S13-71",
+  "tms_id": 10007244,
+  "title": "Vendor Bill Export lists lines, freight and vendor charges",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location. The user also has \"Reports → View\".",
+   "Work at one location for the whole test.",
+   "Have a vendor created for this test, \"PR-S13-71 Vendor\" with a tax rate of 5%.",
+   "Have two inventory parts created for this test, \"PR-S13-71 Filter\" (quantity 2 at cost $20.00) and \"PR-S13-71 Hose\" (quantity 1 at cost $30.00), both on one placed inventory purchase order to \"PR-S13-71 Vendor\".",
+   "Have an inventory part created for this test, \"PR-S13-71 Belt\", on a second, later placed inventory purchase order to \"PR-S13-71 Vendor\" for quantity 1 at cost $10.00.",
+   "Have vendor invoice \"PR-S13-71-INV\" from \"PR-S13-71 Vendor\" dated today, covering both purchase orders, with vendor freight $12.00 and a vendor charge \"PR-S13-71 Fee\" of $6.00."
+  ],
+  "steps": [
+   "Click \"Reports\" in the top menu.",
+   "Click \"Export Reports\" in the left menu.",
+   "Choose \"Vendor Bill\" in \"Report Name\".",
+   "Choose \"Today\" in \"Date range\".",
+   "Click \"Export\".",
+   "Open the downloaded file."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Export Report\" window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Report Name\" shows \"Vendor Bill\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Date range\" shows \"Today\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "A file downloads."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"PR-S13-71-INV\" has one row per part line, with that line's purchase order: filters $40.00 (2 × $20.00) with tax $2.00 and hose $30.00 with tax $1.50, both with the first purchase order's number, and belt $10.00 with tax $0.50 with the second's.",
+     "One Freight row shows $12.00.",
+     "One \"PR-S13-71 Fee\" row shows $6.00 with tax $0.00.",
+     "The part rows are listed together, the lowest purchase order first.",
+     "The rows add up to $102.00 (parts $80.00 + tax $4.00 + freight $12.00 + charge $6.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R15), INV-57",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "One purchase order now has two parts, so the file must show one row per part and not one per purchase order, and each click of the export is named.",
+  "sources": [
+   "S13-R15",
+   "INV-57"
+  ],
+  "covers": [
+   {
+    "from": "PR-INV-057",
+    "step": "step 6 (two lines of one PO are two rows, each with the PO number and its amount, and the rows add up)"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S13-72",
+  "tms_id": 10007245,
+  "title": "Without Reports access, the Vendor Bill Export cannot be opened",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location. The user does not have \"Reports → View\".",
+   "Work at one location for the whole test.",
+   "The Vendor Bill Export is the \"Vendor Bill\" file: Reports, then \"Export Reports\" in the left menu, then \"Vendor Bill\" in \"Report Name\"."
+  ],
+  "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Parts page opens.",
+     "The top menu shows \"Parts\" but no \"Reports\", so the Vendor Bill Export cannot be opened."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R15), INV-57",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test now says what to look at: no \"Reports\" in the top menu, while Vendor Invoices still opens.",
+  "sources": [
+   "S13-R15",
+   "INV-57"
+  ],
+  "covers": [
+   {
+    "from": "PR-INV-057-2",
+    "step": "step 1 (top menu shows Parts but no Reports), step 2 (Vendor Invoices list opens)"
+   }
+  ],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": ""
+ },
+ {
+  "key": "PR-S13-75",
+  "tms_id": 10007248,
+  "title": "Different vendors on one work-order PO give separate invoices",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Work at one location for the whole test.",
+   "Work at a location whose books are in a Canadian QuickBooks test company (Administration › Integrations › QuickBooks shows it connected), and you can sign in to that QuickBooks company.",
+   "Have two vendors created for this test, \"PR-S13-75 Napa\" and \"PR-S13-75 Fleet\", each with no tax rate.",
+   "Have a work order for \"PR-S13-75 Customer\" with two approved parts on one purchase order: \"PR-S13-75 Radiator\" $300.00 from \"PR-S13-75 Napa\" and \"PR-S13-75 Pads\" $160.00 from \"PR-S13-75 Fleet\"."
+  ],
+  "steps": [
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick the row for the radiator.",
+   "Click \"Receive\".",
+   "Type \"PR-S13-75-N1\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick the row for the pads.",
+   "Click \"Receive\".",
+   "Type \"PR-S13-75-F1\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts\".",
+   "Go to \"Vendor Invoices\".",
+   "Type \"PR-S13-75-\" in the search box.",
+   "In QuickBooks, open the bill for \"PR-S13-75 Napa\".",
+   "In QuickBooks, open the bill for \"PR-S13-75 Fleet\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "This test's parts show."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The row for the radiator is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens with the radiator and \"PR-S13-75 Napa\" as vendor."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The field shows \"PR-S13-75-N1\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "This test's parts show."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The row for the pads is ticked."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "Receive Parts opens with the pads and \"PR-S13-75 Fleet\" as vendor."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The field shows \"PR-S13-75-F1\"."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "Two rows show: \"PR-S13-75-N1\" from \"PR-S13-75 Napa\" $300.00 and \"PR-S13-75-F1\" from \"PR-S13-75 Fleet\" $160.00, both on the same purchase order."
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "A bill of $300.00 shows."
+    ]
+   },
+   {
+    "step": 18,
+    "results": [
+     "A separate bill of $160.00 shows."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+  "refs": "SV-13726 (S13-R14)",
+  "folder": "Keep one vendor invoice across POs",
+  "tail": "keep",
+  "pictures_add": [],
+  "changed": "The test names a Canadian QuickBooks test company, and both vendors have no tax rate, so the bills read $300.00 and $160.00.",
+  "sources": [
+   "COMMENT-1105199142-2026-12-27 item 5"
+  ],
+  "covers": [],
+  "keep_after_all": [],
+  "staging_before": "",
+  "notes": "No US twin: no tax on it; tax is the only thing the sources treat differently by country (27 Dec 2026 comment, item 5). 18 steps: long, but both receipts are needed before the list and the two bills can be compared."
+ }
+]
