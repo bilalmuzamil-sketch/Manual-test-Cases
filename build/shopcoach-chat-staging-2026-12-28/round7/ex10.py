@@ -1,0 +1,4 @@
+from draw import *
+a=shot('X1',(868,660,2560,1360),'A different axle is refused as "already on the work order" (S2-76937)','The only line on the work order is "Replace brake chamber on axle 1".',[('m',1)],[('r',2,{'badge_side':'top'})],['1: the advisor asks for the brake chamber on axle 3.','2: ShopCoach says it is already there, as the axle 1 job.'],'x1.png','rv/x1')
+b=shot('X2',(868,660,2560,1360),'The repair is refused because the diagnosis is on the order (S2-76956)','The only line on the work order is "Diagnose air compressor".',[('m',1)],[('r',2,{'badge_side':'top'})],['1: the advisor asks for the replacement.','2: ShopCoach says it is already there, as the diagnosis.'],'x2.png','rv/x2')
+z=Image.new('RGB',(max(a.width,b.width),a.height+b.height+30),'white'); z.paste(a,(0,0)); z.paste(b,(0,a.height+30)); z.save('already-on-order.png'); print(z.size)
