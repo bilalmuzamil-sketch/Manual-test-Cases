@@ -12,3 +12,9 @@ Comment 85132 (2 pictures, 29 s silent recording). Status Ready for Production (
 - Not seen: Datadog alert (no access), number of queries (no screen; Sentry holds no staging traces).
 - Restored: Spare Location tax HST, Shop B default Zero Tax. Left: ZZAUTOTEST SV-15078 customers, ZZ78 QA Tax 01-11, S2-76484.
 Annotation check: 6 marks, 6 review crops viewed, all clean. Recording 42.4 s -> 29.0 s, 13.5 s idle removed, decoded, frame sheet viewed.
+
+## Repeat with 605-611 taxes, Staging, 29 Dec 2026 07:11-07:16 UTC (same build v26.52.4-487fd3d)
+- QA lead asked for the higher number and said to KEEP the taxes: 262 added ("ZZ78 QA Fill 000-261", 343 -> 605). Dipesh asked about the Datadog alert: comment 85133.
+- All saves 200/201; slowest 3.03 s (one work order tax change at 07:11:52, median 0.44). Medians: Ship To 0.44, customer tax 0.93, customer name 1.24, new work order 0.81, delete 0.40, invoice 1.34, reverse 1.02, location 0.40, vendor 1.81; six people at once 0.84 (max 2.43); nine people at once through the public API 0.87 (max 1.43).
+- The "wrong: 05" rows in flags.txt: my vendor still holds tax 05 because the vendor run stopped at its time limit; "in use" is right (public API confirms).
+- STILL TO DO: on-screen Ship To and Edit Customer with 605 taxes. The Staging sign-in expired at 07:13 (sso_required). Ready to run: scripts/a.mjs, scripts/x/b.mjs, then a new comment on the ticket.
