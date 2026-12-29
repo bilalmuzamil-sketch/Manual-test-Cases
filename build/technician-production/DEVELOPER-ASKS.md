@@ -27,4 +27,4 @@ Also asked by the QA lead himself, in the channel and in this thread (29 Dec): A
 3. A post when each of the three is on the test site: switches, 4,000 limit, delete block (44 tests wait).
 
 **Nikola, 29 Dec 2026, 15:55 UTC (ts 1798559716.889289), word for word:** "Switches on QA: I'll do it. Send me the new organization's name and which switch you need on or off, and I'll flip it. / Staging: yes, both switches stay off for the first hour, then I turn both on for the shop with Staging Heavy Duty - 9919. / I'll post here when each of the three is on sv13755. The switches and the delete block should be there tomorrow, the 4,000 limit right after."
-Checked 29 Dec, 16:35 UTC: sv13755 still shows v26.52.5-1bc8dfc; the switches (d729e44e657) and the delete block (87d5c865a4d) are on the branch only.
+Checked 29 Dec, 16:13 UTC: sv13755 still shows v26.52.5-1bc8dfc; the switches (d729e44e657) and the delete block (87d5c865a4d) are on the branch only.
