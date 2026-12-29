@@ -1,0 +1,646 @@
+
+== check 1: Edit Asset, add the own address: no question, a new job ships to it with its tax
+1.add.ask          Edit Asset, Add Address: click Save with the customer's own address typed
+    before ok    no question, the address window closed
+    after  ok    no question, the address window closed
+1.field            the Ship To field of Edit Asset
+    before ok    Ship To reads "ST-15114 Own 688381"
+    after  ok    Ship To reads "ST-15114 Own 366933"
+1.saved            the customer's saved addresses after it
+    before ok    ST-15114 Home 688381 · 288381 Water Road, Calgary (default) | ST-15114 Own 688381 · 688381 Test Street, Calgary
+    after  ok    ST-15114 Home 366933 · 266933 Water Road, Calgary (default) | ST-15114 Own 366933 · 366933 Test Street, Calgary
+1.job              a new work order for the asset (S2-81016), as the server made it
+    before ok    ST-15114 Own 688381 · 688381 Test Street, Calgary · tax ZZAUTOTEST ST-15114 c1 Tax 688381
+    after  ok    ST-15114 Own 366933 · 366933 Test Street, Calgary · tax ZZAUTOTEST ST-15114 c1 Tax 366933
+1.job-field        the Customer card of the new work order
+    before ok    Ship To reads "ST-15114 Own 688381"
+    after  ok    Ship To reads "ST-15114 Own 366933"
+1.job-tax          Financial Info of the new work order
+    before ok    Financial Info edit_note Item Cost Parts $0.00 Labor $100.00 Shop Supplies $10.50 Subtotal $110.50 ZZAUTOTEST ST-15114 c1 Tax 688381 $13.26 Total $123.76 Balance $123.76
+    after  ok    Financial Info edit_note Item Cost Parts $0.00 Labor $100.00 Shop Supplies $10.50 Subtotal $110.50 ZZAUTOTEST ST-15114 c1 Tax 366933 $13.26 Total $123.76 Balance $123.76
+
+== check 2: New Asset, add the own address: no question, a new job ships to it with its tax
+2.add.ask          New Asset, Add Address: click Save with the customer's own address typed
+    before ok    no question, the address window closed
+    after  ok    no question, the address window closed
+2.field            the Ship To field of New Asset
+    before ok    Ship To reads "ST-15114 Own 750699"
+    after  ok    Ship To reads "ST-15114 Own 382807"
+2.saved            the customer's saved addresses after it
+    before ok    ST-15114 Home 750699 · 250699 Water Road, Calgary (default) | ST-15114 Own 750699 · 750699 Test Street, Calgary
+    after  ok    ST-15114 Home 382807 · 282807 Water Road, Calgary (default) | ST-15114 Own 382807 · 382807 Test Street, Calgary
+2.job              a new work order for the asset (S2-81018), as the server made it
+    before ok    ST-15114 Own 750699 · 750699 Test Street, Calgary · tax ZZAUTOTEST ST-15114 c2 Tax 750699
+    after  ok    ST-15114 Own 382807 · 382807 Test Street, Calgary · tax ZZAUTOTEST ST-15114 c2 Tax 382807
+2.job-field        the Customer card of the new work order
+    before ok    Ship To reads "ST-15114 Own 750699"
+    after  ok    Ship To reads "ST-15114 Own 382807"
+2.job-tax          Financial Info of the new work order
+    before ok    Financial Info edit_note Item Cost Parts $0.00 Labor $100.00 Shop Supplies $10.50 Subtotal $110.50 ZZAUTOTEST ST-15114 c2 Tax 750699 $13.26 Total $123.76 Balance $123.76
+    after  ok    Financial Info edit_note Item Cost Parts $0.00 Labor $100.00 Shop Supplies $10.50 Subtotal $110.50 ZZAUTOTEST ST-15114 c2 Tax 382807 $13.26 Total $123.76 Balance $123.76
+
+== check 3: Edit Customer, add the own address in other capitals: no question, saved as typed
+3.add.ask          Edit Customer, Add Address: click Save with the customer's own address typed
+    before ok    no question, the address window closed
+    after  ok    no question, the address window closed
+3.field            the Ship To field of Edit Customer (a new address is not picked by itself)
+    before ok    Ship To reads "ST-15114 Home 270095"
+    after  ok    Ship To reads "ST-15114 Home 357342"
+3.list             the Ship To list of Edit Customer
+    before ok    ZZAUTOTEST ST-15114 c3 Shop 270095 | ST-15114 Home 270095 | ST-15114 Own 270095
+    after  ok    ZZAUTOTEST ST-15114 c3 Shop 357342 | ST-15114 Home 357342 | ST-15114 Own 357342
+3.saved            the customer's saved addresses after it
+    before ok    ST-15114 Home 270095 · 270095 Water Road, Calgary (default) | ST-15114 Own 270095 · 270095 TEST street, Calgary
+    after  ok    ST-15114 Home 357342 · 257342 Water Road, Calgary (default) | ST-15114 Own 357342 · 357342 TEST street, Calgary
+
+== check 4: Edit Customer, change a saved address to the own address: no question, the default stays
+4.edit.ask         Edit Customer, edit a saved address that is not the default: click Save with the customer's own address typed
+    before ok    no question, the address window closed
+    after  ok    no question, the address window closed
+4.field            the Ship To field of Edit Customer
+    before ok    Ship To reads "ST-15114 Home 715776"
+    after  ok    Ship To reads "ST-15114 Home 773917"
+4.saved            the customer's saved addresses after it
+    before ok    ST-15114 Depot 715776 · 715776 Test Street, Calgary | ST-15114 Home 715776 · 215776 Water Road, Calgary (default)
+    after  ok    ST-15114 Depot 773917 · 773917 Test Street, Calgary | ST-15114 Home 773917 · 273917 Water Road, Calgary (default)
+4.card             the Ship To line of the customer page
+    before ok    ST-15114 Home 715776 · 215776 Water Road · Calgary, Alberta T2P 1J9
+    after  ok    ST-15114 Home 773917 · 273917 Water Road · Calgary, Alberta T2P 1J9
+
+== check 5: New Customer, add the address typed above: no question, saved with the customer
+5.add.ask          New Customer, Add Address: click Save with the customer's own address typed
+    before ok    no question, the address window closed
+    after  ok    no question, the address window closed
+5.list             the Ship To list of New Customer
+    before ok    ZZAUTOTEST ST-15114 c5 New 615245 | ST-15114 Own 615245
+    after  ok    ZZAUTOTEST ST-15114 c5 New 157876 | ST-15114 Own 157876
+5.saved            the customer's saved addresses after it
+    before ok    ST-15114 Own 615245 · 615245 Test Street, Calgary
+    after  ok    ST-15114 Own 157876 · 157876 Test Street, Calgary
+
+== check 6: the customer page's "Ship To" window, change a saved address to the own address: no question, the default stays
+6.edit.ask         the "Ship To" window, edit a saved address that is not the default: click Save with the customer's own address typed
+    before ok    no question, the address window closed
+    after  ok    no question, the address window closed
+6.field            the Ship To field of the window
+    before ok    Ship To reads "ST-15114 Home 250648"
+    after  ok    Ship To reads "ST-15114 Home 743179"
+6.saved            the customer's saved addresses after it
+    before ok    ST-15114 Depot 250648 · 250648 Test Street, Calgary | ST-15114 Home 250648 · 250648 Water Road, Calgary (default)
+    after  ok    ST-15114 Depot 743179 · 743179 Test Street, Calgary | ST-15114 Home 743179 · 243179 Water Road, Calgary (default)
+
+== check 7: the customer page's "Ship To" window, add the own address: no question
+7.add.ask          the "Ship To" window, Add Address: click Save with the customer's own address typed
+    before ok    no question, the address window closed
+    after  ok    no question, the address window closed
+7.field            the Ship To field of the window (a new address is not picked by itself)
+    before ok    Ship To reads "ST-15114 Home 701767"
+    after  ok    Ship To reads "ST-15114 Home 883310"
+7.saved            the customer's saved addresses after it
+    before ok    ST-15114 Home 701767 · 201767 Water Road, Calgary (default) | ST-15114 Own 701767 · 701767 Test Street, Calgary
+    after  ok    ST-15114 Home 883310 · 283310 Water Road, Calgary (default) | ST-15114 Own 883310 · 883310 Test Street, Calgary
+
+== check 8: R2: edit a saved address from a work order: no question, its selected Ship To (one-off or saved), its tax and the default stay
+8.field-was        the work order before it
+    before ok    Ship To reads "ST-15114 Site 288425"
+    after  ok    Ship To reads "ST-15114 Site 565827"
+8.edit.ask         work order, edit a saved address: click Save with the customer's own address typed
+    before ok    no question, the address window closed
+    after  ok    no question, the address window closed
+8.field            the work order after it
+    before ok    Ship To reads "ST-15114 Site 288425"
+    after  ok    Ship To reads "ST-15114 Site 565827"
+8.field-again      the work order opened again
+    before ok    Ship To reads "ST-15114 Site 288425"
+    after  ok    Ship To reads "ST-15114 Site 565827"
+8.kept             the work order's Ship To and its tax at the server
+    before ok    ST-15114 Site 288425 · 488425 Water Road, Calgary · tax ZZAUTOTEST ST-15114 c8 Tax 288425 · one-off
+    after  ok    ST-15114 Site 565827 · 465827 Water Road, Calgary · tax ZZAUTOTEST ST-15114 c8 Tax 565827 · one-off
+8.money            Financial Info and all amounts of the work order
+    before ok    card the same; amounts the same; Financial Info edit_note Item Cost Parts $0.00 Labor $100.00 Shop Supplies $10.50 Subtotal $110.50 ZZAUTOTEST ST-15114 c8 Tax 288425 $13.26 Total $123.76 Balance $123.76
+    after  ok    card the same; amounts the same; Financial Info edit_note Item Cost Parts $0.00 Labor $100.00 Shop Supplies $10.50 Subtotal $110.50 ZZAUTOTEST ST-15114 c8 Tax 565827 $13.26 Total $123.76 Balance $123.76
+8.saved            the customer's saved addresses after it
+    before ok    ST-15114 Depot 288425 · 288425 Test Street, Calgary | ST-15114 Home 288425 · 288425 Water Road, Calgary (default) | ST-15114 Yard 288425 · 588425 Water Road, Calgary
+    after  ok    ST-15114 Depot 565827 · 565827 Test Street, Calgary | ST-15114 Home 565827 · 265827 Water Road, Calgary (default) | ST-15114 Yard 565827 · 565827 Water Road, Calgary
+8.saved.ask        work order that ships to the saved "ST-15114 Yard 565827": the other address is changed to an ordinary street
+    before ok    no question, the address window closes
+    after  ok    no question, the address window closes
+8.saved.field      the work order opened again
+    before ok    Ship To reads "ST-15114 Yard 288425"
+    after  ok    Ship To reads "ST-15114 Yard 565827"
+8.saved.book       the customer's saved addresses after it
+    before ok    ST-15114 Depot 288425 · 688425 Water Road, Calgary | ST-15114 Home 288425 · 288425 Water Road, Calgary (default) | ST-15114 Yard 288425 · 588425 Water Road, Calgary
+    after  ok    ST-15114 Depot 565827 · 665827 Water Road, Calgary | ST-15114 Home 565827 · 265827 Water Road, Calgary (default) | ST-15114 Yard 565827 · 565827 Water Road, Calgary
+8.saved.kept       the work order's saved Ship To, its tax and all amounts
+    before ok    ST-15114 Yard 288425 · 588425 Water Road, Calgary · tax ZZAUTOTEST ST-15114 c8 Tax 288425; amounts as before
+    after  ok    ST-15114 Yard 565827 · 565827 Water Road, Calgary · tax ZZAUTOTEST ST-15114 c8 Tax 565827; amounts as before
+
+== check 9: R2: edit a saved address from an estimate: no question, its selected Ship To (one-off or saved), its tax and the default stay
+9.field-was        the estimate before it
+    before ok    Ship To reads "ST-15114 Site 447784"
+    after  ok    Ship To reads "ST-15114 Site 573973"
+9.edit.ask         estimate, edit a saved address: click Save with the customer's own address typed
+    before ok    no question, the address window closed
+    after  ok    no question, the address window closed
+9.field            the estimate after it
+    before ok    Ship To reads "ST-15114 Site 447784"
+    after  ok    Ship To reads "ST-15114 Site 573973"
+9.field-again      the estimate opened again
+    before ok    Ship To reads "ST-15114 Site 447784"
+    after  ok    Ship To reads "ST-15114 Site 573973"
+9.kept             the estimate's Ship To and its tax at the server
+    before ok    ST-15114 Site 447784 · 447784 Water Road, Calgary · tax ZZAUTOTEST ST-15114 c9 Tax 447784 · one-off
+    after  ok    ST-15114 Site 573973 · 473973 Water Road, Calgary · tax ZZAUTOTEST ST-15114 c9 Tax 573973 · one-off
+9.money            Financial Info and all amounts of the estimate
+    before ok    card the same; amounts the same; Financial Info edit_note Item Cost Parts $0.00 Labor $0.00 Shop Supplies $0.00 Subtotal $0.00 ZZAUTOTEST ST-15114 c9 Tax 447784 $0.00 Total $0.00 Balance $0.00
+    after  ok    card the same; amounts the same; Financial Info edit_note Item Cost Parts $0.00 Labor $0.00 Shop Supplies $0.00 Subtotal $0.00 ZZAUTOTEST ST-15114 c9 Tax 573973 $0.00 Total $0.00 Balance $0.00
+9.saved            the customer's saved addresses after it
+    before ok    ST-15114 Depot 447784 · 447784 Test Street, Calgary | ST-15114 Home 447784 · 247784 Water Road, Calgary (default) | ST-15114 Yard 447784 · 547784 Water Road, Calgary
+    after  ok    ST-15114 Depot 573973 · 573973 Test Street, Calgary | ST-15114 Home 573973 · 273973 Water Road, Calgary (default) | ST-15114 Yard 573973 · 573973 Water Road, Calgary
+9.saved.ask        estimate that ships to the saved "ST-15114 Yard 573973": the other address is changed to an ordinary street
+    before ok    no question, the address window closes
+    after  ok    no question, the address window closes
+9.saved.field      the estimate opened again
+    before ok    Ship To reads "ST-15114 Yard 447784"
+    after  ok    Ship To reads "ST-15114 Yard 573973"
+9.saved.kept       the estimate's saved Ship To, its tax and all amounts
+    before ok    ST-15114 Yard 447784 · 547784 Water Road, Calgary · tax ZZAUTOTEST ST-15114 c9 Tax 447784; amounts as before
+    after  ok    ST-15114 Yard 573973 · 573973 Water Road, Calgary · tax ZZAUTOTEST ST-15114 c9 Tax 573973; amounts as before
+9.saved.book       the customer's saved addresses after it
+    before ok    ST-15114 Depot 447784 · 647784 Water Road, Calgary | ST-15114 Home 447784 · 247784 Water Road, Calgary (default) | ST-15114 Yard 447784 · 547784 Water Road, Calgary
+    after  ok    ST-15114 Depot 573973 · 673973 Water Road, Calgary | ST-15114 Home 573973 · 273973 Water Road, Calgary (default) | ST-15114 Yard 573973 · 573973 Water Road, Calgary
+
+== check 10: R2: edit a saved address from a part sale: no question, its selected Ship To (one-off or saved), its tax and the default stay
+10.field-was       the part sale before it
+    before ok    Ship To reads "ST-15114 Site 805651"
+    after  ok    Ship To reads "ST-15114 Site 109657"
+10.edit.ask        part sale, edit a saved address: click Save with the customer's own address typed
+    before ok    no question, the address window closed
+    after  ok    no question, the address window closed
+10.field           the part sale after it
+    before ok    Ship To reads "ST-15114 Site 805651"
+    after  ok    Ship To reads "ST-15114 Site 109657"
+10.field-again     the part sale opened again
+    before ok    Ship To reads "ST-15114 Site 805651"
+    after  ok    Ship To reads "ST-15114 Site 109657"
+10.kept            the part sale's Ship To and its tax at the server
+    before ok    ST-15114 Site 805651 · 405651 Water Road, Calgary · tax ZZAUTOTEST ST-15114 c10 Tax 805651 · one-off
+    after  ok    ST-15114 Site 109657 · 409657 Water Road, Calgary · tax ZZAUTOTEST ST-15114 c10 Tax 109657 · one-off
+10.money           Financial Info and all amounts of the part sale
+    before ok    card the same; amounts the same; Financial Info edit_note Item Cost Parts $100.00 Subtotal $100.00 ZZAUTOTEST ST-15114 c10 Tax 805651 $12.00 Total $112.00 Balance $112.00
+    after  ok    card the same; amounts the same; Financial Info edit_note Item Cost Parts $100.00 Subtotal $100.00 ZZAUTOTEST ST-15114 c10 Tax 109657 $12.00 Total $112.00 Balance $112.00
+10.saved           the customer's saved addresses after it
+    before ok    ST-15114 Depot 805651 · 805651 Test Street, Calgary | ST-15114 Home 805651 · 205651 Water Road, Calgary (default) | ST-15114 Yard 805651 · 505651 Water Road, Calgary
+    after  ok    ST-15114 Depot 109657 · 109657 Test Street, Calgary | ST-15114 Home 109657 · 209657 Water Road, Calgary (default) | ST-15114 Yard 109657 · 509657 Water Road, Calgary
+10.saved.ask       part sale that ships to the saved "ST-15114 Yard 109657": the other address is changed to an ordinary street
+    before ok    no question, the address window closes
+    after  ok    no question, the address window closes
+10.saved.field     the part sale opened again
+    before ok    Ship To reads "ST-15114 Yard 805651"
+    after  ok    Ship To reads "ST-15114 Yard 109657"
+10.saved.book      the customer's saved addresses after it
+    before ok    ST-15114 Depot 805651 · 605651 Water Road, Calgary | ST-15114 Home 805651 · 205651 Water Road, Calgary (default) | ST-15114 Yard 805651 · 505651 Water Road, Calgary
+    after  ok    ST-15114 Depot 109657 · 609657 Water Road, Calgary | ST-15114 Home 109657 · 209657 Water Road, Calgary (default) | ST-15114 Yard 109657 · 509657 Water Road, Calgary
+10.saved.kept      the part sale's saved Ship To, its tax and all amounts
+    before ok    ST-15114 Yard 805651 · 505651 Water Road, Calgary · tax ZZAUTOTEST ST-15114 c10 Tax 805651; amounts as before
+    after  ok    ST-15114 Yard 109657 · 509657 Water Road, Calgary · tax ZZAUTOTEST ST-15114 c10 Tax 109657; amounts as before
+
+== check 11: R3: a work order ships to the saved address that is changed to the own address: only "Update it too?" is asked, "Update All" works
+11.edit.ask        work order, edit the saved address it ships to: click Save with the customer's own address typed
+    before ok    no question about the own address; the window goes on to the question about open documents
+    after  ok    no question about the own address; the window goes on to the question about open documents
+11.open.prompt     the question about open documents
+    before ok    "1 open work order uses ST-15114 Depot 625252. Update it too?", with both buttons
+    after  ok    "1 open work order uses ST-15114 Depot 788007. Update it too?", with both buttons
+11.field           the work order after "Update All"
+    before ok    Ship To reads "ST-15114 Depot 625252"
+    after  ok    Ship To reads "ST-15114 Depot 788007"
+11.document        updated: the Ship To of the work order at the server
+    before ok    ST-15114 Depot 625252 · 625252 Test Street, Calgary · tax none of its own
+    after  ok    ST-15114 Depot 788007 · 788007 Test Street, Calgary · tax none of its own
+11.saved           the customer's saved addresses after it
+    before ok    ST-15114 Depot 625252 · 625252 Test Street, Calgary | ST-15114 Home 625252 · 225252 Water Road, Calgary (default)
+    after  ok    ST-15114 Depot 788007 · 788007 Test Street, Calgary | ST-15114 Home 788007 · 288007 Water Road, Calgary (default)
+
+== check 12: R1: add the own address on a work order: the question still shows and both buttons work, saved or one-off
+12.use.ask         work order, Add Address: click Save with the customer's own address typed
+    before ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+    after  ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+12.use.use         the work order after "Use This Customer"
+    before ok    Ship To reads "This customer"
+    after  ok    Ship To reads "This customer"
+12.use.kept        "Use This Customer": what the server keeps
+    before ok    Ship To This customer; saved: ST-15114 Yard 431586 · 231586 Water Road, Calgary
+    after  ok    Ship To This customer; saved: ST-15114 Yard 220169 · 220169 Water Road, Calgary
+12.once.ask        work order, Add Address as a one-off: click Save with the customer's own address typed
+    before ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+    after  ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+12.once.field      the work order after "Keep This Address"
+    before ok    Ship To reads "ST-15114 Once 431586"
+    after  ok    Ship To reads "ST-15114 Once 220169"
+12.once.kept       "Keep This Address" on a one-off: what the server keeps
+    before ok    ST-15114 Once 431586 · 431586 Test Street, Calgary · tax none of its own · one-off; saved: ST-15114 Yard 431586 · 231586 Water Road, Calgary
+    after  ok    ST-15114 Once 220169 · 220169 Test Street, Calgary · tax none of its own · one-off; saved: ST-15114 Yard 220169 · 220169 Water Road, Calgary
+12.keep.ask        work order, Add Address: click Save with the customer's own address typed
+    before ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+    after  ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+12.keep.field      the work order after "Keep This Address"
+    before ok    Ship To reads "ST-15114 Own 431586"
+    after  ok    Ship To reads "ST-15114 Own 220169"
+12.keep.saved      the customer's saved addresses after it
+    before ok    ST-15114 Own 431586 · 431586 Test Street, Calgary | ST-15114 Yard 431586 · 231586 Water Road, Calgary
+    after  ok    ST-15114 Own 220169 · 220169 Test Street, Calgary | ST-15114 Yard 220169 · 220169 Water Road, Calgary
+
+== check 13: R1: add the own address on an estimate: the question still shows and both buttons work, saved or one-off
+13.use.ask         estimate, Add Address: click Save with the customer's own address typed
+    before ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+    after  ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+13.use.use         the estimate after "Use This Customer"
+    before ok    Ship To reads "This customer"
+    after  ok    Ship To reads "This customer"
+13.use.kept        "Use This Customer": what the server keeps
+    before ok    Ship To This customer; saved: ST-15114 Yard 551724 · 251724 Water Road, Calgary
+    after  ok    Ship To This customer; saved: ST-15114 Yard 256361 · 256361 Water Road, Calgary
+13.once.ask        estimate, Add Address as a one-off: click Save with the customer's own address typed
+    before ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+    after  ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+13.once.field      the estimate after "Keep This Address"
+    before ok    Ship To reads "ST-15114 Once 551724"
+    after  ok    Ship To reads "ST-15114 Once 256361"
+13.once.kept       "Keep This Address" on a one-off: what the server keeps
+    before ok    ST-15114 Once 551724 · 551724 Test Street, Calgary · tax none of its own · one-off; saved: ST-15114 Yard 551724 · 251724 Water Road, Calgary
+    after  ok    ST-15114 Once 256361 · 256361 Test Street, Calgary · tax none of its own · one-off; saved: ST-15114 Yard 256361 · 256361 Water Road, Calgary
+13.keep.ask        estimate, Add Address: click Save with the customer's own address typed
+    before ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+    after  ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+13.keep.field      the estimate after "Keep This Address"
+    before ok    Ship To reads "ST-15114 Own 551724"
+    after  ok    Ship To reads "ST-15114 Own 256361"
+13.keep.saved      the customer's saved addresses after it
+    before ok    ST-15114 Own 551724 · 551724 Test Street, Calgary | ST-15114 Yard 551724 · 251724 Water Road, Calgary
+    after  ok    ST-15114 Own 256361 · 256361 Test Street, Calgary | ST-15114 Yard 256361 · 256361 Water Road, Calgary
+
+== check 14: R1: add the own address on a part sale: the question still shows and both buttons work, saved or one-off
+14.use.ask         part sale, Add Address: click Save with the customer's own address typed
+    before ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+    after  ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+14.use.use         the part sale after "Use This Customer"
+    before ok    Ship To reads "This customer"
+    after  ok    Ship To reads "This customer"
+14.use.kept        "Use This Customer": what the server keeps
+    before ok    Ship To This customer; saved: ST-15114 Yard 470947 · 270947 Water Road, Calgary
+    after  ok    Ship To This customer; saved: ST-15114 Yard 126402 · 226402 Water Road, Calgary
+14.once.ask        part sale, Add Address as a one-off: click Save with the customer's own address typed
+    before ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+    after  ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+14.once.field      the part sale after "Keep This Address"
+    before ok    Ship To reads "ST-15114 Once 470947"
+    after  ok    Ship To reads "ST-15114 Once 126402"
+14.once.kept       "Keep This Address" on a one-off: what the server keeps
+    before ok    ST-15114 Once 470947 · 470947 Test Street, Calgary · tax none of its own · one-off; saved: ST-15114 Yard 470947 · 270947 Water Road, Calgary
+    after  ok    ST-15114 Once 126402 · 126402 Test Street, Calgary · tax none of its own · one-off; saved: ST-15114 Yard 126402 · 226402 Water Road, Calgary
+14.keep.ask        part sale, Add Address: click Save with the customer's own address typed
+    before ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+    after  ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+14.keep.field      the part sale after "Keep This Address"
+    before ok    Ship To reads "ST-15114 Own 470947"
+    after  ok    Ship To reads "ST-15114 Own 126402"
+14.keep.saved      the customer's saved addresses after it
+    before ok    ST-15114 Own 470947 · 470947 Test Street, Calgary | ST-15114 Yard 470947 · 270947 Water Road, Calgary
+    after  ok    ST-15114 Own 126402 · 126402 Test Street, Calgary | ST-15114 Yard 126402 · 226402 Water Road, Calgary
+
+== check 15: R1: change the one-off address of a work order to the own address: the question still shows and both buttons work
+15.keep.ask        work order, edit its one-off address: click Save with the customer's own address typed
+    before ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+    after  ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+15.keep.field      the work order after "Keep This Address"
+    before ok    Ship To reads "ST-15114 Site 400250"
+    after  ok    Ship To reads "ST-15114 Site 703550"
+15.keep.kept       "Keep This Address": what the server keeps
+    before ok    ST-15114 Site 400250 · 400250 Test Street, Calgary · tax none of its own · one-off; saved: no saved address
+    after  ok    ST-15114 Site 703550 · 703550 Test Street, Calgary · tax none of its own · one-off; saved: no saved address
+15.use.ask         work order, edit its one-off address: click Save with the customer's own address typed
+    before ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+    after  ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+15.use.use         the work order after "Use This Customer"
+    before ok    Ship To reads "This customer"
+    after  ok    Ship To reads "This customer"
+15.use.kept        "Use This Customer": what the server keeps
+    before ok    Ship To This customer; saved: no saved address
+    after  ok    Ship To This customer; saved: no saved address
+
+== check 16: R1: change the one-off address of an estimate to the own address: the question still shows and both buttons work
+16.keep.ask        estimate, edit its one-off address: click Save with the customer's own address typed
+    before ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+    after  ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+16.keep.field      the estimate after "Keep This Address"
+    before ok    Ship To reads "ST-15114 Site 760360"
+    after  ok    Ship To reads "ST-15114 Site 229389"
+16.keep.kept       "Keep This Address": what the server keeps
+    before ok    ST-15114 Site 760360 · 760360 Test Street, Calgary · tax none of its own · one-off; saved: no saved address
+    after  ok    ST-15114 Site 229389 · 229389 Test Street, Calgary · tax none of its own · one-off; saved: no saved address
+16.use.ask         estimate, edit its one-off address: click Save with the customer's own address typed
+    before ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+    after  ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+16.use.kept        "Use This Customer": what the server keeps
+    before ok    Ship To This customer; saved: no saved address
+    after  ok    Ship To This customer; saved: no saved address
+16.use.use         the estimate after "Use This Customer"
+    before ok    Ship To reads "This customer"
+    after  ok    Ship To reads "This customer"
+
+== check 17: R1: change the one-off address of a part sale to the own address: the question still shows and both buttons work
+17.keep.ask        part sale, edit its one-off address: click Save with the customer's own address typed
+    before ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+    after  ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+17.keep.field      the part sale after "Keep This Address"
+    before ok    Ship To reads "ST-15114 Site 747842"
+    after  ok    Ship To reads "ST-15114 Site 806139"
+17.keep.kept       "Keep This Address": what the server keeps
+    before ok    ST-15114 Site 747842 · 747842 Test Street, Calgary · tax none of its own · one-off; saved: no saved address
+    after  ok    ST-15114 Site 806139 · 806139 Test Street, Calgary · tax none of its own · one-off; saved: no saved address
+17.use.ask         part sale, edit its one-off address: click Save with the customer's own address typed
+    before ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+    after  ok    the window asks "This is the customer's own address. Use This customer instead?", with both buttons
+17.use.use         the part sale after "Use This Customer"
+    before ok    Ship To reads "This customer"
+    after  ok    Ship To reads "This customer"
+17.use.kept        "Use This Customer": what the server keeps
+    before ok    Ship To This customer; saved: no saved address
+    after  ok    Ship To This customer; saved: no saved address
+
+== check 18: closed No Charge work order: hover, click and the server give the new message; R4: after Reopen Work Order the Ship To is changed and saved
+18.read            No Charge work order S2-81131: the Ship To
+    before ok    reads "ST-15114 Yard 304706", read only
+    after  ok    reads "ST-15114 Yard 890813", read only
+18.hover           No Charge work order: hover over the Ship To
+    before ok    "This work order is closed. Reopen it from Finance to change its Ship To."
+    after  ok    "This work order is closed. Reopen it from Finance to change its Ship To."
+18.click           No Charge work order: click the Ship To
+    before ok    red message "warning This work order is closed. Reopen it from Finance to change its Ship To. Close", no list opens
+    after  ok    red message "warning This work order is closed. Reopen it from Finance to change its Ship To. Close", no list opens
+18.server          No Charge work order: the server's answer to a change of the Ship To
+    before ok    HTTP 409 {"errors":[{"error":"This work order is closed. Reopen it from Finance to change its Ship To."}]}; Ship To: ST-15114 Yard 304706 · 204706 Water Road, Calgary · tax none of its own
+    after  ok    HTTP 409 {"errors":[{"error":"This work order is closed. Reopen it from Finance to change its Ship To."}]}; Ship To: ST-15114 Yard 890813 · 290813 Water Road, Calgary · tax none of its own
+18.reopened        after Reopen Work Order
+    before ok    Ship To reads "ST-15114 Yard 304706"
+    after  ok    Ship To reads "ST-15114 Yard 890813"
+18.changed         another Ship To picked after Reopen Work Order
+    before ok    Ship To reads "ST-15114 Depot 304706"
+    after  ok    Ship To reads "ST-15114 Depot 890813"
+18.changed-kept    the Ship To the server keeps
+    before ok    ST-15114 Depot 304706 · 304706 Water Road, Calgary · tax none of its own
+    after  ok    ST-15114 Depot 890813 · 390813 Water Road, Calgary · tax none of its own
+18.changed-again   the reopened work order opened again
+    before ok    Ship To reads "ST-15114 Depot 304706"
+    after  ok    Ship To reads "ST-15114 Depot 890813"
+
+== check 19: closed Internal work order: hover, click and the server give the new message; R4: after Reopen Work Order the Ship To is changed and saved
+19.read            Internal work order S2-81142: the Ship To
+    before ok    reads "ST-15114 Yard 926144", read only
+    after  ok    reads "ST-15114 Yard 924664", read only
+19.hover           Internal work order: hover over the Ship To
+    before ok    "This work order is closed. Reopen it from Finance to change its Ship To."
+    after  ok    "This work order is closed. Reopen it from Finance to change its Ship To."
+19.click           Internal work order: click the Ship To
+    before ok    red message "warning This work order is closed. Reopen it from Finance to change its Ship To. Close", no list opens
+    after  ok    red message "warning This work order is closed. Reopen it from Finance to change its Ship To. Close", no list opens
+19.server          Internal work order: the server's answer to a change of the Ship To
+    before ok    HTTP 409 {"errors":[{"error":"This work order is closed. Reopen it from Finance to change its Ship To."}]}; Ship To: ST-15114 Yard 926144 · 226144 Water Road, Calgary · tax none of its own
+    after  ok    HTTP 409 {"errors":[{"error":"This work order is closed. Reopen it from Finance to change its Ship To."}]}; Ship To: ST-15114 Yard 924664 · 224664 Water Road, Calgary · tax none of its own
+19.reopened        after Reopen Work Order
+    before ok    Ship To reads "ST-15114 Yard 926144"
+    after  ok    Ship To reads "ST-15114 Yard 924664"
+19.changed         another Ship To picked after Reopen Work Order
+    before ok    Ship To reads "ST-15114 Depot 926144"
+    after  ok    Ship To reads "ST-15114 Depot 924664"
+19.changed-kept    the Ship To the server keeps
+    before ok    ST-15114 Depot 926144 · 326144 Water Road, Calgary · tax none of its own
+    after  ok    ST-15114 Depot 924664 · 324664 Water Road, Calgary · tax none of its own
+19.changed-again   the reopened work order opened again
+    before ok    Ship To reads "ST-15114 Depot 926144"
+    after  ok    Ship To reads "ST-15114 Depot 924664"
+
+== check 20: closed No Charge and Internal work orders at phone width: a tap gives the new message
+20.no-charge.read  No Charge work order S2-81149: the Ship To
+    before ok    reads "ST-15114 Yard 491842", read only
+    after  ok    reads "ST-15114 Yard 436563", read only
+20.no-charge.tap   No Charge work order: tap on the Ship To at phone width
+    before ok    red message "warning This work order is closed. Reopen it from Finance to change its Ship To. Close", no list opens
+    after  ok    red message "warning This work order is closed. Reopen it from Finance to change its Ship To. Close", no list opens
+20.internal.read   Internal work order S2-81156: the Ship To
+    before ok    reads "ST-15114 Yard 591843", read only
+    after  ok    reads "ST-15114 Yard 536564", read only
+20.internal.tap    Internal work order: tap on the Ship To at phone width
+    before ok    red message "warning This work order is closed. Reopen it from Finance to change its Ship To. Close", no list opens
+    after  ok    red message "warning This work order is closed. Reopen it from Finance to change its Ship To. Close", no list opens
+
+== check 21: No Charge work order closed in another tab: the refused Ship To change gives the new message
+21.tab             No Charge work order closed in another tab, then another Ship To picked in the first tab
+    before ok    red message "warning This work order is closed. Reopen it from Finance to change its Ship To. Please try to resolve this. Close"; server: HTTP 409 {"errors":[{"error":"This work order is closed. Reopen it from Finance to change it
+    after  ok    red message "warning This work order is closed. Reopen it from Finance to change its Ship To. Please try to resolve this. Close"; server: HTTP 409 {"errors":[{"error":"This work order is closed. Reopen it from Finance to change it
+21.tab-field       the first tab after the refusal, without a reload
+    before ok    Ship To reads "ST-15114 Yard 367999"
+    after  ok    Ship To reads "ST-15114 Yard 443753"
+21.tab-kept        the Ship To the server keeps
+    before ok    ST-15114 Yard 367999 · 267999 Water Road, Calgary · tax none of its own
+    after  ok    ST-15114 Yard 443753 · 243753 Water Road, Calgary · tax none of its own
+
+== check 22: Internal work order closed in another tab: the refused Ship To change gives the new message
+22.tab             Internal work order closed in another tab, then another Ship To picked in the first tab
+    before ok    red message "warning This work order is closed. Reopen it from Finance to change its Ship To. Please try to resolve this. Close"; server: HTTP 409 {"errors":[{"error":"This work order is closed. Reopen it from Finance to change it
+    after  ok    red message "warning This work order is closed. Reopen it from Finance to change its Ship To. Please try to resolve this. Close"; server: HTTP 409 {"errors":[{"error":"This work order is closed. Reopen it from Finance to change it
+22.tab-field       the first tab after the refusal, without a reload
+    before ok    Ship To reads "ST-15114 Yard 323682"
+    after  ok    Ship To reads "ST-15114 Yard 358651"
+22.tab-kept        the Ship To the server keeps
+    before ok    ST-15114 Yard 323682 · 223682 Water Road, Calgary · tax none of its own
+    after  ok    ST-15114 Yard 358651 · 258651 Water Road, Calgary · tax none of its own
+
+== check 23: invoiced work order: hover, click and the server give the message as today
+23.read            invoiced work order S2-81170: the Ship To
+    before ok    reads "ST-15114 Yard 426311", read only
+    after  ok    reads "ST-15114 Yard 724436", read only
+23.hover           invoiced work order: hover over the Ship To
+    before ok    "This document is invoiced, so its Ship To can no longer change."
+    after  ok    "This document is invoiced, so its Ship To can no longer change."
+23.click           invoiced work order: click the Ship To
+    before ok    red message "warning This document is invoiced, so its Ship To can no longer change. Close", no list opens
+    after  ok    red message "warning This document is invoiced, so its Ship To can no longer change. Close", no list opens
+23.server          invoiced work order: the server's answer to a change of the Ship To
+    before ok    HTTP 409 {"errors":[{"error":"This document is invoiced, so its Ship To can no longer change."}]}; Ship To: ST-15114 Yard 426311 · 226311 Water Road, Calgary · tax none of its own
+    after  ok    HTTP 409 {"errors":[{"error":"This document is invoiced, so its Ship To can no longer change."}]}; Ship To: ST-15114 Yard 724436 · 224436 Water Road, Calgary · tax none of its own
+
+== check 24: invoiced part sale: hover, click and the server give the message as today
+24.read            invoiced part sale P2-3549: the Ship To
+    before ok    reads "ST-15114 Yard 853628", read only
+    after  ok    reads "ST-15114 Yard 678043", read only
+24.hover           invoiced part sale: hover over the Ship To
+    before ok    "This document is invoiced, so its Ship To can no longer change."
+    after  ok    "This document is invoiced, so its Ship To can no longer change."
+24.click           invoiced part sale: click the Ship To
+    before ok    red message "warning This document is invoiced, so its Ship To can no longer change. Close", no list opens
+    after  ok    red message "warning This document is invoiced, so its Ship To can no longer change. Close", no list opens
+24.server          invoiced part sale: the server's answer to a change of the Ship To
+    before ok    HTTP 409 {"errors":[{"error":"This document is invoiced, so its Ship To can no longer change."}]}; Ship To: ST-15114 Yard 853628 · 253628 Water Road, Calgary · tax none of its own
+    after  ok    HTTP 409 {"errors":[{"error":"This document is invoiced, so its Ship To can no longer change."}]}; Ship To: ST-15114 Yard 678043 · 278043 Water Road, Calgary · tax none of its own
+
+== check 25: paid work order: hover, click and the server give the message as today
+25.read            paid work order S2-81174: the Ship To
+    before ok    reads "ST-15114 Yard 272216", read only
+    after  ok    reads "ST-15114 Yard 527087", read only
+25.hover           paid work order: hover over the Ship To
+    before ok    "This document is invoiced, so its Ship To can no longer change."
+    after  ok    "This document is invoiced, so its Ship To can no longer change."
+25.click           paid work order: click the Ship To
+    before ok    red message "warning This document is invoiced, so its Ship To can no longer change. Close", no list opens
+    after  ok    red message "warning This document is invoiced, so its Ship To can no longer change. Close", no list opens
+25.server          paid work order: the server's answer to a change of the Ship To
+    before ok    HTTP 409 {"errors":[{"error":"This document is invoiced, so its Ship To can no longer change."}]}; Ship To: ST-15114 Yard 272216 · 272216 Water Road, Calgary · tax none of its own
+    after  ok    HTTP 409 {"errors":[{"error":"This document is invoiced, so its Ship To can no longer change."}]}; Ship To: ST-15114 Yard 527087 · 227087 Water Road, Calgary · tax none of its own
+
+== check 26: paid part sale: hover, click and the server give the message as today
+26.read            paid part sale P2-3550: the Ship To
+    before ok    reads "ST-15114 Yard 963502", read only
+    after  ok    reads "ST-15114 Yard 316860", read only
+26.hover           paid part sale: hover over the Ship To
+    before ok    "This document is invoiced, so its Ship To can no longer change."
+    after  ok    "This document is invoiced, so its Ship To can no longer change."
+26.click           paid part sale: click the Ship To
+    before ok    red message "warning This document is invoiced, so its Ship To can no longer change. Close", no list opens
+    after  ok    red message "warning This document is invoiced, so its Ship To can no longer change. Close", no list opens
+26.server          paid part sale: the server's answer to a change of the Ship To
+    before ok    HTTP 409 {"errors":[{"error":"This document is invoiced, so its Ship To can no longer change."}]}; Ship To: ST-15114 Yard 963502 · 263502 Water Road, Calgary · tax none of its own
+    after  ok    HTTP 409 {"errors":[{"error":"This document is invoiced, so its Ship To can no longer change."}]}; Ship To: ST-15114 Yard 316860 · 216860 Water Road, Calgary · tax none of its own
+
+== check 27: work order invoiced in another tab: the refused Ship To change gives the message as today
+27.tab             complete work order invoiced in another tab, then another Ship To picked in the first tab
+    before ok    red message "warning This document is invoiced, so its Ship To can no longer change. Please try to resolve this. Close"; server: HTTP 409 {"errors":[{"error":"This document is invoiced, so its Ship To can no longer change."}]}
+    after  ok    red message "warning This document is invoiced, so its Ship To can no longer change. Please try to resolve this. Close"; server: HTTP 409 {"errors":[{"error":"This document is invoiced, so its Ship To can no longer change."}]}
+27.tab-field       the first tab after the refusal, without a reload
+    before ok    Ship To reads "ST-15114 Yard 925065"
+    after  ok    Ship To reads "ST-15114 Yard 385846"
+27.tab-kept        the Ship To the server keeps
+    before ok    ST-15114 Yard 925065 · 225065 Water Road, Calgary · tax none of its own
+    after  ok    ST-15114 Yard 385846 · 285846 Water Road, Calgary · tax none of its own
+
+== check 28: invoiced work order and invoiced part sale at phone width: a tap gives the message as today
+28.work-order.read invoiced work order S2-81180: the Ship To
+    before ok    reads "ST-15114 Yard 430814", read only
+    after  ok    reads "ST-15114 Yard 955960", read only
+28.work-order.tap  invoiced work order: tap on the Ship To at phone width
+    before ok    red message "warning This document is invoiced, so its Ship To can no longer change. Close", no list opens
+    after  ok    red message "warning This document is invoiced, so its Ship To can no longer change. Close", no list opens
+28.part-sale.read  invoiced part sale P2-3551: the Ship To
+    before ok    reads "ST-15114 Yard 530815", read only
+    after  ok    reads "ST-15114 Yard 155961", read only
+28.part-sale.tap   invoiced part sale: tap on the Ship To at phone width
+    before ok    red message "warning This document is invoiced, so its Ship To can no longer change. Close", no list opens
+    after  ok    red message "warning This document is invoiced, so its Ship To can no longer change. Close", no list opens
+
+== check 29: R3: a work order ships to the saved address that is changed to the own address: only "Update it too?" is asked, "Just The Saved Address" works
+29.edit.ask        work order, edit the saved address it ships to: click Save with the customer's own address typed
+    before ok    no question about the own address; the window goes on to the question about open documents
+    after  ok    no question about the own address; the window goes on to the question about open documents
+29.open.prompt     the question about open documents
+    before ok    "1 open work order uses ST-15114 Depot 971155. Update it too?", with both buttons
+    after  ok    "1 open work order uses ST-15114 Depot 517858. Update it too?", with both buttons
+29.field           the work order after "Just The Saved Address"
+    before ok    Ship To reads "ST-15114 Depot 971155"
+    after  ok    Ship To reads "ST-15114 Depot 517858"
+29.document        keeps the old address: the Ship To of the work order at the server
+    before ok    ST-15114 Depot 971155 · 371155 Water Road, Calgary · tax none of its own
+    after  ok    ST-15114 Depot 517858 · 317858 Water Road, Calgary · tax none of its own
+29.saved           the customer's saved addresses after it
+    before ok    ST-15114 Depot 971155 · 971155 Test Street, Calgary | ST-15114 Home 971155 · 271155 Water Road, Calgary (default)
+    after  ok    ST-15114 Depot 517858 · 517858 Test Street, Calgary | ST-15114 Home 517858 · 217858 Water Road, Calgary (default)
+
+== check 30: R3: a work order ships to a saved address that is changed to an ordinary street: "Update it too?" with both answers, as today
+30.just.prompt     the question about open documents
+    before ok    "1 open work order uses ST-15114 Depot 691921. Update it too?", with both buttons
+    after  ok    "1 open work order uses ST-15114 Depot 171782. Update it too?", with both buttons
+30.just.document   after "Just The Saved Address": the Ship To of the work order at the server
+    before ok    ST-15114 Depot 691921 · 391921 Water Road, Calgary · tax none of its own
+    after  ok    ST-15114 Depot 171782 · 371782 Water Road, Calgary · tax none of its own
+30.just.saved      the customer's saved addresses after it
+    before ok    ST-15114 Depot 691921 · 691921 Water Road, Calgary | ST-15114 Home 691921 · 291921 Water Road, Calgary (default)
+    after  ok    ST-15114 Depot 171782 · 671782 Water Road, Calgary | ST-15114 Home 171782 · 271782 Water Road, Calgary (default)
+30.all.prompt      the question about open documents
+    before ok    "1 open work order uses ST-15114 Depot 691921. Update it too?", with both buttons
+    after  ok    "1 open work order uses ST-15114 Depot 171782. Update it too?", with both buttons
+30.all.document    after "Update All": the Ship To of the work order at the server
+    before ok    ST-15114 Depot 691921 · 791921 Water Road, Calgary · tax none of its own
+    after  ok    ST-15114 Depot 171782 · 771782 Water Road, Calgary · tax none of its own
+30.all.saved       the customer's saved addresses after it
+    before ok    ST-15114 Depot 691921 · 791921 Water Road, Calgary | ST-15114 Home 691921 · 291921 Water Road, Calgary (default)
+    after  ok    ST-15114 Depot 171782 · 771782 Water Road, Calgary | ST-15114 Home 171782 · 271782 Water Road, Calgary (default)
+
+== check 31: R3: in Edit Customer, a saved address used by a work order, an estimate and a part sale is changed to the own address: "Update them too?", all three follow after Save
+31.edit.ask        Edit Customer, edit a saved address that three documents use: click Save with the customer's own address typed
+    before ok    no question about the own address; the window goes on to the question about open documents
+    after  ok    no question about the own address; the window goes on to the question about open documents
+31.open.prompt     the question about open documents
+    before ok    "1 open work order, 1 estimate and 1 part sale use ST-15114 Depot 389410. Update them too?", with both buttons
+    after  ok    "1 open work order, 1 estimate and 1 part sale use ST-15114 Depot 282810. Update them too?", with both buttons
+31.work-order      after "Update All" and Save: the Ship To of the work order at the server
+    before ok    ST-15114 Depot 389410 · 389410 Test Street, Calgary · tax none of its own
+    after  ok    ST-15114 Depot 282810 · 282810 Test Street, Calgary · tax none of its own
+31.estimate        after "Update All" and Save: the Ship To of the estimate at the server
+    before ok    ST-15114 Depot 389410 · 389410 Test Street, Calgary · tax none of its own
+    after  ok    ST-15114 Depot 282810 · 282810 Test Street, Calgary · tax none of its own
+31.part-sale       after "Update All" and Save: the Ship To of the part sale at the server
+    before ok    ST-15114 Depot 389410 · 389410 Test Street, Calgary · tax none of its own
+    after  ok    ST-15114 Depot 282810 · 282810 Test Street, Calgary · tax none of its own
+31.saved           the customer's saved addresses after it
+    before ok    ST-15114 Depot 389410 · 389410 Test Street, Calgary | ST-15114 Home 389410 · 289410 Water Road, Calgary (default)
+    after  ok    ST-15114 Depot 282810 · 282810 Test Street, Calgary | ST-15114 Home 282810 · 282810 Water Road, Calgary (default)
+
+== check 32: R3: work order: a second address with a saved street or a saved name is refused as today, the own address too
+32.add-own         work order, add the own address when it is saved already
+    before ok    "Already saved as ST-15114 Own 463164"; front window: Add Address; no other question; nothing saved
+    after  ok    "Already saved as ST-15114 Own 915413"; front window: Add Address; no other question; nothing saved
+32.add-street      work order, add another saved street
+    before ok    "Already saved as ST-15114 Depot 463164"; front window: Add Address; no other question; nothing saved
+    after  ok    "Already saved as ST-15114 Depot 915413"; front window: Add Address; no other question; nothing saved
+32.add-name        work order, add an address with a saved name
+    before ok    "Name already used"; front window: Add Address; no other question; nothing saved
+    after  ok    "Name already used"; front window: Add Address; no other question; nothing saved
+32.edit-own        work order, change a saved address to the own address when that is saved already
+    before ok    "Already saved as ST-15114 Own 463164"; front window: Edit Address; no other question; nothing saved
+    after  ok    "Already saved as ST-15114 Own 915413"; front window: Edit Address; no other question; nothing saved
+32.edit-name       work order, give a saved address the name of another
+    before ok    "Name already used"; front window: Edit Address; no other question; nothing saved
+    after  ok    "Name already used"; front window: Edit Address; no other question; nothing saved
+
+== check 33: R3: Edit Customer: a second address with a saved street or a saved name is refused as today, the own address too
+33.add-own         Edit Customer, add the own address when it is saved already
+    before ok    "Already saved as ST-15114 Own 138962"; front window: Add Address; no other question; nothing saved
+    after  ok    "Already saved as ST-15114 Own 265473"; front window: Add Address; no other question; nothing saved
+33.add-street      Edit Customer, add another saved street
+    before ok    "Already saved as ST-15114 Depot 138962"; front window: Add Address; no other question; nothing saved
+    after  ok    "Already saved as ST-15114 Depot 265473"; front window: Add Address; no other question; nothing saved
+33.add-name        Edit Customer, add an address with a saved name
+    before ok    "Name already used"; front window: Add Address; no other question; nothing saved
+    after  ok    "Name already used"; front window: Add Address; no other question; nothing saved
+33.edit-own        Edit Customer, change a saved address to the own address when that is saved already
+    before ok    "Already saved as ST-15114 Own 138962"; front window: Edit Address; no other question; nothing saved
+    after  ok    "Already saved as ST-15114 Own 265473"; front window: Edit Address; no other question; nothing saved
+33.edit-name       Edit Customer, give a saved address the name of another
+    before ok    "Name already used"; front window: Edit Address; no other question; nothing saved
+    after  ok    "Name already used"; front window: Edit Address; no other question; nothing saved
+
+== check 34: R3: Edit Asset: a second address with a saved street or a saved name is refused as today, the own address too
+34.add-own         Edit Asset, add the own address when it is saved already
+    before ok    "Already saved as ST-15114 Own 616342"; front window: Add Address; no other question; nothing saved
+    after  ok    "Already saved as ST-15114 Own 108981"; front window: Add Address; no other question; nothing saved
+34.add-street      Edit Asset, add another saved street
+    before ok    "Already saved as ST-15114 Depot 616342"; front window: Add Address; no other question; nothing saved
+    after  ok    "Already saved as ST-15114 Depot 108981"; front window: Add Address; no other question; nothing saved
+34.add-name        Edit Asset, add an address with a saved name
+    before ok    "Name already used"; front window: Add Address; no other question; nothing saved
+    after  ok    "Name already used"; front window: Add Address; no other question; nothing saved
+
+BEFORE 191 claims, wrong: none; checks not run: none
+AFTER  191 claims, wrong: none; checks not run: none
+CONTROL on the site with the change: the question was seen 15 times where it must still show; "no question" claims: 13
+SIDE BY SIDE: 23 claims were the old way before and are the new way now; 168 are the same on both sites

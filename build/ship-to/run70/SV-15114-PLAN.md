@@ -8,6 +8,13 @@
 - The login page of a test site goes to Google now, so `wake_branch.mjs` never sees its Admin button; `signin_alive.py <site>` tells whether the site is up.
 - Settings changed on sv15114 and left so: "Internal Work Orders" on, "Require Review Before Completion" off.
 
+## Result on Staging, 29 Dec 2026, 13:44 to 14:07 UTC: all 34 checks passed at the first go
+- Staging changed between 13:42:17 and 13:43:20 UTC to v26.52.5-5537b2e, which is the merge of this ticket and nothing else.
+- 191 claims, none wrong. Staging before (v26.52.5-c02580c) against Staging after: 23 claims were the old way and are the new way now, 168 are the same. Against the ticket's own site: none wrong on either.
+- Control: the question was seen 15 times where it must still show, next to 13 "no question" claims.
+- Second comment, prepared and not posted: `python3 build/ship-to/run70/comment_15114.py --staging`. The comment gate refuses it for one reason only: the ticket's status is "TESTING STAGE", and the gate takes a new comment only at Ready for QA or Testing QA.
+- Evidence: `build/ship-to/evidence/sv15114/staging/` (10 pictures, draft, side-by-side tables).
+
 Ticket: https://shopview.atlassian.net/browse/SV-15114 · its own test site https://sv15114.qa.shopview.com · the site without the change: Staging, as long as the change is not there.
 **Start:** `bash build/ship-to/stg/sv15114.sh` (both sites at once, 2 windows each, then compared). `… after 3` = only the ticket's site with 3 windows · `… both 2 "3 8 21"` = only these checks, added to the last run · `… side` = compare again · `--check` = nothing is opened.
 **Files:** `e2e/tests/182-sv15114.spec.ts` (180 and 181 were taken) · `e2e/sv15114.ts` (helpers) · `stg/sv15114.sh` · `stg/sv15114_side.py`.
