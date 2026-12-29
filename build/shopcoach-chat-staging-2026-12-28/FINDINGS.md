@@ -191,3 +191,6 @@ Mistake of mine: two batches reused old work order names, so the messages went i
 
 **Filed (fifth): SV-15198** a job mentioned for another visit or another shop is added to today's plan, ticked: added in 9 of 13, asked about in 1 (S2-76677, 76685, 76687, 76688, 76690 to 76698). Annotation check: 4 marks, all viewed full size, clean.
 Passed: "Delete the DPF cleaning / line / diagnosis" takes the draft off (4 of 4, S2 numbers tk_1 to tk_4 = 76681 to 76684); PM service on one line; steer tires with sizes; weld; batteries with cable ends; 8 drive tires in 3 h; bulbs only; two air leaks; rebuild calipers with kits; oil 44 quarts of 15W-40, "2 more quarts", double the coolant, RTV instead of the gasket, forward rear axle only, put the starter back, drop the older truck add-on.
+
+**Filed (sixth): SV-15199** "use RTV instead of the gasket" says the gasket was removed, but it stays on the line: 6 of 6 on water pump and brake shoes (S2-76652 added; 76708, 76711, 76721, 76722, 76723). Right on oil pan, thermostat, reman starter and alternator, synthetic oil. Annotation check: 4 marks, all viewed full size, clean.
+Passed: diagnose after customer's own work, install bumper and flaps, remove plow frame, test drive only, broken leaf, glad hand seals. Questions about past work or the truck get the fixed greeting: switched off on purpose (SV-13883).
