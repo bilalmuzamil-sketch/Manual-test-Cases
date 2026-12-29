@@ -1,0 +1,27 @@
+{panel:title=OVERALL QA STATUS: PASSED, also with 611 taxes on Staging|borderColor=#14823C|titleBGColor=#D9F2E0|bgColor=#F3FBF5}
+My earlier result used 343 taxes. I added test taxes so that Staging has more than the 578 it had when a customer save took 51.6 seconds, and repeated the timings. Staging, version v26.52.4-487fd3d, 29 December 2026.
+{panel}
+
+||On the screen||Before the fix, 28 December||With the fix, 611 taxes||
+|Edit Customer, Save until the window closes|52.0 s with 578 taxes|1.1 to 1.9 s (6 saves)|
+|Work order, Ship To changed until the new address shows|not measured on Staging|0.7 to 2.0 s (6 changes)|
+
+!SV-15078-3-611-taxes.png|width=760,height=440!
+_Edit Customer, 2 seconds after Save: already closed, and the note is there._
+
+170 more saves by script, with 605 to 611 taxes, no errors. The slowest took 3.0 seconds:
+
+||What was saved||Usual time||Slowest||
+|Work order, Ship To with another tax|0.4 s|1.0 s|
+|Work order, tax changed by hand|0.4 s|3.0 s|
+|Customer|0.9 to 1.2 s|2.4 s|
+|New work order / delete it|0.8 s / 0.4 s|1.3 s / 0.4 s|
+|Create an invoice / reverse it|1.3 s / 1.0 s|1.6 s / 1.5 s|
+|Location|0.4 s|0.5 s|
+|Vendor|1.8 s|2.1 s|
+|Six people changing Ship To at the same moment|0.8 s|2.4 s|
+|Nine people saving customers at the same moment|1.8 s|2.8 s|
+
+The rules for when a tax can be deleted are still right with 611 taxes: Ship To, tax set by hand, part sale, invoice and reversed invoice.
+
+The added taxes stay on Staging. Their names start with "ZZ78 QA Fill".

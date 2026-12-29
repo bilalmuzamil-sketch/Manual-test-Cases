@@ -1,0 +1,2 @@
+exec(open('/tmp/t78/flags.py').read())
+w=R['wo']['inv']; iv=json.load(open('st.json'))['inv']; print(s.view(w)['display_number'],s.view(w)['status_value']); chk('invoiced',set()); print(s.api('POST','/api/invoices/reverse-invoice',{'id':iv})[0]); chk('reversed',{'03'}); c,r=s.api('POST','/api/invoices/create',{'work_order_id':w}); print(c); R['inv']=r['data'].get('invoice_id'); s.save(); chk('invoiced again',set())

@@ -1674,4 +1674,4 @@ Board 2 TESTING QA (Bug/Story Defect, no accounting/QAcomplete): SV-12405 (ours,
 - **28 Dec 2026, SV-15104:** Joe Lynch ruled it out of scope for V1 (85105). CLEARED 29 Dec: re-check stopped at the QA lead's request.
 - **29 Dec 2026, ShopCoach re-check:** SV-15156 passed. Waiting on Joe Lynch: the brake pull case on SV-15096 (85125) and the renamed part on SV-15105 (85126), then both plus SV-15106 only after they leave Code Review and reach TESTING QA (Rule 134). Milos/Chris: wording for SV-15148. QA lead: what to do with the three cloned ShopView repositories.
 - **29 Dec 2026, SV-15078:** CLEARED: PASSED on Staging (85132), Ready for Production. Only the Datadog alert itself was not seen (no access).
-- **29 Dec 2026, SV-15078 (again):** repeat with 605 taxes done by script, all fast. Left: the on-screen repeat (needs fresh Staging sign-in cookies from the QA lead) and Dipesh on the Datadog alert (85133).
+- **29 Dec 2026, SV-15078 (again):** CLEARED: repeat with 611 taxes done and posted (85136). Left: only Dipesh on the Datadog alert (85133).

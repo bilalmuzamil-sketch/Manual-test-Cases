@@ -21,7 +21,7 @@ class S:
         o=subprocess.run(a,capture_output=True,text=True).stdout.split(); return int(o[0]),float(o[1])-float(o[3])
     def login(s,key='admin'):
         if s.E in ('st','old'):
-            C=json.load(open('/tmp/cln/cookies-2026-12-28.json'))['sv_sso_session']; open(s.J,'w').write(f'# Netscape HTTP Cookie File\n{'.staging' if s.E=='st' else '.qa'}.shopview.com\tTRUE\t/\tTRUE\t0\tsv_sso_session\t{C}\n'); p,b='/api/quick-login',{'key':key}
+            C=json.load(open('/tmp/cln/cookies-2026-12-29.json'))['sv_sso_session']; open(s.J,'w').write(f'# Netscape HTTP Cookie File\n{'.staging' if s.E=='st' else '.qa'}.shopview.com\tTRUE\t/\tTRUE\t0\tsv_sso_session\t{C}\n'); p,b='/api/quick-login',{'key':key}
         else:
             open(s.J,'w').write('# Netscape HTTP Cookie File\n'); u,pw=open('/tmp/prod/creds').read().strip().split('\n')[:2]; p,b='/api/login',{'username':u,'password':pw}
         r=subprocess.run(['curl','-s','-m','40','-b',s.J,'-c',s.J,'-H','Content-Type: application/json','-H','Origin: '+s.O,'-d',json.dumps(b),'-w','\n%{http_code}',s.A+p],capture_output=True,text=True).stdout[-3:]
