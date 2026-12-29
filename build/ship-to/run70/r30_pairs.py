@@ -13,3 +13,7 @@ if __name__ == '__main__':
         os.system(f'pdftoppm -r 130 -png -f 1 -l 1 {D}{n}/10005790.pdf {D}c30/90-{n}')
     f = lambda n: 'c30/' + sorted(x for x in os.listdir(D + 'c30') if x.startswith('90-' + n))[0]
     pair(f('before'), f('after'), 'pair-90', 1075, 1450)
+    for k in ('modern', 'legacy'):   # 10005785: the printed invoice in both layouts, before Ship To beside tonight's
+        for n in ('before', 'after'): os.system(f'pdftoppm -r 130 -png -f 1 -l 1 {D}{n}/10005785-{k}.pdf {D}c30/85-{k}-{n}')
+        g = lambda n: 'c30/' + sorted(x for x in os.listdir(D + 'c30') if x.startswith(f'85-{k}-{n}'))[0]
+        pair(g('before'), g('after'), f'pair-85-{k}', 1075, 1450)
