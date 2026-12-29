@@ -1,0 +1,4 @@
+import {start} from '/tmp/t78/lb.mjs'; const s=await start({vp:{width:1440,height:900}}); const p=s.page; const T=t=>p.locator(`[data-test-id="${t}"]`);
+p.on('response',async r=>{ if(/ship-to/.test(r.url())) console.log(r.request().method(),r.url().slice(30,130),r.status(),(await r.text()).slice(0,200)); });
+await s.goto(`/workorders/${s.R.wo.main}/lines`,2500,'[data-test-id="select_ship_to"]'); await T('select_ship_to').click(); await p.waitForTimeout(2500); await p.screenshot({path:'ev/m1.png',clip:{x:0,y:400,width:700,height:500}}); console.log((await p.locator('.q-menu').innerText()).replace(/\n/g,' / '));
+const i=p.locator('.q-menu .q-item',{hasText:'Yard X'}).first(); console.log(await i.count()); if(await i.count()){ await i.click(); await p.waitForTimeout(2500); console.log(await T('select_ship_to').innerText()); } await p.screenshot({path:'ev/m2.png',clip:{x:0,y:400,width:700,height:500}}); await s.close();

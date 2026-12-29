@@ -1,0 +1,3 @@
+import {start} from '/tmp/t78/lb.mjs'; import {mk} from '/tmp/t78/fn.mjs'; const s=await start({dpr:2,vp:{width:1440,height:900}}); const p=s.page; const {T,pick}=mk(s);
+await s.goto(`/workorders/${s.R.wo.main}/lines`,2500,'[data-test-id="select_ship_to"]'); for(const k of ['Y','X','Z','Y','X','Y']){ const r=await pick(k); console.log('Ship To ->',k,r[0],'server',r[1].toFixed(2),'shown after',r[2].toFixed(2)); await p.waitForTimeout(700); }
+await p.mouse.click(700,600); await p.waitForTimeout(500); await p.screenshot({path:'ev/wo_y.png'}); console.log('toast',await p.evaluate(()=>[...document.querySelectorAll('.q-notification')].map(e=>e.innerText).join('|'))); await s.close();

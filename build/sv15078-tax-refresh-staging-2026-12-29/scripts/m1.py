@@ -1,0 +1,13 @@
+exec(open('/tmp/t78/flags.py').read())
+v={'credit_term':'COD','credit_limit':0,'name':'ZZAUTOTEST SV-15078 V','vendor_id':R['ven']}
+ok(s.api('POST','/api/parts-catalogue/change-vendor',{**v,'tax_id':next(x['id'] for x in s.taxes() if x['name']=='Exempt')}),'v')
+chk('nothing uses the 12 test taxes; 01, 02, 03 sit only in saved addresses',set())
+ship(W,'X'); chk('work order Ship To = address with 01',{'01'}); delete_refused('01')
+ship(W,'Y'); chk('Ship To changed to address with 02',{'02'})
+ship(W,'Y'); chk('same Ship To saved again: nothing may change',{'02'})
+ship(W,None); chk('Ship To back to this customer',set())
+ship(W,'X'); ok(s.api('POST','/api/work-orders/change-customer',{'work_order_id':W,'company_id':B,'customer_id':R['ctB']}),'chg cust'); chk('Ship To 01, then Change Customer',set())
+ok(s.api('POST','/api/work-orders/change-customer',{'work_order_id':W,'company_id':A,'customer_id':R['ctA']}),'chg back')
+ok(s.api('POST',f'/api/work-orders/{W}/ship-to',{'mode':'one_off','name':'ZZ one off','address_1':'99 Side St','city':'Calgary','state_or_province':'Alberta','postal_code':'T2P 1A1','country_code':'CA','company_id':A,'tax_id':tid['03']}),'one off'); chk('one-off Ship To with 03',{'03'})
+ship(W,None); chk('one-off taken off',set())
+ok(s.api('POST',f'/api/work-orders/{W}/tax',{'id':tid['08']}),'wo tax'); chk('tax 08 set by hand on the work order',{'08'}); ok(s.api('POST',f'/api/work-orders/{W}/tax',{}),'reset'); chk('work order tax back to normal',set())

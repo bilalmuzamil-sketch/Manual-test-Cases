@@ -1,0 +1,7 @@
+exec(open('/tmp/t78/flags.py').read())
+fl=lambda n:next(x['isDeletable'] for x in s.taxes() if x['id']==tid[n]); g=lambda:((v:=s.view(W)).get('status_value'),(v['tax'] or {}).get('name'),v.get('company_name'))
+print('before',g(),'08 free',fl('08'))
+c,r=s.api('POST',f'/api/work-orders/{W}/tax',{'id':tid['08']}); print(c,str(r)[:200],g(),'08 free',fl('08')); time.sleep(3); print('3 s later 08 free',fl('08'))
+c,r=s.api('DELETE','/api/taxes/'+tid['12'],q=True); print('free delete 12',c)
+c,r=s.api('POST',f'/api/work-orders/{W}/tax',{'id':tid['07']}); print('to 07',c,g(),'08',fl('08'),'07',fl('07'))
+s.api('POST',f'/api/work-orders/{W}/tax',{}); print('reset',g(),'07',fl('07'),'08',fl('08'))

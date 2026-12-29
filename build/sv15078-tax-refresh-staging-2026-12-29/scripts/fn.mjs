@@ -1,0 +1,3 @@
+export const mk=(s)=>{ const p=s.page; const T=t=>p.locator(`[data-test-id="${t}"]`); const sub={X:'10 Main St',Y:'20 Main St',Z:'30 Main St'};
+ const pick=async(k,click)=>{ await T('select_ship_to').click(); const it=p.locator('.q-menu .q-item',{hasText:'Yard '+k}).first(); await it.waitFor({timeout:9000}); await p.waitForTimeout(400); const w=p.waitForResponse(r=>/work-orders\/.*\/ship-to$/.test(r.url())&&r.request().method()==='POST'); const t0=Date.now(); await it.click(); const r=await w; const a=(Date.now()-t0)/1000; await p.waitForFunction(x=>document.body.innerText.includes(x+', Calgary'),sub[k],{timeout:30000}); return [r.status(),a,(Date.now()-t0)/1000]; };
+ return {T,pick}; };

@@ -1,0 +1,12 @@
+exec(open('/tmp/t78/flags.py').read())
+cu=lambda k,t:ok(s.api('POST','/api/customers/change',{'id':R['co'][k],'company_id':R['co'][k],'name':f'ZZAUTOTEST SV-15078 {k}','tax':{'id':tid[t]} if t else None}),'cust')
+v={'credit_term':'COD','credit_limit':0,'name':'ZZAUTOTEST SV-15078 V','vendor_id':R['ven']}; ex=next(x['id'] for x in s.taxes() if x['name']=='Exempt')
+chk('start',set())
+cu('A','06'); chk('customer A has 06',{'06'}); cu('B','06'); chk('customers A and B have 06',{'06'}); cu('A',None); chk('A lets go, B still has 06',{'06'}); delete_refused('06'); cu('B',None); chk('B lets go too',set())
+ven=lambda t:ok(s.api('POST','/api/parts-catalogue/change-vendor',{**v,'tax_id':t}),'ven')
+ven(tid['07']); chk('vendor has 07',{'07'}); delete_refused('07'); ven(ex); chk('vendor changed to Exempt',set())
+L=next(x for x in s.api('GET','/api/workplaces')[1]['data']['collection'] if x['name']=='ZZAUTOTEST Spare Location'); assert L['tax']['name']=='HST'
+loc=lambda t:ok(s.api('POST','/api/workplaces/change',{**L,'workplace_id':L['id'],'tax':t,'another':False}),'loc')
+try: loc({'id':tid['09'],'name':'ZZ78 QA Tax 09'}); chk('another location has 09',{'09'}); delete_refused('09')
+finally: loc(L['tax'])
+chk('location back to HST',set()); L2=next(x for x in s.api('GET','/api/workplaces')[1]['data']['collection'] if x['name']=='ZZAUTOTEST Spare Location'); print('location restored, differences:',[k for k in L if L[k]!=L2.get(k)])
