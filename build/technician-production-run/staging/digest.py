@@ -18,6 +18,7 @@ for f in sorted(glob.glob(D + '/*.json')):
     o = json.load(open(f)); i = o['id']; o['table'] = stable(i, o['table']) if 'table' in o else None; d = clean({k: v for k, v in o.items() if v is not None})
     if 'opened' in d: d['opened'] = {'heads': o['opened']['heads'], 'rows': [fp('|'.join(r)) for r in o['opened']['rows']], 'totals': o['opened']['totals']}; d['pinned'] = o['pinned']
     if i == '10008099': d['jobs'] = {w: {'lead': fp(j['lead']), 'lines': fp(j['lines']), 'reads': ' '.join(re.findall(r'\d+\.\d+ / \d+\.\d+|Approved|Complete|Closed \w+ \d+, \d+', j['lines']))} for w, j in o['jobs'].items()}; d['chips'] = [j['reads'] for j in d['jobs'].values()]   # a real technician's name stands on that page
+    if i == '10008667': d['chips'] = [c.split(', first')[0] for c in o['chips']]   # the first rows name customers
     if 'cards' in d: d['cards'] = fp(o['cards'])
     json.dump(d, open(f'{O}/{i}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     pics = sorted(os.path.basename(p) for p in glob.glob(f'{D}/{i}-*.png')); n = len((o.get('table') or {}).get('rows', [])) if o.get('table') else ''
