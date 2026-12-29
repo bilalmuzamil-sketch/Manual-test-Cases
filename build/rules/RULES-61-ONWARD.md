@@ -5021,6 +5021,20 @@ branches would then need to run on staging and then on prod. So you should alway
 4. Rule 125 is part of every environment's set-up (location zone = browser zone), and Rule 121 production comparisons are
    reused, not redone, where nothing changed.
 
+### Rule 126 — amendment 2026-12-29 (QA lead): THE FEATURE IS NOT TESTED AGAIN ON PRODUCTION
+
+Verbatim: *"We do not need to do any testing on production, that is why we simulate the testing which is supposed to be done on
+production on staging when we deply the feature on staging. We can test on production too if we have a very genuine reason to do
+that on production avoiding and ignoring what we tested on staging when the feature was deployed on staging."*
+
+(5) **Replaces "then on production" in the title and in (1): the order is QA branch → Staging, and there it ends.** The Staging run
+    IS the production run, so whatever production would show is tested there: before/after records (Rule 160), release-day tests,
+    printing, accounting programs.
+(6) **Production only for a very genuine reason:** something Staging could not show, or a real sign that production behaves
+    differently. "A mistake in the release itself could show there" is not one. Such a reason is put to him in plain words first;
+    a production run is never offered as a routine step, nor listed as work left, after a release.
+(7) Not touched: LOOKING at production to compare how it behaves today (Rules 121, 143, 146), and an order of his that names production.
+
 ## RULE 124 — AMENDMENT 2026-10-12 (QA lead: *"before we say that Ahtasham's failed test cases … are really failed, go through those test cases again and not by looking at the tickets commented in those test cases"*)
 
 **The re-test follows the TEST CASE's own preconditions and steps and is judged against ITS expected result — never the

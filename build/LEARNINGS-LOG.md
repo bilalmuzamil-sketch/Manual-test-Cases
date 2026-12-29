@@ -613,3 +613,9 @@
 - **Numbers in kept wording:** a kept sentence with a work order number of an earlier run went out once (10005828); `judge_design_r30.py` prints such lines as NUMBER, write them by hand BEFORE the poster runs.
 - In search words: posted twice, ledger lost entries, posted list overwritten, Staging new version during the run, which files changed, list cut off on the screenshot, tax code empty in QuickBooks, sales tax liability report timeout.
 - **"Results are gone" can be a refused request (addendum, 16:22 UTC):** TMS answers too many quick requests with 429, and `run70_snapshot.py` counted that as an empty list: 143 tests seemed to have lost their results, another set each time. It now asks again and saves nothing when an answer is missing. A loss is only real when the same tests are missing in two readings.
+
+## L1023 — 2026-12-29 — QA lead: no testing of a feature on production after its release; the Staging run is that test
+**Tags:** #ruling #production #staging #release
+- His words: "We do not need to do any testing on production, that is why we simulate the testing which is supposed to be done on production on staging". Only "if we have a very genuine reason". Rule 126 amended; I had listed "check Ship To on production" as work left and asked how much of it, which was wrong.
+- So a feature's testing ends with its full Staging run; after the release only defect retests and changed tests are left.
+- In search words: test on production after release, production smoke test, post-release check, is the feature fully done.

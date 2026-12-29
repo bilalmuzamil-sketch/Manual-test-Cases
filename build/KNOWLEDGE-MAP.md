@@ -81,6 +81,7 @@ How the stores divide (each fact lives in ONE place; this map and `recall.py` fi
 | Parts pages keeping a filter (Purchase Orders, Vendors, Vendor Invoices) | `parts-filter2.mts`; the filter is the Search box at the right of the page header |
 | run a whole TMS run of a REPORT feature (data made from each test's set-up, steps followed, pictures, results posted) | `build/technician-production-run/RESUME.md` and `e2e/` (data.ts, steps.ts, engine.ts, rules.ts, special.ts, sched.sh), `post_run90.py`; L0987, L0988, L0989 |
 | check a feature for regressions before its release (same steps on Production and Staging, words compared by script) | L0985; `build/ship-to/regression/` (PLAN, RESULTS, regdiff.py) and `build/ship-to/e2e/reg.ts` + `tests/130..142-reg-*` |
+| test a released feature on production / plan what comes after a release | Not done: Rule 126 amendment (29 Dec 2026), the Staging run is that test; only for a very genuine reason, put to the QA lead first |
 | whether something is a regression | Rule 121 (same on production ⇒ not a regression); `build/PROD-VS-STAGING-COMPARE-METHOD.md`; `run498-2026-10-08/prod-*.mjs` |
 | sign-out / session changes in another tab | L0311 (pause and read the stack); `freeze-diag*.mts` |
 
