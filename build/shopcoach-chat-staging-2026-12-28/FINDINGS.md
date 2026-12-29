@@ -224,3 +224,6 @@ Batches 73 to 77: 2026 truck control right; plain hour changes 7 of 7 right; swa
 
 **Filed (fifteenth):** "DOT inspection found: ... Fix all of it" plans the inspection again: 10 of 10 (only the inspection 4, diagnoses only 3, repairs plus a 1.25 h inspection 3). Right without the "inspection found:" start (4 of 4). Details of S2-77235: "Time covers two DOT inspections ... repairing ... is not included". Not SV-15205. Annotation check: 3 marks viewed full size, clean.
 Passed, batch 78: combine two lines, split front and rear, rename, "same thing for the starter", PM B service.
+
+**Filed (sixteenth):** SV-15216, jobs the customer did not approve are planned and ticked: wrong 7 of 13; S2-77414 added turbo and clutch. Details shows "Not approved." on a ticked line. Annotation check: 3 marks viewed full size, clean.
+Pasted lists right: numbered list, fleet email with signature and PO number, "Authorized / Not authorized" with prices, lines with hours, parts list to order and install. Bare numbers (0.5, 2.5) are not read as hours: unclear request, not filed. "DVIR defects: ... Repair all defects" also adds "Diagnose DVIR defects" 1 h (S2-77343 family of SV-15215).

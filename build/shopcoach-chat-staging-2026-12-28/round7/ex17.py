@@ -1,0 +1,2 @@
+from draw import *
+shot('S1',(868,410,2560,2680),'Two jobs the customer did not approve are ticked (S2-77417)','"Add 3 Lines" would put all three on the work order.',[('m',1)],[('a',2,{'badge_side':'right'}),('b',3,{'badge_side':'right'})],['1: the customer approved the alternator, "not the rest".','2 and 3: the water pump and the thermostat are planned and ticked anyway.'],'notapproved.png','rv/s')
