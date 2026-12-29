@@ -18,3 +18,5 @@ Also asked by the QA lead himself, in the channel and in this thread (29 Dec): A
 29 Dec 2026, later: the 11 tests of rows 1, 2a, 2b and 2c were moved to the folder "On hold - waiting for the developer" (10000267) on the QA lead's order. When an item arrives: ask him, then move its tests back to their story folder (`tms-2026-12-29b/moved.json` holds where each came from).
 
 29 Dec 2026, 08:40 UTC: 10008596 left "On hold" for Story 5; 10 tests stay there (rows 2a, 2b, 2c).
+
+29 Dec 2026, 10:51 UTC: on the QA lead's order this thread, Chris's messages and Ship To's SV-15114 are no longer checked. He tells us when there is news.

@@ -1,0 +1,6 @@
+import { runCase } from './caselib.mjs'; import * as S from './seedlib.mjs'; import fs from 'fs'; const L=JSON.parse(fs.readFileSync('look.json')); const O='/tmp/claude-0/s/009377708766/scratchpad/look/';
+await runCase('LOOK-PS',async c=>{ const p=c.page; await c.go(`/parts/part-sale/${L.ps.id}/part-requests`,6000);
+ await p.locator('[data-test-id=button_part_sale_nav_bar_menu]').first().click(); await p.waitForTimeout(800); await p.getByText('Set Status',{exact:true}).first().click(); await p.waitForTimeout(1200); console.log('MENU',await p.evaluate(()=>[...document.querySelectorAll('.q-menu')].map(x=>x.innerText).join(' | ')));
+ await p.locator('.q-menu').getByText('Complete',{exact:true}).last().click(); await p.waitForTimeout(6000); console.log('DLG',await p.evaluate(()=>[...document.querySelectorAll('.q-dialog,.q-notification')].map(x=>x.innerText).join(' | ')).then(x=>x.slice(0,500)));
+ await c.go(`/parts/part-sale/${L.ps.id}/part-requests`,6000); console.log((await c.text()).slice(0,600)); await p.screenshot({path:O+'ps3.png'}); },{asAdmin:true});
+const v=await S.woView(L.ps.id); console.log('status',v?.work_order?.status); console.log('orders',JSON.stringify((await S.findOrders('PR-LOOK')).map(o=>[o.order_number||o.number,o.status])));

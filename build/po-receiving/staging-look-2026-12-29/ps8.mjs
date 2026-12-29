@@ -1,0 +1,4 @@
+import * as S from './seedlib.mjs'; import fs from 'fs'; const L=JSON.parse(fs.readFileSync('look.json')); await S.sess();
+const x=await S.partSale2('PR-LOOK Customer'); L.ps2=x; await S.call('POST','/api/work-orders/lines/change-status',{line_id:x.lineId,status:'authorized'}); L.belt=await S.partReq(x.id,x.lineId,{desc:'PR-LOOK Belt',pn:'PR-LOOK-BELT',cost:10,sell:20,vendorId:L.vendor}); fs.writeFileSync('look.json',JSON.stringify(L,null,1));
+const s=async l=>{ const v=await S.woView(x.id); const o=await S.findOrders(x.number); console.log(l,v?.work_order?.status,'POs',o.length); };
+await s('before'); const a=await S.call('POST','/api/work-orders/lines/change-status',{line_id:x.lineId,status:'complete'}); console.log('line',a.status,JSON.stringify(a.body).slice(0,260)); const b=await S.call('POST','/api/work-orders/change-status',{id:x.id,status:'complete'}); console.log('sale',b.status,JSON.stringify(b.body).slice(0,260)); await s('after'); console.log(x.number);

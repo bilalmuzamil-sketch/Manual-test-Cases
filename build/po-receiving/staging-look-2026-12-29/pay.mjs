@@ -1,0 +1,2 @@
+import { runCase } from './caselib.mjs'; import fs from 'fs'; const O='/tmp/claude-0/s/009377708766/scratchpad/look/'; const V=process.argv[2];
+await runCase('LOOK-PAY',async c=>{ const p=c.page; await p.route('**/payment/create*',r=>r.abort()); await c.go(`/parts/vendor/${V}`,5000); console.log(p.url()); console.log((await c.text()).slice(0,300)); const t=p.getByText('Unpaid Invoices').first(); if(await t.count()){ await t.click(); await p.waitForTimeout(3000);} console.log(p.url(),(await c.text()).slice(0,1500)); await p.screenshot({path:O+'pay1.png'}); },{asAdmin:true});

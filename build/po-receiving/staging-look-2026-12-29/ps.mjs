@@ -1,0 +1,3 @@
+import { runCase } from './caselib.mjs'; import * as S from './seedlib.mjs'; import fs from 'fs'; const L=JSON.parse(fs.readFileSync('look.json')); const O='/tmp/claude-0/s/009377708766/scratchpad/look/'; fs.mkdirSync(O,{recursive:true});
+await runCase('LOOK-PS',async c=>{ const p=c.page; await c.go(`/parts/part-sale/${L.ps.id}/part-requests`,7000); console.log((await c.text()).slice(0,1200)); await p.screenshot({path:O+'ps1.png'});
+ const m=p.locator('[data-test-id=button_part_sale_nav_bar_menu]'); if(await m.count()){ await m.first().click(); await p.waitForTimeout(1200); console.log('MENU',await p.evaluate(()=>[...document.querySelectorAll('.q-menu')].map(x=>x.innerText).join(' | '))); await p.screenshot({path:O+'ps2.png'}); } },{asAdmin:true});

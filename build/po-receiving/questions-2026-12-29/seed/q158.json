@@ -1,0 +1,32 @@
+{
+ "n": 158,
+ "area": "PO and Receiving",
+ "story": "Price parts at receipt and complete missing costs",
+ "title": "One stock part received once with a cost and once without",
+ "stem": "What do Inventory Value and Parts Velocity show for a stock part when some of its units have a cost and others don't have one yet?",
+ "where": "In the app: Reports › Inventory Value and Reports › Parts Velocity; PRD v146 S9-R14, S9-R32",
+ "context": "Example: 2 pumps are received at $100.00 each, and later 2 more with no cost. All 4 are in stock. Units without a cost go into Avg Cost at $0.00 (S9-R32), so the Avg Cost becomes $50.00 and the stock is worth $200.00. Your answer to question 155 on this page covers a row that adds up several parts. This row is one part with some costs known and some missing.",
+ "options": [
+  {
+   "k": "a",
+   "t": "Total Cost shows $200.00 with \"Cost Pending\" beside it. Unit Cost, Avg Cost, Margin and Margin % show only \"Cost Pending\".",
+   "rec": true,
+   "why": "The $200.00 is really known. The $50.00 is not: it counts the missing cost as $0.00, which S9-R14 says a report must not show as final."
+  },
+  {
+   "k": "b",
+   "t": "Every one of these columns shows its number with \"Cost Pending\" beside it, for example Unit Cost $50.00 and Total Cost $200.00.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Every one of these columns shows only \"Cost Pending\" until all units have a cost.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": []
+}

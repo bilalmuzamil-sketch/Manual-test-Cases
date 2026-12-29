@@ -76,6 +76,8 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - A background write: check that it really started (L-12).
 - After removing tests from TMS, their entries stay in the run (`case_deleted: true`): take them out with `DELETE /runs/{id}/items` `{"case_ids": [...]}` once the photograph proves they hold no result (29 Dec 2026, `po-receiving/tms-2026-12-29/check_after.py`).
 - A test can't hold a file such as a CSV: TMS takes pictures only for a test (files only on a result). Write the file's columns or rows out in the preconditions (29 Dec 2026, `po-receiving/tms-2026-12-29/attach_staging.py`).
+- Before listing questions for the PO to the QA lead, check each one against the answers, the PRD, the design's own code (`Main.dc.html`) and staging FIRST: on 29 Dec 2026 seven of nine "open" questions were already settled → `po-receiving/questions-2026-12-29/WHY-NOT-ASKED.md`.
+- Vendor payment on staging: tick the invoice and the credit on the vendor's "Unpaid Invoices" tab, "New Payment"; "Make Payment" needs a payment method even at $0.00. Vendor page = `/parts/vendor/<id>/unpaid-invoices`; part sale = `/parts/part-sale/<id>/part-requests`; a part sale is set to Complete with `POST /api/work-orders/change-status {id,status:"complete"}` → `po-receiving/staging-look-2026-12-29/`.
 - The "Nightly Test Run" runs hold every test in TMS, ours too. Leave them alone; the photograph covers them.
 
 ## Jira tickets

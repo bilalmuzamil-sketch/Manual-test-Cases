@@ -1,0 +1,10 @@
+import * as S from './seedlib.mjs'; import fs from 'fs';
+await S.sess(); const o={}; const st=await S.getSettings(); console.log(Object.entries(st).filter(([k])=>/order|receiv|review|invoice/i.test(k)).map(x=>x.join('=')).join(' | ').slice(0,900));
+const v=await S.vendor('PR-LOOK Vendor'); o.vendor=v.id;
+const ps=await S.partSale2('PR-LOOK Customer'); o.ps=ps;
+await S.call('POST','/api/work-orders/lines/change-status',{line_id:ps.lineId,status:'authorized'});
+o.hose=await S.partReq(ps.id,ps.lineId,{desc:'PR-LOOK Hose',pn:'PR-LOOK-HOSE',cost:10,sell:20,vendorId:v.id});
+const w=await S.workOrder('PR-LOOK Customer'); o.wo=w; o.woLine=await S.line(w.id);
+o.part=await S.partReq(w.id,o.woLine,{desc:'PR-LOOK Bolt',pn:'PR-LOOK-BOLT',cost:60,sell:100,vendorId:v.id});
+fs.writeFileSync('look.json',JSON.stringify(o,null,1)); console.log(JSON.stringify(o));
+const u=await S.call('GET','/api/parts-catalogue/vendors?limit=100&sortBy=balance'); const c=S.coll?.(u)||u.body?.data?.collection||[]; console.log(c.length, JSON.stringify(c[0]||{}).slice(0,500));
