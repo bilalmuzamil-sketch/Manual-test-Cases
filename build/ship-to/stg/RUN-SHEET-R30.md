@@ -1,6 +1,6 @@
 # Run sheet: final Ship To run (round r30) on Staging
 
-Starts ONLY after the QA lead's green signal. Release is planned for 30 Dec 2026, so everything below runs side by side. Python scripts that make pictures: `/usr/bin/python3`.
+Starts ONLY after the QA lead's green signal. The release is on 30 Dec 2026 and this run has to be DONE on 29 Dec (QA lead: "needs to be run on Staging today"), so everything below runs side by side. Python scripts that make pictures: `/usr/bin/python3`.
 
 | When | Who | What |
 |---|---|---|
