@@ -267,6 +267,7 @@ Change list and drafts: `answers-50-51-2026-12-23/CHANGE-LIST.md`, `DRAFTS-V38.j
 
 ## 28 Dec 2026 - 24 new tests written (PRD v43), QA lead: "Yes but where are they coming from, if you create anything give me the list"
 - 10008370 to 10008393 created and added to run 70 (525 -> 549). Rule 142: 525 entries and 1,248 results unchanged. None has been run on a build. Drafts `prd-v43-2026-12-28/make_drafts.py`, evidence `tms-2026-12-28-v43/`. Folder note 12/28/2026.
+- 29 Dec 2026: SV-15114 is In Progress (since 06:14 UTC), not on a test site yet.
 - Still to do when SV-15114 is on the test site: 14 new tests, 4 replacements (ask first).
 
 ## 29 Dec 2026 - QA lead: "Can you check once again if all the Test cases of Ship To are current?"
