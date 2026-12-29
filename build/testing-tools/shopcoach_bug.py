@@ -7,7 +7,10 @@ B='https://shopview.atlassian.net/rest/api/2'; ST='557058:17189c93-b223-4b4c-8ef
 def c(*a):
     o=subprocess.run(['curl','-s','--compressed','-m','90','-w','\n%{http_code}',*a],capture_output=True,text=True).stdout; b,_,s=o.rpartition('\n'); return s,(json.loads(b) if b.strip() else {})
 J=lambda m,u,b: c('-X',m,'-H','Content-Type: application/json; charset=utf-8','-d',json.dumps(b),u)
-d=json.load(open(sys.argv[1])); t='Shop Coach: '+re.sub(r'^shop ?coach:? *','',d['title'],flags=re.I)
+d=json.load(open(sys.argv[1])); kind=d.get('kind')  # "functional" (wrong in the same way every time, or a screen/save/permission/calculation fault) or "llm" (how a message is read or worded)
+if kind not in ('functional','llm'): sys.exit('add "kind": "functional" or "llm"')
+if kind=='llm' and '--new-llm' not in sys.argv: sys.exit('LLM finding: add it as a comment to an open "Shop Coach [LLM]" ticket. New ticket only for a new kind of problem that puts wrong work or money on the order: add --new-llm')
+t=('Shop Coach [LLM]: ' if kind=='llm' else 'Shop Coach: ')+re.sub(r'^shop ?coach( \[LLM\])?:? *','',d['title'],flags=re.I)
 r=c('-G',B+'/search/jql','--data-urlencode','jql=project=SV AND created >= -45d AND (summary ~ "ShopCoach" OR summary ~ "\\"Shop Coach\\"" OR parent=SV-13623 OR text ~ "ShopCoach") ORDER BY created DESC','--data-urlencode','fields=summary,description,status,created','--data-urlencode','maxResults=100')[1]
 for i in r.get('issues',[]):
     f=i['fields']; x=(f['summary']+' '+(f['description'] or '')).lower(); h=[w for w in d['dup_words'] if w.lower() in x]

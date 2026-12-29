@@ -289,3 +289,18 @@ Recall: ShopCoach batches, word rules, bug tool → used go.py/cap19/draw, playb
 - SV-15204 not seen this time for "found bad starter" or another axle (2 tries), so it is not every time.
 - Slow spell 15:46-15:53 UTC: single-line plans took 100 to 150 s with 8-12 chats at once.
 - Next for round 11: long chats on trailers, straight trucks and off-road units; two people on one work order; messages sent while a plan is building (422); words for parts of the day/time; price-hidden role with the new wordings. Prefixes used up to dl_, batches up to b192.
+
+
+## Sorting our tickets into LLM and functional (29 December 2026)
+
+Why: Chris Ward (Slack, 29 Dec) says Joe is putting the LLM input/output defects in one pile, and Milos and he hold their answers until then. The Feature Squad notes of 29 Dec say not every LLM bug can be fixed and unattainable ones go to Obsolete with product approval. Joe (Slack, 28 Dec) deferred "various text input and output edge cases". The notes are an AI summary, there is no word-for-word transcript in the document.
+
+Test used: would a better model fix it? Yes = LLM. No (screen, save, permission, calculation, or a fixed rule in our code) = functional.
+
+- **LLM, open, title now "Shop Coach [LLM]: " (14):** SV-15149, 15150, 15159, 15190, 15193, 15195, 15198, 15215, 15216, 15218, 15232, 15262, 15269, 15276.
+- **Functional, open (26):** SV-15096, 15104, 15105, 15106, 15107, 15108, 15124, 15133, 15137, 15139, 15148, 15197, 15199, 15203, 15204, 15208, 15210, 15211, 15213, 15225, 15226, 15238, 15247, 15267, 15270, 15272. Of these, 13 start from the wording of a message but come from a fixed rule in the code (15197, 15203, 15204, 15208, 15210, 15211, 15225, 15226, 15238, 15247, 15267, 15270, 15272); Joe may still want them in his pile.
+- **Obsolete (9):** 15200 into 15226; 15237 into 15208; 15219 into 15215; 15249 into 15193; 15231 and 15274 into 15198; 15268 into 15218 (examples copied to the open ticket, linked); 15151 (reply wording only); 15201 (one phrase, naming the part works).
+- Not closed: SV-15104. Joe moved it to SV-14442 (ShopCoach Chat v1.1) himself on 28 Dec.
+- Teammates' tickets were not touched.
+
+**Round 11 onwards:** functional checks first (two people on one order, sending while a plan is building, saving, permissions, hours and part sums, edits by hand surviving, price-hidden role). LLM findings only as comments on the 14 tickets.
