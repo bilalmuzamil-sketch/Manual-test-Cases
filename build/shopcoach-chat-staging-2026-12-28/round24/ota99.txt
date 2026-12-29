@@ -1,0 +1,87 @@
+## gw_d S-82791
+> Truck won't start. Diagnose it, and replace the starter if it is bad. [200 33s]
+   SC: **Plan ready: 2 lines, 1 h estimated time.** - Truck diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Starter: 2 h recommended (estimate 2 h). No history for this job on this unit. - Assumed the starter: Estimate includes starter replacement only if testing confirms it has failed. Change any of 
+     1[x]Diagnose truck|done|est 1 tech 1||
+     2[ ]Replace starter|done|est 2 tech 2|1xStarter|{"line": 1, "short_name": "truck diagnosis"}
+* tap 1 {'action': 'remove_line'} -> 200
+     1[ ]Diagnose truck|removed|est None tech None||
+     2[ ]Replace starter|done|est 2 tech 2|1xStarter|{"line": 1, "short_name": "truck diagnosis"}
+> Add the starter. [200 10s]
+   SC: There's no plan to add yet. Describe the jobs and I'll build the lines.
+     1[ ]Diagnose truck|removed|est None tech None||
+     2[ ]Replace starter|done|est 2 tech 2|1xStarter|{"line": 1, "short_name": "truck diagnosis"}
+## gw_a S-82788
+> Truck won't start. Diagnose it, and replace the starter if it is bad. [200 34s]
+   SC: **Plan ready: 2 lines, 1 h estimated time.** - Starting diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Starter: 3.75 h recommended (estimate 3.6 h). No history for this job on this unit. - Assumed the starter: Estimate includes starter replacement after confirming starter failure. Change any o
+     1[x]Diagnose truck won't start|done|est 1 tech 1||
+     2[ ]Replace the starter|done|est 3.75 tech 3.75|1xStarter|{"line": 1, "short_name": "starting diagnosis"}
+* tap 1 {'action': 'remove_line'} -> 200
+     1[ ]Diagnose truck won't start|removed|est None tech None||
+     2[ ]Replace the starter|done|est 3.75 tech 3.75|1xStarter|{"line": 1, "short_name": "starting diagnosis"}
+> Go ahead with the starter. [200 10s]
+   SC: There's no plan to add yet. Describe the jobs and I'll build the lines.
+     1[ ]Diagnose truck won't start|removed|est None tech None||
+     2[ ]Replace the starter|done|est 3.75 tech 3.75|1xStarter|{"line": 1, "short_name": "starting diagnosis"}
+## gw_b S-82789
+> Truck won't start. Diagnose it, and replace the starter if it is bad. [200 36s]
+   SC: **Plan ready: 2 lines, 1 h estimated time.** - Truck diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Starter: 3 h recommended (estimate 2.8 h). No history for this job on this unit. - Assumed the starter: Engine is not recorded, so estimate uses the longer-access starter operation. Change any o
+     1[x]Diagnose truck|done|est 1 tech 1||
+     2[ ]Replace starter|done|est 3 tech 3|1xStarter|{"line": 1, "short_name": "truck diagnosis"}
+* tap 1 {'action': 'remove_line'} -> 200
+     1[ ]Diagnose truck|removed|est None tech None||
+     2[ ]Replace starter|done|est 3 tech 3|1xStarter|{"line": 1, "short_name": "truck diagnosis"}
+> Go ahead with the starter. [200 8s]
+   SC: There's no plan to add yet. Describe the jobs and I'll build the lines.
+     1[ ]Diagnose truck|removed|est None tech None||
+     2[ ]Replace starter|done|est 3 tech 3|1xStarter|{"line": 1, "short_name": "truck diagnosis"}
+## gw_g S-82794
+> Truck won't start. Diagnose it, and replace the starter if it is bad. [200 39s]
+   SC: **Plan ready: 2 lines, 1 h estimated time.** - Starting diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Starter: 2.5 h recommended (estimate 2.5 h). No history for this job on this unit. - Assumed the starter: Engine and starter configuration are not recorded, so the estimate uses the longer ac
+     1[x]Diagnose truck won't start|done|est 1 tech 1||
+     2[ ]Replace the starter|done|est 2.5 tech 2.5|1xStarter|{"line": 1, "short_name": "starting diagnosis"}
+> Go ahead with the starter. [200 11s]
+   SC: To put them on the work order, press **Add 1 Line** under the plan. You see exactly what will be added there first; nothing is added from the chat.
+     1[x]Diagnose truck won't start|done|est 1 tech 1||
+     2[ ]Replace the starter|done|est 2.5 tech 2.5|1xStarter|{"line": 1, "short_name": "starting diagnosis"}
+## gw_f S-82793
+> Truck won't start. Diagnose it, and replace the starter if it is bad. [200 47s]
+   SC: **Plan ready: 2 lines, 1 h estimated time.** - Truck diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Starter: 3.5 h recommended (estimate 3.4 h). No history for this job on this unit. - Assumed the starter: Estimate includes starter replacement if the no-start tests confirm starter failure. Cha
+     1[x]Diagnose truck won't start|done|est 1 tech 1||
+     2[ ]Replace the starter|done|est 3.5 tech 3.5|1xStarter|{"line": 1, "short_name": "truck diagnosis"}
+> Just replace the starter. [200 7s]
+   SC: **Changed the plan.** The plan is 2 lines, 4.5 h selected. - Confirmed the starter by its diagnosis: ticked, ready to add. As you asked: “Just replace the starter.”
+     1[x]Diagnose truck won't start|done|est 1 tech 1||
+     2[x]Replace the starter|done|est 3.5 tech 3.5|1xStarter|
+## gw_c S-82790
+> Truck won't start. Diagnose it, and replace the starter if it is bad. [200 50s]
+   SC: **Plan ready: 2 lines, 1 h estimated time.** - Truck diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Starter: 2.75 h recommended (estimate 2.7 h). No history for this job on this unit. - Assumed the starter: Estimate includes starter replacement after the no-start checks confirm the starter is 
+     1[x]Diagnose truck|done|est 1 tech 1||
+     2[ ]Replace starter|done|est 2.75 tech 2.75|1xStarter assembly|{"line": 1, "short_name": "truck diagnosis"}
+* tap 1 {'action': 'remove_line'} -> 200
+     1[ ]Diagnose truck|removed|est None tech None||
+     2[ ]Replace starter|done|est 2.75 tech 2.75|1xStarter assembly|{"line": 1, "short_name": "truck diagnosis"}
+> Tick the starter. [200 4s]
+   SC: There's no plan to add yet. Describe the jobs and I'll build the lines.
+     1[ ]Diagnose truck|removed|est None tech None||
+     2[ ]Replace starter|done|est 2.75 tech 2.75|1xStarter assembly|{"line": 1, "short_name": "truck diagnosis"}
+## gw_h S-82795
+> Truck won't start. Diagnose it, and replace the starter if it is bad. [200 53s]
+   SC: **Plan ready: 2 lines, 1 h estimated time.** - Truck won't start diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Starter: 3 h recommended (estimate 3 h). No history for this job on this unit. - Assumed the starter: Estimate assumes testing confirms the starter is faulty. Change any of them on t
+     1[x]Diagnose truck won't start|done|est 1 tech 1||
+     2[ ]Replace starter|done|est 3 tech 3|1xStarter|{"line": 1, "short_name": "truck won't start diagnosis"}
+> Tick the starter. [200 5s]
+   SC: To put them on the work order, press **Add 1 Line** under the plan. You see exactly what will be added there first; nothing is added from the chat.
+     1[x]Diagnose truck won't start|done|est 1 tech 1||
+     2[ ]Replace starter|done|est 3 tech 3|1xStarter|{"line": 1, "short_name": "truck won't start diagnosis"}
+## gw_e S-82792
+> Truck won't start. Diagnose it, and replace the starter if it is bad. [200 59s]
+   SC: **Plan ready: 2 lines, 1 h estimated time.** - Won't start diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Starter: 3.5 h recommended (estimate 3.3 h). No history for this job on this unit. - Assumed the starter: Estimate includes starter replacement after diagnosis confirms failure. Change any
+     1[x]Diagnose won't start|done|est 1 tech 1||
+     2[ ]Replace starter|done|est 3.5 tech 3.5|1xStarter|{"line": 1, "short_name": "won't start diagnosis"}
+* tap 1 {'action': 'remove_line'} -> 200
+     1[ ]Diagnose won't start|removed|est None tech None||
+     2[ ]Replace starter|done|est 3.5 tech 3.5|1xStarter|{"line": 1, "short_name": "won't start diagnosis"}
+> OK, do the starter then. [200 4s]
+   SC: There's no plan to add yet. Describe the jobs and I'll build the lines.
+     1[ ]Diagnose won't start|removed|est None tech None||
+     2[ ]Replace starter|done|est 3.5 tech 3.5|1xStarter|{"line": 1, "short_name": "won't start diagnosis"}

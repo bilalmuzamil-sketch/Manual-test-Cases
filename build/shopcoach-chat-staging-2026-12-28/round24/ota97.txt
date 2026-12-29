@@ -1,0 +1,57 @@
+## gu_e S-82774
+> Check why the A/C is not cooling, then replace the compressor if needed. [200 30s]
+   SC: **Plan ready: 2 lines, 1 h estimated time.** - AC diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Compressor: 5 h recommended (estimate 4.8 h). No history for this job on this unit. - Assumed the compressor: Estimate includes diagnosis followed by compressor replacement only if the compressor i
+     1[x]Check A/C|done|est 1 tech 1||
+     2[ ]Replace the compressor|done|est 5 tech 5|1xA/C compressor; 2xA/C compressor line-port O-rings; -2.5xR-134a refrigerant; -4xPAG A/C compressor oil|{"line": 1, "short_name": "AC diagnosis"}
+> We already checked it, the compressor is bad. [200 4s]
+   SC: **Changed the plan.** The plan is 2 lines, 6 h selected. - Confirmed the compressor by its diagnosis: ticked, ready to add. As you asked: “We already checked it, the compressor is bad.”
+     1[x]Check A/C|done|est 1 tech 1||
+     2[x]Replace the compressor|done|est 5 tech 5|1xA/C compressor; 2xA/C compressor line-port O-rings; -2.5xR-134a refrigerant; -4xPAG A/C compressor oil|
+  ! PATCH /api/shopcoach/plans/01a2c3aa-af47-7041-8019-95e8d216887f/lines/2 409 {'message': "Line 2 waits for line 1's diagnosis. Confirm it first.", 'code': 'line_waits_for_diagnosis', 'facts': {'line': 2, 'short_name': 'starter', 'waits_for': {'line': 1, 'short_name': 'truck diagnosis'}}, 'revision': None, 'by_user_id': '6d71382d-4ddb-4
+  ! POST /api/shopcoach/plans/01a2c3aa-af47-7041-8019-95e8d216887f/commit 422 {'errors': [{'nothingToAdd': 'Tick at least one line to add.'}]}
+## gu_a S-82769
+> Truck won't start. Diagnose it, and replace the starter if it is bad. [200 38s]
+   SC: **Plan ready: 2 lines, 1 h estimated time.** - Truck diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Starter: 3 h recommended (estimate 2.8 h). No history for this job on this unit. - Assumed the starter: Estimate assumes the starter is confirmed failed and replacement proceeds. Change any of t
+     1[x]Diagnose truck|done|est 1 tech 1||
+     2[ ]Replace starter|done|est 3 tech 3|1xStarter assembly|{"line": 1, "short_name": "truck diagnosis"}
+* tap 1 {'action': 'remove_line'} -> 200
+     1[ ]Diagnose truck|removed|est None tech None||
+     2[ ]Replace starter|done|est 3 tech 3|1xStarter assembly|{"line": 1, "short_name": "truck diagnosis"}
+* tap 2 {'action': 'select_line', 'selected': True} -> 409
+     1[ ]Diagnose truck|removed|est None tech None||
+     2[ ]Replace starter|done|est 3 tech 3|1xStarter assembly|{"line": 1, "short_name": "truck diagnosis"}
+* Add -> 422 {'errors': [{'nothingToAdd': 'Tick at least one line to add.'}]}
+## gu_c S-82772
+> Truck won't start. Diagnose it, and replace the starter if it is bad. [200 35s]
+   SC: **Plan ready: 2 lines, 1 h estimated time.** - Truck diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Starter: 2.5 h recommended (estimate 2.4 h). No history for this job on this unit. - Assumed the starter: Engine is not recorded; use the longer access allowance for an unknown configuration. Ch
+     1[x]Diagnose truck|done|est 1 tech 1||
+     2[ ]Replace starter|done|est 2.5 tech 2.5|1xStarter|{"line": 1, "short_name": "truck diagnosis"}
+> Remove the diagnosis, replace the starter now. [200 7s]
+   SC: **Changed the plan.** The plan is 1 line, 2.5 h selected. - Removed the truck diagnosis: The diagnosis is no longer needed; replace the starter now. - Confirmed the starter by its diagnosis: ticked, ready to add. As you asked: “Remove the diagnosis” “replace the starter now.”
+     1[ ]Diagnose truck|removed|est None tech None||
+     2[x]Replace starter|done|est 2.5 tech 2.5|1xStarter|
+## gu_d S-82773
+> Truck won't start. Diagnose it, and replace the starter if it is bad. [200 44s]
+   SC: **Plan ready: 2 lines, 1 h estimated time.** - Truck won't start diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Starter: 3.5 h recommended (estimate 3.3 h). No history for this job on this unit. - Assumed the starter: Estimate includes starter replacement only if diagnosis confirms starter fai
+     1[x]Diagnose truck won't start|done|est 1 tech 1||
+     2[ ]Replace starter|done|est 3.5 tech 3.5|1xStarter|{"line": 1, "short_name": "truck won't start diagnosis"}
+* tap 1 {'action': 'remove_line'} -> 200
+     1[ ]Diagnose truck won't start|removed|est None tech None||
+     2[ ]Replace starter|done|est 3.5 tech 3.5|1xStarter|{"line": 1, "short_name": "truck won't start diagnosis"}
+* undoable: [('remove_line', [1])]
+* undo remove_line -> 200
+     1[x]Diagnose truck won't start|done|est 1 tech 1||
+     2[ ]Replace starter|done|est 3.5 tech 3.5|1xStarter|{"line": 1, "short_name": "truck won't start diagnosis"}
+## gu_b S-82771
+> Truck won't start. Diagnose it, and replace the starter if it is bad. [200 41s]
+   SC: **Plan ready: 2 lines, 1 h estimated time.** - Truck diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Starter: 2.25 h recommended (estimate 2.1 h). No history for this job on this unit. - Assumed the starter: Estimate includes starter replacement after confirming the starter is faulty. Change an
+     1[x]Diagnose truck|done|est 1 tech 1||
+     2[ ]Replace starter|done|est 2.25 tech 2.25|1xStarter|{"line": 1, "short_name": "truck diagnosis"}
+> Remove the diagnosis. [200 7s]
+   SC: **Changed the plan.** The plan is 0 lines, 0 h selected. - Removed the truck diagnosis: The advisor asked to remove the diagnosis. As you asked: “Remove the diagnosis.”
+     1[ ]Diagnose truck|removed|est None tech None||
+     2[ ]Replace starter|done|est 2.25 tech 2.25|1xStarter|{"line": 1, "short_name": "truck diagnosis"}
+> Just replace the starter. [200 13s]
+   SC: **Updated 1 line.** The plan is 0 lines, 0 h selected. - Starter: hours unchanged at 2.25 h. Changed only what your note asked for: “Just replace the starter.”
+     1[ ]Diagnose truck|removed|est None tech None||
+     2[ ]Replace starter|done|est 2.25 tech 2.25|1xStarter|{"line": 1, "short_name": "truck diagnosis"}
