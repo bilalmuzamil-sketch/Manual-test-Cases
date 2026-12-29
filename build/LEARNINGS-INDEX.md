@@ -74,6 +74,9 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - Read the other session's newest notes again right before writing (L-33).
 - Deleting a case empties it from closed runs too (L-24). Run the suite's own check again after writing (L-18).
 - A background write: check that it really started (L-12).
+- After removing tests from TMS, their entries stay in the run (`case_deleted: true`): take them out with `DELETE /runs/{id}/items` `{"case_ids": [...]}` once the photograph proves they hold no result (29 Dec 2026, `po-receiving/tms-2026-12-29/check_after.py`).
+- A test can't hold a file such as a CSV: TMS takes pictures only for a test (files only on a result). Write the file's columns or rows out in the preconditions (29 Dec 2026, `po-receiving/tms-2026-12-29/attach_staging.py`).
+- The "Nightly Test Run" runs hold every test in TMS, ours too. Leave them alone; the photograph covers them.
 
 ## Jira tickets
 - Editing a description can drop pictures: list them before, compare after (L-03) → `build/APP-ACTIONS-PLAYBOOK.md` "Jira description edits that keep images".
