@@ -204,3 +204,5 @@ ui1/ui2) confirm no route and no existing record. The developer-record idea was 
 - **29 Dec 2026, 16:37 UTC:** build verification message changed on the QA lead's word: the Rule 166 lines, the go-ahead for "A CSV over 50,000 rows is refused" (10006378) without a talk first, and question 46 for 10008625. No listed test changed since the list was made.
 
 - **29 Dec 2026, 16:40 UTC:** the QA lead forwarded the build verification message (101 tests: 14 now, 47 after Nikola's posts, 40 on staging) to the build verification session.
+
+- **29 Dec 2026, 16:55 UTC: question 46 answered (b), requirements version 47, technical plan version 14** (`po-answers-2026-12-29/CHRIS-ANSWER-46-2026-12-29.md`): only S11-E1b changed. Drafted in `source-check-2026-12-29-v47/`: 10008625 rewritten, S11-40 new ("Prepare the day before"). NOT in TMS, waits for the QA lead's yes; then also "version 47" and "version 14" in the run 90 description, and tell the build verification session not to file its running-clock ticket text.

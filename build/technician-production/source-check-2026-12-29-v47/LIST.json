@@ -1,0 +1,164 @@
+{
+ "edits": {
+  "10008625": {
+   "id": 10008625,
+   "key": "S11-34",
+   "title": "Yesterday leaves out a running clock until the technician clocks out",
+   "refs": "SV-14146, S11-E1b, S11-R3, S11-R4, S11-R5, S11-R5a",
+   "pre": [
+    "Sign in as \"TP-S11-34 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+    "Prepare this case the evening before you run it.",
+    "Have a customer named \"TP-S11-34 Customer\".",
+    "Have work order 1 for \"TP-S11-34 Customer\" at this location with one approved line, \"TP-S11-34 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "TP-S11-34 Ana clocked into \"TP-S11-34 Line 1\" yesterday for exactly 2.00 hours, ending before 6:00 PM (Reports → Timesheet Activities → New, with Start and End exactly that long apart). It is the control record: it is listed under \"Yesterday\" all the time.",
+    "After that, TP-S11-34 Ana clocked into \"TP-S11-34 Line 1\" yesterday at about 6:00 PM with Clock In in the top bar and has not clocked out. Run the test the next morning, less than 24 hours after that.",
+    "TP-S11-34 Ana has no other clock record yesterday or today."
+   ],
+   "pics": "",
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"Today\".",
+    "Click the Date Range chip.",
+    "Click \"Yesterday\".",
+    "Click the running time in the top bar.",
+    "Click Clock Out.",
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"Yesterday\".",
+    "Click the Date Range chip.",
+    "Click \"Today\"."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets shows."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "WO Hours on the card reads the time since midnight (for example about 9.00 at 9:00 AM), not the whole time since the clock-in (about 15.00).",
+     "WO Hours and Total Hours in the Totals row read the same as the card."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "Only the finished clock-in of 2.00 hours is listed. The clock-in that is still running is not listed.",
+     "WO Hours on the card and in the Totals row read 2.00."
+    ],
+    [
+     "The Clock Out window opens. If the work order opens instead, click the running time once more."
+    ],
+    [
+     "TP-S11-34 Ana is clocked out."
+    ],
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets shows."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "The clock-in from about 6:00 PM is now listed too, with about 6.00 hours (6:00 PM to midnight).",
+     "WO Hours on the card and in the Totals row read about 8.00 (2.00 + 6.00)."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "The clock-in is listed from 12:00 AM to the time you clocked out.",
+     "WO Hours on the card and in the Totals row read the hours from midnight to the clock-out."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ]
+  }
+ },
+ "new": [
+  {
+   "key": "S11-40",
+   "folder": "PREP",
+   "title": "Timesheet Activities also leaves a running clock out of Yesterday",
+   "refs": "SV-14146, S11-E1b, KD-MTS-TOTALS",
+   "pics": [],
+   "story": "S11",
+   "area": "My Timesheets",
+   "why": "Chris, question 46: \"My Timesheets counts what Timesheet Activities counts, and Timesheet Activities does not change.\" Nothing tested that page with a clock still running.",
+   "pre": [
+    "Sign in as \"TP-S11-40 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Page Access → Reports', 'Timesheets → View' and 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+    "Prepare this case the evening before you run it.",
+    "Have a customer named \"TP-S11-40 Customer\".",
+    "Have work order 1 for \"TP-S11-40 Customer\" at this location with one approved line, \"TP-S11-40 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "TP-S11-40 Ana clocked into \"TP-S11-40 Line 1\" yesterday for exactly 2.00 hours, ending before 6:00 PM (Reports → Timesheet Activities → New, with Start and End exactly that long apart). It is the control record: it is listed under \"Yesterday\" all the time.",
+    "After that, TP-S11-40 Ana clocked into \"TP-S11-40 Line 1\" yesterday at about 6:00 PM with Clock In in the top bar and has not clocked out. Run the test the next morning, less than 24 hours after that.",
+    "TP-S11-40 Ana has no other clock record yesterday or today."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Timesheet Activities.",
+    "Click the Date Range chip.",
+    "Click \"Yesterday\".",
+    "Click the \"Filter by Staff\" chip.",
+    "Click TP-S11-40 Ana.",
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"Yesterday\"."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "Timesheet Activities opens."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "The table shows yesterday."
+    ],
+    [
+     "The staff list opens."
+    ],
+    [
+     "The table lists only TP-S11-40 Ana's finished clock-in of 2.00 hours. The clock-in that is still running is not listed.",
+     "WO Hours in the Totals row reads 2.00. This page may leave out a closing zero: 2 is the same as 2.00."
+    ],
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets shows."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "WO Hours in the Totals row reads 2.00, the same as on Timesheet Activities."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ]
+  }
+ ],
+ "move": {},
+ "remove": []
+}
