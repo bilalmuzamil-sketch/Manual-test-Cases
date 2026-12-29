@@ -1305,3 +1305,6 @@ C10006378, 29 Dec 2026: a download clicked while the three-location report was s
 
 ## L0137 — 2026-12-29 — 'Too fast to judge by hand' is not a hold: film the click and play it slowly
 C10006320 (every technician opens within 1 second) stood on hold as not possible by hand; the QA lead: unblock yourself and find a way. A film of the screen and the mouse hand at quarter speed makes 1 second 4 seconds; a script measures it on every drawn frame. A screen recording alone does not show the moment of the click.
+
+## L0138 — 2026-12-29 — Our own shops already stand in different on/off states, and Schedule messages need a picture
+On sv13755 (29 Dec 2026) the main shop has the Technician Production report and the My Timesheets card on, Org B has only the report, Org C has neither. A test of an off state is seen there without asking a developer. The Tech stories window opens only in the main shop. The Schedule page shows its messages ("Shift deleted.") in its own box, not in the usual toast element: a script that reads only the usual toast says "nothing", so take a picture before calling a message missing. A technician name also stands on the Schedule work order cards: take the last match for the row.
