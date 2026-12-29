@@ -12,7 +12,7 @@ h3. Steps to reproduce
 # Look at the parts of the tensioner draft. It now has {{{{1 × Drive belt}}}}.
 # Click {{{{Add 1 Line}}}}. The drive belt is saved on the work order.
 
-It depends on ShopCoach planning the belt for both jobs, which it did in 4 of 5 tries with this message. If the belt doesn't come back, repeat it on another work order.
+It depends on ShopCoach planning the belt for both jobs, which it did in 2 of 3 tries with this message. If the belt doesn't come back, repeat it on another work order.
 
 *Fastest way to see it:* open {L('82136')} and click {{{{ShopCoach Line Builder}}}}.
 

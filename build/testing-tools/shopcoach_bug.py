@@ -17,7 +17,7 @@ for i in r.get('issues',[]):
     f=i['fields']; x=(f['summary']+' '+(f['description'] or '')).lower(); h=[w for w in d['dup_words'] if w.lower() in x]
     if h or f['created'][:10]>=subprocess.run(['date','-u','+%F'],capture_output=True,text=True).stdout.strip(): print(i['key'],f['status']['name'],'|',f['summary'][:130],'|',h)
 if '--go' not in sys.argv: print('\nNOT FILED: check the list, then add --go'); sys.exit()
-s,k=J('POST',B+'/issue',{'fields':{'project':{'key':'SV'},'issuetype':{'name':'Bug'},'priority':{'name':'Medium'},'parent':{'key':'SV-13623'},'assignee':{'accountId':ST},'summary':t,'description':d['body'],'customfield_10153':{'id':'10141'}}}); print(s,k); k=k['key']
+s,k=J('POST',B+'/issue',{'fields':{'project':{'key':'SV'},'issuetype':{'name':'Bug'},'priority':{'name':'Medium'},'parent':{'key':'SV-13623'},'assignee':{'accountId':ST},'summary':t,'description':d['body'].rstrip()+'\n\nFYI [~accountid:557058:17189c93-b223-4b4c-8efe-c508356d0492]','customfield_10153':{'id':'10141'}}}); print(s,k); k=k['key']
 if d.get('image'): print('image',c('-X','POST','-H','X-Atlassian-Token: no-check','-F','file=@'+d['image'],f'{B}/issue/{k}/attachments')[0])
 for o in d.get('relates',[]): print(o,J('POST',B+'/issueLink',{'type':{'name':'Relates'},'inwardIssue':{'key':k},'outwardIssue':{'key':o}})[0])
 f=c(f'{B}/issue/{k}')[1]['fields']; print(f['summary'],'|',f['assignee']['displayName'],f['priority']['name'],f['issuetype']['name'],[a['filename'] for a in f['attachment']])
