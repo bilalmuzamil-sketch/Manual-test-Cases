@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/aging-reports/PROJECT-STATE.md · build/report-suite/PROJECT-STATE.md · build/filters/PROJECT-STATE.md · playbook "N. REPORT SUITE QA BRANCH sv8582" · playbook "§O — FILTERS QA BRANCH" · playbook "§S — LIST ENDPOINTS DO NOT ALL TAKE THE SAME PAGING PARAMETERS"
 
-## Facts (119)
+## Facts (120)
 
+- A drop-down whose choices arrive after it opened can miss rows for good on a busy computer; and the Ship To list of an open work order is read only once · The picture tells the cause: Ship To list with only the picked address WITH its pencil = the addresses arrived, the row was not drawn (Quasar's virtual scroll, one frame job undoes the other). (L1021 · 2026-12-29)
 - A status page stood empty for the QA lead: its data files were stored with the wrong kind; how to SEE a page before telling him it is ready · The page's own error report (data/users/me/check) exists only while he has it open; empty = no proof. (L1016 · 2026-12-28)
 - A list that stays on its grey loading bars: how it was looked into, what ShopView does, and the weak spot in our own relay · So grey bars for less than a minute = no answer yet, and only a recorded request says who is to blame. (L1014 · 2026-12-28)
 - Retesting a fixed report filter: what to cover, and the location list that draws only 30 names · Script technician-production-run/e2e/tests/53-one-rate-fixed (PART=steps, lines, both, old, expand). (L0997 · 2026-12-27)

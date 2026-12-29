@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/SITE-FACTS.md (read before any probe, Rule 156) · playbook §B. Environment / location · playbook §K. PRODUCTION access · playbook "CREATING A SECOND ORGANISATION ON A QA BRANCH" · playbook "HOW SHOPVIEW WORKS ON v26.50.x" · build/PROD-VS-STAGING-COMPARE-METHOD.md
 
-## Facts (48)
+## Facts (49)
 
+- Finishing a whole final run in one afternoon while the site gets two new versions: what cost time, what kept the results true · Repeat only what the changed files can touch (here: SV-15114 = 81 tests; command-line accounting tools = the four AccountingHub tests) and name each result's own version from its own log. (L1022 · 2026-12-29)
 - "Internal customer" box missing from the Edit Customer window on Staging: a test that switches a site setting must put back what it FOUND, not a fixed value · So: read the setting first, restore that value; and at the end of a repeat run compare the before/after checks line by line with the earlier run (diff of the "DIFF/SAME" lines), a new "gone" line is looked into before it is called anything. (L1002 · 2026-12-28)
 - After Staging testing every fixed ticket gets its own Staging result, not only the test's run · Checks no test of the run covers had their own specs (43, 56, 57, 60, 62, 67, 68, 71, 123, cases 98): run those on Staging too, else the comment claims less than the first one. (L1000 · 2026-12-28)
 - Repeating a whole Staging run on a newer version before a release: how, and the seven false differences (L0998 · 2026-12-28)
