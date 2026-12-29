@@ -53,7 +53,7 @@ def one(d):
         for l in ls:
             rows = {}
             for b in l.get('boxes') or []:   # the cells of one row become one box
-                if b[2] > 0 and b[3] > 0 and 0 <= b[1] < 1980: k0 = next((r for r in rows if abs(r - b[1]) < 12), b[1]); q = rows.get(k0); rows[k0] = b if not q else [min(q[0], b[0]), min(q[1], b[1]), max(q[0] + q[2], b[0] + b[2]) - min(q[0], b[0]), max(q[1] + q[3], b[1] + b[3]) - min(q[1], b[1])]
+                if b[2] > 0 and b[3] > 0 and 0 <= b[1] < 7100: k0 = next((r for r in rows if abs(r - b[1]) < 12), b[1]); q = rows.get(k0); rows[k0] = b if not q else [min(q[0], b[0]), min(q[1], b[1]), max(q[0] + q[2], b[0] + b[2]) - min(q[0], b[0]), max(q[1] + q[3], b[1] + b[3]) - min(q[1], b[1])]
             marks += [(b, f"Step {n}: {cut(l['exp'], 150)}") for b in list(rows.values())[:4]]
             if (l.get('boxes') or []) and not rows: OFF.append((cid, n))
         lab = set(); args = []
