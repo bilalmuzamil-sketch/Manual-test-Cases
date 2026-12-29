@@ -169,9 +169,16 @@ Looked at and not filed:
 - "2 mud flaps missing" becomes a diagnosis (S2-76529); same family as SV-15092.
 Passed: 8-item driver list (8 lines, complaint kept in each description), layout at 1366, 1024, 768 and 390 wide, "how many hours in total", "what parts do I need to order", "email the estimate" (polite no), waiting repair after a diagnosis, "half an hour each", "1 hour each", "90 minutes", "45 min", a fault code.
 
-**Filed SV-15193:** one action for several jobs ("Replace the starter, then the alternator, then the batteries") leaves later lines named only "Alternator", "Batteries", with no description. 4 of 4 with "then", 4 of 14 in other lists (S2-76569 added; 76573, 76539, 76576, k4, 76563, 76570, 76560). Rule quoted from the builder itself, LineBuilderV2Assistant.php line 4612. SV-14651 is different (lines added later by message).
+**Filed SV-15193:** one action for several jobs ("Replace the starter, then the alternator, then the batteries") leaves later lines named only "Alternator", "Batteries", with no description. 4 of 4 with "then", 4 of 14 in other lists (S2-76569 added; 76573, 76539, 76576, 76564, 76563, 76570, 76560). Rule quoted from the builder itself, LineBuilderV2Assistant.php line 4612. SV-14651 is different (lines added later by message).
 Annotation check: 3 marks, each viewed full size, clean.
 
 Also passed in round 7: Undo of a big change (8 tires back to 2, hours and parts back); remove by message then Add; Don't build anything, then a new request; Use your best guess (but gives the double diagnosis of SV-15096); Ask about this line; the "Skipping Line Builder?" feedback; failed first message and Try again; a 22-item list (22 correct lines in about a minute); forklift and reefer; **past job with a cored part** (S2-76558 and 76557: number, price, cost, core charge and category the same as added by hand, the core itself not repeated); a second and third request after Add.
 Seen, already known: "Recap drive tire, size and rating" split into a fake part "Rating" (SV-15157).
 Not a bug: an inspection line gets a "Covers ..." description on Add; the same text is under Details before Add.
+
+**Filed (third):** private remarks from the message are printed on the customer's estimate. Marked private ("do not tell the customer yet", "Internal note", "Keep this between us"): 4 of 4. Other shop remarks: 5 of 8. S2-76605 added; 76608, 76607, 76609 to 76614 are plans. Rules: PRD S8-R3, S10-R6; cause LineBuilderV2Assistant.php line 4616. SV-15159 is different (ShopCoach's own assumptions after a change).
+Annotation check: 2 marks, both viewed full size, clean.
+
+Also passed: untick three drafts, remove a part, or tick Approve and click Add at once (S2-76527, 76565, 76567: saved exactly as on screen; with 5 lines the button turns for more than 7 s, then all is right); removing a draft and clicking Add at once is refused safely ("The plan changed. Review it and choose Add Lines again."). Truck 14, Unit 12, Unit 7, Bay 3, "after 6 starts", "2 loads waiting", "do both today", "before 3 pm" don't change the number of parts.
+Seen once, not filed: "customer wants both the price and the time" gave 2 turbos (count words, same family as SV-15141, being rewritten in ShopCoach PR #65). "a customer return on the shelf" gave no part (same as SV-15142).
+Mistake of mine: two batches reused old work order names, so the messages went into old chats; those results were thrown away. go.py now stops if a name was used before.
