@@ -458,3 +458,12 @@ Recall: typed hours, past jobs → SV-15319, SV-15301.
 - Numbers in brackets right: (2nd time this year), (30/30), (22.5), (1 of 2 broken), Firestone 9. "(3 flashing)" gives 3 lights (82857) = SV-15203.
 
 Next (round 26): typed hours on trucks with past jobs in other wordings (the words of SV-15197, tech hours of SV-15221); past jobs with several lines and other names; hours by hand, then a message that rebuilds the line on a truck with history; two trucks of one customer. Prefixes used up to he_c; next hf_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 26 (29 December 2026; same versions as round 23)
+Recall: past jobs, typed hours → SV-15319, SV-15197, SV-15221, SV-15301.
+- No new ticket. One line added to my two comments of today: with a past job the lost hours become the past job's hours: SV-15197 (85271, "not the belt, 6 hours" gives 2 h, S2-82913), SV-15221 (85272, "4 hours. Tech gets 3 hours" gives 1 and 1 h, S2-82912).
+- Past jobs, right: left side not used for the right side, trailer brake chamber not used for the truck, 8 tires not used for two tires, PM "same as last time", a diagnosis, another name for the same job (82935 to 82943, 82922); correcting the job by message moves to the right past job (82917); "Both 3 hours." (82923); hours by message kept when work is added (82915).
+- Typed hours on a 2014 truck, right in 14 of 14 English wordings: no punctuation, typos, "3 hr starter swap", "R/R starter 3.0hrs", "quote him 3 hours", "3 hrs & 2 hrs", a list with line breaks (82949, 82950, 82953 to 82956, 82961 to 82969).
+- Spanish and French: the job is understood, the typed hours are not used (3 h becomes 3.25 and 3.75, S2-82951, 82952). Not filed: other languages are not promised in the requirements.
+
+Next (round 27): the phone: edit a draft while others are being made, long part names, the keyboard covering Send; a part renamed by hand that the finished plan shares with another line; Add with a mark for Approve after Undo; opening the same chat in two tabs and undoing in one. Prefixes used up to hi_h; next hj_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
