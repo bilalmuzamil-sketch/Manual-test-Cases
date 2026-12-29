@@ -1,0 +1,7 @@
+// Two places the feature's code also touches and that no "before" picture covers yet: Parts → Part Sales (list prices) and Reports → My Timesheets of the signed-in user (last month). Look only.
+import { bootOrigin } from '/home/user/Manual-test-Cases/build/testing-tools/qa-branch-boot.mjs'; import fs from 'fs';
+const OUT=new URL('.',import.meta.url).pathname,A='https://app.staging.shopview.com',WP='b3c8c820-f815-4cf1-8938-10956c5ee71a';
+const b=await bootOrigin({app:A,apiHost:'api.staging.shopview.com',ssoFile:process.env.STAGING_SSO,route:'/reports'}); const {page}=b; await page.setViewportSize({width:1700,height:1000});
+const go=async u=>{ await page.evaluate(async w=>{ await fetch('https://api.staging.shopview.com/api/iam/change-location',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({workplace_id:w,workplace_timezone:'America/Edmonton'})}); localStorage.setItem('location',JSON.stringify(w)); },WP); await page.goto(A+u,{waitUntil:'domcontentloaded'}); await page.waitForTimeout(9000); };
+for (const [n,u] of [['Part-Sales-List','/parts/part-sales'],['My-Timesheets','/reports/my-timesheets?range=last_month'],['Reports-Menu','/reports']]){ await go(u); await page.mouse.move(850,5); await page.screenshot({path:`${OUT}/BEFORE-${n}.png`}); const t=await page.locator('body').innerText(); fs.writeFileSync(`${OUT}/BEFORE-${n}.txt`,t); console.log(n,page.url().replace(A,''),t.replace(/\s+/g,' ').slice(0,900)); }
+await b.browser.close();

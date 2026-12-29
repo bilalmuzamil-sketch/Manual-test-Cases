@@ -13,3 +13,6 @@ Post in it: `chat.postMessage` with channel C0D0689QH8F, thread_ts 1798525569.92
 | 3 | 29 Dec | At least a day's notice before the report goes to staging | the 39 tests in "To be Run On Staging" (folder 10000232) | open |
 
 Also asked by the QA lead himself, in the channel and in this thread (29 Dec): Accounting Hub on sv13755. Open. Not needed by a Technician Production test of ours.
+
+
+29 Dec 2026, later: the 11 tests of rows 1, 2a, 2b and 2c were moved to the folder "On hold - waiting for the developer" (10000267) on the QA lead's order. When an item arrives: ask him, then move its tests back to their story folder (`tms-2026-12-29b/moved.json` holds where each came from).
