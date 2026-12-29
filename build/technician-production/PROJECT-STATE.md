@@ -202,3 +202,5 @@ ui1/ui2) confirm no route and no existing record. The developer-record idea was 
 - **29 Dec 2026, 16:32 UTC:** question 46 (running clock and "Yesterday", test 10008625) added to "Sales by Technician questions" and Chris told by direct message (QA lead: "Yes, add the running clock question to Chris's page. And DM him"). QA lead: "you need to keep track of it": scheduled task trig_01HDHDqwiPzY4mg4sVKN6WH4, every 2 hours, looks at Nikola's thread, the test site version, answer 46, Chris's DM and the requirements version.
 
 - **29 Dec 2026, 16:37 UTC:** build verification message changed on the QA lead's word: the Rule 166 lines, the go-ahead for "A CSV over 50,000 rows is refused" (10006378) without a talk first, and question 46 for 10008625. No listed test changed since the list was made.
+
+- **29 Dec 2026, 16:40 UTC:** the QA lead forwarded the build verification message (101 tests: 14 now, 47 after Nikola's posts, 40 on staging) to the build verification session.
