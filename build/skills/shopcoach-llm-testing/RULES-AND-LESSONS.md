@@ -1,4 +1,4 @@
-# Temporary rules: ShopCoach / Story / ShopChat / LLM task only
+# Rules and lessons of the ShopCoach / Story / ShopChat / LLM task
 
 **Scope (QA lead, 29 December 2026):** everything here is for the ShopCoach task that started on 28 December 2026, and ends with it. Nothing here may be used on, or change, the testing of a ticket the QA lead gives me. His words: *"This pattern must never be copied to those testing which you do when I give you the tickets to test"* and *"For the tickets which I give you to test must have no influence of this temporary task"* (typing corrected).
 

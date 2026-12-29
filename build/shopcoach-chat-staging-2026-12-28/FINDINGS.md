@@ -409,6 +409,6 @@ Next (round 21): split totals on more job pairs; parts picked from stock and the
 - **"Make it N <part>" sometimes becomes a new job with its own labor** when the part was added by hand: S2-82563 (line named "Make it 3 hose clamps", +1 h), 82569 (+0.5 h), 82576 ("3 hose clamps.", +1 h), 82583 ("Make 3 air lines", +1.5 h). Right in 82570 to 82575, 82577, 82578, 82580 to 82582, 82584. The same words worked and failed ("Make it 3 hose clamps": wrong 82563, 82569; right 82578), so it is an LLM finding. To do: comment on the open LLM ticket of its kind (written rule: PRD QA-18 "Make it 3 cables": "Exactly three cables requested").
 - Typed 4 h lost by a split (82568): known, SV-15293.
 - Right: two past jobs with shared parts (belt once, S2-82562; 82561); stock part removed by message; hours and a new job keep the hand-added part (82564).
-- QA lead, 29 December: this task is temporary; rules moved to TEMPORARY-RULES.md; new ticket layout, no code part.
+- QA lead, 29 December: this task is temporary; rules moved to build/skills/shopcoach-llm-testing/RULES-AND-LESSONS.md; new ticket layout, no code part.
 
 Next (round 22): comment for "Make it N"; longer chats on trucks with history. Prefixes used up to ga_h; next gb_.

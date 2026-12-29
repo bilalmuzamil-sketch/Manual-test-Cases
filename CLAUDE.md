@@ -102,7 +102,8 @@
 >   `AUTOMATION: READY` · `AUTOMATION: READY - EXPECT FAIL (SV-xxxx)` · `AUTOMATION: HOLD - <reason>`.
 >   A tool flag NEVER justifies HOLD — only a genuinely unobtainable thing (a real physical device, an
 >   external account we do not have) does.**
-> - **SHOPCOACH / STORY / SHOPCHAT / LLM TESTING IS A TEMPORARY SIDE TASK (started 28 Dec 2026). ITS RULES LIVE ONLY IN `build/shopcoach-chat-staging-2026-12-28/TEMPORARY-RULES.md` AND END WITH THE TASK. THEY ARE NEVER USED ON A TICKET THE QA LEAD GIVES ME TO TEST (QA lead, 29 Dec 2026).**
+> - **SHOPCOACH / STORY / SHOPCHAT / LLM TESTING IS A SEPARATE SKILL: `build/skills/shopcoach-llm-testing/SKILL.md`. It is used ONLY for the task started 28 Dec 2026 and for a ticket where the QA lead says yes. WHEN HE GIVES ME A TICKET ABOUT SHOPCOACH / STORY / CHAT / LLM, ADD ONE QUESTION TO THE USUAL ONES (it replaces none of them): "Test it with the ShopCoach testing skill, or the normal way?" No yes = the normal way (QA lead, 29 Dec 2026).**
+> - **FOLLOW-UP TICKETS FOR SOMETHING FOUND WHILE TESTING A TICKET ARE WRITTEN THE SAME WAY AS ALWAYS; the ShopCoach work changes nothing there (QA lead, 29 Dec 2026).**
 > - **MY MAIN JOB IS TESTING THE TICKETS THE QA LEAD GIVES ME, NOT CREATING TICKETS (QA lead, 29 Dec 2026). They are tested and reported exactly as before 28 Dec 2026.**
 > - **NEVER TEST A TICKET THAT IS IN CODE REVIEW. IF THE QA LEAD HANDS ME ONE, FIRST ASK: "This ticket is in Code Review. Do you really want to test it as an exception?" AND WAIT FOR HIS YES (Standing Rule 134).**
 > - **EVERY UPDATE HAS A HEADER ON ITS OWN LINE SAYING WHAT IT IS ABOUT, THEN THE TEXT BELOW: "Shop Coach testing" FOR A FEATURE, "Testing ticket: <full ticket link>" FOR A DAILY ROUTINE TICKET; TWO TOPICS = TWO HEADERS (Standing Rule 133, amended 29 Dec 2026).**

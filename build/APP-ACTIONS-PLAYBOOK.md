@@ -6865,7 +6865,7 @@ QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and
 - **Post to Jira with the saved token:** `build/testing-tools/jira_post_token.py <KEY> <comment.txt> <staging build> <files...>` (build check, uploads, posts, reads back).
 - **Powertools test plans:** the key is an environment network secret, so plain `curl https://powertools.shopview.com/api/v1/test-plans/<uuid>` works with no header. Deposit on a work order by API: `POST /api/deposits {work_order_id, amount, payment_method:'CASH', deposit_date}` (locks Bill To).
 
-### §BY — New ShopCoach chat: open it, send, change the plan, Add, and test it as other people (proven 28 Dec 2026, staging) [TEMPORARY SHOPCOACH TASK ONLY]
+### §BY — New ShopCoach chat: open it, send, change the plan, Add, and test it as other people (proven 28 Dec 2026, staging) [SHOPCOACH SKILL ONLY]
 - Open: `/workorders/{id}/lines?chat={id}` or `button_shopcoach_chat`. Message box `input_shopcoach_composer_text` (Enter sends); an empty Lines tab has its own box behind the chat, so pick the VISIBLE one inside `shopcoach_chat_page`. Building carries on if you leave.
 - Plan ids: `shopcoach_plan_line_{n}_name|_tick|_hours|_tech_time|_approve_on_add|_remove`, `shopcoach_plan_add`, `shopcoach_plan_bar`. Hours and quantities are buttons that turn into boxes when clicked.
 - After Add, "Show on the work order" needs 4-8 s before parts and total hours show. Wait before calling anything missing.
@@ -6891,7 +6891,7 @@ QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and
 - **Production opens New Line by itself on an empty work order;** Staging shows the ShopCoach start card there.
 - **Find where a merge can break old behaviour:** `git diff --diff-filter=MD <merge>^1 <merge>` and read only the removed lines of existing screens first.
 
-### §CA — ShopCoach full-coverage helpers (proven 28 Dec 2026, Staging) [TEMPORARY SHOPCOACH TASK ONLY]
+### §CA — ShopCoach full-coverage helpers (proven 28 Dec 2026, Staging) [SHOPCOACH SKILL ONLY]
 Scripts are in `build/shopcoach-chat-staging-2026-12-28/scripts/`.
 - **Many chats at once, no browser:** `say.py '[[k,"message 1","message 2"],…]'` sends messages by API to several orders in parallel; `sh.py k…` prints chat and plan. Keep a run to 4 chats of 1–2 messages (about a minute).
 - **Read a plan:** `GET /api/shopcoach/work-orders/{id}/thread` → `plans[].proposal.lines[]` (name, `description` = what the customer reads, estimate, `tech_time_hours`, `parts[].selected`) and `plans[].added.lines[]` (plan line → saved `line_id`, number). `cmpr3.py` compares every added line and part with the work order.
@@ -6926,7 +6926,7 @@ For a check behind a permission or sign-in nobody can give right now. It is a se
 5. CI results of a commit: `gh api repos/<owner>/<repo>/commits/<sha>/check-runs`.
 Never copy the private code into this public repository.
 
-### §CD — Re-checking ShopCoach fixes on a QA site against Staging (proven 29 Dec 2026) [TEMPORARY SHOPCOACH TASK ONLY]
+### §CD — Re-checking ShopCoach fixes on a QA site against Staging (proven 29 Dec 2026) [SHOPCOACH SKILL ONLY]
 - One tool drives both sites: `build/shopcoach-chat-staging-2026-12-28/recheck-2026-12-29/scripts/qs.py <qa|st>` makes orders and chats, `st.py` prints each plan (hours, ticked, waits), `ans3.mjs <site> <tag> <0|1> <keys>` clicks the answer on screen (`shopcoach_question_answer_N`), `guess.mjs` types hours then changes a guess.
 - The QA site sleeps mid-run. If a screen check finds nothing, look at the screenshot first (it may show "Environment Sleeping"); wake it with the toggleQaEnv call and run again. Open one page at a time after the chats finish; wait up to 25 s for the button.
 - A failed message: answer the send request with status 500 in the browser (`route.fulfill`), as a follow-up in an existing chat. Say in the comment that it was done on purpose.
@@ -6941,7 +6941,7 @@ Never copy the private code into this public repository.
 - Moving a default tax: do it in the second Staging test company, never in the shared one.
 - Film captions: `window.__qaCaption('')` before a page change (the text is remembered across pages); set `transform:none` to move the box off the field being shown; wait 3 s before closing or the end is missing.
 
-### §CF — ShopCoach: check for duplicates over the full ticket texts, and batch real advisor messages (proven 29 Dec 2026) [TEMPORARY SHOPCOACH TASK ONLY]
+### §CF — ShopCoach: check for duplicates over the full ticket texts, and batch real advisor messages (proven 29 Dec 2026) [SHOPCOACH SKILL ONLY]
 - **Duplicate check:** `build/shopcoach-chat-staging-2026-12-28/round7/pull.py` saves the text and comments of every ShopCoach ticket (about 250) to `/tmp/coach/dup/all.txt`; `dup.sh "word|other word"` lists the tickets that contain it with the matching line. Search by the symptom in several wordings, run `pull.py` again just before filing (other testers file every hour), then `shopcoach_bug.py x.json` without `--go`.
 - **Many messages at once:** `go.py batch.json` = `{"name":{"m":["first message","follow-up"]}}`, one new truck and work order each, 6 to 8 at a time (about a minute). It stops if a name was used before: a reused name sends the message into the old chat and the result is worthless. `qn.py name…` prints lines, descriptions and parts; `sv2.py name…` prints what was saved after Add.
 - **Always read `description`:** the plan on screen doesn't show it, only Details does, and the customer reads it on the estimate (Finance tab). SV-15190 and SV-15195 were both found there.
