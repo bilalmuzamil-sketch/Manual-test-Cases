@@ -287,3 +287,5 @@ Run 90 read live: 443 tests (QA site sv13755, v26.52.3-6efa9de). Work list: `to-
 - Writes: only the last-checked line (`tms_stamp_1229.py`), 382 tests, read back; run 90 on the newest versions; results guard 341 results, 0 problems.
 - To run now by the running session: 119 (48 never run, 65 changed after their pass, 6 two-day tests); lists in `findings-2026-12-29.md` and the test-writing session's message.
 - Open: C10008616 and C10008625 (site differs from the requirement), the 50-value limit on "Select all" locations (possible product-owner question, nothing sent).
+
+**29 Dec 2026, 15:10 UTC.** QA site on v26.52.5-1bc8dfc. The approved corrections are in TMS (10 tests) and seven tests that waited for a change are READY (C10008397 to C10008401, C10008592, C10008593). Open with the QA lead: C10008651 (two corrections to the test), the ticket texts in `build/technician-production-bv/ticket-texts-2026-12-29.md`, and the two deleted tests that still sit in run 90 (C10008151, C10008152). Details: `build/technician-production-bv/findings-2026-12-29.md`, last section.

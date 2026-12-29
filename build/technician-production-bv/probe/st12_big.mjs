@@ -1,0 +1,4 @@
+// STAGING, reads only: which technicians have the most finished work last year and this year at the location signed in to (for C10008149, C10008160). Names stay out of the repo.
+import { start } from '../../bill-to-bv/staging-before/lib.mjs';
+const r = await start('st12', '/workorders'); for (const y of ['last_year', 'this_year']) { const x = (await r.api(`/api/reporting/technician-efficiency/${y}?range=${y}`)).json, d = x?.data ?? x, s = JSON.stringify(d); if (y === 'last_year') console.log(s.slice(0, 700)); const L = Array.isArray(d) ? d : Object.values(d?.data ?? d).find(Array.isArray) || []; console.log(y, L.length, L.map(e => [e.name || e.technicianName || e.technician || e.fullName, ...Object.values(e).filter(v => typeof v === 'number').slice(0, 5)]).sort((a, b) => b[1] - a[1]).slice(0, 9)); }
+process.exit(0);

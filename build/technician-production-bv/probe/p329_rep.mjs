@@ -1,0 +1,4 @@
+// The report rows (Completed tab, this month) and their lines for our R-tests. args: names to open
+import { open, T } from './common.mjs'; const k = await open('p329', '/workorders'), { page, step, log, done, shot } = k, W = n => page.waitForTimeout(n);
+await step('rep', async () => { await k.report('Technician Production'); await W(3500); const rows = async re => (await page.locator('tbody tr:visible').allInnerTexts()).map(T).filter(x => re.test(x)).map(x => x.replace(/Test-SV-13755 /g, '').slice(0, 190)); log('ROWS', await rows(/ [QRU]8\d{3} /)); for (const n of process.argv.slice(2)) { const r = page.locator('tbody tr:visible').filter({ hasText: n }).first(); if (!await r.count()) { log('no row', n); continue; } await r.locator('button, .q-icon, i').first().click(); await W(4500); for (let i = 0; i < 6; i++) { await page.mouse.move(800, 700); await page.mouse.wheel(0, 2500); await W(700); } } log('LINES', await rows(/[QRU]8\d{3} Line/)); });
+await done();

@@ -1284,3 +1284,9 @@ sv13755 v26.52.3-6efa9de, 29 Dec 2026. Reports > Timesheet Activities > New refu
 
 ## L0130 — 2026-12-29 — Fifty ticked filter values at most: "Select all" locations is grey in a shop with more than 50
 29 Dec 2026, sv13755: with 54 locations "Select all" in the Location panel is grey, "This change would exceed the 50-value limit across all filters". Tick single locations instead. C10006378.
+
+## L0131 — 2026-12-29 — Read deleted_at before proposing anything about a test
+TMS returns a deleted test like a normal one and the run still lists it; only deleted_at tells. C10008151 and C10008152 were proposed for retirement a day after they had been deleted. update_case answers 409.
+
+## L0132 — 2026-12-29 — A line made behind the screen keeps only its first technician; staff lists do not filter
+work-orders/lines/create with several assigned_techs records only the lead, so shares in the report are wrong. Put the others on by hand in Edit Line. The Add Technician and Select Staff lists do not filter while typing: scroll to the exact name (p330_byhand.mjs, ts.mjs).

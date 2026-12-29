@@ -1,0 +1,4 @@
+// C10008625's second page: Timesheet Activities, Yesterday and Today, rows of our Eli on "N Clock Line" and the Totals row. Looks only.
+import { open, T } from './common.mjs'; const k = await open('p337', '/workorders'), { page, step, log, done, shot } = k, W = n => page.waitForTimeout(n);
+await step('ta', async () => { await k.report('Timesheet Activities'); await W(2500); for (const p of ['Yesterday', 'Today']) { await page.locator('.q-page-container button:visible').filter({ hasText: /Date Range/ }).first().click(); await W(900); await page.locator('.q-menu:visible').last().getByText(p, { exact: true }).first().click(); await W(4000); const r = (await page.locator('tr:visible').allInnerTexts()).map(T); log(p, r.filter(x => /Eli .*N Clock Line/.test(x)).map(x => x.slice(0, 140)), r.filter(x => /Totals/.test(x))); await shot('ta-' + p); } });
+await done();
