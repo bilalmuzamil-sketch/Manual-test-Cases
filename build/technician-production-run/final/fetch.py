@@ -31,7 +31,7 @@ for i, c in zip(items, C):
     if i.get('is_latest_version') is False: stale.append(i['case_id'])
 BV = {i for v in json.load(open(H + '/bv.json')).values() for i in v} if os.path.exists(H + '/bv.json') else None   # 29 Dec 2026, order of the QA lead: only the 390 ready tests run now (bv_list.py)
 for c in out:
-    if BV is not None and c['id'] not in BV: c['site'], c['why_staging'] = ('staging', c['why_staging'] or 'Release to Staging') if 'Staging' in c['area'] else ('hold', 'Developer: it stands in the folder "On hold - waiting for the developer"' if 'hold' in c['area'].lower() else 'Not part of this round')
+    if BV is not None and c['id'] not in BV: c['site'], c['why_staging'] = ('staging', c['why_staging'] or 'Release to Staging') if 'Staging' in c['area'] else ('hold', 'Nobody: this case cannot be made by hand, it is left out on purpose' if c['id'] == '10006320' else 'Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December')
 json.dump(IT, open(H + '/items.json', 'w'), indent=0); json.dump(out, open(H + '/cases.json', 'w'), indent=0, ensure_ascii=False)
 print(len(items), 'in the run;', len(retired), 'retired:', retired, ';', len(out), 'tests,', sum(len(c['steps']) for c in out), 'steps,', sum(sum(map(len, c['exp'].values())) for c in out), 'expected lines; the run holds an older version of:', stale)
 if '--keys' in sys.argv: print({k: str(v)[:80] for k, v in C[0].items()}); print({k: str(v)[:80] for k, v in items[0].items()})
