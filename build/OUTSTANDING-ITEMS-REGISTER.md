@@ -8,7 +8,7 @@
 > is not written yet.
 
 ## 2026-12-29, 17:10 UTC: Technician Production, 137 tests ready to run
-- **QA lead:** pass on the messages in `build/technician-production-bv/HANDOVER-2026-12-29.md`; say whether C10006378 may be run now (its text says to talk with him first).
+- **QA lead:** pass on the messages in `build/technician-production-bv/HANDOVER-2026-12-29.md`. C10006378 is approved to run first (29 Dec).
 - **Developer (Nikola):** switches and delete rule expected 30 Dec, the 4,000 limit after that; then this session verifies 47 tests and looks at 5 again.
 - **After the release to staging:** 40 tests.
 - **Closed:** the running-clock question (requirements version 47; not a fault).
