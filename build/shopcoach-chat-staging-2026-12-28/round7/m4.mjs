@@ -1,0 +1,3 @@
+import {start} from '../q/ql.mjs'; import {shotWithRects} from '/home/user/Manual-test-Cases/build/testing-tools/mark_rects.mjs';
+const s=await start('st',{dpr:2,vp:{width:1280,height:900},tag:'b'}); const o=await s.tab(s.W.m1.id); const p=o.p; await p.waitForTimeout(2000); await p.locator('[data-test-id="shopcoach_message_advisor"]').first().evaluate(e=>{let x=e.parentElement; while(x&&x.scrollHeight<=x.clientHeight+5) x=x.parentElement; if(x) x.scrollTop=0;}); await p.waitForTimeout(700);
+console.log(await shotWithRects(p,'/tmp/coach/n/M1.png',{msg:{text:/^Replace the starter, then/}},2)); process.exit(0)
