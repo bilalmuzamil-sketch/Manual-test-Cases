@@ -1,0 +1,654 @@
+{
+ "source": "answers 157, 158 (29 Dec 2026 14:29 UTC) with notes; PRD comment 1106018388 (29 Dec 2026 14:42 UTC), items 154 and 155",
+ "cases": [
+  {
+   "key": "PR-N11-1-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "Keep one vendor invoice across POs",
+   "title": "A duplicate hold clears when the other invoice is marked not separate",
+   "refs": "SV-13726 (S13-R19 S13-R44)",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data' at all three locations.",
+    "Use three locations of one organization, called the first, the second and the third location below, connected to neither QuickBooks nor Accounting Hub.",
+    "Have a vendor created for this test, \"PR-N11-1 Napa\", with no default tax, used at all three locations.",
+    "At the first location, have vendor invoice \"PR-N11-1-88\" from \"PR-N11-1 Napa\" for $300.00, unpaid.",
+    "After that, at the second location, have vendor invoice \"PR-N11-1-88\" from \"PR-N11-1 Napa\" for $200.00 received, so it is held with \"Duplicate invoice number waiting for confirmation\". None of its parts was used, sold or returned.",
+    "After that, at the third location, have vendor invoice \"PR-N11-1-88\" from \"PR-N11-1 Napa\" for $75.00 received, so it is held with \"Duplicate invoice number waiting for confirmation\" too.",
+    "After that, have the first location's vendor invoice \"PR-N11-1-88\" deleted with \"Delete Vendor Invoice\". The other two are still held, because each still finds the number at the other.",
+    "Work at the second location."
+   ],
+   "steps": [
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Open vendor invoice \"PR-N11-1-88\".",
+    "Click \"Not A Separate Vendor Invoice\".",
+    "Switch to the third location.",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Open vendor invoice \"PR-N11-1-88\".",
+    "Click \"History\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "It is held with \"Duplicate invoice number waiting for confirmation\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The vendor invoice reads \"Cancelled: Not A Separate Vendor Invoice\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The third location's records show."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Needs Export Review\" is gone and the vendor invoice reads Unpaid, $75.00."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Duplicate invoice number hold cleared. No other location uses this number now.\" is listed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "why": "Answer 157 and item 154: the hold also clears after Not A Separate Vendor Invoice. Until now we only tested delete, number and vendor."
+  },
+  {
+   "key": "PR-N11-2-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "Keep one vendor invoice across POs",
+   "title": "A duplicate hold stays after Not A Separate while a third location has it",
+   "refs": "SV-13726 (S13-R19 S13-R44)",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data' at all three locations.",
+    "Use three locations of one organization, called the first, the second and the third location below, connected to neither QuickBooks nor Accounting Hub.",
+    "Have a vendor created for this test, \"PR-N11-2 Napa\", with no default tax, used at all three locations.",
+    "At the first location, have vendor invoice \"PR-N11-2-88\" from \"PR-N11-2 Napa\" for $300.00, unpaid.",
+    "After that, at the second location, have vendor invoice \"PR-N11-2-88\" from \"PR-N11-2 Napa\" for $200.00 received, so it is held with \"Duplicate invoice number waiting for confirmation\". None of its parts was used, sold or returned.",
+    "After that, at the third location, have vendor invoice \"PR-N11-2-88\" from \"PR-N11-2 Napa\" for $75.00 received, so it is held with \"Duplicate invoice number waiting for confirmation\" too.",
+    "Work at the second location."
+   ],
+   "steps": [
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Open vendor invoice \"PR-N11-2-88\".",
+    "Click \"Not A Separate Vendor Invoice\".",
+    "Switch to the third location.",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Open vendor invoice \"PR-N11-2-88\".",
+    "Click \"History\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "It is held with \"Duplicate invoice number waiting for confirmation\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The vendor invoice reads \"Cancelled: Not A Separate Vendor Invoice\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The third location's records show."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Needs Export Review\" still shows with \"Duplicate invoice number waiting for confirmation\", because the first location still has this number."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Duplicate invoice number hold cleared. No other location uses this number now.\" is not listed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "why": "Item 154: \"The hold stays if a third location it is compared with still has that number.\""
+  },
+  {
+   "key": "PR-N11-3-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "Keep one vendor invoice across POs",
+   "title": "After Not A Separate elsewhere, a missing line cost still holds the invoice",
+   "refs": "SV-13726 (S13-R19 S13-R23 S13-R44)",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data' at all three locations.",
+    "Use three locations of one organization, called the first, the second and the third location below, connected to neither QuickBooks nor Accounting Hub.",
+    "Have a vendor created for this test, \"PR-N11-3 Napa\", with no default tax, used at all three locations.",
+    "At the first location, have vendor invoice \"PR-N11-3-88\" from \"PR-N11-3 Napa\" for $300.00, unpaid.",
+    "After that, at the second location, have vendor invoice \"PR-N11-3-88\" from \"PR-N11-3 Napa\" for $200.00 received, so it is held with \"Duplicate invoice number waiting for confirmation\". None of its parts was used, sold or returned.",
+    "After that, at the third location, have vendor invoice \"PR-N11-3-88\" from \"PR-N11-3 Napa\" with 2 \"PR-N11-3 Filter\" received with a blank cost, so it is held with two reasons: \"Duplicate invoice number waiting for confirmation\" and \"Line cost missing\".",
+    "After that, have the first location's vendor invoice \"PR-N11-3-88\" deleted with \"Delete Vendor Invoice\". The other two are still held, because each still finds the number at the other.",
+    "Work at the second location."
+   ],
+   "steps": [
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Open vendor invoice \"PR-N11-3-88\".",
+    "Click \"Not A Separate Vendor Invoice\".",
+    "Switch to the third location.",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Open vendor invoice \"PR-N11-3-88\".",
+    "Click \"History\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "It is held with \"Duplicate invoice number waiting for confirmation\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The vendor invoice reads \"Cancelled: Not A Separate Vendor Invoice\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The third location's records show."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Needs Export Review\" still shows, now with \"Line cost missing\" only."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Duplicate invoice number hold cleared. No other location uses this number now.\" is listed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "why": "Item 154: \"If the vendor invoice is held for another reason too, that reason stays.\""
+  },
+  {
+   "key": "PR-N11-4-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "Keep one vendor invoice across POs",
+   "title": "A number cancelled as not separate can be used at another location",
+   "refs": "SV-13726 (S13-R18 S13-R44)",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at both locations.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Use two locations of one organization, called the first location and the second location below, connected to neither QuickBooks nor Accounting Hub.",
+    "Have a vendor created for this test, \"PR-N11-4 Napa\", with no default tax, used at both locations.",
+    "At the first location, have vendor invoice \"PR-N11-4-88\" from \"PR-N11-4 Napa\" for $300.00, unpaid.",
+    "After that, at the second location, have vendor invoice \"PR-N11-4-88\" from \"PR-N11-4 Napa\" for $200.00 received, held with \"Duplicate invoice number waiting for confirmation\", and then cancelled with \"Not A Separate Vendor Invoice\".",
+    "After that, at the first location, have the number of its vendor invoice changed to \"PR-N11-4-99\" with \"Edit Vendor Invoice\". The only \"PR-N11-4-88\" left is the cancelled one.",
+    "At the first location, have an inventory part \"PR-N11-4 Filter\" on a placed inventory purchase order to \"PR-N11-4 Napa\" for quantity 2 at $20.00.",
+    "Work at the first location."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Receive\" tab.",
+    "Open the group that holds this test's part, with the group's arrow.",
+    "Tick the \"PR-N11-4 Filter\" row.",
+    "Click \"Receive\".",
+    "Type \"PR-N11-4-88\" in \"Vendor Invoice #\".",
+    "Click \"Receive Parts (1)\".",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type \"PR-N11-4-88\" in the search box."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-N11-4 Filter\" shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The row is ticked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Receive Parts opens with \"PR-N11-4 Filter\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The field shows \"PR-N11-4-88\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The receipt saves.",
+      "\"This vendor invoice number is already used at another location.\" does not show."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "One row shows, Unpaid, $40.00 (2 × $20.00). It has no \"Needs Export Review\" badge."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "why": "Item 154: the cancelled number \"no longer counts as a duplicate\" at the other locations."
+  },
+  {
+   "key": "PR-N11-5-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "Price parts at receipt and complete missing costs",
+   "title": "Inventory Value: a stock part with only some costs shows Cost Pending",
+   "refs": "SV-13722 (S9-R14 S9-R32)",
+   "preconditions": [
+    "Sign in as a user whose role has 'Reports → View', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+    "Work at one location where your role has these permissions.",
+    "Have a vendor created for this test, \"PR-N11-5 Vendor\", with no default tax.",
+    "Have an inventory part created for this test, \"PR-N11-5 Pump\", with vendor \"PR-N11-5 Vendor\" and a Fixed Sell Price of $200.00.",
+    "Have 2 \"PR-N11-5 Pump\" received at $100.00 each.",
+    "After that, have 2 more \"PR-N11-5 Pump\" received with a blank cost on vendor invoice \"PR-N11-5-INV\" from \"PR-N11-5 Vendor\", still unpaid. Avg Cost then reads $50.00 ((2 × $100.00 + 2 × $0.00) ÷ 4).",
+    "Have all 4 pumps still in stock."
+   ],
+   "steps": [
+    "Click \"Reports\" in the top menu.",
+    "Open the \"Inventory Value\" report.",
+    "Choose \"PR-N11-5 Vendor\" in the \"Vendor\" filter.",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Open vendor invoice \"PR-N11-5-INV\".",
+    "Click \"Edit Vendor Invoice\".",
+    "Type 110.00 in the Cost box of \"PR-N11-5 Pump\".",
+    "Click \"Save Vendor Invoice\".",
+    "Click \"Reports\" in the top menu.",
+    "Open the \"Inventory Value\" report.",
+    "Choose \"PR-N11-5 Vendor\" in the \"Vendor\" filter."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Reports page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Inventory Value report opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-N11-5 Pump\" is the only part listed, with Qty 4.00 and Unit Sell $200.00.",
+      "Total Cost shows $200.00 with \"Cost Pending\" beside it.",
+      "Unit Cost, Margin and Margin % each show only \"Cost Pending\". Unit Cost does not show $50.00.",
+      "Total Sell shows $800.00 (4 × $200.00)."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "It shows 2 \"PR-N11-5 Pump\" with an empty cost."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The page turns into the form."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The line Total reads $220.00 (2 × $110.00)."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"Vendor Invoice PR-N11-5-INV saved.\" shows."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Reports page opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The Inventory Value report opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "\"Cost Pending\" is gone from the row, because every unit now has a cost.",
+      "Unit Cost shows $105.00 ((2 × $100.00 + 2 × $110.00) ÷ 4).",
+      "Total Cost shows $420.00 (4 × $105.00).",
+      "Margin shows $380.00 ($800.00 − $420.00) and Margin % shows 47.5% ($380.00 ÷ $800.00)."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "why": "Answer 158 and item 155: Total Cost shows the known amount beside Cost Pending, the other three only Cost Pending, until every unit in stock has a cost."
+  },
+  {
+   "key": "PR-N11-6-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "Price parts at receipt and complete missing costs",
+   "title": "Parts Velocity: a sold unit keeps its cost and shows no Cost Pending",
+   "refs": "SV-13722 (S9-R14 S9-R32)",
+   "preconditions": [
+    "Sign in as a user whose role has 'Reports → View', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+    "Work at one location where your role has these permissions.",
+    "Have a vendor created for this test, \"PR-N11-6 Vendor\", with no default tax.",
+    "Have an inventory part created for this test, \"PR-N11-6 Pump\", with vendor \"PR-N11-6 Vendor\" and a Fixed Sell Price of $200.00.",
+    "Have 2 \"PR-N11-6 Pump\" received at $100.00 each.",
+    "After that, have 2 more \"PR-N11-6 Pump\" received with a blank cost on vendor invoice \"PR-N11-6-INV\" from \"PR-N11-6 Vendor\", still unpaid. Avg Cost then reads $50.00 ((2 × $100.00 + 2 × $0.00) ÷ 4).",
+    "After that, have 1 of the pumps sold from stock at $50.00 cost on a part sale with no tax for \"PR-N11-6 Customer\", invoiced today for $200.00. 3 are left in stock."
+   ],
+   "steps": [
+    "Click \"Reports\" in the top menu.",
+    "Open the \"Parts Velocity\" report.",
+    "Choose \"PR-N11-6 Vendor\" in the \"Vendor\" filter.",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Open vendor invoice \"PR-N11-6-INV\".",
+    "Click \"Edit Vendor Invoice\".",
+    "Type 115.00 in the Cost box of \"PR-N11-6 Pump\".",
+    "Click \"Save Vendor Invoice\".",
+    "Click \"Reports\" in the top menu.",
+    "Open the \"Parts Velocity\" report.",
+    "Choose \"PR-N11-6 Vendor\" in the \"Vendor\" filter."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Reports page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Parts Velocity report opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-N11-6 Pump\" is listed with Units Sold 1.00 and Revenue $200.00.",
+      "Avg Cost shows $50.00, Margin shows $150.00 ($200.00 − $50.00) and Margin % shows 75.0% ($150.00 ÷ $200.00).",
+      "\"Cost Pending\" does not show on the row."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "It shows 2 \"PR-N11-6 Pump\" with an empty cost."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The page turns into the form."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The line Total reads $230.00 (2 × $115.00)."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"Vendor Invoice PR-N11-6-INV saved.\" shows."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Reports page opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The Parts Velocity report opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "Avg Cost still shows $50.00, Margin $150.00 and Margin % 75.0%: the sold unit keeps the cost it was used at."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "why": "Answer 158 (note) and item 155: this report reads the units sold, and a used unit keeps its cost when the missing cost is entered later."
+  },
+  {
+   "key": "PR-N11-7-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "Price parts at receipt and complete missing costs",
+   "title": "Parts Velocity: known and missing costs of one part show in one row",
+   "refs": "SV-13722 (S9-R14)",
+   "preconditions": [
+    "Sign in as a user whose role has 'Reports → View' and 'See Financial Data'.",
+    "Work at one location where your role has these permissions.",
+    "Have a vendor created for this test, \"PR-N11-7 Vendor\", with no default tax.",
+    "Have an inventory part created for this test, \"PR-N11-7 Pump\", with vendor \"PR-N11-7 Vendor\" and a Fixed Sell Price of $200.00.",
+    "Have 1 \"PR-N11-7 Pump\" received with a blank cost, and then sold from stock on a part sale with no tax for \"PR-N11-7 Customer A\", invoiced today for $200.00. None is left in stock.",
+    "After that, have 1 more \"PR-N11-7 Pump\" received at $100.00, and then sold from stock on a part sale with no tax for \"PR-N11-7 Customer B\", invoiced today for $200.00.",
+    "The blank cost has not been entered."
+   ],
+   "steps": [
+    "Click \"Reports\" in the top menu.",
+    "Open the \"Parts Velocity\" report.",
+    "Choose \"PR-N11-7 Vendor\" in the \"Vendor\" filter."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Reports page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Parts Velocity report opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-N11-7 Pump\" is listed in one row, with Units Sold 2.00 and Revenue $400.00 (2 × $200.00).",
+      "Avg Cost shows $100.00 with \"Cost Pending\" beside it, not $50.00.",
+      "Margin shows $100.00 with \"Cost Pending\" beside it: $200.00 − $100.00 of the unit with a known cost. It does not show $300.00.",
+      "Margin % shows 50.0% ($100.00 ÷ $200.00) with \"Cost Pending\" beside it."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "why": "Answer 158 (note), item 155 and item 134: the row shows the known amount with Cost Pending beside it."
+  },
+  {
+   "key": "PR-N11-8-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "Price parts at receipt and complete missing costs",
+   "title": "Parts Velocity: Avg Cost stays empty when none of a part was sold",
+   "refs": "SV-13722 (S9-R14)",
+   "preconditions": [
+    "Sign in as a user whose role has 'Reports → View' and 'See Financial Data'.",
+    "Work at one location where your role has these permissions.",
+    "Have a vendor created for this test, \"PR-N11-8 Vendor\", with no default tax.",
+    "Have an inventory part created for this test, \"PR-N11-8 Pump\", with vendor \"PR-N11-8 Vendor\", 2 in stock, both received with a blank cost, and none ever sold."
+   ],
+   "steps": [
+    "Click \"Reports\" in the top menu.",
+    "Open the \"Parts Velocity\" report.",
+    "Choose \"PR-N11-8 Vendor\" in the \"Vendor\" filter."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Reports page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Parts Velocity report opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-N11-8 Pump\" is listed with Units Sold 0.00 and On Hand 2.00.",
+      "Avg Cost shows \"—\". It does not show \"Cost Pending\" or $0.00."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "why": "Answer 158 (note) and item 155: \"If none were sold, Avg Cost stays empty, as today.\""
+  },
+  {
+   "key": "PR-N9-9-01",
+   "tms_id": 10008789,
+   "action": "update",
+   "title": "Inventory Value keeps its filters, columns and Totals row",
+   "refs": "SV-13726 (S13-R31), INV-63",
+   "preconditions": [
+    "Sign in as a user whose role has 'Reports → View' and 'See Financial Data'.",
+    "Work at a location with inventory parts in stock, as a user who has not changed this report's columns."
+   ],
+   "steps": [
+    "Click \"Reports\" in the top menu.",
+    "Open the \"Inventory Value\" report.",
+    "Look at the headers of the report.",
+    "Scroll to the bottom of the report."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Reports page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Inventory Value report opens with the filters \"As of\", \"Category\", \"Vendor\" and \"Location\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The columns are, in this order: Part #, Description, Category, Vendor, Location, Qty, Unit Cost, Unit Sell, Margin, Margin %, Total Sell, Total Cost."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A \"Totals\" row shows at the bottom."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "why": "I had listed only 5 of the 12 columns the report shows today on staging."
+  }
+ ]
+}

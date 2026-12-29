@@ -45,6 +45,8 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - For each point, list every statement with its date and use only the one still in force (Rule 162).
 - Only add questions; never fill in an answer, choice, result or note for the PO or a tester (Rule 163). Question pages record who saved an answer; PRD Review and regression pages do not (`build/answer-audit-2026-12-28/AUDIT.md`).
 - Every mention of a PO sheet or page: feature + exact title + link; question number with its page's title (Rule 164). Titles: `build/PO-QUESTIONS-OPEN.md`, "Titles and links".
+- Read the NOTE of every PO answer, not only the choice; save it word for word; prove it with `build/po-receiving/eleventh-list-2026-12-29/notes_check.py <answers dump>` run in the project folder (Rule 165). Questions 157/158: `build/po-receiving/prd-comments-2026-12-29/COMMENT-1106018388-AND-ANSWERS-157-158.md`.
+- Report columns seen on staging 29 Dec 2026: Inventory Value shows all 12 columns by default (Part #, Description, Category, Vendor, Location, Qty, Unit Cost, Unit Sell, Margin, Margin %, Total Sell, Total Cost) and a "Totals" row; Parts Velocity shows 14 (Avg Cost, Margin and Margin % among them; Units Returned, Sold (WO), Sold (Parts Sale), Turns/Yr, Min, Max are off), no Totals row; Margin there is for all units, Avg Cost per unit. `ensure_bridge.sh` only works from the repository root.
 - Is it already settled by a source we hold? (L-20) → `build/skills/07-PO-QUESTIONS.md`.
 - Open the attached picture and see that it shows the claim (L-26).
 - Say whether each fact was seen on screen or only read in the code; code-only facts are not sent as facts (L-32).

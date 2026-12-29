@@ -21,7 +21,7 @@ AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSE
 they had read the whole file. A rule you have never seen is a rule you will break.
 
 **THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **96 numbered Standing Rules**,
-**plus Rules 109–164** at the end of `build/rules/RULES-61-96.md`.
+**plus Rules 109–165** at the end of `build/rules/RULES-61-96.md`.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -51,6 +51,9 @@ These are stated here **in full** because a session that gets only this far must
 - **🔴 NAME THE SHEET BY ITS TITLE AND GIVE ITS LINK, EVERY TIME (164, 28 Dec 2026, PERMANENT).** Every mention of a sheet or page with PO questions or
   answers gives the feature, its exact title and its link; a question number always comes with its page's title (one feature can have two pages).
   Titles and links: `build/PO-QUESTIONS-OPEN.md`. Read Rule 164 in `build/rules/RULES-61-96.md`.
+- **🔴 READ THE NOTE OF EVERY ANSWER, EVERY TIME (165, 29 Dec 2026, PERMANENT).** An answer is the choice AND its note: read, save word for word and check every
+  point of every note against the tests, not only the picked option; choice and note disagree or unclear: ask. `notes_check.py` must list none
+  before I say that all answers are handled. Read Rule 165 in `build/rules/RULES-61-96.md`.
 - **🔴 EACH SESSION FOLLOWS ONLY ITS OWN RULE BOOK — FACTS MAY BE SHARED, RULES MAY NOT (118).** My rules are this
   copy's index, rule files and skills. I never take a rule, standard or procedure from another session's copy,
   even if it looks better or newer; I read other sessions' notes for facts only (how to reach a screen, a login

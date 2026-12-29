@@ -4302,3 +4302,16 @@ His words: *"Also note whenever you a referring to some sheet the PO has answere
 5. The same goes for the "Waiting on the PO" list (132) and for testers' regression pages.
 
 Why: on 28 Dec 2026 I wrote "questions 21, 22 and 23" for Ship To. The QA lead opened "Ship To Questions", where everything was answered; the three were on "Ship To PRD Review".
+
+## Rule 165 — READ THE NOTE OF EVERY ANSWER, EVERY TIME (QA lead, 29 Dec 2026, PERMANENT)
+
+His words: *"Make it a rule that you ALWAYS read the notes too whenever you are reasing the answers."*
+
+1. **An answer is the choice AND its note.** Whenever I read answers (question page, PRD Review page, Google question sheet, answers given in chat, Slack or a comment), I read the note, comment or free text of every one in full, not only the picked option.
+2. **The note decides the details.** It can narrow the choice, add an exception, a message, an example or a second screen. Where note and choice disagree, or the note is unclear, I ask; I never pick one silently.
+3. **Every point in a note is checked against the tests**, one by one: covered (test named), changed, new, or no test needed (reason). "Answered: a" alone is never recorded.
+4. **The note is saved word for word** in our repository on the day it is read, with the answer's id and time.
+5. **It is proven, not claimed:** `build/po-receiving/eleventh-list-2026-12-29/notes_check.py <answers dump>` (run from the project's folder) compares every note on a page with our saved records and must list none before I report that all answers are handled.
+6. An answer whose note changes later is a new answer (162): read, saved and checked again.
+
+Why: on 29 Dec 2026 question 158 was answered "a" for one report (Inventory Value), and only its note said that the other report (Parts Velocity) works differently. Reading the choice alone would have put a wrong result in the tests.
