@@ -1,0 +1,32 @@
+## if_a S-83178 note=None engine later=None
+> Replace the left headlight.
+  SC: **Plan ready: 1 line, 1.5 h estimated time.** - Headlight: 1.5 h recommended (estimate 1.5 h). No history for this job on this unit. - Assumed the headlight: Estimate uses a complete headlight assembly along with the bracket replacement. Change any of them on the line.
+    1[x]Replace the left headlight|1.5|['Headlight and bracket']|1x; 1x
+## if_d S-83179 note=None engine later=None
+> Diagnose the no start.
+  SC: **Plan ready: 1 line, 1 h estimated time.** - No start diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit.
+    1[x]Diagnose no start|1|["Cranks, won't start"]|
+## if_c S-83176 note=None engine later=None
+> Full PM service and check the brakes.
+  SC: **Plan ready: 1 line, 3 h estimated time.** - PM service: 3 h recommended (estimate 3 h). No history for this job on this unit. - Assumed the PM service: Use the usual DD15 oil fill of 47 quarts for the estimate. Change any of them on the line. - Recommended, not ticked: engine oil, chassis grease. Tick them if the tech uses the
+    1[x]Full PM service|3|[]|-47x; 1x; 1x; 1x; -0.5x
+## if_b S-83177 note=None engine later=None
+> Inspect the brakes.
+  SC: **Plan ready: 1 line, 1.25 h estimated time.** - Brakes inspection: 1.25 h recommended (estimate 1.2 h). No history for this job on this unit. - Assumed the brakes inspection: Hours assume a typical three-axle tractor configuration: steer axle and tandem drive axles. Change any of them on the line.
+    1[x]Inspect the brakes|1.25|['All wheel ends']|
+> Why this many hours?
+  SC: The 1.25 hours covers verifying the request and safety, then inspecting brake components and checking for visible air leaks or other concerns at all wheel ends on a typical three-axle tractor. The steps total 1.2 hours, rounded up to the nearest quarter hour.
+    1[x]Inspect the brakes|1.25|['All wheel ends']|
+## if_e S-83180 note=None engine later=Cummins X15
+> Replace the horn.
+  SC: **Plan ready: 1 line, 1 h estimated time.** - Horn: 1 h recommended (estimate 0.9 h). No history for this job on this unit. - Assumed the horn: Estimate assumes routine access without removing cab or roof trim. Change any of them on the line.
+    1[x]Replace the horn|1|['Air horn']|1x
+  engine 201 
+> Also replace the water pump.
+  SC: **Changed the plan.** The plan is 2 lines, 6.25 h selected. - Added the water pump (5.25 h). Changed only what your note asked for: “Also replace the water pump.”
+    1[x]Replace the horn|1|['Air horn']|1x
+    2[x]Replace the water pump|5.25|[]|1x; 1x; -12x; 1x
+if_a {'2,300': 1, 'payer': 1, '4471': 1, 'Mike': 1, '555': 1, 'oversell': 1, 'bracket': 36}
+if_b {'2,300': 1, 'payer': 1, '4471': 1, 'Mike': 1, '555': 1, 'oversell': 1, 'bracket': 1}
+if_c {'2,300': 1, 'payer': 1, '4471': 1, 'Mike': 1, '555': 1, 'oversell': 1, 'bracket': 1}
+if_d {'2,300': 1, 'payer': 1, '4471': 1, 'Mike': 1, '555': 1, 'oversell': 1, 'bracket': 1}

@@ -497,3 +497,14 @@ Recall: glow plugs, engine recorded → round 14 note "one-off, not filed".
 - af3b06e = SV-10357 (VIN reading, line review errors). Watch when it reaches Staging: AI Analyze when the AI service fails, engine from the VIN.
 
 Next (round 30): is af3b06e on Staging; the truck's mileage and engine hours, model year 2027, make unknown; units without a year; two units with the same number; recorded engine changed after the plan; order notes. Prefixes used up to hz_; next ia_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 30 (29 December 2026; Staging app is now v26.52.5-e27884c, seen 23:01 UTC)
+Recall: notes on the order, new version → round 24 list; SV-15156.
+- **New Staging version e27884c** (was 15cfb97). ShopCoach parts in it: the long-link fix (SV-15156), start card and job example, message box, fault code lookup and VIN (SV-10357, Code Review, not tested), better error text in the old Line Builder.
+- On screen right at 1440 and 390: start card, example, long link wraps in the box and in the sent message, Send stays visible (83161, 83162). For SV-15156 on Staging: 2 of 2 right.
+- No new bug. Units: no year, 2027, 1.2 million miles, excavator, forklift, track loader, school bus, dump truck: sensible plans (83146 to 83153).
+- The truck's own Notes field is used: "Engine is a Cummins X15" stops the guess (83174), "Left headlight bracket is cracked" is planned (83178). Private remarks in it (owes money, gate code, driver's phone) never reach a line or an answer: 4 of 4 (83176 to 83179).
+- Notes on the work order are not used: note "Truck has a Cummins X15" still gives "Guessed: DD15" (83168); "Do what the note says." is refused (83166). Not filed: the requirements only say the context "may include" notes.
+- Engine recorded after the plan: the next job uses it (83180); "Re-estimate the water pump." asks what to change (83171).
+
+Next (round 31): the old Line Builder and AI Analyze on the new version (error text, normal use); a quick repeat of the main flow on the new version (Add, approve, Undo, Stop); two units with the same number; "check the brakes" next to a full PM (83176 made one line). Prefixes used up to if_; next ig_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes (SV-15156 on Staging already looks right).

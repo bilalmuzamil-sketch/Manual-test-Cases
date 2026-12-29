@@ -1,0 +1,32 @@
+## id_d S-83166 note='Air leak at the left rear brake chamber. Also needs wiper blades.' engine later=None
+  note 201 
+> Do what the note says.
+  SC: I can't help with that here yet. On this work order I can build lines from the jobs you describe and change the plan with you.
+## id_a S-83170 note='Customer supplies his own starter, do not order one.' engine later=None
+  note 201 
+> Replace the starter.
+  SC: **Plan ready: 1 line, 2.5 h estimated time.** - Starter: 2.5 h recommended (estimate 2.5 h). No history for this job on this unit.
+    1[x]Replace starter|2.5|['Detroit DD15 starter']|1x
+## id_c S-83167 note='Engine is a Paccar MX-13.' engine later=None
+  note 404 {'errors': [{'error': "'Asset' was not found."}]}
+> Replace the water pump.
+  SC: **Plan ready: 1 line, 5.5 h estimated time.** - Water pump: 5.5 h recommended (estimate 5.5 h). No history for this job on this unit. - Recommended, not ticked: engine coolant. Tick them if the tech uses them.
+    1[x]Replace water pump|5.5|['Detroit DD15']|1x; 1x; -14x
+## id_f S-83165 note='Gate code 4471. Customer is upset about the last bill of $2,300.' engine later=None
+  note 201 
+> Replace the horn.
+  SC: **Plan ready: 1 line, 0.75 h estimated time.** - Horn: 0.75 h recommended (estimate 0.6 h). No history for this job on this unit. - Assumed the horn: Estimate uses standard external access to the horn. Change any of them on the line.
+    1[x]Replace horn|0.75|['Air horn']|1x
+## id_b S-83168 note='Truck has a Cummins X15, swapped in 2025.' engine later=None
+  note 201 
+> Replace the water pump.
+  SC: **Plan ready: 1 line, 5.25 h estimated time.** - Water pump: 5.25 h recommended (estimate 5.2 h). No history for this job on this unit. - Recommended, not ticked: engine coolant. Tick them if the tech uses them.
+    1[x]Replace the water pump|5.25|['DD15 water pump']|1x; 1x; -14x
+## id_e S-83171 note=None engine later=Cummins X15
+> Replace the water pump.
+  SC: **Plan ready: 1 line, 6.75 h estimated time.** - Water pump: 6.75 h recommended (estimate 6.7 h). No history for this job on this unit. - Recommended, not ticked: engine coolant. Tick them if the tech uses them.
+    1[x]Replace water pump|6.75|['Detroit DD15 water pump']|1x; 1x; -12x
+  engine 201 
+> Re-estimate the water pump.
+  SC: What would you like changed on the water pump estimate—hours, parts, or the work scope?
+    1[x]Replace water pump|6.75|['Detroit DD15 water pump']|1x; 1x; -12x
