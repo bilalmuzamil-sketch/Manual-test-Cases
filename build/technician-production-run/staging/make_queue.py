@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+"""make_queue.py — staging/queue.json: the 35 Staging tests in five groups (two browsers read pages, then the ready records, the loading times alone, the three records that are used up last). Run again after final/refresh_words.sh when the Staging tests changed; names a test it does not know."""
+import json, os
+H = os.path.dirname(os.path.abspath(__file__)); T = [c['id'] for c in json.load(open(H + '/../final/cases.json')) if c['site'] != 'test']
+G = {'look': ['10008167', '10008168', '10008403', '10008100'], 'speed': ['10008158', '10008164'], 'useup': ['10008165', '10008166', '10008099'], 'pages1': ['10008646', '10008652', '10008665', '10008666', '10008667', '10006416', '10006417', '10006418', '10006419', '10006420', '10008630', '10008632', '10008635', '10008636', '10008637'], 'pages2': ['10008631', '10008633', '10008634', '10008638', '10008639', '10008640', '10008641', '10008642', '10008643', '10008644', '10008645']}
+k = [i for v in G.values() for i in v]; print('unknown to the scripts:', [i for i in T if i not in k], '| no longer for Staging:', [i for i in k if i not in T]); json.dump([{'name': n, 'ids': [i for i in v if i in T]} for n, v in G.items()], open(H + '/queue.json', 'w'), indent=0)

@@ -28,6 +28,8 @@ for f in [a for a in sys.argv[1:] if not a.startswith('--')]:
         if not os.path.exists(out): sys.exit(f'{cid} picture {k}: {r.stderr[-300:]}')
         outs.append(out)
     txt = '\n'.join(s['lines']); open(f'{K}/results/{cid}.txt', 'w').write(txt + '\n'); print('DRY' if DRY else 'to post', cid, outs)
+    HD = json.load(open(f'{K}/hold.json')) if RD and os.path.exists(f'{K}/hold.json') else {}
+    if cid in HD and '--force' not in sys.argv: print('HELD, not posted:', HD[cid]); continue
     if DRY: continue
     if cid in led and '--force' not in sys.argv: print('already posted'); continue
     r = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'status': s['status'], 'comment': txt, 'version': re.search(r'build (v[0-9.]+-[0-9a-f]+)', s['lines'][0]).group(1), 'defects': s['defects']}), f'{B}/run-items/{item[cid]}/results'])

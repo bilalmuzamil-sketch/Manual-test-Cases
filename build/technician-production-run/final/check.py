@@ -13,6 +13,9 @@ for h in hosts:
 v = re.search(r'app-version" content="([^"]+)', sh(['curl', '-s', '-m', '60', '-L', '-K', cfg, f'https://{host}.qa.shopview.com/']).stdout); os.unlink(cfg)
 print('sign-in:', got, '| version', v.group(1) if v else 'not read'); 
 if r != '200': bad.append('the sign-in of sv13755 does not answer 200: the site is asleep or a new sign-in is needed (https://sv13755.qa.shopview.com)')
+WD = json.load(open(f'{H}/waitdev.json'))
+if v and v.group(1) != WD['version']: warn.append(f"the version is no longer {WD['version']}: look whether the changes the {len(WD['ids'])} held tests wait for are there now ({' '.join(WD['ids'])}); take the ones that are out of hold.json, waiting.json and waitdev.json")
+else: print(f"{len(WD['ids'])} tests wait for a developer's change that is not in this version: run late, nothing of them is posted")
 p = sh([sys.executable, f'{H}/plan.py']); print(p.stdout.strip()); 
 if p.returncode: bad.append('the plan is not complete')
 d = json.load(open(f'{H}/dry.json')); k = [i for i, q in d.items() if q['setup'] or q['steps']]; print(f'set-up and steps understood: {len(d) - len(k)} of {len(d)}'); 

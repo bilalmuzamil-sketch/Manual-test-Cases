@@ -11,6 +11,7 @@ ONLY = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv
 load = lambda f, d: json.load(open(f)) if os.path.exists(f) else d; posted = load(LED, {}); judged = load(f'{K}/judged.json', {}); HOLD = load(f'{K}/hold.json', {}); NOTES = load(f'{K}/extra_notes.json', {}); CASES = {c['id']: c for c in json.load(open(f'{K}/cases.json'))}
 if RD:   # held: words changed after the scripts were made (hold_changed.json, start.sh), and first runs of new scripts until somebody looked at the pictures once (final/cleared.json)
     HOLD = {**load(f'/tmp/claude-0/tp/final/{RD}/hold_changed.json', {}), **{i: 'first run of a new script: look at its pictures once, then add the id to final/cleared.json' for i in load(f'{K}/firstrun.json', []) if i not in load(f'{K}/cleared.json', [])}, **HOLD}
+    if RD.startswith('staging'): HOLD = {**{i: 'first run of a new Staging script: look at its pictures once, then add the id to final/cleared.json' for g in json.load(open(f'{H}/staging/queue.json')) if not g['name'].startswith('pages') for i in g['ids'] if i not in load(f'{K}/cleared.json', [])}, **HOLD}
 sys.path.insert(0, f'{ROOT}/build/testing-tools')
 def c(a):
     for _ in range(5):
@@ -48,7 +49,7 @@ def one(d):
             if (l.get('boxes') or []) and not rows: OFF.append((cid, n))
         lab = set(); args = []
         for b, t in marks[:14]: args += ['--mark', f"{b[0]},{b[1]},{b[2]},{b[3]}:good" + ':' + ('' if t in lab else t)]; lab.add(t)
-        jobs.append((f, f'{PICS}/{cid}-Screenshot-{k}.png', f"Screenshot {k} · Step {n} · QA site sv13755: " + cut(' '.join(l['exp'] for l in ls), 170), args))
+        jobs.append((f, f'{PICS}/{cid}-Screenshot-{k}.png', f"Screenshot {k} · Step {n} · {'Staging' if j.get('site') == 'staging' else 'QA site sv13755'}: " + cut(' '.join(l['exp'] for l in ls), 170), args))
     if any(o[0] == cid for o in OFF): return ('marked place outside the picture', cid, [o[1] for o in OFF if o[0] == cid])
     for f, out, ttl, marks in jobs:
         if os.path.exists(out): os.remove(out)
@@ -56,7 +57,7 @@ def one(d):
         if not os.path.exists(out): return ('annotate failed', cid, [r.stderr[-300:]])
     for x in XP.get(cid, []): k += 1; o = f'{PICS}/{cid}-Screenshot-{k}.png'; __import__('shutil').copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), x), o); jobs.append((x, o, '', []))   # extra evidence pictures (extra_pics.json), named in extra_notes.json
     bld = j.get('build') or sys.exit(cid + ': no build in the result'); when = datetime.fromtimestamp(os.path.getmtime(f'{d}/result.json'), timezone.utc).strftime('%d %b %Y, %H:%M UTC'); title = re.sub(r'^SV-\d+ - ', '', cs['title'])
-    body = [f'Passed - Technician Production test site (sv13755.qa.shopview.com), build {bld}, {when}. The steps were followed on the screen and every expected result was checked.', f'- What the test checks holds: {title}. → Passed']
+    body = [f'Passed - {"Staging (app.staging.shopview.com, Staging Heavy Duty - 9919)" if j.get("site") == "staging" else "Technician Production test site (sv13755.qa.shopview.com)"}, build {bld}, {when}. The steps were followed on the screen and every expected result was checked.', f'- What the test checks holds: {title}. → Passed']
     for l in L:
         o = J.get(f"{l['step']}.{l['k']}") or l.get('seen'); body.append(f"- Step {l['step']}: {l['exp'].rstrip('.')}. {('Seen: ' + cut(o, 260).rstrip('.') + '. ') if o else ''}→ Verified (Screenshot {pic[l['step']]})")
     if j.get('tag') and j.get('data', {}).get('wos'): body.append(f'- The records of this run carry the letter "{j["tag"]}" after the number in their names (every run makes its own records). They are at the location "{j["loc"]}"' + (f', work order{"s" if len(j["data"]["wos"]) > 1 else ""} {", ".join(str(w["number"]) for w in j["data"]["wos"][:6])}.' if j['data']['wos'][0].get('number') else '.'))

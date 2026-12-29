@@ -1,7 +1,7 @@
 // round.ts — which round is run: where the tests' text, the made records and the results are (env TP_ROUND=final1: final/cases.json, /tmp/claude-0/tp/final/…); without it everything stays as in the run of 27/28 Dec.
-import * as DT from './data.js'; import { special, type Sp } from './special.js'; import { special2 } from './special2.js'; import { special3 } from './special3.js'; import fs from 'fs';
+import * as DT from './data.js'; import { special, type Sp } from './special.js'; import { special2 } from './special2.js'; import { special3 } from './special3.js'; import { staging } from '../staging/e2e/special-stg.js'; import fs from 'fs';
 const HERE = __dirname; Object.assign(special, special2);
-export const ROUND = process.env.TP_ROUND || ''; export const CASES = process.env.TP_CASES || (ROUND ? HERE + '/../final/cases.json' : HERE + '/../cases.json'); if (ROUND) for (const [k, v] of Object.entries(special3)) special[k] = v;
+export const ROUND = process.env.TP_ROUND || ''; export const CASES = process.env.TP_CASES || (ROUND ? HERE + '/../final/cases.json' : HERE + '/../cases.json'); if (ROUND) for (const [k, v] of Object.entries({ ...special3, ...staging })) special[k] = v;
 export const BASE = ROUND ? `/tmp/claude-0/tp/final/${ROUND}` : '/tmp/claude-0/tp'; export const MADE = process.env.TP_MADE || BASE + '/made'; fs.mkdirSync(MADE, { recursive: true });
 /** The tests ask for locations of their own ("TP-S5-30 Location-A"); all of them use the same standing locations of the test site. */
 export const standing = (t: string) => t.replace(/TP-(?:S\d+|D|INV)-\d+ Location-([ABC])/g, 'TP Location-$1');

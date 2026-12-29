@@ -1,0 +1,4 @@
+// after — the nine after-release tests that use the new report itself, with the engine of the test site (e2e/final-run.ts), on Staging at Staging Heavy Duty - 9919. TP_IDS = which, in that order. Only after the report is on Staging.
+import { test } from '../../../bill-to/e2e/fixtures/test.js'; import * as DT from '../../e2e/data.js'; import * as PL from '../../e2e/place.js'; import * as R from '../../e2e/round.js'; import { runOne } from '../../e2e/final-run.js';
+const ids = (process.env.TP_IDS || '').split(',').filter(Boolean);
+for (const c0 of R.all().filter((c) => ids.includes(c.id)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id))) test(`run ${c0.id} ${c0.title}`.slice(0, 110), async ({ s, page }) => { if (!/staging/.test(process.env.BT_APP || '')) throw new Error('Staging only'); DT.SET.loc = Object.fromEntries((await PL.locations(s)).map((w) => [w.name, w.id])); await runOne(c0, s, page, test.info().outputDir, (ms) => test.setTimeout(ms)); });
