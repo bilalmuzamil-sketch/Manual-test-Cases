@@ -644,3 +644,16 @@
 - **Messages at the bottom stay about 5 seconds:** fully there after 0.9, fading from 6.1, gone at 7.0 seconds.
 - **Design pictures need a location of their own:** a crowded one pushes the row out of the picture.
 - In search words: script hangs, step takes two minutes, test timeout exceeded, downloads grey, lost connection card, production hours address, toast time.
+
+## L1026 — 2026-12-29 — Staging's page showed the new version while its server still ran older code; how to prove which one runs
+
+- **The version on the page (`app-version`) is the page's own;** the server can be behind it for hours. On 29 Dec Staging said v26.52.5-15cfb97 from about 17:30 UTC, but QuickBooks still refused every credit whose tax has two rates (fix SV-14408, part of 15cfb97) until about 22:45 UTC, when v26.52.5-e27884c came in (server first, page at 22:54).
+- **Before a round that is meant to prove a server change, prove the server first:** one action whose result only the new server code gives (here: a parts credit with GST + PST goes to QuickBooks, `ship-to/e2e/tests/195-gst-pst-credit.spec.ts`, about 5 minutes).
+- **How the cause was found:** the same with and without a Ship To (both refused), QuickBooks' own GST/PST tax (refused), the same records exported again later (went over), a brand-new tax at once (went over). So not Ship To, not my tax, not a delay in QuickBooks.
+- **QuickBooks Canada tools:** `qbo/group_tax_ca.mjs` makes a tax with two rates (Sales Tax > Manage sales tax > Add tax > Combine taxes into a group rate); "Start tracking in a new province" > British Columbia adds "GST/PST BC", "PST BC" and "HST BC". ShopView lists a new one from the second opening of its QuickBooks settings.
+- **`tests/193-qb-export-again.spec.ts`** presses Export on one row of QuickBooks Unexported Items and prints the answer; `192-qb-unsent` reads the list for a name.
+- **`post.sh auto-loop` keeps its lock while it sleeps:** judge scripts are run directly, and to post something else first stop the loop AND its sleeping child.
+- **`xargs` takes `kill -USR1 <pid>` to run one lane more** without a restart.
+- **Never write a new file into `e2e/cases/` without `ls` first:** 97.json was an old proposal file; mine is 96.json.
+- **`next_round.py 31 32 <version> [epoch]`** makes the next Ship To repeat from the last one.
+- In search words: server older than the page, version not deployed, credit memo two rates refused, could not calculate tax, GST PST, group rate QuickBooks.

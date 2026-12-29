@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/SITE-FACTS.md (read before any probe, Rule 156) · playbook §B. Environment / location · playbook §K. PRODUCTION access · playbook "CREATING A SECOND ORGANISATION ON A QA BRANCH" · playbook "HOW SHOPVIEW WORKS ON v26.50.x" · build/PROD-VS-STAGING-COMPARE-METHOD.md
 
-## Facts (51)
+## Facts (52)
 
+- Staging's page showed the new version while its server still ran older code; how to prove which one runs · post.sh auto-loop keeps its lock while it sleeps: judge scripts are run directly, and to post something else first stop the loop AND its sleeping child. (L1026 · 2026-12-29)
 - Technician Production final run live: the site changed twice while it ran, a switched-off card looked like failures, and the script faults the first hour showed · Names must be long enough to be cut: a technician row may use the empty cells beside it, so about 100 characters are needed; the location must be a long one too. (L1024 · 2026-12-29)
 - QA lead: no testing of a feature on production after its release; the Staging run is that test · Rule 126 amended; I had listed "check Ship To on production" as work left and asked how much of it, which was wrong. (L1023 · 2026-12-29)
 - Finishing a whole final run in one afternoon while the site gets two new versions: what cost time, what kept the results true · Repeat only what the changed files can touch (here: SV-15114 = 81 tests; command-line accounting tools = the four AccountingHub tests) and name each result's own version from its own log. (L1022 · 2026-12-29)
