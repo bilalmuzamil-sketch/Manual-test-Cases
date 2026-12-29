@@ -154,3 +154,17 @@ SV-15096 cause: `PlanQuestions::complaint` strips a plural s and special-cases "
 Seen once, not reported: on S15156-19908 Draft 1 guessed air brakes and Draft 2 hydraulic disc brakes.
 SV-15156 failed message: the send was blocked in the browser on purpose; said so in the comment.
 Annotation check: 3 pictures, 10 marks, each viewed full size, clean. Pre-post gate: versions, PR head and newest comments re-read just before posting; comments read back.
+
+## Round 7 (29 Dec, unattended; Staging v26.52.4-487fd3d)
+Asked by the QA lead: keep testing ShopCoach and find bugs; every bug checked against existing tickets first. Joe Lynch in Stefan's thread (28 Dec 22:43 UTC): 10 bugs fixed for the first release (QA site sv15156), odd wordings put off to later releases. So this round uses normal advisor work, not unusual phrasing.
+Duplicate check: `round7/pull.py` downloads the full text and comments of every ShopCoach ticket since 1 Oct (252), `round7/dup.sh word` lists the tickets with that word; then a Jira text search, SV-14442's held list and Stefan's thread.
+
+**Filed SV-15190:** a job asked for as free ("no charge to the customer") is billed, the reply doesn't say so, and the customer's estimate says "no charge" next to the price. 5 of 5 (S2-76533 added, $787.24; S2-76534, 76536, 76537, 76531). Asked on its own ("Make it no charge", S2-76535) ShopCoach answers that it can't.
+Annotation check: 4 marks, each viewed full size, clean.
+
+Looked at and not filed:
+- "2,5 horas" / "1,5 heure" gives 5 alternators / 5 starters (S2-76513, 76521); English "2,5 hours" is right (S2-76519, 76520). Same cause as SV-15141 (hours read as part count); other languages are listed as known in SV-13804.
+- German request with "no hardware kit" still offers the kit as an optional part, unticked.
+- "Can you quote a clutch job" names the line "Quote clutch job" (S2-76532).
+- "2 mud flaps missing" becomes a diagnosis (S2-76529); same family as SV-15092.
+Passed: 8-item driver list (8 lines, complaint kept in each description), layout at 1366, 1024, 768 and 390 wide, "how many hours in total", "what parts do I need to order", "email the estimate" (polite no), waiting repair after a diagnosis, "half an hour each", "1 hour each", "90 minutes", "45 min", a fault code.

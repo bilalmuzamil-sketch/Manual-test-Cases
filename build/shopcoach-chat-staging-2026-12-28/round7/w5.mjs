@@ -1,0 +1,3 @@
+import {start} from '../q/ql.mjs'; import {shotWithRects} from '/home/user/Manual-test-Cases/build/testing-tools/mark_rects.mjs';
+const s=await start('st',{dpr:2,vp:{width:1280,height:640},tag:'b'}); const o=await s.tab(s.W.w1.id); await o.p.waitForTimeout(1500); await o.p.evaluate(()=>{const e=[...document.querySelectorAll('[data-test-id="shopcoach_chat_page"] *')].find(x=>/^Replace the water pump under/.test(x.innerText||'')&&!x.children.length);e?.scrollIntoView({block:'start'});}); await o.p.waitForTimeout(800);
+console.log(await shotWithRects(o.p,'/tmp/coach/n/P1.png',{msg:{text:/^Replace the water pump under warranty/},reply:{text:/^I made \d+ guess/},name:{text:/^Replace water pump$/}},2)); process.exit(0)

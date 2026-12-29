@@ -1675,3 +1675,5 @@ Board 2 TESTING QA (Bug/Story Defect, no accounting/QAcomplete): SV-12405 (ours,
 - **29 Dec 2026, ShopCoach re-check:** SV-15156 passed. Waiting on Joe Lynch: the brake pull case on SV-15096 (85125) and the renamed part on SV-15105 (85126), then both plus SV-15106 only after they leave Code Review and reach TESTING QA (Rule 134). Milos/Chris: wording for SV-15148. QA lead: what to do with the three cloned ShopView repositories.
 - **29 Dec 2026, SV-15078:** CLEARED: PASSED on Staging (85132), Ready for Production.
 - **29 Dec 2026, SV-15078 (again):** CLEARED: repeat with 611 taxes done and posted (85136). Dipesh confirmed (85137): the 30-second alert stayed quiet from the deploy 06:05 to 07:23 UTC. NOTHING LEFT.
+
+- **29 Dec 2026, cloned repositories (ShopChat, shopview-shopcoach, shopview-teamtools):** QA lead: "Keep the three repositories until the ShopCoach tickets are done." Remove them only after SV-15096, SV-15105 and SV-15106 are done.
