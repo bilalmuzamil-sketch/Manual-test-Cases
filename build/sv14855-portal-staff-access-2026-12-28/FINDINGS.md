@@ -47,3 +47,8 @@ Comments reordered at the QA lead's request: 85121 = what passed, 85122 = what i
 ## Result (29 Dec 05:21 UTC): PASSED, approved by the QA lead
 "Yes, mark SV-14855 as Passed and move it". 85121 = green result with how the impersonate part was checked; 85122 = what to recheck on Staging. Label QAcomplete, QA assignee Mudassir unchanged. Moved Blocked > Ready to Fix > In Progress > Code Review > TESTING QA > QA Complete > Ready for Production (Blocked has no direct way).
 Gate: app v26.52.4-8ce4030 and portal files unchanged, both comments read back (17 rows, 2 pictures with sizes).
+
+## 29 Dec 2026, 08:10 UTC: part 5 clicked on Staging, PASSED (comment 85139)
+Stefan V. granted "Can Impersonate" (85138). On screen in the portal Team Tools: Tia from Users (opens in shop A) and from Contacts per shop (A and B, right each time); ST1 active = opens with staff menu and all customers; ST1 deactivated, ST3 and ST5 (deleted) = refused, "Staff ST1 does not have portal access. Enable portal access on their contact record first."; ST2 (deactivated, also a customer) = customer view, 1 invoice. Matches the test copy result.
+85122 got a dated pointer line. Status stays Ready for Production. The reminder was deleted. ST1 left deactivated. "Manage Permissions" was also granted and was not used.
+Annotation check: 3 marks viewed full size, clean; the email address on the Team Tools page is blanked out.

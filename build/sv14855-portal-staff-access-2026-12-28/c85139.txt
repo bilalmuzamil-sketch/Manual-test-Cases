@@ -1,0 +1,14 @@
+{panel:title=OVERALL QA STATUS: PASSED, now also clicked on Staging|borderColor=#14823C|titleBGColor=#D9F2E0|bgColor=#F3FBF5}
+[~accountid:712020:b60d0335-ad52-459c-b20c-490448734cda] thank you, the permission works. The recheck that was left, *Impersonate* in the [portal's Team Tools|https://staging.teamtools.portal.shopview.com], is done on Staging on 29 December 2026. Nothing is left to check on this ticket.
+{panel}
+
+||#||Who I impersonated||Result||
+|1|Active customer of two shops, from {{Users}}|{color:#14823C}*PASSED*{color}: the portal opens in one of their shops, as this customer|
+|2|The same customer from {{Contacts}}, once per shop|{color:#14823C}*PASSED*{color}: it opens in the shop of the contact I clicked, both times|
+|3|Active staff member|{color:#14823C}*PASSED*{color}: opens in the right shop, with the staff menu and all customers' invoices|
+|4|The same staff member after I deactivated them (not a customer)|{color:#14823C}*PASSED*{color}: refused with "Staff ST1 does not have portal access. Enable portal access on their contact record first."|
+|5|Two deleted staff members|{color:#14823C}*PASSED*{color}: refused with the same message|
+|6|Deactivated staff member who is also a customer|{color:#14823C}*PASSED*{color}: opens as a customer, with only their own company's invoice|
+
+!SV-14855-3-impersonate-on-staging.png|width=720,height=1195!
+_1: active staff see all customers. 2: the same person is refused after being deactivated. 3: former staff who are also customers see only their own company._
