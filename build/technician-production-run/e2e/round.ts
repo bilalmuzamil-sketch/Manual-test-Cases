@@ -11,8 +11,8 @@ export const nextTag = (id: string) => { const f = `${MADE}/${id}.n`; const n = 
 export const named = (c: DT.Case, tag: string): DT.Case => JSON.parse(JSON.stringify(c).replace(/\b(TP-(?:S\d+-\d+|INV-\d+|D-\d+))(?![\w-]*Location)/g, '$1' + tag));
 /** The column choice written inside a longer sentence, said once more the way steps.ts reads it. */
 const columns = (c: DT.Case): DT.Case => { const t = c.pre.join('\n'); const add = /with every column turned on in Column Selection/.test(t) ? ['Make sure every column is turned on in Column Selection.'] : /Column Selection showing every default column and Billed Labor Rate/.test(t) ? ['Make sure Billed Labor Rate is shown (Column Selection).'] : []; return add.length ? { ...c, pre: [...c.pre, ...add] } : c; };
-export const words = (c0: DT.Case, sp: Sp, loc = 'TP Main'): DT.Case => JSON.parse(JSON.stringify(words0(c0, sp)).replace(/§A/g, loc).replace(/§B/g, loc + '-B'));
+export const words = (c0: DT.Case, sp: Sp, loc = 'TP Main'): DT.Case => JSON.parse(JSON.stringify(words0(c0, sp)).replace(/§A/g, loc).replace(/§B/g, loc + '-B').replace(/§E/g, loc.replace(/^TP F/, 'TP E')));
 const words0 = (c0: DT.Case, sp: Sp): DT.Case => columns(/^(10006274|10008052|10008053)$/.test(c0.id) ? JSON.parse(JSON.stringify(c0).replace(/TP Location-A/g, 'TP Location-East').replace(/TP Location-B/g, 'TP Location-West')) : sp.sub ? JSON.parse(sp.sub.reduce((t: string, [r, w]: any) => t.replace(r, w), JSON.stringify(c0))) : c0);
 /** The set-up of a test as data (nothing is made): what 10-run makes, and what the offline check reads. */
 export const setup = (c: DT.Case, sp: Sp, loc: string): DT.Data => { const D = sp.raw ? DT.empty() : DT.read(c, loc); if (sp.data) sp.data(D, loc, c); D.open = D.open.filter((l) => !(sp.pre || []).some((r) => r.test(l))); return D; };
-export { special };
+export { special }; export const special3Ids = Object.keys(special3);
