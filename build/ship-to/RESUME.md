@@ -1,5 +1,13 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
+## 29 Dec 2026, 15:54 UTC: FINAL RUN r30 FINISHED (green signal 12:03 UTC)
+- **549 of 549 Passed today on Staging** (4 more items are retired), nothing failed, every item has a new result, none lost (`run70_snapshot.py --compare`). 70 tests have two results of today: repeated after a new Staging version, or posted again with a better picture.
+- Versions: v26.52.5-c02580c until 13:42 UTC, -5537b2e (SV-15114) from 13:43, -c960de8 (accounting command-line tools, no Ship To) from about 15:14; each result names its own.
+- After SV-15114 the 81 tests it can touch ran again; after c960de8 the four AccountingHub tests. SV-15114: 34 checks passed on its site and on Staging, Ready for Production.
+- **Left:** 10005583, 10005584, 10005822, 10005884 expect the question SV-15114 took away; 14 tests drafted by the build verification session, to be run when they are in run 70. Fixed values list on 30 Dec (IN-FLIGHT 24). Questions W99 (rare list fault, evidence/ship-to-list-short-1229), W100 (two tabs).
+- Settings read back (`e2e/tests/184-settings-after-run.spec.ts`, `101-qb-us-map` MODE=read): Internal Work Orders on, Require Review off, modern layout, Las Goku matches empty and its own tax HST.
+- Page: https://claude.ai/artifact/PFhmkCPxh5ZbeaNkSKCvAc (upload needs shared_live "org"). Traps: L1022.
+
 ## 29 Dec 2026, 08:10 UTC: FINAL RUN PREPARED (round r30), testing PAUSED until the QA lead's green signal
 **His words (07:47 UTC):** "Keep the testing paused and wait for my green signal but be ready to do it at fastest speed without missing or skipping anything". Order (07:35): run ALL Ship To tests again, new page "Ship To, final tests before release", at the same time as all Technician Production tests, each with its own workers.
 **Start (after the signal only):** `bash build/ship-to/stg/start_round.sh r30 4` (`--check` = only the checks: sign-ins, QuickBooks, 549 of 549 tests in the plan). It saves the state of run 70, brings the run to the newest wording, then runs a.sh, qb.sh, b.sh, post_round_r30.sh, save_round_r30.sh. 3 lanes when Technician Production runs beside it (`xargs -P`: SIGUSR2 = one lane fewer).
