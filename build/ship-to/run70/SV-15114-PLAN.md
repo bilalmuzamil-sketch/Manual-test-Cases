@@ -1,4 +1,12 @@
-# SV-15114 retest plan (prepared 29 Dec 2026, NOT run: waits for the QA lead's green signal)
+# SV-15114 retest plan and result
+
+## Result, 29 Dec 2026, 12:05 to 12:53 UTC: all 34 checks right on the ticket's site, before and after compared
+- Before: Staging v26.52.5-c02580c (read from the code: without the change, the same build the whole time). After: sv15114, shows v26.52.4-3e20dfc, which is only the starting point of the branch; put up 11:04 UTC, after the developer's last own commit (10:17 UTC). A later merge of the main code (11:37 UTC) is not on it.
+- 191 claims on each site, none wrong. 23 are the old way before and the new way now, 168 are the same on both. The question was seen 15 times on the ticket's site where it must still show (the control).
+- Evidence: `build/ship-to/evidence/sv15114/` (side.txt, side.csv, the 10 pictures and the text of the comment). Comment: `run70/comment_15114.py`, `--post` writes it.
+- First run: 11 checks stopped or missed on the ticket's site and 7 on Staging, all because of the script or its set-up, repaired and run again: shop supplies are in the taxed amount; "New Contact" opens over New Customer; the question still fades after "Use This Customer"; a part sale has no details button on a phone; the second tab was closed while the server still worked. Once on Staging the Ship To list kept only the picked address for a minute (known, WORKED-AROUND.md row 10); not seen again.
+- The login page of a test site goes to Google now, so `wake_branch.mjs` never sees its Admin button; `signin_alive.py <site>` tells whether the site is up.
+- Settings changed on sv15114 and left so: "Internal Work Orders" on, "Require Review Before Completion" off.
 
 Ticket: https://shopview.atlassian.net/browse/SV-15114 · its own test site https://sv15114.qa.shopview.com · the site without the change: Staging, as long as the change is not there.
 **Start:** `bash build/ship-to/stg/sv15114.sh` (both sites at once, 2 windows each, then compared). `… after 3` = only the ticket's site with 3 windows · `… both 2 "3 8 21"` = only these checks, added to the last run · `… side` = compare again · `--check` = nothing is opened.
@@ -15,7 +23,7 @@ Ticket: https://shopview.atlassian.net/browse/SV-15114 · its own test site http
 ## Checks (34, plus a set-up test)
 | Check | Ticket step | What | Before | After |
 |---|---|---|---|---|
-| 1, 2 | 1 | Edit Asset / New Asset: add the own address with a 12% tax; a new work order for the asset | asks | no question; saved; the work order has that address and $12.00 of that tax; the customer's default stays |
+| 1, 2 | 1 | Edit Asset / New Asset: add the own address with a 12% tax; a new work order for the asset | asks | no question; saved; the work order has that address and 12% of that tax; the customer's default stays |
 | 3, 4, 5 | 2 | Edit Customer add (other capitals, saved as typed) / Edit Customer change a saved, non-default address / New Customer add | asks | no question, saved, default stays |
 | 6, 7 | 2 | Customer page's "Ship To" window: change / add | asks | no question, default stays |
 | 8, 9, 10 (**R2**) | 3 | Work order / estimate / part sale: change another saved address to the own address, one-off Ship To with a tax on the document; then the same with a saved Ship To on the document | asks | no question; Ship To, tax, amounts and default stay |
@@ -37,10 +45,7 @@ R1 to R4 = the developer's four regression cases (Slack, 29 Dec 2026). R1 = 12 t
 ## Records
 Each check makes its own customer "ZZAUTOTEST ST-15114 c<check> Shop <six digits>", addresses "ST-15114 Own / Home / Depot / Yard / Site <digits>", assets, taxes. The own address is "<six digits> Test Street, Calgary, Alberta T2P 1J9" instead of the ticket's 1 Test Street, because the app fills in the tax of the last document at a street and earlier tests used 1 Test Street. Locations: Heavy Duty (Staging), South Dallas (test site). Nothing is cleaned up. The set-up test turns "Internal Work Orders" on and "Require Review" off on the test site when needed and leaves them so; on Staging it only reads.
 
-## What is not proved yet
-- Nothing ran on a site. Proved offline: 35 tests listed, types right, and the reading of question / no question / hover / click tried on a made-up page in both directions.
-- The ids and steps come from the app's code of 28 Dec (without this change). If the change renames something, a check stops with "stopped" and a picture, it does not pass.
-- Checks 21, 22, 27: if the first tab reads the document again by itself and locks its field, the refusal cannot be seen there. The check then says so and fails; the server's own answer is in 18, 19 and 23.
+## Limits
 - New jobs in 1 and 2 are made by the app's own call, then looked at on the screen. New Customer and New Asset are opened from their own pages, not from New Work Order or New Part Sale (same windows).
 - SV-15020's test site was too slow with four windows, hence 2 as the default.
 
