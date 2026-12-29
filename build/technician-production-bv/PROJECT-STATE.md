@@ -285,4 +285,5 @@ Run 90 read live: 443 tests (QA site sv13755, v26.52.3-6efa9de). Work list: `to-
 ## 29 Dec 2026, 15:00 UTC: full build verification of Technician Production finished on v26.52.3-6efa9de (read at the start and the end)
 - 444 tests in run 90. 382 READY tests carry today's check line; 14 READY tests do not and need the QA lead's yes to be corrected (`findings-2026-12-29.md`, last section).
 - Writes: only the last-checked line (`tms_stamp_1229.py`), 382 tests, read back; run 90 on the newest versions; results guard 341 results, 0 problems.
+- To run now by the running session: 119 (48 never run, 65 changed after their pass, 6 two-day tests); lists in `findings-2026-12-29.md` and the test-writing session's message.
 - Open: C10008616 and C10008625 (site differs from the requirement), the 50-value limit on "Select all" locations (possible product-owner question, nothing sent).
