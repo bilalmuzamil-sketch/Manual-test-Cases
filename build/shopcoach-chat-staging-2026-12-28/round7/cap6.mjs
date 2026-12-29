@@ -1,0 +1,6 @@
+import {start} from '../q/ql.mjs'; import {shotWithRects} from '/home/user/Manual-test-Cases/build/testing-tools/mark_rects.mjs';
+const s=await start('st',{dpr:2,vp:{width:1280,height:1300},tag:'b'}); const A=async()=>{ const o=await s.tab(s.W.vq_2.id); const p=o.p; await p.waitForTimeout(4500);
+console.log(await p.evaluate(()=>{ const w=document.createTreeWalker(document.body,4); let t,u=[]; const q=(e,n)=>e.setAttribute('data-qa',n); while(t=w.nextNode()){ const x=t.textContent.trim(),e=t.parentElement; if(!e.getBoundingClientRect().width) continue; if(/^Don.t build anything$/.test(x)) u.push(e); if(/^Add 2 Lines$/.test(x)) q(e.closest("button"),"a"); if(/^Diagnose battery drain$/.test(x)) q(e,'d'); if(/^Replace the alternator$/.test(x)) q(e,'e'); } q(u.at(-1),'u'); return u.length; }));
+console.log(await shotWithRects(p,'/tmp/coach/n/D1.png',Object.fromEntries(['u','a','d','e'].map(k=>[k,{sel:`[data-qa="${k}"]`}])),2)); };
+const B=async()=>{ const o=await s.tab(s.W.vq_4.id); const p=o.p; await p.waitForTimeout(4500); const l=p.getByText(/^Don.t build anything$/).first(); await l.click(); await p.waitForTimeout(6000); console.log('TAP:',(await o.txt()).slice(-420)); await p.screenshot({path:'/tmp/coach/n/D2.png'}); };
+await A(); process.exit(0)

@@ -1,0 +1,2 @@
+from draw import *
+a=shot('D1',(868,340,2560,2290),'"Don\'t build anything" was typed, and everything was built (S2-77092)','ShopCoach Line Builder.',[('u',1)],[('d',2,{'badge_side':'right'}),('e',3,{'badge_side':'right'}),('a',4,{'badge_side':'left'})],['1: the advisor answers the question with "Don\'t build anything".','2 and 3: both jobs are drafted and ticked.','4: they are ready to add.'],'dont-build.png','rv/d')
