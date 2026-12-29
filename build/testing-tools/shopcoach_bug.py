@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """File one ShopCoach bug the way the QA lead asked (28 Dec 2026), then post ONLY its link in Stefan's Slack thread.
 usage: shopcoach_bug.py bug.json   {"title": "...", "body": wiki text, "image": path, "dup_words": ["..",".."], "relates": ["SV-.."]}
-Prints ShopCoach tickets of the last 45 days containing any dup word and STOPS unless --go is given. Title gets "Shop Coach: "."""
+Prints ShopCoach tickets of the last 45 days containing any dup word and STOPS unless --go is given. Title gets "LLM: Shop Coach: " or "Functional: Shop Coach: " by kind (QA lead, 29 Dec 2026)."""
 import json,subprocess,sys,re
 B='https://shopview.atlassian.net/rest/api/2'; ST='557058:17189c93-b223-4b4c-8efe-c508356d0492'; CH,TS='C09C14ESM6Z','1798456546.825439'
 def c(*a):
@@ -9,8 +9,8 @@ def c(*a):
 J=lambda m,u,b: c('-X',m,'-H','Content-Type: application/json; charset=utf-8','-d',json.dumps(b),u)
 d=json.load(open(sys.argv[1])); kind=d.get('kind')  # "functional" (wrong in the same way every time, or a screen/save/permission/calculation fault) or "llm" (how a message is read or worded)
 if kind not in ('functional','llm'): sys.exit('add "kind": "functional" or "llm"')
-if kind=='llm' and '--new-llm' not in sys.argv: sys.exit('LLM finding: add it as a comment to an open "Shop Coach [LLM]" ticket. New ticket only for a new kind of problem that puts wrong work or money on the order: add --new-llm')
-t=('Shop Coach [LLM]: ' if kind=='llm' else 'Shop Coach: ')+re.sub(r'^shop ?coach( \[LLM\])?:? *','',d['title'],flags=re.I)
+if kind=='llm' and '--new-llm' not in sys.argv: sys.exit('LLM finding: add it as a comment to an open "LLM: Shop Coach" ticket. New ticket only for a new kind of problem that puts wrong work or money on the order: add --new-llm')
+t=('LLM: ' if kind=='llm' else 'Functional: ')+'Shop Coach: '+re.sub(r'^((llm|functional): *)?(shop ?coach( \[LLM\])?:? *)?','',d['title'],flags=re.I)
 r=c('-G',B+'/search/jql','--data-urlencode','jql=project=SV AND created >= -45d AND (summary ~ "ShopCoach" OR summary ~ "\\"Shop Coach\\"" OR parent=SV-13623 OR text ~ "ShopCoach") ORDER BY created DESC','--data-urlencode','fields=summary,description,status,created','--data-urlencode','maxResults=100')[1]
 for i in r.get('issues',[]):
     f=i['fields']; x=(f['summary']+' '+(f['description'] or '')).lower(); h=[w for w in d['dup_words'] if w.lower() in x]
