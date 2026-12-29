@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** Rule 125 (set the location zone to the browser zone and prove it) · playbook §B. Environment / location · build/testing-tools/tz-match-check.mjs (if present: recall.py "tz-match-check")
 
-## Facts (31)
+## Facts (32)
 
+- Technician Production final round prepared offline: 400 of 400 set-ups and steps understood; what an offline proof can and cannot show · Offline proof: the real set-up code ran against a small stand-in for the site; it found real script mistakes, yet the first contact with the real site still needs repairs in the first hour: never call offline-proved scripts "proved". (L1020 · 2026-12-29)
 - Looking up saved learnings happens by itself now (recall_reminder.py), and three script traps of the Ship To proof runs · Take the appointment off again at the end: GET /api/schedule/board?from=…&to=… gives the shifts with their work order, DELETE /api/schedule/shifts/<id>?scope=shift. (L1009 · 2026-12-28)
 - A location without a tax cannot be created or made in ShopView (L0940 · 2026-12-24)
 - Staging, Credit Terms run 66: AccountingHub lists need a company id, an invoice cannot be re-dated, a location's time zone CAN be cleared, Public API spec · AccountingHub list pages ("Something went wrong loading this section") with a borrowed session = instrument fault: useAccountingListState reads user.data.details.intercom_data.company.id; stglib had intercom_data: {}. (L0749 · 2026-12-07)

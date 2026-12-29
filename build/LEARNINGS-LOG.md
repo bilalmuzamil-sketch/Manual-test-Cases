@@ -582,3 +582,12 @@
 - **A run can show OLD words** after another session rewords tests (309 of 443 in run 90): `testing-tools/run_update_versions.py --run N` lists them, `--apply` brings the run to the newest wording and compares every result before and after. It changes no test case.
 - **A new status page from an old one:** artifacts tool create_from_type with the Dashboard type (title "Data"), upload the CSV files, then db_write_files with four documents (dash/meta, datasets/tests, datasets/tickets, files/index.html = {"text": page}); look at it with `look_dashboard.py` (run with /usr/bin/python3). Documents kept in `ship-to/report/final/docs` and `technician-production-run/final/docs`.
 - In search words: be ready for the green signal, prepare the next full run, test run shows the old wording of a test, update tests in the run to the latest version, make a new status page.
+
+## L1020 — 2026-12-29 — Technician Production final round prepared offline: 400 of 400 set-ups and steps understood; what an offline proof can and cannot show
+**Tags:** #technician-production #preparation #offline-proof #playwright #location-switch #time-zone
+- **State and commands:** `technician-production-run/final/README.md`; `final/start.sh --check` proves every test-site test stands in the plan exactly once; `echo 3 > /tmp/claude-0/tp/final/final1/lanes` changes the number of lanes while it runs.
+- **Offline proof:** the real set-up code ran against a small stand-in for the site; it found real script mistakes, yet the first contact with the real site still needs repairs in the first hour: never call offline-proved scripts "proved".
+- **The shared browser puts its own location back after each test:** a location switch must also remember what the server was told last, else the next test works at the wrong location.
+- **A new script's first Passed is held** until a person looked at its pictures (`final/cleared.json`); an expected line without a rule never counts as passed (`final/EYE.md`).
+- **No midnight in the run:** the test locations get a time zone where it is morning; a two-day test needs a location where midnight comes soon (Honolulu).
+- In search words: start all Technician Production tests, wrong location after switching, script proved without the site, midnight during a test run.
