@@ -1,0 +1,86 @@
+[
+ {
+  "id": "90000097",
+  "item": "371134",
+  "title": "Hand check of round r31: a Canadian credit with a Ship To whose tax has two rates reaches QuickBooks",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-S13-97 Two\" at 15%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to a 15% two-rate tax under \"ShopView Taxes\" on Settings → QuickBooks.",
+   "Have a customer created for this test, \"ST-S13-97 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-S13-97 Yard\" at 1303 Ellis Street, Kelowna, British Columbia V1Y 8F3, Canada, with Taxes \"ST-S13-97 Two\".",
+   "Have a work order for \"ST-S13-97 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S13-97 Yard\", invoiced and sent to QuickBooks (work order ST-S13-97).",
+   "QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts."
+  ],
+  "steps": [
+   "Open work order ST-S13-97's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\".",
+   "Keep the part ticked with its whole quantity and pick \"Issue Store Credit\" under Outcome.",
+   "Type \"ST-S13-97 part returned\" in Reason.",
+   "Click \"Issue Credit\".",
+   "In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as \"CM…-\" and some digits. Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows tax $15.00 and total $115.00."
+   ],
+   "2": [
+    "The \"Issue Credit\" window opens."
+   ],
+   "3": [
+    "The window shows total $115.00."
+   ],
+   "4": [
+    "The reason shows."
+   ],
+   "5": [
+    "The credit is created; note its number."
+   ],
+   "6": [
+    "Its tax is $15.00 and its total $115.00, the same as ShopView's."
+   ]
+  }
+ },
+ {
+  "id": "90000098",
+  "item": "371134",
+  "title": "Hand check of round r31, control without a Ship To: a Canadian credit whose tax has two rates reaches QuickBooks",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-S13-98 Two\" at 15%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to a 15% two-rate tax under \"ShopView Taxes\" on Settings → QuickBooks.",
+   "Have a customer created for this test, \"ST-S13-98 Shop\", with Taxes on \"ST-S13-98 Two\" and no saved Ship To address.",
+   "Have a work order for \"ST-S13-98 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"This customer\", invoiced and sent to QuickBooks (work order ST-S13-98).",
+   "QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts."
+  ],
+  "steps": [
+   "Open work order ST-S13-98's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\".",
+   "Keep the part ticked with its whole quantity and pick \"Issue Store Credit\" under Outcome.",
+   "Type \"ST-S13-98 part returned\" in Reason.",
+   "Click \"Issue Credit\".",
+   "In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as \"CM…-\" and some digits. Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows tax $15.00 and total $115.00."
+   ],
+   "2": [
+    "The \"Issue Credit\" window opens."
+   ],
+   "3": [
+    "The window shows total $115.00."
+   ],
+   "4": [
+    "The reason shows."
+   ],
+   "5": [
+    "The credit is created; note its number."
+   ],
+   "6": [
+    "Its tax is $15.00 and its total $115.00, the same as ShopView's."
+   ]
+  }
+ }
+]
