@@ -176,3 +176,5 @@ QA lead: "Filter now, update TMS". 150 questions checked: 111 kept (renumbered 1
 
 - **29 Dec 2026:** QA lead: Technician Production first, then back to PO and Receiving. The eighth list (29 changed, 123 new, `eighth-list-2026-12-28/`) and the two small questions stay on hold, NOT approved; do not ask again until Technician Production is done (build verification results in).
 - **29 Dec 2026, 07:30 UTC (noted only, on hold):** Chris Ward changed the description of SV-14295 (still Board Backlog, unassigned). To check against the 31 held tests when this feature is picked up again: (a) new sentence: "It is hidden for a part already on order, received or returned, because its status won't change."; (b) an empty sell price: "Its margin shows a dash too."
+
+- **29 Dec 2026, 20:32 UTC:** QA lead: "stop all hourly checks". Both repeating checks (trig_01HDHDqwiPzY4mg4sVKN6WH4 Technician Production, trig_01NwuUJz974nHUmkTpdiBpqA PO and Receiving) are switched off. Look at answers, Slack and requirements only when he asks or before a report.

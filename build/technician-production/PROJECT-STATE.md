@@ -212,3 +212,5 @@ ui1/ui2) confirm no route and no existing record. The developer-record idea was 
 - **29 Dec 2026, 16:59 UTC:** the QA lead forwarded the amendment (10008625, 10008848; question 46 not a defect) to the build verification session.
 
 - **29 Dec 2026, 20:16 UTC:** the three awaited changes are on sv13755 (v26.52.5-472a6b0) and the 47 on-hold tests were walked by the build verification session. Move plan ready (`tms-2026-12-29h/MOVE-PLAN.json`): 11 to a new "Story 0" folder, 2 to Story 1, 19 to Story 4, 3 to Story 8, 11 to Story 9, 1 to Story 11, then the empty on-hold folder and the run 90 description. NOT done, waits for the QA lead's yes.
+
+- **29 Dec 2026, 20:32 UTC:** QA lead: "stop all hourly checks". Both repeating checks (trig_01HDHDqwiPzY4mg4sVKN6WH4 Technician Production, trig_01NwuUJz974nHUmkTpdiBpqA PO and Receiving) are switched off. Look at answers, Slack and requirements only when he asks or before a report.
