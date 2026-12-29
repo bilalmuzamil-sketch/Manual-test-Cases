@@ -8,8 +8,8 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 370924,10005532,Ship To in New Customer and Edit Customer,An address added in Edit Customer is lost when the window is closed unsaved,Passed,,,2026-12-29 12:14
 370925,10005533,Ship To in New Customer and Edit Customer,"An address added in Edit Customer is saved with Save, not as the default",Passed,,,2026-12-29 12:13
 370926,10005534,Ship To in New Customer and Edit Customer,An address edited in Edit Customer keeps its old details when cancelled,Passed,,,2026-12-29 12:14
-370927,10005535,Ship To in New Customer and Edit Customer,Deleting an address in Edit Customer and closing unsaved keeps the address,"Run, being checked",,,
-370928,10005536,Ship To in New Customer and Edit Customer,Deleting an address in Edit Customer and saving removes it,"Run, being checked",,,
+370927,10005535,Ship To in New Customer and Edit Customer,Deleting an address in Edit Customer and closing unsaved keeps the address,Passed,,,2026-12-29 12:53
+370928,10005536,Ship To in New Customer and Edit Customer,Deleting an address in Edit Customer and saving removes it,Passed,,,2026-12-29 12:53
 370929,10005537,Ship To in New Customer and Edit Customer,New Customer saves a new address and its default with the customer,Passed,,,2026-12-29 12:14
 370930,10005538,Ship To in New Customer and Edit Customer,Update All in Edit Customer reaches open work orders only after Save,Passed,,,2026-12-29 12:13
 370931,10005539,Ship To in New Customer and Edit Customer,Update All in Edit Customer is dropped when the window is closed unsaved,Passed,,,2026-12-29 12:13
@@ -130,53 +130,53 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 370999,10005615,Ship To on the work order and part sale Customer card,The one-off row's edit icon fixes the address on this work order only,Passed,,,2026-12-29 12:44
 371000,10005616,Ship To on the work order and part sale Customer card,Editing a saved address from the card saves it at once,Passed,,,2026-12-29 12:44
 371001,10005617,Ship To on the work order and part sale Customer card,Deleting a saved address from the card removes it from the customer,Passed,,,2026-12-29 12:44
-371002,10005618,Ship To on the work order and part sale Customer card,A one-off address matching a saved address is refused,"Run, being checked",,,
+371002,10005618,Ship To on the work order and part sale Customer card,A one-off address matching a saved address is refused,Passed,,,2026-12-29 12:53
 371003,10005619,Ship To on the work order and part sale Customer card,"Typing in Ship To narrows the saved addresses by name, street or city",Passed,,,2026-12-29 12:45
 371004,10005620,Ship To on the work order and part sale Customer card,Without the permission a This customer Ship To is hidden,Passed,,,2026-12-29 12:44
 371005,10005621,Ship To on the work order and part sale Customer card,Without the permission a different Ship To shows read-only with its hint,Passed,,,2026-12-29 12:45
-371006,10005622,Ship To on the work order and part sale Customer card,A Ship To equal to the customer's own address counts as not different,"Run, being checked",,,
+371006,10005622,Ship To on the work order and part sale Customer card,A Ship To equal to the customer's own address counts as not different,Passed,,,2026-12-29 12:54
 371007,10005623,Ship To on the work order and part sale Customer card,In history mode a different Ship To shows read-only,Passed,,,2026-12-29 12:45
-371008,10005624,Ship To on the work order and part sale Customer card,In history mode a This customer Ship To is not shown,"Run, being checked",,,
-371009,10005625,Ship To on the work order and part sale Customer card,On an invoiced work order hovering Ship To shows why it cannot change,"Run, being checked",,,
-371010,10005626,Ship To on the work order and part sale Customer card,On a paid work order clicking Ship To shows the invoiced error toast,"Run, being checked",,,
+371008,10005624,Ship To on the work order and part sale Customer card,In history mode a This customer Ship To is not shown,Passed,,,2026-12-29 12:54
+371009,10005625,Ship To on the work order and part sale Customer card,On an invoiced work order hovering Ship To shows why it cannot change,Passed,,,2026-12-29 12:54
+371010,10005626,Ship To on the work order and part sale Customer card,On a paid work order clicking Ship To shows the invoiced error toast,Passed,,,2026-12-29 12:54
 371011,10005627,Ship To on the work order and part sale Customer card,Without Customers Create & Edit Add Address makes a one-off only,Passed,,,2026-12-29 12:45
-371012,10005628,Ship To on the work order and part sale Customer card,A Counter Sale part sale makes Add Address a one-off,"Run, being checked",,,
-371013,10005629,Ship To on the work order and part sale Customer card,Invoicing in another tab makes a Ship To change fail with the invoiced message,"Run, being checked",,,
-371014,10005630,Ship To on the work order and part sale Customer card,After the invoice is reversed the Ship To can be changed again,"Run, being checked",,,
-371015,10005631,Ship To on the work order and part sale Customer card,A Declined work order's Ship To can still be changed,"Run, being checked",,,
-371016,10005632,Ship To on the work order and part sale Customer card,Part sales Create & Edit alone is enough to change a part sale's Ship To,"Run, being checked",,,
-371017,10005633,Ship To on the work order and part sale Customer card,Work orders Create & Edit alone is enough to change a part sale's Ship To,"Run, being checked",,,
-371018,10005634,Ship To on the work order and part sale Customer card,On a phone the Customer card's Ship To can be picked by tapping,"Run, being checked",,,
-667283,10006550,Ship To on the work order and part sale Customer card,"Create Invoice can't be used until a Ship To change has saved, then uses it","Run, being checked",,,
-667284,10006551,Ship To on the work order and part sale Customer card,A discount above the subtotal still invoices the Ship To just picked,"Run, being checked",,,
-667285,10006552,Ship To on the work order and part sale Customer card,"The Ship To field can't be used while a pick saves, then takes a second pick","Run, being checked",,,
-667286,10006555,Ship To on the work order and part sale Customer card,Double-clicking a Ship To address makes one change and one log entry,Not run yet,,,
-667287,10006556,Ship To on the work order and part sale Customer card,A refused Ship To change keeps the old Ship To and tax without a reload,"Run, being checked",,,
-667290,10006557,Ship To on the work order and part sale Customer card,"Edit Address stays open until the edit has saved, then the new address is used","Run, being checked",,,
-697859,10007803,Ship To on the work order and part sale Customer card,In history mode a Ship To equal to the customer's own address is not shown,"Run, being checked",,,
-697860,10007804,Ship To on the work order and part sale Customer card,On a part sale Create Invoice can't be used until a Ship To change has saved,Not run yet,,,
-697861,10007808,Ship To on the work order and part sale Customer card,Picking a Ship To deleted in another tab is refused and keeps the old one,"Run, being checked",,,
-697862,10007817,Ship To on the work order and part sale Customer card,Create Invoice at the top can't be used until a Ship To change has saved,Not run yet,,,
+371012,10005628,Ship To on the work order and part sale Customer card,A Counter Sale part sale makes Add Address a one-off,Passed,,,2026-12-29 12:54
+371013,10005629,Ship To on the work order and part sale Customer card,Invoicing in another tab makes a Ship To change fail with the invoiced message,Passed,,,2026-12-29 12:54
+371014,10005630,Ship To on the work order and part sale Customer card,After the invoice is reversed the Ship To can be changed again,Passed,,,2026-12-29 12:54
+371015,10005631,Ship To on the work order and part sale Customer card,A Declined work order's Ship To can still be changed,Passed,,,2026-12-29 12:53
+371016,10005632,Ship To on the work order and part sale Customer card,Part sales Create & Edit alone is enough to change a part sale's Ship To,Passed,,,2026-12-29 12:53
+371017,10005633,Ship To on the work order and part sale Customer card,Work orders Create & Edit alone is enough to change a part sale's Ship To,Passed,,,2026-12-29 12:53
+371018,10005634,Ship To on the work order and part sale Customer card,On a phone the Customer card's Ship To can be picked by tapping,Passed,,,2026-12-29 12:53
+667283,10006550,Ship To on the work order and part sale Customer card,"Create Invoice can't be used until a Ship To change has saved, then uses it",Passed,,,2026-12-29 12:54
+667284,10006551,Ship To on the work order and part sale Customer card,A discount above the subtotal still invoices the Ship To just picked,Passed,,,2026-12-29 12:54
+667285,10006552,Ship To on the work order and part sale Customer card,"The Ship To field can't be used while a pick saves, then takes a second pick",Passed,,,2026-12-29 12:54
+667286,10006555,Ship To on the work order and part sale Customer card,Double-clicking a Ship To address makes one change and one log entry,"Run, being checked",,,
+667287,10006556,Ship To on the work order and part sale Customer card,A refused Ship To change keeps the old Ship To and tax without a reload,Passed,,,2026-12-29 12:54
+667290,10006557,Ship To on the work order and part sale Customer card,"Edit Address stays open until the edit has saved, then the new address is used",Passed,,,2026-12-29 12:54
+697859,10007803,Ship To on the work order and part sale Customer card,In history mode a Ship To equal to the customer's own address is not shown,Passed,,,2026-12-29 12:53
+697860,10007804,Ship To on the work order and part sale Customer card,On a part sale Create Invoice can't be used until a Ship To change has saved,"Run, being checked",,,
+697861,10007808,Ship To on the work order and part sale Customer card,Picking a Ship To deleted in another tab is refused and keeps the old one,Passed,,,2026-12-29 12:54
+697862,10007817,Ship To on the work order and part sale Customer card,Create Invoice at the top can't be used until a Ship To change has saved,"Run, being checked",,,
 697872,10007818,Ship To on the work order and part sale Customer card,Create Invoice on the lines bar uses the Ship To just picked,Not run yet,,,
-697873,10007827,Ship To on the work order and part sale Customer card,"With no internet, Create Invoice after a Ship To change says why",Not run yet,,,
+697873,10007827,Ship To on the work order and part sale Customer card,"With no internet, Create Invoice after a Ship To change says why","Run, being checked",,,
 697874,10007828,Ship To on the work order and part sale Customer card,Create invoice in the work order's menu uses the Ship To just picked,Not run yet,,,
 697875,10007830,Ship To on the work order and part sale Customer card,In history an older version with no customer address uses the current one,Not run yet,,,
-712481,10007885,Ship To on the work order and part sale Customer card,"In history an older version shows a Ship To at another place, read-only",Not run yet,,,
-712495,10007891,Ship To on the work order and part sale Customer card,A one-off address in another suite is accepted on a work order,"Run, being checked",,,
-712496,10007898,Ship To on the work order and part sale Customer card,"With no internet, Create Invoice on a part sale says why",Not run yet,,,
-712510,10007910,Ship To on the work order and part sale Customer card,"After the no-connection message, the next Create Invoice click works",Not run yet,,,
+712481,10007885,Ship To on the work order and part sale Customer card,"In history an older version shows a Ship To at another place, read-only","Run, being checked",,,
+712495,10007891,Ship To on the work order and part sale Customer card,A one-off address in another suite is accepted on a work order,Passed,,,2026-12-29 12:54
+712496,10007898,Ship To on the work order and part sale Customer card,"With no internet, Create Invoice on a part sale says why","Run, being checked",,,
+712510,10007910,Ship To on the work order and part sale Customer card,"After the no-connection message, the next Create Invoice click works","Run, being checked",,,
 712511,10007911,Ship To on the work order and part sale Customer card,"On a part sale, Create Invoice works after the no-connection message",Not run yet,,,
 786619,10008138,Ship To on the work order and part sale Customer card,Deleting an address another user already deleted shows a message,Passed,,,2026-12-29 12:45
 786620,10008143,Ship To on the work order and part sale Customer card,A reversed part sale keeps its Ship To and prints it when invoiced again,Passed,,,2026-12-29 12:45
 786868,10008370,Ship To on the work order and part sale Customer card,A reopened No Charge work order's Ship To can be changed again,Not run yet,,,
 786869,10008371,Ship To on the work order and part sale Customer card,A reopened Internal work order's Ship To can be changed again,Not run yet,,,
 786870,10008383,Ship To on the work order and part sale Customer card,On an invoiced part sale the Ship To says why it cannot change,Not run yet,,,
-371019,10005636,The Ship To list and copying another customer's address,The work order Ship To list shows every address with its tax,Not run yet,,,
-371020,10005637,The Ship To list and copying another customer's address,A long saved address name ends in dots and its tax still shows,Not run yet,,,
-371021,10005638,The Ship To list and copying another customer's address,Typing three letters in Name lists other customers' addresses,Not run yet,,,
-371022,10005639,The Ship To list and copying another customer's address,Fewer than three letters show no suggestions,Not run yet,,,
-371023,10005640,The Ship To list and copying another customer's address,Name suggestions match the start of a word in a customer's name,Not run yet,,,
-371024,10005641,The Ship To list and copying another customer's address,"Name suggestions never search streets or cities, or this customer",Not run yet,,,
+371019,10005636,The Ship To list and copying another customer's address,The work order Ship To list shows every address with its tax,"Run, being checked",,,
+371020,10005637,The Ship To list and copying another customer's address,A long saved address name ends in dots and its tax still shows,"Run, being checked",,,
+371021,10005638,The Ship To list and copying another customer's address,Typing three letters in Name lists other customers' addresses,"Run, being checked",,,
+371022,10005639,The Ship To list and copying another customer's address,Fewer than three letters show no suggestions,"Run, being checked",,,
+371023,10005640,The Ship To list and copying another customer's address,Name suggestions match the start of a word in a customer's name,"Run, being checked",,,
+371024,10005641,The Ship To list and copying another customer's address,"Name suggestions never search streets or cities, or this customer","Run, being checked",,,
 371025,10005642,The Ship To list and copying another customer's address,"At most five suggestions, customers A to Z, main address first",Not run yet,,,
 371026,10005643,The Ship To list and copying another customer's address,Each suggestion shows the customer in bold and the address in gray,Not run yet,,,
 371027,10005644,The Ship To list and copying another customer's address,A long suggestion cuts line 1 with dots and wraps line 2,Not run yet,,,
@@ -232,7 +232,7 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 727158,10007917,Ship To on the asset,"After ""Name already used"", renaming the address in Edit Customer and saving again works",Not run yet,,,
 727159,10007918,Ship To on the asset,"After ""Already saved as"", correcting the street in Edit Customer and saving again works",Not run yet,,,
 786621,10008141,Ship To on the asset,Counter Sale's New Asset and Edit Asset show no Ship To field,Passed,,,2026-12-29 12:45
-786622,10008142,Ship To on the asset,Giving a shared asset its own VIN keeps each customer's Ship To,"Run, being checked",,,
+786622,10008142,Ship To on the asset,Giving a shared asset its own VIN keeps each customer's Ship To,Passed,,,2026-12-29 12:54
 371055,10005680,Which Ship To a new document starts with,A new work order takes the asset's Ship To over the customer's default,Not run yet,,,
 371056,10005681,Which Ship To a new document starts with,A new work order on an asset with no Ship To takes the customer's default,Not run yet,,,
 371058,10005683,Which Ship To a new document starts with,With no asset Ship To and no default a new work order is This customer,Not run yet,,,
@@ -257,8 +257,8 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 667288,10006554,Which Ship To a new document starts with,Change Customer right after a Ship To change resets the Ship To,Not run yet,,,
 667291,10006560,Which Ship To a new document starts with,Splitting a work order with a hand-picked tax gives the new one the Ship To tax,Not run yet,,,
 712499,10007904,Which Ship To a new document starts with,An invoiced part sale has no Change Customer,Not run yet,,,
-786623,10008131,Which Ship To a new document starts with,Change Customer to a default Ship To whose tax was deleted uses the usual tax,"Run, being checked",,,
-786624,10008144,Which Ship To a new document starts with,Splitting a part sale gives the new one the Ship To's tax too,"Run, being checked",,,
+786623,10008131,Which Ship To a new document starts with,Change Customer to a default Ship To whose tax was deleted uses the usual tax,Passed,,,2026-12-29 12:54
+786624,10008144,Which Ship To a new document starts with,Splitting a part sale gives the new one the Ship To's tax too,Passed,,,2026-12-29 12:54
 786873,10008374,Which Ship To a new document starts with,A closed work order allows no Change Customer until it is reopened,Not run yet,,,
 786874,10008378,Which Ship To a new document starts with,Reopening a closed work order whose Ship To tax was deleted shows no message,Not run yet,,,
 371076,10005701,Ship To and the document's tax,Picking a saved address by hand applies its tax with a toast,Not run yet,,,
@@ -321,7 +321,7 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 712500,10007899,Editing or deleting a saved address that documents use,The 500 limit shows at once from Edit Customer too,Not run yet,,,
 712501,10007900,Editing or deleting a saved address that documents use,Documents you can't edit do not count toward the 500 limit,Not run yet,,,
 712502,10007901,Editing or deleting a saved address that documents use,Two addresses saved together each have their own limit of 500,Not run yet,,,
-786625,10008140,Editing or deleting a saved address that documents use,Update All brings the new tax when the address's old tax was deleted,Not run yet,,,
+786625,10008140,Editing or deleting a saved address that documents use,Update All brings the new tax when the address's old tax was deleted,"Run, being checked",,,
 786876,10008372,Editing or deleting a saved address that documents use,Update All does not list or change a closed work order,Not run yet,,,
 786877,10008379,Editing or deleting a saved address that documents use,Deleting a saved address leaves a closed work order's Ship To unchanged,Not run yet,,,
 371101,10005727,Ship To on printed documents,"A modern invoice prints Bill To, Ship To and Remit Payment To boxes",Not run yet,,,
@@ -457,7 +457,7 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 371181,10005819,Design,Design: A wrong-shape Canadian postal code shows its red message,Not run yet,,,
 371182,10005820,Design,Design: A wrong-shape US ZIP code shows its red message,Not run yet,,,
 371183,10005821,Design,Design: A duplicate address shows Already saved as under Address 1,Not run yet,,,
-371184,10005822,Design,Design: The customer's own address offers Keep This Address or Use This Customer,Not run yet,,,
+371184,10005822,Design,Design: The customer's own address offers Keep This Address or Use This Customer,"Run, being checked",,,
 371185,10005823,Design,Design: Closing Add Address with changes asks for confirmation,Not run yet,,,
 371186,10005824,Design,Design: Edit Address shows a red Delete at the bottom left,Not run yet,,,
 371187,10005825,Design,"Design: Delete asks first, naming the address in quotes",Not run yet,,,
@@ -546,5 +546,5 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 697898,10007843,To be Run On Staging,In Canada a cash refund reaches QuickBooks as before Ship To,Not run yet,,,
 697899,10007844,To be Run On Staging,In the US a This customer invoice reaches QuickBooks as before Ship To,"Run, being checked",,,
 697900,10007845,To be Run On Staging,In the US invoices made before the release are not sent to QuickBooks again,Not run yet,,,
-697901,10007846,To be Run On Staging,In the US a cash refund reaches QuickBooks as before Ship To,Not run yet,,,
+697901,10007846,To be Run On Staging,In the US a cash refund reaches QuickBooks as before Ship To,"Run, being checked",,,
 786630,10008145,Stefan's check list,Pressing Enter in the Ship To list keeps the address already chosen,Not run yet,,,
