@@ -1,6 +1,8 @@
-{panel:title=PASSED SO FAR: everything except one check|borderColor=#14823C|titleBGColor=#D9F2E0|bgColor=#F3FBF5}
-Tested on Staging ([staging.portal.shopview.com|https://staging.portal.shopview.com]) on 28 and 29 December 2026. Nothing failed. The one open check is impersonating a customer from the portal's Team Tools; I need the permission asked for in the comment above.
+{panel:title=WHAT PASSED|borderColor=#14823C|titleBGColor=#D9F2E0|bgColor=#F3FBF5}
+Everything that passed is in this comment. The one thing still open is in the last comment below.
+Tested on Staging ([staging.portal.shopview.com|https://staging.portal.shopview.com]) on 28 and 29 December 2026. Nothing failed.
 {panel}
+_Updated on 29 December 2026: the results are now in this comment, and the open item is in the last one._
 
 *What this means:* when a shop deactivates or deletes a staff member, or takes the Customer Portal permission off their role, that person loses the shop's portal on their next click or refresh. Before, they still saw every customer's invoices.
 
@@ -24,5 +26,15 @@ h3. What I checked
 |7|Former staff who are also customers|{color:#14823C}*PASSED*{color}: they stay signed in and see only their own company|
 |8|One of a customer's two companies turns off portal access|{color:#14823C}*PASSED*{color}: its invoices, estimates and requests close; the other company still works|
 |9|A customer of two shops|{color:#14823C}*PASSED*{color}: each shop shows only its own requests, and a shop that turned access off is gone from the list|
-|10|Impersonate staff from the ShopView Team Tools|{color:#14823C}*PASSED*{color}: active staff open the portal in the right shop, deactivated staff are refused|
-|11|Impersonate a customer from the portal's Team Tools|{color:#B25E00}*NOT CHECKED YET*{color}: waiting for the permission|
+|10|Impersonate staff from the ShopView Team Tools|{color:#14823C}*PASSED*{color}: active staff open the portal in the right shop, deactivated staff can't be impersonated|
+
+h3. Impersonating from the portal's Team Tools: passed on a test copy
+
+I can't click *Impersonate* on Staging yet (see the last comment). So I ran the portal's merged code on a separate test copy with its own test data. This part was *not* done on the Staging site.
+
+||Who is impersonated||Before the fix||With the fix||
+|Active customer, clicked at shop A, then at shop B|Opens in the clicked shop|{color:#14823C}*PASSED*{color}: opens in the clicked shop|
+|Active staff member|Opens, sees all invoices|{color:#14823C}*PASSED*{color}: opens, sees all invoices|
+|Deactivated staff member who isn't a customer|Opened and saw all invoices|{color:#14823C}*PASSED*{color}: refused, "Staff ST1 does not have portal access. Enable portal access on their contact record first."|
+|Deleted staff member who isn't a customer|Opened and saw all invoices|{color:#14823C}*PASSED*{color}: refused with the same message|
+|Deactivated staff member who is also a customer|Opened and saw all invoices|{color:#14823C}*PASSED*{color}: opens as a customer, sees only their own company's invoice|

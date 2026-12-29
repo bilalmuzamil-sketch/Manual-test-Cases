@@ -6916,3 +6916,12 @@ Helpers: `build/sv14855-portal-staff-access-2026-12-28/scripts/` (`kit.py` signs
 - **The portal has its own Team Tools:** staging.teamtools.portal.shopview.com, separate Google sign-in from staging.teamtools.shopview.com. Impersonating a portal user is only there, and needs the permission "Can Impersonate" on your user (Nemanja Djuric and Viktoria Videnovic can grant it). Ask for the sign-in AND the permission at the START.
 - After a sign-out test, wait: it takes about 1.5 s after the click.
 - **Production roles page:** `/administration/roles-permissions`; staff `/administration/staff` (row pencil, Role, Save & Close). Production and Staging sign a person out at the first click after their role changes.
+
+### §CC — Can't reach a screen? Run the real code on a test copy (proven 29 Dec 2026, Customer Portal)
+For a check behind a permission or sign-in nobody can give right now. It is a second-best: say in the ticket that it wasn't done on Staging.
+1. `git archive HEAD | tar x` into scratch, never inside the cloned repo. Portal: PHP 8.5 from the ondrej PPA (Launchpad is reachable), `composer install --no-scripts` after removing `laravel/nova` from composer.json and composer.lock.
+2. Paid package missing: preload `nova_stub.php` (`php8.5 -d auto_prepend_file=...`), drop its provider from bootstrap/providers.php, add a migration for its `action_events` table. Files: `build/sv14855-portal-staff-access-2026-12-28/local-run/`.
+3. Run the project's own tests for the area with `vendor/bin/pest`, then an own test that prints what a person would see at each step.
+4. **Always run the same own test on the code before the fix.** If it doesn't fail there, it proves nothing.
+5. CI results of a commit: `gh api repos/<owner>/<repo>/commits/<sha>/check-runs`.
+Never copy the private code into this public repository.

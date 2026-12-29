@@ -36,3 +36,10 @@ Asked Stefan V. and Nemanja in comment 85121, ticket moved to Blocked. Reminder 
 ## 29 Dec 05:06 UTC
 Permission not granted yet. The QA lead is waiting on this ticket, so an interim results comment (what passed, one check open) is prepared; it is not an overall PASSED. Reminder every hour for the permission.
 Posted 85122 (results so far, 11 rows, 2 pictures, sizes read back 720x683 and 720x608). When part 5 is done: edit 85122 to the final verdict with a dated note.
+
+## Part 5 on a test copy of the merged code (29 Dec 05:10 to 05:16 UTC)
+The permission can't be self-granted, so the real code was run locally: develop 189d3b48 (app/ identical to the repo), PHP 8.5, in-memory database, a stand-in for the paid Nova package (only passes values through).
+- The portal's own tests: impersonation 22 of 22, StaffAccessTest 33 of 33. CI on the same commit: success.
+- Own test, click > link > page: customer opens in shop A or B as clicked; active staff open; deactivated and deleted staff refused with "... does not have portal access. Enable portal access on their contact record first."; deactivated staff who is a customer sees only their own invoice.
+- Control on the code before the fix (b0d5372f): deactivated, deleted and staff+customer all opened with all invoices. So the test can fail.
+Comments reordered at the QA lead's request: 85121 = what passed, 85122 = what is still open (the click on Staging). Ticket Blocked.
