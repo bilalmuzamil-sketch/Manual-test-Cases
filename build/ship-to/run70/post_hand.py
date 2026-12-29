@@ -1,7 +1,7 @@
 """post_hand.py — 24 Dec 2026: post one hand-written Blocked/Retest result with annotated pictures into TMS run 70 (Rules 112/130/132/135/148).
 Usage: python3 post_hand.py hand/<case>.json [--dry]   {"case","status":2,"lines":[…],"pics":[{"src","title","marks":["x,y,w,h:bad:text"]}]} — marks in the source picture's own pixels."""
 import json, os, subprocess, sys
-H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f'{H}/../../..'); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'; LED = f'/tmp/claude-0/shipto/r29-results/posted-hand-r29.json' if os.environ.get('ST_ROUND') == 'r29' else f'{H}/results/posted-hand.json'
+H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f'{H}/../../..'); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'; LED = f"/tmp/claude-0/shipto/{os.environ['ST_ROUND']}-results/posted-hand-{os.environ['ST_ROUND']}.json" if os.environ.get('ST_ROUND') else f'{H}/results/posted-hand.json'
 def c(a): r = subprocess.run(['curl', '-s', '--max-time', '90', '-H', f'Authorization: Bearer {T}', '-H', 'Accept: application/json'] + a, capture_output=True, text=True); return json.loads(r.stdout or '{}')
 led = json.load(open(LED)) if os.path.exists(LED) else {}; item = {str(i['case_id']): i['id'] for i in json.load(open(f'{H}/items.json'))}
 for f in [a for a in sys.argv[1:] if not a.startswith('--')]:

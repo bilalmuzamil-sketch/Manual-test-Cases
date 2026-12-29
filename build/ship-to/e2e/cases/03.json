@@ -1260,7 +1260,7 @@
   ],
   "steps": [
    "Open work order ST-S3-29 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X.",
-   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Tap the pencil at the top right of the box with the work order's number, then look at the Customer card.",
    "Tap the \"Ship To\" field.",
    "Tap \"Add Address\"."
   ],
@@ -2735,6 +2735,276 @@
    ],
    "10": [
     "The list shows \"ST-SM-13 Yard\" only."
+   ]
+  }
+ },
+ {
+  "id": "10008380",
+  "item": "786860",
+  "title": "Keep This Address saves the customer's own address on a work order",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V43-11 Shop\", whose own address is 4311 Bernard Avenue, Kelowna, British Columbia V1Y 4B2, Canada, with no Address 2 and no saved Ship To addresses.",
+   "Have an Estimate work order for \"ST-V43-11 Shop\" created for this test (work order ST-V43-11)."
+  ],
+  "steps": [
+   "Open work order ST-V43-11 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-11 Front Gate\" in Name.",
+   "Type \"4311 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 4B2\" in ZIP/Postal Code.",
+   "Make sure \"Save to this customer's Ship To addresses\" is ticked.",
+   "Click \"Save\".",
+   "Click \"Keep This Address\".",
+   "Reload the page.",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-11 opens and its \"Ship To\" field reads \"This customer\"."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "The \"Add Address\" window opens."
+   ],
+   "4": [
+    "Name shows \"ST-V43-11 Front Gate\"."
+   ],
+   "5": [
+    "Address 1 shows \"4311 Bernard Avenue\"."
+   ],
+   "6": [
+    "City shows \"Kelowna\"."
+   ],
+   "7": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "8": [
+    "ZIP/Postal Code shows \"V1Y 4B2\"."
+   ],
+   "9": [
+    "The box is ticked."
+   ],
+   "10": [
+    "The question \"This is the customer's own address. Use This customer instead?\" shows, with \"Keep This Address\" and \"Use This Customer\"."
+   ],
+   "11": [
+    "The window closes and the \"Ship To\" field reads \"ST-V43-11 Front Gate\"."
+   ],
+   "12": [
+    "The \"Ship To\" field still reads \"ST-V43-11 Front Gate\"."
+   ],
+   "13": [
+    "\"ST-V43-11 Front Gate\" is in the list as a saved address of the customer."
+   ]
+  }
+ },
+ {
+  "id": "10008381",
+  "item": "786861",
+  "title": "Editing a one-off Ship To into the customer's own address asks first",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V43-12 Shop\", whose own address is 4312 Bernard Avenue, Kelowna, British Columbia V1Y 4B3, Canada, with no Address 2.",
+   "Have an Estimate work order for \"ST-V43-12 Shop\" created for this test with a one-off Ship To (not saved to the customer) \"ST-V43-12 Site\" at 5312 Bernard Avenue, Kelowna, British Columbia V1Y 4B3 (work order ST-V43-12)."
+  ],
+  "steps": [
+   "Open work order ST-V43-12 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V43-12 Site\".",
+   "Change Address 1 to \"4312 Bernard Avenue\".",
+   "Click \"Save\".",
+   "Click \"Use This Customer\".",
+   "Reload the page."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-12 opens and its \"Ship To\" field reads \"ST-V43-12 Site\"."
+   ],
+   "2": [
+    "The one-off row \"ST-V43-12 Site\" shows an edit icon."
+   ],
+   "3": [
+    "The \"Edit Address\" window opens."
+   ],
+   "4": [
+    "Address 1 reads \"4312 Bernard Avenue\"."
+   ],
+   "5": [
+    "The question \"This is the customer's own address. Use This customer instead?\" shows, with \"Keep This Address\" and \"Use This Customer\"."
+   ],
+   "6": [
+    "The window closes and the \"Ship To\" field reads \"This customer\"."
+   ],
+   "7": [
+    "The \"Ship To\" field still reads \"This customer\"."
+   ]
+  }
+ },
+ {
+  "id": "10008382",
+  "item": "786862",
+  "title": "On a part sale, adding the customer's own address asks to use This customer",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Part sales → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V43-13 Shop\", whose own address is 4313 Bernard Avenue, Kelowna, British Columbia V1Y 4B4, Canada, with no Address 2, and a saved Ship To address \"ST-V43-13 Yard\" at 5313 Bernard Avenue, Kelowna, British Columbia V1Y 5B4.",
+   "Have an open part sale for \"ST-V43-13 Shop\" created for this test whose Ship To is \"ST-V43-13 Yard\" (part sale ST-V43-13)."
+  ],
+  "steps": [
+   "Open part sale ST-V43-13 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-13 Same\" in Name.",
+   "Type \"4313 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 4B4\" in ZIP/Postal Code.",
+   "Click \"Save\".",
+   "Click \"Use This Customer\".",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Part sale ST-V43-13 opens and its \"Ship To\" field reads \"ST-V43-13 Yard\"."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "The \"Add Address\" window opens."
+   ],
+   "4": [
+    "Name shows \"ST-V43-13 Same\"."
+   ],
+   "5": [
+    "Address 1 shows \"4313 Bernard Avenue\"."
+   ],
+   "6": [
+    "City shows \"Kelowna\"."
+   ],
+   "7": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "8": [
+    "ZIP/Postal Code shows \"V1Y 4B4\"."
+   ],
+   "9": [
+    "The question \"This is the customer's own address. Use This customer instead?\" shows, with \"Keep This Address\" and \"Use This Customer\"."
+   ],
+   "10": [
+    "The window closes and the \"Ship To\" field reads \"This customer\"."
+   ],
+   "11": [
+    "\"ST-V43-13 Same\" was not added to the list."
+   ]
+  }
+ },
+ {
+  "id": "10008390",
+  "item": "786863",
+  "title": "On a work order, an address someone else just saved is refused with a message",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V43-21 Shop\", in Canada, with no saved Ship To addresses.",
+   "Have an Estimate work order for \"ST-V43-21 Shop\" created for this test (work order ST-V43-21).",
+   "The second browser tab plays the other user."
+  ],
+  "steps": [
+   "Open work order ST-V43-21 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-21 Mine\" in Name.",
+   "Type \"4321 Main Street\" in Address 1.",
+   "Type \"Vernon\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1T 5B3\" in ZIP/Postal Code.",
+   "Make sure \"Save to this customer's Ship To addresses\" is ticked, and leave the window open.",
+   "In a second browser tab, open the customer page of \"ST-V43-21 Shop\" and click the edit icon at the top right of the customer card.",
+   "In the second tab, click the \"Ship To\" field, then \"Add Address\".",
+   "In the second tab, type \"ST-V43-21 Theirs\" in Name.",
+   "In the second tab, type \"4321 Main Street\" in Address 1.",
+   "In the second tab, type \"Vernon\" in City.",
+   "In the second tab, pick \"British Columbia\" in State/Province.",
+   "In the second tab, type \"V1T 5B3\" in ZIP/Postal Code.",
+   "In the second tab, click \"Save\" in the Add Address window.",
+   "In the second tab, click \"Save\" in the Edit Customer window.",
+   "Back in the first tab, without reloading, click \"Save\" in the Add Address window.",
+   "Change Address 1 to \"5321 Main Street\".",
+   "Click \"Save\".",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-21 opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "The \"Add Address\" window opens."
+   ],
+   "4": [
+    "Name shows \"ST-V43-21 Mine\"."
+   ],
+   "5": [
+    "Address 1 shows \"4321 Main Street\"."
+   ],
+   "6": [
+    "City shows \"Vernon\"."
+   ],
+   "7": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "8": [
+    "ZIP/Postal Code shows \"V1T 5B3\"."
+   ],
+   "9": [
+    "The box is ticked."
+   ],
+   "10": [
+    "The Edit Customer window opens in the second tab."
+   ],
+   "11": [
+    "The \"Add Address\" window opens in the second tab."
+   ],
+   "12": [
+    "Name shows \"ST-V43-21 Theirs\"."
+   ],
+   "13": [
+    "Address 1 shows \"4321 Main Street\"."
+   ],
+   "14": [
+    "City shows \"Vernon\"."
+   ],
+   "15": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "16": [
+    "ZIP/Postal Code shows \"V1T 5B3\"."
+   ],
+   "17": [
+    "The Add Address window closes."
+   ],
+   "18": [
+    "The window closes: \"ST-V43-21 Theirs\" is saved."
+   ],
+   "19": [
+    "A red message at the bottom right reads \"Already saved as ST-V43-21 Theirs\".",
+    "The same words show in red in the Add Address window, which stays open."
+   ],
+   "20": [
+    "Address 1 reads \"5321 Main Street\"."
+   ],
+   "21": [
+    "The window closes and the \"Ship To\" field reads \"ST-V43-21 Mine\"."
+   ],
+   "22": [
+    "The list shows both \"ST-V43-21 Mine\" and \"ST-V43-21 Theirs\"."
    ]
   }
  }

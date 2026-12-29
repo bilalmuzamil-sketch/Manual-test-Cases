@@ -1,0 +1,3 @@
+// plain-of · prints how the engine reads the set-up lines of some tests (no browser). IDS=…, SECT=…
+import { test } from '../../../bill-to/e2e/fixtures/test.js'; import { plain, type Case } from '../engine.js'; import '../rules.js'; import * as J from '../jobs.js'; import fs from 'fs'; import path from 'path';
+test('plain', () => { for (const f of (process.env.SECT || '11').split(',')) for (const c of JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'cases', f + '.json'), 'utf8')) as Case[]) if ((process.env.IDS || '').split(',').includes(String(c.id))) { console.log('##', c.id); for (const p of plain(c).pre) console.log('  ', p, ' => ', JSON.stringify((J as any).read ? (J as any).read(p) : Object.keys(J))); } });

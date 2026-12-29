@@ -3,10 +3,11 @@
 H=$(cd "$(dirname "$0")" && pwd); TAG=$1; IDS=$2
 python3 - "$H" "$IDS" > /tmp/claude-0/shipto/lanes-$TAG.txt <<'P'
 import json,glob,os,sys,collections
-h,ids=sys.argv[1],sys.argv[2].split(); g=collections.defaultdict(list)
+h,ids=sys.argv[1],sys.argv[2].split(); g=collections.defaultdict(list); done=set()
 for f in sorted(glob.glob(h+'/cases/*.json')):
     for c in json.load(open(f)):
-        if c['id'] in ids:
+        if c['id'] in ids and c['id'] not in done:   # 29 Dec 2026: a test that stands in its own section AND in an old proposal file (93, 97) runs once, from its own section
+            done.add(c['id'])
             solo=any('Require Review Before Completion' in t and 'off' in t for t in c['pre']) or any('Legacy invoice layout' in t and ' on ' in t for t in c['pre'])
             g[(os.path.basename(f)[:2],solo)].append(c['id'])
 par=[]; so=[]

@@ -574,3 +574,11 @@
 - **One sign-in value opens Staging and every QA site:** when a site answers 401 with its own file, try the newest value of another site (`/tmp/qa-cookies/staging-sso.txt`) before asking for a new one. 302 to sleep.qa = asleep (L0992).
 - In search words: prove a performance fix, before and after pictures, same number of taxes, QA site sign-in expired but Staging works.
 
+
+## L1019 — 2026-12-29 — Preparing the next full round while testing is paused: make the round's files, prove no test is missing, new status page, newest wording in the run
+**Tags:** #preparation #whole-run-again #green-signal #status-page #run-version #ship-to #technician-production
+- **The QA lead's order:** "Keep the testing paused and wait for my green signal but be ready to do it at fastest speed without missing or skipping anything". So before the signal: words read fresh, scripts brought in line, plan proved, page made, one start command with `--check`; nothing runs, nothing is posted.
+- **Ship To:** `ship-to/stg/make_round.py` makes a new round from the last one, `stg/plan_check.py` proves every test of the run is in the plan (549 of 549), `stg/start_round.sh r30 4` starts everything; a test that stands in two lists runs only once, from its own section (`lanes_new_tester.sh`).
+- **A run can show OLD words** after another session rewords tests (309 of 443 in run 90): `testing-tools/run_update_versions.py --run N` lists them, `--apply` brings the run to the newest wording and compares every result before and after. It changes no test case.
+- **A new status page from an old one:** artifacts tool create_from_type with the Dashboard type (title "Data"), upload the CSV files, then db_write_files with four documents (dash/meta, datasets/tests, datasets/tickets, files/index.html = {"text": page}); look at it with `look_dashboard.py` (run with /usr/bin/python3). Documents kept in `ship-to/report/final/docs` and `technician-production-run/final/docs`.
+- In search words: be ready for the green signal, prepare the next full run, test run shows the old wording of a test, update tests in the run to the latest version, make a new status page.

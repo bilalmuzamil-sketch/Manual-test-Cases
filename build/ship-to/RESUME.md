@@ -1,13 +1,13 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
-## 29 Dec 2026, 07:50 UTC: PAUSED on the QA lead's word ("Save the state and Pause here, let me prepare a few things first and then you can resume")
-**His order (29 Dec 07:35 UTC), not started:** run ALL Ship To tests again as the FINAL run before the release, with a NEW status page ("Ship To final tests before release"), at the same time as all Technician Production tests, each job with its own workers.
-**Done:** 10005698, 10006539, 10007902 saved as Passed on his yes (results 123909 to 123911): the second run is 545 of 545 Passed; page Bk8f1iJd… refreshed data in report/repeat (uploaded, tests version 10; shows 545 Passed and the 4 new tests as not run; page shared with the company: uploads need shared_live "org").
-**To resume:**
-1. Needs from him: new sign-ins for Staging (and QA sites) and QuickBooks (all ended 29 Dec 07:40 UTC, every saved one tried: 401). Staging is now v26.52.4-487fd3d.
-2. Four NEW tests in run 70 (10008661 to 10008664) and wording changed by another session on 29 Dec (`run70/changes-1229/wording-changed-by-others.txt`): rebuild `e2e/cases/*.json` from the fresh `run70/sections`, correct the scripts where the words changed, make scripts for the four.
-3. Copy `stg/repeat-1229` to a new round (r30: marker r30.start, ST_ROUND=r30 in post_run70.py/post_hand.py/make_repeat_csv.py, new page artifact), snapshot of run 70 first, then a.sh, qb.sh, post_round.sh, b.sh. Method and traps: L1017 (10005769 without ST_WORKPLACE; never post by hand what the poster posts).
-4. At most 3 lanes for Ship To while Technician Production runs too (4 processors).
+## 29 Dec 2026, 08:10 UTC: FINAL RUN PREPARED (round r30), testing PAUSED until the QA lead's green signal
+**His words (07:47 UTC):** "Keep the testing paused and wait for my green signal but be ready to do it at fastest speed without missing or skipping anything". Order (07:35): run ALL Ship To tests again, new page "Ship To, final tests before release", at the same time as all Technician Production tests, each with its own workers.
+**Start (after the signal only):** `bash build/ship-to/stg/start_round.sh r30 4` (`--check` = only the checks: sign-ins, QuickBooks, 549 of 549 tests in the plan). It saves the state of run 70, brings the run to the newest wording, then runs a.sh, qb.sh, b.sh, post_round_r30.sh, save_round_r30.sh. 3 lanes when Technician Production runs beside it (`xargs -P`: SIGUSR2 = one lane fewer).
+**Watch:** `stg/round-r30/tick.sh`; pictures `eye.py`, design `run70/judge_design_r30.py`, QuickBooks `qb_fill_r30.py`, release day `release_day_r30.py`; by hand `r30_pairs.py`/`r30_hand.py` (ST_ROUND=r30); sections 13 and 20 by hand (`ST_SITE=staging ST_ROUND=r30 python3 post_run70.py 13`). Never post by hand what the poster posts (L1017).
+**Page:** https://claude.ai/artifact/PFhmkCPxh5ZbeaNkSKCvAc (slug b43696f0-658f-46a2-9ffa-d1b5e0ec7659); refresh: `report/final/refresh.sh`, upload both CSVs, update datasets/tests + datasets/tickets with if_version. Documents: `report/final/docs`.
+**New in this round:** the four new tests 10008661 to 10008664 have scripts (`e2e/rules42.ts`), reworded tests are in line with the scripts (`gaps.sh`), `stg/make_round.py` makes the files of a new round from the last one, `stg/plan_check.py` proves that no test is missing.
+**Sign-ins:** sent 07:47 UTC, last about a day; QuickBooks is kept open (`testing-tools/qbo/alive.sh`).
+**Before this:** second run 545 of 545 Passed (page Bk8f1iJd…, shared with the company: uploads need shared_live "org").
 
 ## 28 Dec 2026, 23:59 UTC: SECOND FULL RUN on Staging v26.52.4-8ce4030 FINISHED (his order 28 Dec 19:57)
 - 545 tests in the run (4 more are taken out): 542 Passed tonight, nothing failed. 3 ran and match but have no result of tonight, they wait for his answer: 10005698 + 10006539 (W90), 10007902 (W91; ready: `cd run70; ST_SITE=staging ST_ROUND=r29 python3 post_run70.py 13 --only 10007902`). Their older results stay Passed.
