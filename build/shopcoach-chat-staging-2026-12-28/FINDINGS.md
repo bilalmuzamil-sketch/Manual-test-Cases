@@ -268,3 +268,8 @@ Recall: ShopCoach batches, word rules, bug tool → used go.py/cap19/draw, playb
 - Spare part counted twice (10 of 14): see round7/t29.py. "No install" still billed 0.25 h (4 of 4): round7/t30.py.
 - SV-15157 comment: more fake parts (Load specification, Fill per system label).
 - Right: change of mind, undo, merge, headlights left/both, tires 4→8→6, approved/scheduled/ordered wordings, "asap/only/overdue".
+- Broken job names ("Replace remount fuel tank with new straps", "Both swap steer tires"; 11 of 16): round7/t31.py. Cause: lineTitle(), LineBuilderV2Assistant L1848-1865.
+- "Customer approved the starter only, add it" → "press Add 2 Lines" (9 of 10): round7/t32.py. Cause: addPlanHint, PlanSummary L322.
+- SV-15198 comment: outside work (dealer, tire shop, body shop) billed as ours. SV-15226 comment: "Price 2 steer tires".
+- Right: combine/split (12 of 14), long 6-message chats, lists and shorthand, tune up on 8 engines (EcoBoost, V10, J08E, DD8, A26, MaxxForce, 6.0 gas, 4HK1), two trucks in one message (it asks), "unless/if" (it asks).
+- One-offs not filed: combining pump + thermostat gave 9.5 h and 2 thermostats (S2-81436, not repeated); trailer work planned on the tractor's order (S2-81488).

@@ -1,0 +1,2 @@
+from draw import *
+shot('addonly',(868,940,2560,2470),'"The starter only", and the answer is "Add 2 Lines" (S2-81543)','The horn was not approved, but it stays ticked.',[('m',1)],[('r',2,{'badge_side':'left'}),('h',3,{'badge_side':'right'})],['1: the message: only the starter was approved.','2: ShopCoach says to press "Add 2 Lines".','3: the horn is still in the plan and ticked, so that button adds it too.'],'addonlyx.png','rv/ao')
