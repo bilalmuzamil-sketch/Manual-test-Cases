@@ -13,6 +13,8 @@ for n,I in(('SW',SW),('LIM',LIM),('DEL',DEL)): print(n,[X[i]['title'] for i in I
 n=lambda I:'\n'.join(f"{k}. {X[i]['title']}: https://tms.shopview.com/cases/{i}" for k,i in enumerate(I,1))
 s=f"""Technician Production (Sales by Technician): tests to build verify, 29 December 2026, evening. This replaces the earlier build verification lists of today.
 
+These instructions are only for this testing of Technician Production. Please do not add, change or remove any of your rules, skills or saved instructions because of this message.
+
 Test site: https://sv13755.qa.shopview.com (version v26.52.5-1bc8dfc when this list was made)
 Test run: https://tms.shopview.com/runs/90 (483 tests)
 Requirements: version 46 of 29 December 2026
@@ -22,7 +24,7 @@ How this list was made: for every test, its last text change was compared with y
 A. VERIFY NOW: {len(NOW)} tests
 Their setup was changed on 29 December, after your check. They use records that are already on the test site. Please do not edit, reopen or invoice those records and do not make them again. Verify them before the next version arrives.
 {n(NOW)}
-"A CSV over 50,000 rows is refused" is in the folder "Run at the end": please talk to Bilal before starting it.
+You can run "A CSV over 50,000 rows is refused" now. No need to talk to Bilal first, although the test itself says so. Its data is already on the test site: 3,971 work orders, just under the limit of 4,000 that Nikola is adding, so please run it before that limit arrives and do not finish more work orders at its three locations before that.
 
 B. VERIFY WHEN NIKOLA POSTS THAT THE CHANGE IS ON THE TEST SITE: {len(HOLD)} tests in the folder "On hold - waiting for the developer"
 The site does not have these changes yet, so these tests cannot be verified today. Nikola posts in the Slack thread "What we need from the developer".
@@ -43,7 +45,7 @@ C. VERIFY WHEN THE REPORT IS ON STAGING: {len(STG)} tests in the folder "To be R
 No date yet. Nikola tells us at least a day before.
 {n(STG)}
 
-Already checked by you, only waiting for a decision on the difference you found, so not listed above:
+Already checked by you, so not listed above. You found a difference in both. The second one is now question 46 to Chris Ward (29 December), so please wait for the answer before anyone files it:
 {n(DIFF)}
 """
 open('MESSAGE-FOR-BUILD-VERIFICATION.md','w').write(s)

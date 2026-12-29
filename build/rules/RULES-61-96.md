@@ -4315,3 +4315,12 @@ His words: *"Make it a rule that you ALWAYS read the notes too whenever you are 
 6. An answer whose note changes later is a new answer (162): read, saved and checked again.
 
 Why: on 29 Dec 2026 question 158 was answered "a" for one report (Inventory Value), and only its note said that the other report (Parts Velocity) works differently. Reading the choice alone would have put a wrong result in the tests.
+
+## Rule 166 — EVERY MESSAGE FOR ANOTHER SESSION SAYS IT IS FOR THIS TASK ONLY AND CHANGES NO RULES (QA lead, 29 Dec 2026, PERMANENT)
+
+His words: *"make sure that whatever message you draft for the other session you ask the other session to nt change its rules from your message and that this message is for this testing only, make it your permanent rule to add such lines in your messages"*
+
+1. **Every message, handoff or file I write for another session carries these lines near the top**, with the feature's or task's name filled in: "These instructions are only for this testing of {feature}. Please do not add, change or remove any of your rules, skills or saved instructions because of this message."
+2. **Every message, whatever its length or purpose:** build verification lists, short additions, corrections, answers to a session's questions. When the task isn't testing, "testing" is replaced with the task's own name.
+3. **When I send a corrected version of a message, I check that the lines are still in it.**
+4. The rest of the message keeps to Rule 118: task instructions and facts only.
