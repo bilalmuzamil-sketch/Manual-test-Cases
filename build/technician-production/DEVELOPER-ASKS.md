@@ -6,13 +6,15 @@ Post in it: `chat.postMessage` with channel C0D0689QH8F, thread_ts 1798525569.92
 
 | # | Asked | What | Waiting tests | State |
 |---|---|---|---|---|
-| 1 | 29 Dec | Invoiced work order at location TP S4 with a $40.00 labor fee not tied to a line; two lines on TP-S5-53 Rate-A ($300.00) and TP-S5-53 Rate-B ($100.00); technician TP-S5-53 Ana. When it is there: put its number, location and invoice date in the test (it opens on "This month", so from January it needs a date step); ask before the write | https://tms.shopview.com/cases/10008596 | open |
+| 1 | 29 Dec | Invoiced work order at location TP S4 with a $40.00 labor fee not tied to a line; two lines on TP-S5-53 Rate-A ($300.00) and TP-S5-53 Rate-B ($100.00); technician TP-S5-53 Ana. When it is there: put its number, location and invoice date in the test (it opens on "This month", so from January it needs a date step); ask before the write | https://tms.shopview.com/cases/10008596 | **withdrawn 29 Dec**: we made it ourselves (work order S13755-20874, TP S4); Nikola told in the thread |
 | 2a | 29 Dec | Word when the reopened-lines change is on the test site | 10008397 to 10008401, 10008592, 10008593 | open |
 | 2b | 29 Dec | Word when the dash in Billed Labor Rate is on the test site | 10008651 | open |
 | 2c | 29 Dec | Word when the SV-15130 fix is on the test site | 10008394, 10008395 | open |
-| 3 | 29 Dec | At least a day's notice before the report goes to staging | the 39 tests in "To be Run On Staging" (folder 10000232) | open |
+| 3 | 29 Dec | At least a day's notice before the report goes to staging | the 35 tests in "To be Run On Staging" (folder 10000232) | open |
 
 Also asked by the QA lead himself, in the channel and in this thread (29 Dec): Accounting Hub on sv13755. Open. Not needed by a Technician Production test of ours.
 
 
 29 Dec 2026, later: the 11 tests of rows 1, 2a, 2b and 2c were moved to the folder "On hold - waiting for the developer" (10000267) on the QA lead's order. When an item arrives: ask him, then move its tests back to their story folder (`tms-2026-12-29b/moved.json` holds where each came from).
+
+29 Dec 2026, 08:40 UTC: 10008596 left "On hold" for Story 5; 10 tests stay there (rows 2a, 2b, 2c).
