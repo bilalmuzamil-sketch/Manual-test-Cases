@@ -21,3 +21,6 @@ Staging 28 Dec (SV-15020 comment): the very long address puts the phone on a thi
 
 ## 10005682 (new work order without an asset takes the customer's default)
 The New Work Order window makes Asset required (checked by the build verification session 23 Dec; the 14 Dec code says the same), so nobody can do its step. Proposed to the QA lead: retire it like the other three.
+
+## Done 29 Dec with the QA lead's yes
+10008661 to 10008664 created and in run 70 (553 tests); 10005682 marked retired.
