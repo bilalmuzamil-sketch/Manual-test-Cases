@@ -188,3 +188,6 @@ Mistake of mine: two batches reused old work order names, so the messages went i
 - A new line is sometimes named "Add a grease job" / "Add coolant flush" (2 of 6): wording only, hours normal.
 
 **Filed (fourth): SV-15197** hours typed for a job are dropped when the message has a word like "total", "cap", "budget" or "engine hours": 12 of 12 (S2-76638, 76660, 76661, 76664 to 76672); 5 of 5 kept without the word (76657, 76658, 76659, 76662, 76663). Cause: OTHER_HOURS_PATTERN, checked against the whole message. PR #65 still does this for one job. Annotation check: 4 marks, all viewed full size, clean.
+
+**Filed (fifth): SV-15198** a job mentioned for another visit or another shop is added to today's plan, ticked: added in 9 of 13, asked about in 1 (S2-76677, 76685, 76687, 76688, 76690 to 76698). Annotation check: 4 marks, all viewed full size, clean.
+Passed: "Delete the DPF cleaning / line / diagnosis" takes the draft off (4 of 4, S2 numbers tk_1 to tk_4 = 76681 to 76684); PM service on one line; steer tires with sizes; weld; batteries with cable ends; 8 drive tires in 3 h; bulbs only; two air leaks; rebuild calipers with kits; oil 44 quarts of 15W-40, "2 more quarts", double the coolant, RTV instead of the gasket, forward rear axle only, put the starter back, drop the older truck add-on.
