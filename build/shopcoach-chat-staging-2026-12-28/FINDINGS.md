@@ -518,3 +518,14 @@ Recall: main flow, AI Analyze, Story → round 3, line 90; QA plan QA-01 to QA-3
 - Outside ShopCoach: the work order's Lines tab shows a line total of 2 x $149.95 as "$299.9" instead of "$299.90" (83184, round31/mf2.png). No ticket found. Not filed; reported to the QA lead.
 
 Next (round 32): inspection finding to a line (QA-34) on the new version; two units with the same number; ShopCoach on a phone in landscape and at tablet width (1024); keyboard only (Tab, Escape); long chat with 20 messages on the new version. Prefixes used up to ij_; next ik_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 32 (29 December 2026; app v26.52.5-e27884c, ShopCoach develop af3b06e)
+Recall: combine, customer supplied → SV-15278, 15255, 15293, 15142, 15296.
+- **SV-15278 (Mudassir's), comment with picture:** combining brings back a part left out on purpose, 9 of 9: customer's own part named after the plan was made (83212, 83221, 83223, 83225, 83231, 83232, 83233), part removed by hand (83229, 83230). Added on 83232: his own headlight is on the order. Named in the first message it stays off (83222, 83224).
+- Splitting a combined draft: hours set by message (2 h) became 0.5 h (83212) = SV-15293.
+- Screen sizes with an open plan: 1440, 1025, 1023, 768, 844x390, 667x375, 320: nothing cut off, Add and the reply box always reachable (83207).
+- Keyboard only: message, plan, every control, Add with Enter, Escape closes: right, all controls have a name (83209). The chat opens without the cursor in the message box; not promised anywhere, not filed.
+- 20 messages in one chat: 19 answered right; the plan lost two details on combine and split (above).
+- Inspection builder: no code change in the new version, not repeated.
+
+Next (round 33): the same "left out on purpose" idea in other changes: rename, "left side only", re-estimate, answer to a guess, Undo, "do the same for ...", adding work to the line (customer's part, removed part, unticked draft). Prefixes used up to in_; next io_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
