@@ -15,7 +15,7 @@ for n in range(1,10):
         for k in x.get('keep_after_all') or []: keep[k['from']]=k['why']
         for k in x.get('covers') or []: cov[k['from']].append((x['key'],k.get('step')))
     if os.path.exists(f'out/G{n}-new.json'): NEW+=json.load(open(f'out/G{n}-new.json'))
-exec(open('extra.py').read())
+exec(open('extra.py').read()); exec(open('apply_checks.py').read())
 inv={str(d['tms_id']):k for k,d in D.items() if d['tms_id']}; keep={inv.get(str(k),k):v for k,v in keep.items()}; cov={inv.get(str(k),k):v for k,v in cov.items()}
 drop={k:d for k,d in D.items() if k not in keep}
 for k,d in drop.items():

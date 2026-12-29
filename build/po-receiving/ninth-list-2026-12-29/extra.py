@@ -40,11 +40,36 @@ s=s.replace('PR-INV-60','PR-N9-4-01').replace('PR-INV-060','PR-N9-4-01').replace
 c=json.loads(s); c.update(key='PR-N9-4-01',tms_id=None,tail='',changed='Canada twin of the US test.',covers=[],keep_after_all=[])
 c['preconditions']=[p.replace('with no default tax','with 5% tax').replace('for $105.00, unpaid','for $105.00 ($100.00 + $5.00 tax), unpaid').replace('for $105.00, sent to','for $105.00 ($100.00 + $5.00 tax), sent to') for p in c['preconditions']]; NEW.append(c)
 # the last quoter: its own staging test on a record made before the deployment
-NEW.append({'key':'PR-N9-8-02','tms_id':None,'title':'On staging, a quoted part at release takes the user who quoted it','folder':'To be Run On Staging','refs':'SV-13715 (S1-R22)','automation':B[K[10006701]]['automation'],'changed':'Nobody checked the last quoter yet.','pictures_add':[],
- 'preconditions':['Use staging.',"Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",'Every record below is at your active location.','QUOTED-RECORD','Start on the Parts page (top menu "Parts").'],
- 'steps':['Click "Tasks" under "Supply Chain" in the Parts left navigation.','Click the tab that lists the part.','Click the "Assignee" chip.','Tick "PR-S1-133 Quoter".','Type "PR-S1-133" in Search.'],
- 'expected':[{'step':1,'results':['Tasks opens on the "Requested" tab.']},{'step':2,'results':['The tab opens.']},{'step':3,'results':['The menu opens.']},{'step':4,'results':['The chip reads "Assignee: PR-S1-133 Quoter".']},{'step':5,'results':['The "PR-S1-133 Quoted" group is listed.']}]})
+QUOTED=json.load(open('../staging-seed-2026-12-29/PR-S1-133/record.json'))['work_order'] if os.path.exists('../staging-seed-2026-12-29/PR-S1-133/record.json') else 'NUMBER-TO-COME'
+NEW.append({'key':'PR-N9-8-02','tms_id':None,'title':'On staging, a quoted part at release takes the user who quoted it','folder':'To be Run On Staging','refs':'SV-13715 (S1-R22)','automation':B[K[10006701]]['automation'],'changed':'No test looked at the user who quoted the part.','pictures_add':[],
+ 'preconditions':['Use staging.',"Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.","Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",'Every record below is at your active location.','Use the work order for customer "PR-S1-133 Quoted" (%s) whose part "PR-S1-133-BELT" (vendor "PR-S1-133 Vendor"), on an approved line, was quoted by user "PR-S1-133 Quoter" on staging before the feature was deployed there and has not been ordered since.'%QUOTED,'Start on the Parts page (top menu "Parts").'],
+ 'steps':['Click "Tasks" under "Supply Chain" in the Parts left navigation.','Click the "Auth To Order" tab.','Click the "Assignee" chip.','Tick "PR-S1-133 Quoter".','Type "PR-S1-133" in Search.'],
+ 'expected':[{'step':1,'results':['Tasks opens on the "Requested" tab.']},{'step':2,'results':['The tab opens.']},{'step':3,'results':['The menu opens.']},{'step':4,'results':['The chip reads "Assignee: PR-S1-133 Quoter".']},{'step':5,'results':['The group of work order %s, with "PR-S1-133-BELT", is listed.'%QUOTED]}]})
 # Rule 141: dates are judged at midday, in the location's own time zone
 MID="Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen."
 for k in ('PR-S11-23','PR-S13-17','PR-S13-59','PR-S13-71','PR-S13-101'): grab(k)['preconditions'].insert(1,MID)
 for x in G['PR-S1-145']['expected']: x['results']=[r.replace('The hose still shows as two parts','The hose shows as two parts again') for r in x['results']]
+import sys; sys.path.insert(0,'.'); import rights
+for k in ('PR-S14-03','PR-S17-20','PR-S18-23','PR-S18-27'):
+    d=grab(k); n=rights.needs(d)
+    if n is not None: d['preconditions'][n]=rights.fix(d['preconditions'][n]); why(k,"The sign-in now names 'Work orders → View', which opening the work order needs.")
+# the work order's own Audit Log needs Work orders -> Create & Edit (PO ruling of 7 July on SV-7989)
+for k in 'PR-S1-93 PR-S1-132 PR-S5-06 PR-S5-30 PR-S5-37 PR-F6-3-16 PR-S11-05 PR-S11-39 PR-S11-44 PR-S11-46 PR-S13-118 PR-S13-123 PR-S14-46 PR-S15-22 PR-S15-23 PR-S15-27 PR-S15-28 PR-S15-31'.split():
+    d=grab(k); P=d['preconditions']; n=[i for i,p in enumerate(P) if re.match('(?i)sign in',p)][0]; p=P[n]; q=re.search(r"['\"](?=[A-Z][^'\"]*→)",p).group(0)
+    if 'Work orders → Create & Edit' in p: continue
+    v=f'{q}Work orders → View{q}'; new=f'{v}, {q}Work orders → Create & Edit{q}'
+    P[n]=p.replace(v,new,1) if v in p else p.replace(re.search(re.escape(q)+r"[A-Z][^'\"]*→",p).group(0),new+', '+re.search(re.escape(q)+r"[A-Z][^'\"]*→",p).group(0),1); why(k,"The sign-in now names 'Work orders → Create & Edit', which the work order's Audit Log needs.")
+
+# paying a vendor invoice starts on the vendor's Unpaid Invoices tab (the row menu of S13-R56 has no payment action)
+for k,v,inv_,a in (('PR-F8-3-19','PR-F8-3-19 Vendor','PR-F8-3-19-INV-A1','$20.00'),('PR-F8-3-37','PR-F8-3-37 Vendor','PR-F8-3-37-NEXT','$10.00')):
+    d=grab(k); cr=d['expected'][2]['results'][0].partition(' and lists credit ')[2]
+    d['preconditions'][0]=d['preconditions'][0].replace("'Invoicing & payments → Create & Edit'","'View and Manage AP/AR Data' and 'Invoicing & payments → Create & Edit'").replace("'See Financial Data' and 'View","'See Financial Data', 'View")
+    top=[('Click "Vendors" under "Supply Chain" in the Parts left navigation (top menu "Parts").','The Vendors list opens.'),('Click "%s".'%v,'The page of "%s" opens.'%v),('Click the "Unpaid Invoices" tab.','"%s" is listed with %s owed.'%(inv_,a)),('Tick "%s".'%inv_,'"%s" is ticked.'%inv_),('Click "New payment".','The payment window opens for %s%s'%(a,' and lists credit '+cr if cr else '.'))]
+    low=[(d['steps'][3],d['expected'][3]['results']),('Click "Make payment".',['The payment is recorded with no error message.']),('Click "Vendor Invoices" under "Supply Chain" in the Parts left navigation (top menu "Parts").',['The Vendor Invoices list opens and "%s" reads Paid.'%inv_])]+[(s_,x['results']) for s_,x in zip(d['steps'][5:],d['expected'][5:])]
+    L_=[(a_,[b_]) for a_,b_ in top]+low; d['steps']=[x[0] for x in L_]; d['expected']=[{'step':n,'results':x[1]} for n,x in enumerate(L_,1)]
+# a refused row stays open with typed details: close it before changing the tab
+d=grab('PR-F8-2-10'); d['steps'][9:9]=['Click the X on the row.','Click "Discard Part".']; d['expected'][9:9]=[{'step':0,'results':['"Discard this part?" opens.']},{'step':0,'results':['The row closes and no part is added.']}]
+for n,x in enumerate(d['expected'],1): x['step']=n
+# the question has "Change Quantity" and "Confirm Quantity"
+for k,n in (('PR-TP-B-01',7),('PR-TP-B-03',6)):
+    d=grab(k); d['title']=d['title'].replace('Cancel on','Change Quantity on'); d['steps'][n]='Click "Change Quantity".'; why(k,'The button of this question is "Change Quantity", not "Cancel".')

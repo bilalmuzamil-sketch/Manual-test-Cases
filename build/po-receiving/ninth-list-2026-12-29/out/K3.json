@@ -1,0 +1,409 @@
+{
+ "removed": [
+  {
+   "key": "PR-INV-020",
+   "verdict": "SAFE",
+   "into": "PR-S5-19",
+   "step": 1,
+   "line": "",
+   "why": "Step 1 proves the same result."
+  },
+  {
+   "key": "PR-S16-08",
+   "verdict": "SAFE",
+   "into": "PR-S5-24",
+   "step": 1,
+   "line": "",
+   "why": "Steps 1 and 2 prove it with a narrower role."
+  },
+  {
+   "key": "PR-INV-017",
+   "verdict": "SAFE",
+   "into": "PR-S5-28",
+   "step": 6,
+   "line": "",
+   "why": "Steps 1 to 6 prove the deletion of the work order and that its PO is gone."
+  },
+  {
+   "key": "PR-INV-019",
+   "verdict": "ADD",
+   "into": "PR-S5-29",
+   "step": 1,
+   "line": "The PO number in the warning is the work order's number.",
+   "why": "The removed test proves that the number in the warning is the work order's number. PR-S5-29 only shows it as [PO number]. Everything else is in its steps 1 to 4."
+  },
+  {
+   "key": "PR-INV-019-2",
+   "verdict": "SAFE",
+   "into": "PR-S5-30",
+   "step": 6,
+   "line": "",
+   "why": "Steps 1, 2 and 6 prove it."
+  },
+  {
+   "key": "PR-INV-019-3",
+   "verdict": "SAFE",
+   "into": "PR-S5-31",
+   "step": 4,
+   "line": "",
+   "why": "Steps 1 to 4 prove it."
+  },
+  {
+   "key": "PR-S16-14",
+   "verdict": "SAFE",
+   "into": "PR-S5-43",
+   "step": 5,
+   "line": "",
+   "why": "PR-S5-43 steps 1 to 7 prove the undo only. The ordering half is in PR-S1-08 steps 4 to 7, which must stay: \"Order\" on the row, the message with PO number, vendor and \"Open PO\", the part leaves Auth To Order and shows on Receive. The bar's \"Receive\" and \"Undo Placement\" are in PR-S2-47 step 12."
+  },
+  {
+   "key": "PR-F5-2-20",
+   "verdict": "SAFE",
+   "into": "PR-S5-62",
+   "step": 4,
+   "line": "",
+   "why": "Step 4 proves it (3 - 1 = 2)."
+  },
+  {
+   "key": "PR-S5-21",
+   "verdict": "SAFE",
+   "into": "PR-S5-63",
+   "step": 7,
+   "line": "",
+   "why": "Steps 1, 2 and 7 prove it."
+  },
+  {
+   "key": "PR-S13-111",
+   "verdict": "SAFE",
+   "into": "PR-S6-06",
+   "step": 7,
+   "line": "",
+   "why": "Steps 7 to 10 prove it, also that the part still waits."
+  },
+  {
+   "key": "PR-D-71",
+   "verdict": "SAFE",
+   "into": "PR-S6-22",
+   "step": 6,
+   "line": "",
+   "why": "Step 6 proves it at the same 1440 px width."
+  },
+  {
+   "key": "PR-INV-033",
+   "verdict": "SAFE",
+   "into": "PR-S6-43",
+   "step": 6,
+   "line": "",
+   "why": "Steps 6 and 10 prove it."
+  },
+  {
+   "key": "PR-S6-10",
+   "verdict": "SAFE",
+   "into": "PR-S6-44",
+   "step": 6,
+   "line": "",
+   "why": "Steps 6 and 8 prove it. The tooltip \"1 of 2 received\" is in PR-S1-25 step 5, which stays."
+  },
+  {
+   "key": "PR-INV-087",
+   "verdict": "SAFE",
+   "into": "PR-S6-45",
+   "step": 7,
+   "line": "",
+   "why": "Steps 5, 7, 8 and 10 prove it. The \"0 already received\" form is in PR-TP-B-03 step 4, which stays."
+  },
+  {
+   "key": "PR-S15-57",
+   "verdict": "SAFE",
+   "into": "PR-S6-51",
+   "step": 3,
+   "line": "",
+   "why": "Steps 2 and 3 prove both rows of the list."
+  },
+  {
+   "key": "PR-S13-30",
+   "verdict": "SAFE",
+   "into": "PR-S6-53",
+   "step": 5,
+   "line": "",
+   "why": "Step 5 proves it."
+  },
+  {
+   "key": "PR-S16-18",
+   "verdict": "SAFE",
+   "into": "PR-S6-53",
+   "step": 5,
+   "line": "",
+   "why": "Steps 5 and 7 prove it."
+  },
+  {
+   "key": "PR-INV-028",
+   "verdict": "SAFE",
+   "into": "PR-S6-67",
+   "step": 2,
+   "line": "",
+   "why": "Step 2 proves \"OK · returned\". \"Not OK · charged\" as plain text that cannot be changed is in PR-D-79 step 3, which must stay."
+  },
+  {
+   "key": "PR-INV-028-2",
+   "verdict": "SAFE",
+   "into": "PR-S6-67",
+   "step": 3,
+   "line": "",
+   "why": "Step 3 proves it."
+  },
+  {
+   "key": "PR-INV-029",
+   "verdict": "SAFE",
+   "into": "PR-S6-68",
+   "step": 4,
+   "line": "",
+   "why": "Steps 4 to 10 prove it."
+  },
+  {
+   "key": "PR-S16-13",
+   "verdict": "SAFE",
+   "into": "PR-S6-70",
+   "step": 1,
+   "line": "",
+   "why": "Steps 1 and 2 prove it."
+  },
+  {
+   "key": "PR-S13-55",
+   "verdict": "SAFE",
+   "into": "PR-TP-B-17",
+   "step": 4,
+   "line": "",
+   "why": "PR-TP-B-17 is about a stock line and the totals. The same highlight on a work order line, and that it goes away once a cost is typed, is in PR-D-38 steps 5 and 6, which must stay."
+  },
+  {
+   "key": "PR-S6-12",
+   "verdict": "SAFE",
+   "into": "PR-F5-3-12",
+   "step": 4,
+   "line": "",
+   "why": "Step 4 proves it. Cancel closing the window is in PR-S15-56 step 5, which stays."
+  },
+  {
+   "key": "PR-F6-4-07",
+   "verdict": "SAFE",
+   "into": "PR-F5-3-23",
+   "step": 1,
+   "line": "",
+   "why": "Step 1 proves it."
+  },
+  {
+   "key": "PR-INV-064",
+   "verdict": "SAFE",
+   "into": "PR-F5-2-18",
+   "step": 3,
+   "line": "",
+   "why": "Step 3 proves it."
+  },
+  {
+   "key": "PR-F8-3-16",
+   "verdict": "SAFE",
+   "into": "PR-F6-3-31",
+   "step": 5,
+   "line": "",
+   "why": "Steps 2 to 7 and 11 prove it."
+  },
+  {
+   "key": "PR-INV-040",
+   "verdict": "SAFE",
+   "into": "PR-S8-02",
+   "step": 3,
+   "line": "",
+   "why": "Steps 2 and 3 prove it."
+  },
+  {
+   "key": "PR-S9-02",
+   "verdict": "SAFE",
+   "into": "PR-S9-01",
+   "step": 2,
+   "line": "",
+   "why": "Step 2 proves it. The pricing matrix plays no part when the line already has a price."
+  },
+  {
+   "key": "PR-INV-043",
+   "verdict": "SAFE",
+   "into": "PR-S9-01",
+   "step": 2,
+   "line": "",
+   "why": "Steps 2 and 4 prove it."
+  },
+  {
+   "key": "PR-INV-043-2",
+   "verdict": "SAFE",
+   "into": "PR-S9-10",
+   "step": 2,
+   "line": "",
+   "why": "Steps 2 and 4 prove it."
+  },
+  {
+   "key": "PR-S10-10",
+   "verdict": "SAFE",
+   "into": "PR-S9-13",
+   "step": 1,
+   "line": "",
+   "why": "Step 1 proves it."
+  }
+ ],
+ "faults": [
+  {
+   "key": "PR-S5-29",
+   "where": "precondition 1",
+   "now": "Sign in as a user whose role has 'Work order lines → Create & Edit' and 'Vendor and order management → View'.",
+   "should_be": "Sign in as a user whose role has 'Work orders → View', 'Work order lines → Create & Edit' and 'Vendor and order management → View'.",
+   "why": "The test starts on the work order's Lines tab, but the role has no right to open a work order. PR-S5-31 was corrected the same way.",
+   "source": "Setup file, rights list; PR-S5-31 precondition 1",
+   "severity": "stuck"
+  },
+  {
+   "key": "PR-S5-30",
+   "where": "precondition 1",
+   "now": "Sign in as a user whose role has 'Work order lines → Create & Edit' and 'Vendor and order management → View'.",
+   "should_be": "Sign in as a user whose role has 'Work orders → View', 'Work order lines → Create & Edit' and 'Vendor and order management → View'.",
+   "why": "The test starts on the work order's Lines tab, but the role has no right to open a work order. PR-S5-31 was corrected the same way.",
+   "source": "Setup file, rights list; PR-S5-31 precondition 1",
+   "severity": "stuck"
+  },
+  {
+   "key": "PR-S5-54",
+   "where": "precondition 8",
+   "now": "Have a work order created for this test for customer \"PR-S5-54 Customer B\" with \"PR-S5-54 Filter\" (quantity 2) and \"PR-S5-54 Clamp\" (quantity 1), both from \"PR-S5-54 Vendor\" and ordered with \"Order\". Receive 1 of the 2 filters and no clamp.",
+   "should_be": "Have a work order created for this test for customer \"PR-S5-54 Customer B\" with \"PR-S5-54 Filter\" (quantity 2) and \"PR-S5-54 Clamp\" (quantity 1), both from \"PR-S5-54 Vendor\", ticked together and ordered with one click of \"Order\", so they are on the same vendor order. Receive 1 of the 2 filters and no clamp.",
+   "why": "Each click of \"Order\" is its own vendor order, and only a receipt on that same order turns off Undo Placement. Ordered one by one, the clamp has no \"already received\" reason, so the test no longer proves which of two reasons comes first.",
+   "source": "Comment 1105920184 item 127; Fast POs PRD Review question 103 (28 Dec 2026); S5-N5",
+   "severity": "wrong"
+  },
+  {
+   "key": "PR-S5-63",
+   "where": "precondition 3",
+   "now": "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
+   "should_be": "First turn Settings → Work Orders → 'Require Ordering Parts' on.",
+   "why": "With the setting off all the time, the hose has no Order button on the work order or on Tasks, so it cannot be \"ordered\" as the set-up asks. PR-S5-54 was corrected the same way. This test is not in cases[] of NINTH-LIST.json: its present words are in BASE.json.",
+   "source": "S1-R15",
+   "severity": "stuck"
+  },
+  {
+   "key": "PR-S5-63",
+   "where": "precondition 5",
+   "now": "Have a work order created for this test for customer \"PR-S5-63 Customer\" with one approved line holding \"PR-S5-63 Hose\" (quantity 1, cost $20.00, vendor \"PR-S5-63 Vendor\"), ordered, nothing received.",
+   "should_be": "Have a work order created for this test for customer \"PR-S5-63 Customer\" with one approved line holding \"PR-S5-63 Hose\" (quantity 1, cost $20.00, vendor \"PR-S5-63 Vendor\"), ordered with \"Order\", nothing received. Then turn 'Require Ordering Parts' off.",
+   "why": "Second half of the same correction: the setting goes off only after the order.",
+   "source": "S1-R15",
+   "severity": "stuck"
+  },
+  {
+   "key": "PR-S5-63",
+   "where": "step 14",
+   "now": "Open the work order's PO.",
+   "should_be": "Type \"PR-S5-63 Hose\" in the search box at the top of the page.",
+   "why": "The PO is fully received, so it has left the Purchase Orders list. Only search still finds it.",
+   "source": "S15-R28",
+   "severity": "stuck"
+  },
+  {
+   "key": "PR-S5-63",
+   "where": "result of step 14",
+   "now": "The PO lists \"PR-S5-63 Hose\" as received.",
+   "should_be": "The search results list a purchase order holding \"PR-S5-63 Hose\".",
+   "why": "Goes with the new step 14.",
+   "source": "S15-R28",
+   "severity": "stuck"
+  },
+  {
+   "key": "PR-S5-63",
+   "where": "after step 14",
+   "now": "",
+   "should_be": "Click the purchase order in the search results. => The PO lists \"PR-S5-63 Hose\" as received.",
+   "why": "Keeps the original last check.",
+   "source": "S15-R28",
+   "severity": "stuck"
+  },
+  {
+   "key": "PR-S5-15",
+   "where": "step 5",
+   "now": "Save the receipt.",
+   "should_be": "Click \"Receive Parts (1)\".",
+   "why": "The button is not named.",
+   "source": "S6-R38",
+   "severity": "wording"
+  },
+  {
+   "key": "PR-S6-43",
+   "where": "step 10",
+   "now": "Type \"PR-S6-43 Old Filter\" in \"Search\" with inactive parts included.",
+   "should_be": "Type \"PR-S6-43 Old Filter\" in \"Search\".",
+   "why": "Two actions in one step, and the tester is not told how to include inactive parts. They are on the \"Inactive\" tab.",
+   "source": "S14-N3 message as written in PR-S14-39 (\"Activate it from the Inactive tab.\"); setup file",
+   "severity": "wording"
+  },
+  {
+   "key": "PR-S6-43",
+   "where": "result of step 10",
+   "now": "There is one \"PR-S6-43 Old Filter\" and it is still inactive; no second copy of the part was created.",
+   "should_be": "\"PR-S6-43 Old Filter\" is not listed among the active parts: receiving did not make it active and created no second copy.",
+   "why": "Goes with the new step 10.",
+   "source": "S6-R7",
+   "severity": "wording"
+  },
+  {
+   "key": "PR-S6-43",
+   "where": "after step 10",
+   "now": "",
+   "should_be": "Click the \"Inactive\" tab. => One \"PR-S6-43 Old Filter\" is listed: it is still inactive.",
+   "why": "Keeps the original last check.",
+   "source": "S6-R7",
+   "severity": "wording"
+  },
+  {
+   "key": "PR-S6-51",
+   "where": "step 3",
+   "now": "Hover over \"Receive\" on the row of the inventory PO.",
+   "should_be": "Hover over \"Receive\" on the row of the inventory PO with no vendor.",
+   "why": "The set-up now has two inventory POs.",
+   "source": "S6-R15",
+   "severity": "wording"
+  },
+  {
+   "key": "PR-S6-51",
+   "where": "step 4",
+   "now": "Open the inventory PO.",
+   "should_be": "Open the inventory PO with no vendor.",
+   "why": "The set-up now has two inventory POs.",
+   "source": "S6-R15",
+   "severity": "wording"
+  },
+  {
+   "key": "PR-S8-02",
+   "where": "result of step 8",
+   "now": "The work order can be completed although \"PR-S8-2 Filter\" is not received.",
+   "should_be": "The work order shows \"Complete\", although \"PR-S8-2 Filter\" is not received.",
+   "why": "\"Can be completed\" is not something the tester sees after clicking \"Complete\".",
+   "source": "S8-R4",
+   "severity": "wording"
+  }
+ ],
+ "outside_packet": [
+  {
+   "key": "PR-TP-B-03",
+   "where": "step 7",
+   "now": "Click \"Cancel\" in the question.",
+   "should_be": "Click \"Change Quantity\" in the question.",
+   "why": "The design gives this question the buttons \"Change Quantity\" and \"Confirm Quantity\", as PR-S6-45 step 7 says. There is no \"Cancel\". The title says \"Cancel\" too.",
+   "source": "Design text 2920 to 2923",
+   "severity": "wrong"
+  },
+  {
+   "key": "PR-TP-B-01",
+   "where": "step 8",
+   "now": "Click \"Cancel\".",
+   "should_be": "Click \"Change Quantity\".",
+   "why": "Same question, same buttons. The title says \"Cancel\" too.",
+   "source": "Design text 2920 to 2923",
+   "severity": "wrong"
+  }
+ ]
+}

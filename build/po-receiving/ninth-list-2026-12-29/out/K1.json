@@ -1,0 +1,320 @@
+{
+ "removed": [
+  {
+   "key": "PR-INV-008",
+   "verdict": "SAFE",
+   "into": "PR-S15-S03",
+   "step": 2,
+   "line": "",
+   "why": "Same proof: the PO number is still the work order number S2-48293. Inventory POs keeping theirs: PR-S15-S07 steps 1 and 7."
+  },
+  {
+   "key": "PR-S15-S01",
+   "verdict": "SAFE",
+   "into": "PR-S15-S16",
+   "step": 2,
+   "line": "",
+   "why": "Same proof on another completed PO: found by its number in step 1, same number, quantity received and vendor invoice in step 2."
+  },
+  {
+   "key": "PR-S15-S09",
+   "verdict": "SAFE",
+   "into": "PR-S18-26",
+   "step": 3,
+   "line": "",
+   "why": "Accounting Hub bill from before release unchanged: bill read in step 2, compared with the before pictures in step 3."
+  },
+  {
+   "key": "PR-S9-50",
+   "verdict": "SAFE",
+   "into": "PR-INV-049",
+   "step": 3,
+   "line": "",
+   "why": "Same-numbered vendor invoices from before release stay separate rows: PR-INV-049 steps 2 and 3."
+  },
+  {
+   "key": "PR-S9-51",
+   "verdict": "SAFE",
+   "into": "PR-INV-049-2",
+   "step": 6,
+   "line": "",
+   "why": "Editing one without touching number or vendor saves and the others stay as they are."
+  },
+  {
+   "key": "PR-INV-041",
+   "verdict": "ADD",
+   "into": "PR-INV-093",
+   "step": 6,
+   "line": "\"PR-INV-93 Pump\" still shows \"Awaiting\".",
+   "why": "Only the status word is lost: the staying test says \"still shows as not received\". Everything else (line completes, work order not \"Complete\") is in steps 3 to 6."
+  },
+  {
+   "key": "PR-S15-S21",
+   "verdict": "SAFE",
+   "into": "PR-TP-D-05",
+   "step": 4,
+   "line": "",
+   "why": "Same setting, same kind of part, same tab; quantity and no \"Overdue\" pill are both read there on the deployment day."
+  },
+  {
+   "key": "PR-S13-134",
+   "verdict": "SAFE",
+   "into": "PR-S9-62",
+   "step": 2,
+   "line": "",
+   "why": "The question, the one matching invoice named, and the others left alone: steps 2, 3, 6, 7 and 9. The way in from Tasks is in PR-S13-07 (TMS 10007180), which stays."
+  },
+  {
+   "key": "PR-INV-084-2",
+   "verdict": "SAFE",
+   "into": "PR-S19-02",
+   "step": 3,
+   "line": "",
+   "why": "A vendor invoice with one PO gives the PO number and id as before."
+  },
+  {
+   "key": "PR-S19-06",
+   "verdict": "SAFE",
+   "into": "PR-TP-D-14",
+   "step": 2,
+   "line": "",
+   "why": "Destinations, original source and corrections not part of the vendor invoice answer are all read there."
+  },
+  {
+   "key": "PR-INV-001",
+   "verdict": "SAFE",
+   "into": "PR-S1-01",
+   "step": 1,
+   "line": "",
+   "why": "\"Part Library\" name read in the same left navigation."
+  },
+  {
+   "key": "PR-S1-03",
+   "verdict": "SAFE",
+   "into": "PR-S1-04",
+   "step": 3,
+   "line": "",
+   "why": "Only the active location's group is listed (step 3), and again after the switch (step 9)."
+  },
+  {
+   "key": "PR-D-03",
+   "verdict": "SAFE",
+   "into": "PR-S1-06",
+   "step": 3,
+   "line": "",
+   "why": "Same three tabs, order and no gap, with the same design picture attached. The 1440 px window is not needed to judge it."
+  },
+  {
+   "key": "PR-S1-10",
+   "verdict": "SAFE",
+   "into": "PR-S1-11",
+   "step": 3,
+   "line": "",
+   "why": "A quoted part on an unapproved line is not on Requested (step 3) or Auth To Order (step 5)."
+  },
+  {
+   "key": "PR-S1-144",
+   "verdict": "SAFE",
+   "into": "PR-S1-12",
+   "step": 4,
+   "line": "",
+   "why": "$0.00 shown as a cost, not \"No cost yet\"."
+  },
+  {
+   "key": "PR-D-28",
+   "verdict": "SAFE",
+   "into": "PR-S1-25",
+   "step": 4,
+   "line": "",
+   "why": "\"1 remaining\" on one line with \"Cancel\" centred under it at 1440 px; tooltip in step 5."
+  },
+  {
+   "key": "PR-D-82",
+   "verdict": "SAFE",
+   "into": "PR-S1-31",
+   "step": 2,
+   "line": "",
+   "why": "Same message, box in place of the groups and \"Clear Search\" button."
+  },
+  {
+   "key": "PR-S1-35",
+   "verdict": "SAFE",
+   "into": "PR-S1-34",
+   "step": 4,
+   "line": "",
+   "why": "10 days: no pill; 11 days: \"Overdue 10 days\", both read there."
+  },
+  {
+   "key": "PR-S1-36",
+   "verdict": "SAFE",
+   "into": "PR-S1-34",
+   "step": 4,
+   "line": "",
+   "why": "Clock starts at the order, not the approval: the \"PR-S1-34-APPR\" part."
+  }
+ ],
+ "faults": [
+  {
+   "key": "PR-S1-22",
+   "where": "step 3",
+   "now": "Click \"Save as Draft\" without choosing a vendor or adding parts.",
+   "should_be": "Click \"Save & Close\" without choosing a vendor or adding a part.",
+   "why": "New PO has no \"Save as Draft\" of its own: that button is only in the question that \"Save & Close\" opens.",
+   "source": "S3-R14; section 8 S3-R14; PRD change log v0.85",
+   "severity": "stuck"
+  },
+  {
+   "key": "PR-S1-22",
+   "where": "result of step 3",
+   "now": "The draft PO is saved and has a PO number; note it.",
+   "should_be": "\"Save now and add the details later?\" opens with \"Cancel\" and \"Save as Draft\".",
+   "why": "Goes with the corrected step 3.",
+   "source": "S3-R14; section 8",
+   "severity": "stuck"
+  },
+  {
+   "key": "PR-S1-22",
+   "where": "after step 3",
+   "now": "",
+   "should_be": "Click \"Save as Draft\". => The draft PO is saved and has a PO number; note it.",
+   "why": "Second half of the corrected step 3.",
+   "source": "S3-R14",
+   "severity": "stuck"
+  },
+  {
+   "key": "PR-TP-D-05",
+   "where": "precondition 2",
+   "now": "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'.",
+   "should_be": "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Create & Edit' and 'See Financial Data'.",
+   "why": "Steps 6 and 7 open the work order's Audit Log. With Work orders → View only, \"Audit Log\" is not in the menu.",
+   "source": "PO ruling of 7 July on SV-7989 (\"Audit log (both line level and work order level) requires WO → Create & Edit\")",
+   "severity": "stuck"
+  },
+  {
+   "key": "PR-INV-075",
+   "where": "precondition 2",
+   "now": "Sign in as a user whose role has 'Work orders → View' and 'View History Logs'.",
+   "should_be": "Sign in as a user whose role has 'Work orders → View', 'Work orders → Create & Edit' and 'View History Logs'.",
+   "why": "Same right missing. The before picture was also taken with Work orders → Create & Edit.",
+   "source": "PO ruling of 7 July on SV-7989; staging-before-2026-12-21/MANIFEST.json",
+   "severity": "stuck"
+  },
+  {
+   "key": "PR-S15-S03",
+   "where": "result of step 6",
+   "now": "Rows sort oldest PO first, and the work order with \"PR-S15-S03-BP\" is listed with PO number S2-48293 and its creation date before deployment.",
+   "should_be": "Rows sort oldest PO first, and the group of work order S2-48293 is listed.",
+   "why": "Every group starts closed and the group row shows only the work order number, vehicle and part count, so the PO number and date cannot be read yet.",
+   "source": "S1-R18, S1-R54",
+   "severity": "stuck"
+  },
+  {
+   "key": "PR-S15-S03",
+   "where": "after step 6",
+   "now": "",
+   "should_be": "Expand the group of work order S2-48293. => \"PR-S15-S03-BP\" shows PO number S2-48293 and, in \"PO Created\", a date before the deployment.",
+   "why": "The part row that holds the PO number and date shows only once the group is open.",
+   "source": "S1-R18, S1-R54",
+   "severity": "stuck"
+  },
+  {
+   "key": "PR-S9-62",
+   "where": "result of step 2",
+   "now": "It reads \"Vendor invoice 96202 from PR-S9-62b Vendor (PO …) already exists. These parts will be added to it.\", with the PO number noted for \"PR-S9-62b Customer G\".",
+   "should_be": "It reads \"Vendor invoice 96202 from PR-S9-62b Vendor (PO S2-62699) already exists. These parts will be added to it.\" S2-62699 is the PO of \"PR-S9-62b Customer G\".",
+   "why": "No step or precondition notes a PO number, and \"(PO …)\" is not what shows. Precondition 4 gives the number.",
+   "source": "S9-R25; comment 27 Dec item 51",
+   "severity": "wording"
+  },
+  {
+   "key": "PR-S17-19",
+   "where": "step 3",
+   "now": "Enter a credit of $33.00 for 1 \"PR-S17-19 Pulley\".",
+   "should_be": "In \"Quantity\" for \"PR-S17-19 Pulley\", type 1.",
+   "why": "No amount is typed: Price is already $33.00 and Quantity already 2 (what is not credited yet), so the tester has to change the quantity.",
+   "source": "comment 28 Dec item 112",
+   "severity": "stuck"
+  },
+  {
+   "key": "PR-S17-19",
+   "where": "result of step 3",
+   "now": "The credit shows $33.00.",
+   "should_be": "The price is $33.00 and the credit shows $33.00 (1 × $33.00).",
+   "why": "Goes with the corrected step 3.",
+   "source": "comment 28 Dec item 112",
+   "severity": "wording"
+  },
+  {
+   "key": "PR-S15-S15",
+   "where": "result of step 7",
+   "now": "No new PO number was created.",
+   "should_be": "DELETE",
+   "why": "Cannot be judged on PO detail. Step 6 already proves it: the PO is listed once with the same number.",
+   "source": "S15-R15",
+   "severity": "wording"
+  },
+  {
+   "key": "PR-S15-S13",
+   "where": "result of step 9",
+   "now": "The Inventory tab opens with \"PR-S15-S13-A\" still in \"Search\" and shows \"No parts match your search.\"",
+   "should_be": "The Inventory tab opens and does not list \"PR-S15-S13-A\".",
+   "why": "No source says the search text stays when the tab is changed (S1-R33 says it only for the Assignee filter), so a right app could fail this line.",
+   "source": "S1-R33, S1-R18, S5-R14",
+   "severity": "wrong"
+  },
+  {
+   "key": "PR-INV-074-3",
+   "where": "step 3",
+   "now": "Replace the search with \"Ordered\".",
+   "should_be": "Type \"Ordered\" in the list's search.",
+   "why": "Nothing was typed before, so there is nothing to replace.",
+   "source": "the test itself",
+   "severity": "wording"
+  },
+  {
+   "key": "PR-S6-83",
+   "where": "result of step 3",
+   "now": "PO detail shows \"PR-S6-83 Belt\" 2 remaining and \"PR-S6-83 Hose\" 3 remaining, as in the picture taken before deployment.",
+   "should_be": "PO detail shows \"Outstanding\" 2 for \"PR-S6-83 Belt\" and 3 for \"PR-S6-83 Hose\", the same quantities as in the picture taken before deployment.",
+   "why": "The PO detail column is called \"Outstanding\".",
+   "source": "S2-R32",
+   "severity": "wording"
+  },
+  {
+   "key": "PR-S6-83",
+   "where": "result of step 6",
+   "now": "\"PR-S6-83 Hose\" still shows 3 ordered, 3 remaining and 0 received.",
+   "should_be": "\"PR-S6-83 Hose\" still shows Ordered 3, Received 0 and Outstanding 3.",
+   "why": "Same column name.",
+   "source": "S2-R32",
+   "severity": "wording"
+  },
+  {
+   "key": "PR-INV-009",
+   "where": "result of step 5",
+   "now": "The line shows \"PR-INV-9 Clamp\" with cost $2.00 and destination Inventory.",
+   "should_be": "The line shows \"PR-INV-9 Clamp\" with cost $2.00000 and destination Inventory.",
+   "why": "The Cost box of New PO shows five decimals, as in the attached before picture; PR-INV-037 already says so for the same box.",
+   "source": "staging-before-2026-12-21/PR-INV-009/01-new-po-filled.png (unchanged screen)",
+   "severity": "wording"
+  },
+  {
+   "key": "PR-INV-009-2",
+   "where": "result of step 5",
+   "now": "The line shows \"PR-INV-9b Clamp\" with cost $2.00 and destination Inventory.",
+   "should_be": "The line shows \"PR-INV-9b Clamp\" with cost $2.00000 and destination Inventory.",
+   "why": "The Cost box of New PO shows five decimals, as in the attached before picture; PR-INV-037 already says so for the same box.",
+   "source": "staging-before-2026-12-21/PR-INV-009/01-new-po-filled.png (unchanged screen)",
+   "severity": "wording"
+  },
+  {
+   "key": "PR-INV-009",
+   "where": "title",
+   "now": "Inventory PO numbers keep their own series at each location",
+   "should_be": "Inventory PO numbers keep their own series at the first location",
+   "why": "It checks one location; the second is PR-INV-009-2.",
+   "source": "the test itself",
+   "severity": "wording"
+  }
+ ]
+}
