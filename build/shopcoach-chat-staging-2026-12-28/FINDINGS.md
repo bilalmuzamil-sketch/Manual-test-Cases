@@ -529,3 +529,12 @@ Recall: combine, customer supplied → SV-15278, 15255, 15293, 15142, 15296.
 - Inspection builder: no code change in the new version, not repeated.
 
 Next (round 33): the same "left out on purpose" idea in other changes: rename, "left side only", re-estimate, answer to a guess, Undo, "do the same for ...", adding work to the line (customer's part, removed part, unticked draft). Prefixes used up to in_; next io_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 33 (29 to 30 December 2026; app v26.52.5-e27884c, ShopCoach develop af3b06e)
+Recall: customer supplied, removed part comes back → SV-15278, 15277, 15293, 15296.
+- **Filed SV-15325 (functional, linked to SV-15278):** the customer's own part comes back, included, after the next message that changes the job: 7 of 10 (one axle, right one, left one, one battery, relay or cable on the same line; 83251, 83252, 83272, 83274, 83276, 83278, 83279). Stays off in 83271, 83273, 83275 and after rename, re-estimate, Undo and redo (83249, 83250, 83253). Seen each time: the part comes back under another name or is planned new. 83272 was added to its order.
+- A part removed by hand stays off after "Do both axles." and an added flush (83254, 83256).
+- Right: hours by hand kept when a job gets another detail (83260, 83262, 83263, 83268); hand quantity kept with "Use National brand seals." and synthetic oil (83264, 83266); own added part kept with "It is a two-plate clutch." (83265); "Do the right one too." after the customer's left headlight plans a shop headlight for the right side (83255), sensible.
+- One-off: "Just one battery." made a second part named "Rating" (83276; "Battery, matching installed type and rating" cut in two). To repeat.
+
+Next (round 34): parts cut in two at "and" or a comma ("matching installed type and rating"), names of new parts after a change; hand-typed part number kept after a change; approve mark after a change by message; the optional part ticked by hand kept after a change. Prefixes used up to iq_; next ir_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.

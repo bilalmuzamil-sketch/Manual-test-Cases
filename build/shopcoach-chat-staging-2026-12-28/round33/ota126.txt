@@ -1,0 +1,77 @@
+## ip_g S-83268
+> Replace the starter and the horn. [200 22s]
+   SC: **Plan ready: 2 lines, 3 h estimated time.** - Starter: 2 h recommended (estimate 2 h). No history for this job on this unit. - Horn: 1 h recommended (estimate 0.8 h). No history for this job on this unit. - Assumed the starter: Estimate assumes ordinary access to the starter without removing additional components; the horn: Ass
+     1[x]Replace the starter|done|est 2 tech 2|1xStarter|
+     2[x]Horn|done|est 1 tech 1|1xElectric horn assembly|
+* tap 1 {'action': 'set_hours', 'value': 5} -> 200
+     1[x]Replace the starter|done|est 5H tech 5|1xStarter|
+     2[x]Horn|done|est 1 tech 1|1xElectric horn assembly|
+> Which engine did you assume? [200 7s]
+   SC: No engine was specified or assumed in the plan; the starter estimate assumes ordinary access without removing additional components.
+     1[x]Replace the starter|done|est 5H tech 5|1xStarter|
+     2[x]Horn|done|est 1 tech 1|1xElectric horn assembly|
+> It is a Cummins X15. [200 4s]
+   SC: Noted: the truck is a Cummins X15. No plan changes made.
+     1[x]Replace the starter|done|est 5H tech 5|1xStarter|
+     2[x]Horn|done|est 1 tech 1|1xElectric horn assembly|
+## ip_f S-83266
+> Oil change. [200 32s]
+   SC: **Plan ready: 1 line, 1 h estimated time.** - Oil: 1 h recommended (estimate 1 h). No history for this job on this unit. - Recommended, not ticked: engine oil. Tick them if the tech uses them.
+     1[x]Oil change|done|est 1 tech 1|-45xEngine oil; 1xDD15 oil filter kit; 1xOil drain plug sealing washer|
+* tap 1 {'action': 'set_part_quantity', 'part': 'Engine oil', 'quantity': 44, 'part_key': 'engine oil'} -> 200
+     1[x]Oil change|done|est 1 tech 1|-44xEngine oil; 1xDD15 oil filter kit; 1xOil drain plug sealing washer|
+> He wants synthetic oil. [200 19s]
+   SC: **Updated 1 line.** The plan is 1 line, 1 h selected. - Oil: hours unchanged at 1 h; added Engine oil, synthetic. Changed only what your note asked for: “He wants synthetic oil.”
+     1[x]Oil change|done|est 1 tech 1|1xDD15 oil filter kit; 1xOil drain plug sealing washer; -44xEngine oil, synthetic; -44xEngine oil|
+## ip_b S-83262
+> Replace the starter and the horn. [200 28s]
+   SC: **Plan ready: 2 lines, 3.5 h estimated time.** - Starter: 2 h recommended (estimate 2 h). No history for this job on this unit. - Horn: 1.5 h recommended (estimate 1.4 h). No history for this job on this unit. - Assumed the starter: Engine and starter configuration are not recorded; estimate assumes standard access; the horn: As
+     1[x]Replace starter|done|est 2 tech 2|1xStarter|
+     2[x]Replace horn|done|est 1.5 tech 1.5|1xAir horn assembly|
+* tap 2 {'action': 'set_hours', 'value': 4} -> 200
+     1[x]Replace starter|done|est 2 tech 2|1xStarter|
+     2[x]Replace horn|done|est 4H tech 4|1xAir horn assembly|
+> Actually it is the right horn that is bad. [200 24s]
+   SC: **Updated 1 line.** The plan is 2 lines, 6 h selected. - Right horn: hours unchanged at 4 h. Changed only what your note asked for: “Actually it is the right horn that is bad.”
+     1[x]Replace starter|done|est 2 tech 2|1xStarter|
+     2[x]Replace right horn|done|est 4H tech 4|1xAir horn assembly|
+## ip_c S-83263
+> Replace the front brake shoes. [200 30s]
+   SC: **Plan ready: 1 line, 3.25 h estimated time.** - Front brake shoes: 3.25 h recommended (estimate 3.2 h). No history for this job on this unit. - Listed but not ticked: brake shoe hardware kit. Tick them if you replace them.
+     1[x]Replace front brake shoes|done|est 3.25 tech 3.25|2xFront brake shoe set; 1xBrake cleaner; -2xBrake shoe hardware kit|
+* tap 1 {'action': 'set_hours', 'value': 7} -> 200
+     1[x]Replace front brake shoes|done|est 7H tech 7|2xFront brake shoe set; 1xBrake cleaner; -2xBrake shoe hardware kit|
+> Customer wants the drums turned as well. [200 27s]
+   SC: **Added 1 line to the plan, 1 h.** The plan is now 2 lines, 8 h selected. - Drums: 1 h recommended (estimate 2.5 h, −1.5 h shared with the front brake shoes). No history for this job on this unit.
+     1[x]Replace front brake shoes|done|est 7H tech 7|2xFront brake shoe set; 1xBrake cleaner; -2xBrake shoe hardware kit|
+     2[x]Turn drums|done|est 1 tech 1|-1xBrake cleaner|
+## ip_a S-83260
+> Replace the starter and the alternator. [200 39s]
+   SC: **Plan ready: 2 lines, 4 h estimated time.** - Starter: 2 h recommended (estimate 2 h). No history for this job on this unit. - Alternator: 2 h recommended (estimate 1.8 h). No history for this job on this unit.
+     1[x]Replace starter|done|est 2 tech 2|1xStarter|
+     2[x]Replace alternator|done|est 2 tech 2|1xAlternator|
+* tap 1 {'action': 'set_hours', 'value': 6} -> 200
+     1[x]Replace starter|done|est 6H tech 6|1xStarter|
+     2[x]Replace alternator|done|est 2 tech 2|1xAlternator|
+> The alternator bracket is broken too, replace it. [200 28s]
+   SC: **Updated 1 line.** The plan is 2 lines, 8.5 h selected. - Alternator and bracket: hours 2 → 2.5 h; added Alternator bracket, Alternator drive belt. Changed only what your note asked for: “The alternator bracket is broken too, replace it.”
+     1[x]Replace starter|done|est 6H tech 6|1xStarter|
+     2[x]Replace alternator and alternator bracket|done|est 2.5 tech 2.5|1xAlternator; 1xAlternator bracket; -1xAlternator drive belt|
+## ip_e S-83265
+> Replace the clutch. [200 48s]
+   SC: **Plan ready: 1 line, 10.5 h estimated time.** - Clutch: 10.5 h recommended (estimate 10.4 h). No history for this job on this unit. - Recommended, not ticked: dt12 transmission fluid. Tick them if the tech uses them. - Listed but not ticked: flywheel. Tick them if you replace them.
+     1[x]Replace clutch|done|est 10.5 tech 10.5|1xHeavy-duty clutch kit; 1xPilot bearing; -1xDT12 transmission fluid; -1xFlywheel|
+* tap 1 {'action': 'add_part', 'name': 'Flywheel bolt kit', 'quantity': 2} -> 200
+     1[x]Replace clutch|done|est 10.5 tech 10.5|1xHeavy-duty clutch kit; 1xPilot bearing; -1xDT12 transmission fluid; -1xFlywheel; 2xFlywheel bolt kit|
+> It is a two-plate clutch. [200 20s]
+   SC: **Updated 1 line.** The plan is 1 line, 10.5 h selected. - Clutch: hours unchanged at 10.5 h; added Heavy-duty two-plate clutch kit. Changed only what your note asked for: “It is a two-plate clutch.”
+     1[x]Replace clutch|done|est 10.5 tech 10.5|1xHeavy-duty two-plate clutch kit; 1xPilot bearing; -1xDT12 transmission fluid; -1xFlywheel; 2xFlywheel bolt kit; -1xHeavy-duty clutch kit|
+## ip_d S-83264
+> Replace the wheel seals. [200 50s]
+   SC: **Plan ready: 1 line, 6.25 h estimated time.** - Wheel seals: 6.25 h recommended (estimate 6.1 h). No history for this job on this unit. - Assumed the wheel seals: Assume both wheel ends of one drive axle are being repaired. Change any of them on the line. - Recommended, not ticked: axle lubricant. Tick them if the tech uses the
+     1[x]Replace wheel seals|done|est 6.25 tech 6.25|2xDrive axle wheel seal; 2xAxle shaft flange gasket; 1xParts cleaner; -4xAxle lubricant|
+* tap 1 {'action': 'set_part_quantity', 'part': 'Drive axle wheel seal', 'quantity': 3, 'part_key': 'drive axle wheel seal'} -> 200
+     1[x]Replace wheel seals|done|est 6.25 tech 6.25|3xDrive axle wheel seal; 2xAxle shaft flange gasket; 1xParts cleaner; -4xAxle lubricant|
+> Use National brand seals. [200 26s]
+   SC: **Updated 1 line.** The plan is 1 line, 6.25 h selected. - Wheel seals: hours unchanged at 6.25 h; added National drive axle wheel seal. Changed only what your note asked for: “Use National brand seals.”
+     1[x]Replace wheel seals|done|est 6.25 tech 6.25|3xNational drive axle wheel seal; 2xAxle shaft flange gasket; 1xParts cleaner; -4xAxle lubricant; -3xDrive axle wheel seal|
