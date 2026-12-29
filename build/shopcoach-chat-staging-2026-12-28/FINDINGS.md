@@ -278,3 +278,5 @@ Recall: ShopCoach batches, word rules, bug tool → used go.py/cap19/draw, playb
 - SV-15106 comment: Tech also stays when a message shortens the job (2 of 3).
 - Right: 24 real canned job names, drafts named by number (8 of 8), part changes in plain words (8 of 8), plurals (8 of 8).
 - Real shop wording source: GET /api/work-orders/canned-lines?page=N&limit=100 (canned_line_name).
+- SV-15276 filed (one wheel). SV-15268 comment: a dozen lug nuts + studs = 24 nuts (S2-81692). Quantity words otherwise right (12 of 13).
+- Next ideas for round 10: work orders with existing lines and history on complete trucks (incl. more of SV-15204), Add part of the plan then continue, phone width with the new wordings, the "same job, other axle" family, longer chats on trailers. Prefixes used up to co_, batches up to b180.
