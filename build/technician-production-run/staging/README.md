@@ -2,6 +2,18 @@
 
 **State 29 Dec 2026, 11:10 UTC: Technician Production is NOT on Staging.** Proof: the page address `technician-production` does not occur in the main program Staging serves (it does on the test site), and the Reports menu has no such entry. Staging went from v26.52.4-487fd3d to v26.52.5-c02580c at about 11:00 UTC, still without it.
 
+## ON HOLD since 29 Dec 2026, 11:17 UTC (QA lead: hold everything until his green signal)
+
+Nothing runs. Nothing is to be read, prepared or started on Staging or the test site before that signal.
+
+**Done:** readings before the release for 33 of 35 tests (`before/LIST.md`); the other two, 10008158 and 10008164, measure loading time on the new report and have no "before". Scripts for all 35, the plan, the comparison (tried on two readings of the same pages: no difference) and the start command.
+
+**What the readings rest on:** 31 tests have their official pictures attached in the test system, all of them open. Today's reading was compared with those pictures by eye (totals, or the first rows) for every report except Parts Velocity (10008637), which was only read, not compared with its picture. The reports 10008639 to 10008645 and the pages 10008646, 10008652, 10008665, 10008666, 10008667 were read twice with the same result; 10006416 to 10006420 and 10008630 to 10008638 were read once. Staging changed its version at about 11:00 UTC: rows of `LIST.md` read after 11:00 that say v26.52.4 were read on v26.52.5 (the label is that of the start of the run).
+
+**Not done:** Parts Velocity beside its attached picture · the nine scripts for the new report have never run (the report is not there), so expect a repair in one or two · the last check of `start_staging.sh --check` after these readings were saved · the times below are estimates.
+
+**Next step after the green signal:** `start_staging.sh --check`; when it says READY, `start_staging.sh`.
+
     build/technician-production-run/staging/start_staging.sh --check    # is it there, sign-in, readings before, plan, scripts; changes nothing
     build/technician-production-run/staging/start_staging.sh --watch    # asks every 5 minutes until it is there; starts nothing
     build/technician-production-run/staging/start_staging.sh            # only after the QA lead's green signal

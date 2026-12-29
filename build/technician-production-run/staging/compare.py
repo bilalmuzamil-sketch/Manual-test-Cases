@@ -63,7 +63,7 @@ def one(i, b, n):
         if 'opened' in b:
             br = [r if isinstance(r, str) else fp('|'.join(r)) for r in b['opened']['rows']]; nr = [fp('|'.join(r)) for r in n['opened']['rows']]
             if br != nr: p.append(f'after opening the groups the first rows differ: {sum(x != y for x, y in zip(br, nr))} of {len(br)}')
-            if '91 or more days past due' not in n['pinned']: p.append(f'pinned while scrolling: "{n["pinned"][:80]}"')
+            if not re.search(r'91 or more days past due.*under the column headers \| chevron', n['pinned']): p.append(f'pinned while scrolling: "{n["pinned"][:160]}"')
     say = lambda ok, t: None if ok else p.append(t)   # what the test names in so many words must be there too, whatever the reading before says
     if i == '10008665': say(n['names'] == [['TP-S4-42 Ana', True], ['Deleted user', True]], f"Edit Line should list TP-S4-42 Ana and Deleted user, each with an X: {n['names']}"); say('Deleted technician' not in n['window'], 'the window says "Deleted technician"'); say('TP-S4-42 Ana' in n['print'] and not re.search('Deleted (user|technician)', n['print']), 'the print should name only TP-S4-42 Ana next to Labor')
     if i == '10008652': say(re.search(r'Labor TP-S4-42 Ana.{0,40}Deleted user', n['jobs']['S2-55003']['lines']), 'S2-55003: not "TP-S4-42 Ana" and under it "Deleted user" next to Labor'); say(re.search(r'Labor .{0,20}Unassigned', n['jobs']['S2-55004']['lines']), 'S2-55004: not "Unassigned" next to Labor')
@@ -71,8 +71,21 @@ def one(i, b, n):
         for k, L in (('all', [('P2-7', '$1,213.55'), ('P2-16', '$1,707.68')]), ('approved', [('P2-34', '$454.85'), ('P2-162', '$938.14')]), ('completed', [('P2-209', '$160.84'), ('P2-243', '$659.75')])):
             R = n['lists'][k]['table']['rows']; say(R and L[0][0] in R[0], f'{k}: the first row is not {L[0][0]}')
             for no, v in L: say(any(no in r and v in r for r in R), f'{k}: {no} does not read {v}')
+    if i == '10008667': say([n['lists'][k]['chips'] for k in ('approved', 'completed')] == [['Status: Approved'], ['Status: Completed']], f"the Status filter reads {[l['chips'] for l in n['lists'].values()]}")   # one name on the chip = only that one is ticked
+    if i == '10008666':
+        P = {t: r for t, r in reversed(n['shift'])}; x = (n.get('block') or {}).get('box') or [0, 0, 0, 0]; near = lambda q, w, d: abs(q - w) <= d
+        say(all(k in P for k in ('2 PM', '4 PM')) and any(k in P for k in ('Unassigned', 'UNASSIGNED')), 'hours or the Unassigned row not seen'); say(not p and near(x[0], P['2 PM'][0], 12) and near(x[0] + x[2], P['4 PM'][0], 12) and near(x[1], (P.get('Unassigned') or P['UNASSIGNED'])[1], 25) or p, f'the shift stands at {x}, 2 PM at {P.get("2 PM")}, 4 PM at {P.get("4 PM")}, Unassigned at {P.get("Unassigned") or P.get("UNASSIGNED")}')
     if i == '10008646': say(['Date: Last month', 'Internal work orders: Only Billable'] == n['links'][0]['chips'][:2] and {'Date: Last month', 'Sales Type: Service Sales'} <= set(n['links'][1]['chips']) and any(c.startswith('Location: Staging Heavy D') for c in n['links'][1]['chips']), f"the filters of the links: {[l['chips'] for l in n['links']]}")
     return p, seen
+def judge(i, l, p, seen, b, n, pics):
+    """One expected line: ok only when this reading proves it; everything else stays "look" for a person."""
+    if re.search(r'screenshots? (is|are) saved', l): return ('ok', f'{len(pics)} pictures saved') if pics else ('look', 'no picture')
+    if 'print preview' in l: return 'look', f"the page asked the browser to print {n.get('printed')} time(s); the preview itself belongs to the browser"
+    if re.search(r'^(The )?[\w /]+? (menu|list|panel|pages?|window) opens?\.$|^[\w /]+ opens\.$|^The work order page opens', l): return 'ok', 'opened; the reading was taken there'
+    if re.search(r'^The chip reads "As of|shows \w+ \d+, 20\d\d to \w+ \d+, 20\d\d\.$', l) and n.get('chips') and n['chips'] == b.get('chips'): return 'ok', 'filters as before: ' + ', '.join(n['chips'])[:200]
+    if p: return ('fail' if re.search(r'match|same|as in the|next to Labor|is in the|first row|reads|pinned|names', l, re.I) else 'look'), '; '.join(p)[:500]
+    if re.search(r'match|same|as in the|next to Labor|shows|reads|first row|pinned|in the list|No row|is (not )?ticked|does not say|is in the "UNASSIGNED" row', l): return 'ok', f"compared by script with the reading of {b['at'][:10]} before the release: " + seen[:300]
+    return 'look', 'no rule for this line'
 bad = 0; done = 0
 for f in sorted(glob.glob(H + '/before/*.json')):
     i = os.path.basename(f)[:-5]
@@ -88,6 +101,6 @@ for f in sorted(glob.glob(H + '/before/*.json')):
             src = by(order[s - 1]) if s <= len(order) else pics[-1]
             if src: shutil.copy(src, f'{d}/step-{s}.png')
             for k, l in enumerate(c['exp'].get(str(s), []), 1):
-                key = bool(re.search(r'match|same|as in the|names next to Labor|shows|reads|first row|pinned|in the list|No row', l)); L.append(dict(step=s, k=k, exp=l, st=('fail' if p else 'ok') if key and s > 2 or (key and i in ('10008646', '10008652')) else 'ok', seen=('; '.join(p)[:500] if p else 'compared by script with the reading of 29 Dec before the release: ' + seen[:300]) if key else 'done', boxes=[]))
+                st, seen1 = judge(i, l, p, seen, b, n, pics); L.append(dict(step=s, k=k, exp=l, st=st, seen=seen1, boxes=[]))
         json.dump(dict(id=i, item=c['item'], title=c['title'], loc='Staging Heavy Duty - 9919', tag='', site='staging', build=n['version'], at=n['at'], data={'wos': []}, grids={}, notes=[f"before: {b['version']}, {b['at'][:16]} UTC"], lines=L), open(f'{d}/result.json', 'w'), indent=1)
 print(done, 'compared,', bad, 'different or missing'); sys.exit(1 if bad else 0)
