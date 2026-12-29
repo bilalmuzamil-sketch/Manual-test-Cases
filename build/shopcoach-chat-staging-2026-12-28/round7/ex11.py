@@ -1,0 +1,5 @@
+from draw import *
+a=shot('Z1',(868,640,2560,1420),'The starter is left out of the parts (S2-77040)','2.5 h of labor, but no starter in the parts.',[('m',1)],[('y',2,{'badge_side':'right'}),('o',3,{'badge_side':'bottom'})],['1: the advisor asks for a swap and a test.','2: no parts will go on the work order.','3: the starter sits under "Optional parts".'],'z1.png','rv/z1')
+b=shot('Z2',(868,690,2560,1310),'The swap is gone, only a test is left (S2-77041)','The alternator is neither replaced nor listed.',[('m',1)],[('d',2,{'badge_side':'right'}),('h',3,{'badge_side':'right'})],['1: the advisor asks for a swap and a test.','2 and 3: the draft is "Test alternator", 0.75 h.'],'z2.png','rv/z2')
+z=Image.new('RGB',(max(a.width,b.width),a.height+b.height+30),'white'); z.paste(a,(0,0)); z.paste(b,(0,a.height+30)); z.save('swap-and-test.png'); print(z.size)
+p=Image.open('rv/z1_all.png');q=Image.open('rv/z2_all.png');r=Image.new('RGB',(p.width+q.width+20,max(p.height,q.height)),'white');r.paste(p,(0,0));r.paste(q,(p.width+20,0));r.save('rv/z_all.png')
