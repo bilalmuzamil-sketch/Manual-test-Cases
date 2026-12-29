@@ -1263,3 +1263,9 @@ The profile menu looked read-only on the QA site. The list of locations is fille
 
 ## L0123 — 2026-12-29 — After Create Invoice the "New Customer Payment" window opens: closing it with its X takes the invoice back
 29 Dec, Ship To: the tax of an 'invoiced' job still read as in use. I had closed the New Customer Payment window with its X, and the job was only Complete again (first written here as a lost click, which was wrong). The job where the window was left open stayed Invoiced. Leave the window open and reload the page, and read the status badge before judging anything that depends on it.
+
+## L0124 — 2026-12-29 — Receive parts window: part number needed, button text has a special space
+On a work order's part: Receive needs vendor, invoice number AND a part number, then 'Receive Parts (n)'. The button text holds a non-breaking space, so match it with a pattern (\s+), never with a plain string. The window loads slowly: wait for its fields.
+
+## L0125 — 2026-12-29 — Technician Production with no rows: two different kinds of empty
+Empty because every technician or labor rate is unticked: all four download choices are greyed, no message. Empty because the dates hold no work: the choices work and 'Empty export' shows. Test each kind by its own steps before judging. The list also draws only the rows in view: filter to the technicians you need before reading rows.

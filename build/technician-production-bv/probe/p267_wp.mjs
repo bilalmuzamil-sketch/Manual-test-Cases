@@ -1,0 +1,1 @@
+import { open } from './common.mjs'; const k = await open('p267', '/workorders'); const d = (await k.api('GET', 'workplaces')).d, a = d.collection || d; for (const x of a) if (/^TP X1$/.test(x.name)) console.log('X1', x.id || x.workplace_id, x.timezone || x.time_zone || JSON.stringify(x).slice(0, 300)); await k.done();
