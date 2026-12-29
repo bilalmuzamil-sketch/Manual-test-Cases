@@ -1,0 +1,6 @@
+import {start} from '../q/ql.mjs'; const s=await start('st',{dpr:1,vp:{width:1100,height:1000},tag:'ap'}); const id=s.W.hj_c.id; const o=await s.tab(id); const p=o.p; await o.send('Replace the starter and the horn.'); console.log(await o.idle());
+const ids=await p.evaluate(()=>[...document.querySelectorAll('[data-test-id*="approve"]')].map(e=>e.dataset.testId+'|'+e.tagName+'|'+(e.getAttribute('aria-checked')||''))); console.log(ids);
+const st=()=>p.evaluate(()=>[...document.querySelectorAll('[data-test-id*="approve"]')].map(e=>e.getAttribute('aria-checked')??(e.querySelector('[role=checkbox]')?.getAttribute('aria-checked'))??(e.querySelector('input')?.checked))); 
+const ap=n=>p.getByText('Approve',{exact:true}).nth(n); await ap(0).click(); await ap(1).click(); await p.waitForTimeout(700); console.log('both marked',await st());
+await o.edit(o.T('shopcoach_plan_line_1_hours'),'5'); console.log('hours changed',await st()); await p.getByRole('button',{name:/^Undo/}).first().click(); await p.waitForTimeout(2500); console.log('undone',await st()); await p.screenshot({path:'/tmp/coach/n/apv1.png'});
+await p.getByRole('button',{name:/^Add \d Line/}).last().click(); await p.waitForTimeout(2500); console.log('after Add click',(await o.txt()).slice(-700)); await p.screenshot({path:'/tmp/coach/n/apv2.png'}); process.exit(0)

@@ -467,3 +467,14 @@ Recall: past jobs, typed hours → SV-15319, SV-15197, SV-15221, SV-15301.
 - Spanish and French: the job is understood, the typed hours are not used (3 h becomes 3.25 and 3.75, S2-82951, 82952). Not filed: other languages are not promised in the requirements.
 
 Next (round 27): the phone: edit a draft while others are being made, long part names, the keyboard covering Send; a part renamed by hand that the finished plan shares with another line; Add with a mark for Approve after Undo; opening the same chat in two tabs and undoing in one. Prefixes used up to hi_h; next hj_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 27 (29 December 2026; same versions as round 23)
+Recall: not cooling, typed hours → SV-15197.
+- **SV-15197 comment 85271 updated:** the most common case of lost hours is a plain complaint: "Heater not working, 2 hours", "AC not cooling, 2 hours", "Truck won't start, 2 hours diag", "Wipers don't work 1 hour", "Alternator not charging, 3 hours": 6 of 6 wrong on a 2014 truck (S2-83019 to 83023, 83006), also in a list (83024). Right: "Diagnose the heater, 2 hours", "Check why the wipers stopped, 1 hour" (83025, 83026).
+- Shop lists with hours: 10 of 12 right (PM + DOT + grease, axle 1 and axle 2 brakes, left and right headlight, R&R tranny + clutch ...; 83005 to 83017). "Left front tire 1 hr, right front tire 1 hr" becomes one line with 2.5 h instead of 2 (83008), seen once.
+- Phone (390 x 760): editing a draft while others are made, Save and Cancel, long names, total: right. Tech stays behind there too = SV-15317 (82989).
+- Two tabs of one user: the second tab stays behind until a reload = SV-15104 (82988).
+- Approve mark: a change of hours clears the mark of that draft only, Undo doesn't bring it back, and Add saves what the screen shows (82990). Safe side, fine.
+- Six longer chats right: decline with shared hours, put back, split that already exists, renamed part kept (82996 to 83001).
+
+Next (round 28): check first for a new ShopCoach version or a status change of our tickets; then the answers to guesses (Change in Details, "Something else"), only where it is not SV-15096's own subject; Add while a second plan is being made; order status changes during a build; notes and printed estimate of a line with hours typed by the advisor. Prefixes used up to hn_h; next ho_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
