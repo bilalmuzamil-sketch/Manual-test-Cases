@@ -378,3 +378,11 @@ Recall: shopcoach was replaced, action word, both sides → SV-15198 (finished w
 - Seen, not filed: "No start. Load is late, driver is stuck." refused 1 of 8 (82348); belt planned again under the tensioner (82342, kind of SV-15250).
 
 Next (round 18): other fixed word lists used out of context: PUT_NEW_PATTERN, NAMED_SERVICE_PATTERN, REPAIR_ACTIONS and LOOK_PATTERN in LineBuilderLineValidator, component word lists; a unit with a long history; portal copy of the estimate. Prefixes used up to fc_h; next fd_.
+
+## Round 18 (29 December 2026; Staging v26.52.5-15cfb97, ShopCoach develop still ee188c6)
+Recall: shopcoach pair, both, quantity → SV-15203 (same rule, typedQuantity) used; no new ticket.
+- **SV-15203 comment 85266** (Functional): "pair" and "both" in another meaning double the part. "pair it with ..." 7 of 7 (S2-82364, 82378, 82380 to 82384); "both shops / both drivers / both his knees / both ends" 5 of 8 (82386, 82388, 82390, 82391, 82392; right 82387, 82389, 82393). Cause: BOTH_SIDES_PATTERN L230, typedQuantity L2941-2943. Annotation check: 2 marks, viewed, clean. The quantity in the plan is a button, not an input (`cap21.mjs` measures it).
+- Right, words with a second meaning (40 messages): right away, front desk, left the keys, back by Friday, "if it goes over the quote", "let me know if", exhaust gas, PM as time and as service, fifth wheel, third brake light (82362 to 82377); follow-ups with "#2 injector", "fuel line 2", "brake line #1", "item 2 on the DOT report", "back again", "drop the pan" (82394 to 82401); "customer provided photos", "brings the truck", "his own mechanic" (82402 to 82409); "hard to change gears" as the reason of a named repair (82410 to 82416); hours in a complaint ("quits after 2 hours", "3 hours away"; 82418 to 82425).
+- Seen, known kinds: "driver stops to check the wheels every hour" adds Check wheels (82417, SV-15198); "fuel line 2" plans 2 lines (82395, SV-15203).
+
+Next (round 19): a unit with a long history; the same request in another shop with other labor rates and taxes; long parts lists changed by hand and then by message; phone width with a long plan. Prefixes used up to fj_h; next fk_.
