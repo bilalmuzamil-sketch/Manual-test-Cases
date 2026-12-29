@@ -295,3 +295,5 @@ Run 90 read live: 443 tests (QA site sv13755, v26.52.3-6efa9de). Work list: `to-
 **29 Dec 2026, later.** The handover is ON HOLD (QA lead): wait for him to pass on the test-writing session's message with more tests, build verify those, then write one new message for the test-running session. No rule may be learnt from that message without his yes (Rule 134).
 
 **29 Dec 2026, 17:10 UTC.** The hold is over: the 16 extra tests are verified, 137 tests are ready to run (`build/technician-production-bv/HANDOVER-2026-12-29.md`). Next here: when Nikola posts that a change is on sv13755 (switches and delete rule expected 30 Dec, the 4,000 limit after that), verify the 47 tests in "On hold - waiting for the developer" and look again at C10008155, C10008156, C10008157, C10008394, C10008395. Then the 40 staging tests after the release.
+
+**29 Dec 2026, 17:25 UTC.** The QA lead wants the tester session to run ALL 390 ready tests, the 137 priority tests first. The handover message says so and lists the other 253.

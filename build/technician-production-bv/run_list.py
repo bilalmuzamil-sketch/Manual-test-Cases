@@ -22,3 +22,4 @@ S=lambda L:[i for i in L if i not in FIRST and i not in TWO]
 allr=set(NEVER)|set(AGAIN)|set(TWO)|set(FAIL)|set(FIRST)
 for n,L in (('FIRST',FIRST),('TWO',[i for i in TWO if i not in FIRST]),('NEVER',S(NEVER)),('FAIL',FAIL),('AGAIN',S(AGAIN)),('WAIT',WAIT)): print(n,len(L),sh(L))
 print('TOTAL to run',len(allr),'ready',sum(ready(i) for i in C))
+REST=[i for i in C if ready(i) and i not in allr]; import collections; print('REST',len(REST),sh(REST)); print('REST results now',dict(collections.Counter(st(i) for i in REST)),'(1 = passed)')
