@@ -130,8 +130,9 @@ export async function judge(x: Ctx, line: string, n: number, deep = false): Prom
   if (await p.locator('[data-test-id=table_my_timesheets_report]').count()) { const r = await mts(p, line, x); if (r) return r; }
   if (/^(TP Location-\S+) is (?:now )?the active location/.test(line) || /^The report shows (TP Location-\S+)\.?$/.test(line)) { const w = line.match(/TP Location-\w+/)![0]; const t = E.norm(await p.locator('header, .q-header').innerText()); return yes(t.includes(w), 'top right: ' + (t.match(/TP Location-\w+/)?.[0] || t.slice(-30))); }
   if (/\/reports\/(?!technician-production)/.test(p.url()) || /workorders|customers/.test(p.url())) return { st: 'look' };
+  if ((x as any).fcur !== x.cur) { (x as any).fcur = x.cur; if (x.fctx?.under) x.fctx = { ...x.fctx, under: undefined }; } /* another technician was opened: the same line now means his or her share */
   const g = await E.grid(p); const names0 = new Set(g.map((r) => r.name)); // figures: bring the named rows on screen first
-  const f = E.figures(line, x.fctx); void names0; const subj = [...new Set(f.figs.filter((q: any) => q.subj && q.kind !== 'totals').map((q: any) => q.subj))]; if (subj[0]) await E.bring(p, subj[0] as string); const r = E.checkFigures(line, f.figs.length ? await E.grid(p) : g, { under: x.cur, ...x.fctx }); x.fctx = { ...r.ctx, under: r.ctx.under || x.cur };
+  const f = E.figures(line, x.fctx); void names0; const subj = [...new Set(f.figs.filter((q: any) => q.subj && q.kind !== 'totals').map((q: any) => q.subj))]; if (subj[0]) await E.bring(p, subj[0] as string); const r = E.checkFigures(line, f.figs.length ? await E.grid(p) : g, { ...x.fctx, under: x.fctx?.under || x.cur }); x.fctx = { ...r.ctx, under: r.ctx.under || x.cur };
   if (r.v) (x as any).last = (r.ctx as any).figs; if (r.v?.st === 'ok') ((x as any).seenMoney ||= []).push(...((r.ctx as any).figs || []).map((q: any) => q.val)); if (r.v) { const rest = line.replace(/\([^)]*\)/g, ''); if (r.v.st === 'ok' && /other two|same figures|add back|dated|\bbold|column shows/i.test(rest)) r.v.st = 'look'; return r.v; } return { st: 'look' };
 }
 
