@@ -1,0 +1,2 @@
+from draw import *
+shot('z16',(868,1220,2560,1984),'"We\'ll supply the batteries" bills 8 batteries instead of 4 (S2-82210)','Staging, 29 December 2026',[('ask',1)],[('p1',2),('p2',3)],['1: the customer was going to bring the batteries, then the advisor says the shop will supply them.','2: the 4 batteries of the job are back, which is right.','3: 4 more "Batteries" are on the same job, and both parts were added to the work order.'],'batteries-twice.png','rv41')

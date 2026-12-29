@@ -1,3 +1,184 @@
+@@SV-15293 [Open] Functional: ShopCoach: splitting a draft into two resets changes made by hand (quantity 4 goes back to 2, a removed part comes back, an added part is lost)
+Description
+ When the advisor changes a draft and then asks ShopCoach to split it into two lines, the two new drafts are built from scratch. Quantities, added parts, removed parts, typed Estimated hours and the unticked box are lost. The reply only says that the draft was split, so the advisor can add wrong parts and hours without noticing.
+ Steps to reproduce
+ Staging, Staging Heavy Duty - 9919. Open a work order with a customer and a unit but no lines (2022 Freightliner Cascadia used here).
+
+ Click  ShopCoach Line Builder .
+
+ Send  Replace the front brake pads and rotors on one line  and wait for the plan.
+
+ Open  Parts . Change the first quantity from 2 to 4 and press Enter.
+
+ Click  Add part  and add 3 x  Dielectric grease packet .
+
+ Send  Split the pads and the rotors into two lines .
+
+ Look at  Parts  on both new drafts.
+
+ Fastest way to see it: open  S2-81945  or  S2-81946  and click  ShopCoach Line Builder .
+ Expected result
+ The split only moves the work to two drafts. The part with quantity 4 stays at 4, the added part stays with quantity 3, a removed part stays removed, and an unticked draft stays unticked. If something can't be kept, the reply says so.
+ The V1 guide lists a split as a normal chat change (FR-11) and asks to "Check that unrelated jobs and deliberate manual overrides survive".
+ Actual result
+ On S2-81945 the 4 brake pad sets went back to 2 and the 3 grease packets became 1. On S2-81946 the 4 rotors went back to 2 and the grease packets are gone. The reply says only "One change: The front brake pads and rotors is now the front brake pads and the front brake rotors."
+ Change before the split
+ After the split
+ Times
+ Work orders
+
+ Quantity set to 4 by hand
+ Back to 2 or 1
+ 8 of 8
+ S2-81806, S2-81847, S2-81849, S2-81850, S2-81851, S2-81854, S2-81945, S2-81946
+
+ Quantity 4 asked for in the chat
+ Back to 2
+ 3 of 3
+ S2-81860, S2-81861, S2-81862
+
+ Part removed by hand
+ Comes back, included
+ 4 of 4
+ S2-81856, S2-81857, S2-81858, S2-81859
+
+ 3 x Dielectric grease packet added by hand
+ Gone
+ 5 of 7
+ S2-81808, S2-81848, S2-81853, S2-81855, S2-81946
+
+ Same
+ Quantity 3 becomes 1
+ 2 of 7
+ S2-81852, S2-81945
+
+ Draft unticked
+ Both new drafts are ticked
+ 3 of 3
+ S2-81863, S2-81864, S2-81865
+
+ Estimated hours typed by hand
+ Not used (8 h became 1.5 h + 1.5 h on S2-81968)
+ 3 of 3
+ S2-81802, S2-81968, S2-81969
+
+ Correct: other chat changes keep the edits. After "Actually, left side only" and "Make it the rear axle instead", the added part, the unticked box and the typed Tech hours stayed (12 of 12).
+ Nearby tickets
+ SV-15278 and SV-15255 are about combining two drafts. SV-15277 is about answering a "Guessed" question. SV-15105 is about typed hours when more work is added to the same line. This one is about splitting one draft into two.
+ Environment
+ Staging, 29 December 2026, Chrome, Admin user.
+ Screenshots attached.
+
+
+@@SV-15292 [Open] Functional: ShopCoach: an amount the advisor asks to note on a line is saved as the words "[amount removed]" in the line description, even for a user with See Financial Data
+Preconditions
+ Shop with ShopCoach Line Builder chat enabled
+
+ User with "Build lines with ShopCoach" and See Financial Data
+
+ A work order in Estimate or Approved with a unit
+
+ Environment
+ Staging (https://app.staging.shopview.com), Staging Lethbridge
+
+ Steps to Reproduce
+ Open ShopCoach Line Builder and send: "Replace the backup alarm. The alarm costs $185 and we quoted the customer $420 for the job. Note on the line that the customer approved $420."
+
+ Read the description on the draft.
+
+ Click Add and read the description of the saved line on the Lines tab.
+
+ Expected
+ The description either carries the amount the advisor asked for, or leaves the sentence out and the reply says the amount cannot be put on the line.
+
+ The words "[amount removed]" are never saved as line text.
+
+ Actual
+ The draft description is "Customer approved [amount removed]."
+
+ The saved line description is "Customer approved [amount removed]."
+
+ The reply does not say an amount was removed.
+
+ The chat message itself still shows "$185" and "$420" for this user.
+
+  
+ QA Note
+ Classification: Functional defect (Category B). The request was understood; a fixed filter replaced the amount before it was saved.
+
+ Reproduced 2/2. The other run was by the same user without See Financial Data: "…part number BLS-4500, it costs $250. Customer approved up to $480 total." saved as "Part number BLS-4500; it costs [amount removed]. Customer approved up to a set limit total."
+
+ SV-14618 says Core filters ShopCoach text before saving shared names and descriptions, so removing the amount may be intended. This ticket is about the placeholder text being stored in the description and about the reply not saying so.
+
+ Not checked: the printed estimate. The line description is the text I would expect to print there.
+
+ Related: SV-14618, SV-15069, SV-15226.
+
+ Found in exploratory testing; no TMS case covers this.
+
+
+
+@@SV-15291 [Open] Functional: Shop Coach: a part the customer declined moves to another job, ticked, and is added to the work order
+Summary
+ When the customer declines a part, ShopCoach takes that job off the plan but puts the same part, ticked, on another job. The reply says it was removed. After Add, the declined part is on the work order, so the customer can be billed for it.
+ Steps to reproduce
+ On Staging Heavy Duty, open a work order with no lines and click  ShopCoach Line Builder  at the top right.
+
+ Send "Replace the belt tensioner. Replace the drive belt." and wait for the plan. It has two drafts, and the belt is only on the drive belt draft.
+
+ Send "Customer declined the drive belt." The reply says "The drive belt: removed from the plan."
+
+ Look at the parts of the tensioner draft. It now has  1 × Drive belt .
+
+ Click  Add 1 Line . The drive belt is saved on the work order.
+
+ It depends on ShopCoach planning the belt for both jobs, which it did in 2 of 3 tries with this message. If the belt doesn't come back, repeat it on another work order.
+ Fastest way to see it:  open  S2-82136  and click  ShopCoach Line Builder .
+ Unticking the drive belt draft does the same, without any message ( S2-82122 ,  S2-82141 ).
+ Current behaviour
+  It happened 13 of 13 times when ShopCoach had planned the declined part for another job too. Seven examples:
+ Work order
+ Declined
+ Where the part came back, ticked
+
+ S2-77541
+ slack adjusters
+ Brake job on the rear: 2 × Slack adjuster
+
+ S2-77430
+ drag link
+ Rebuild front end: 1 × Drag link
+
+ S2-77945
+ spark plugs and wires
+ Tune up: 8 × Spark plug and the wire set
+
+ S2-78212
+ serpentine belt
+ Replace alternator: 1 × Serpentine belt
+
+ S2-76561
+ fan belt
+ Replace water pump: 1 × Fan belt
+
+ S2-82153
+ brake drum
+ Rebuild the left rear wheel end: 1 × Brake drum
+
+ S2-82149
+ drive belt
+ Replace belt tensioner: 1 × Drive belt
+
+ When no other job lists the part, it stays off as it should (for example the brake pads on  S2-82145 ).
+ Expected behaviour
+ A part the customer declined stays off the plan. If ShopCoach thinks another job still needs it, it offers it unticked and says so. The ShopCoach requirements say about the replies: "They say only what is true now" (S4-R7).
+ Bringing a shared part back is right when the part isn't the job that was declined. With "Replace the water pump, 12 gallons of coolant. Replace the thermostat, 2 gallons of coolant", taking off the water pump puts the coolant back on the thermostat ( S2-82121 ).
+ Where it is in the code
+ Shared parts are listed once, with the note "re-offer it here if that line is removed":  LineBuilderV2Assistant.php, crossLinePass . When the job that held the part is removed or unticked, the other job gets the part back ticked, even when the removed job was that part.
+ Seen on Staging Heavy Duty on 29 December 2026, version v26.52.5-15cfb97. The new chat isn't on Production.
+ FYI  
+
+
 @@SV-15289 [Open] Functional: Shop Coach: "diagnosis only" for one problem drops the other repairs in the message without saying so
 Summary
  When a message says "diagnosis only" or "diag only" about one problem, ShopCoach leaves out other repairs asked for in the same message. The reply doesn't mention them, so the customer's estimate can go out without that work.
@@ -48,6 +229,7 @@ Summary
  Where it is in the code
  "Diagnosis only" is read for the whole message:  FreshWorkScope.php, line 94 . A repair is then dropped when the advisor's own words for it don't include "replace", "repair", "install" or "fix":  lines 266 to 275 . The comment there says a limit on the diagnosis "takes nothing from the repairs typed beside it", but "diagnosis only" still does.
  Seen on Staging Heavy Duty on 29 December 2026, version v26.52.5-c960de8. The new chat isn't on Production.
+ FYI  
 
 C The same file also drops a job when its sentence starts with the word "Cancel", even when it names a part. The reply doesn't mention it either.
  Message
@@ -1538,6 +1720,38 @@ Description
  Staging, 29 December 2026, Chrome, Admin user.
  Screenshots attached.
 
+C It also happens with "one more" of the same part, without naming another axle or side. Six more examples from staging, 29 December 2026:
+ First message
+ Follow-up
+ Work order
+ Result
+
+ Replace the battery
+ Add one more battery
+ S2-82000 ,  S2-82001
+ New line has no battery. Both were added to the work order
+
+ Replace the front shock
+ Throw in one more shock
+ S2-81995
+ New line has no shock
+
+ Replace the front shock
+ Throw in one more shock
+ S2-81993
+ Both  lines have no shock
+
+ Replace the starter, alternator and horn
+ Add one more starter
+ S2-81825
+ New line has no starter
+
+ Replace the starter, alternator and horn
+ Add one more starter
+ S2-81875
+ Both  starter lines have no starter
+
+ The part is under Optional parts with the same note, "Listed once for this build". It doesn't happen every time: in other tries with the same messages the new line had its part.
 
 @@SV-15249 [OBSOLETE] LLM: Shop Coach: "same for the rear" or "paint it" becomes a job named only "Rear" or "Paint it" on the estimate
 Found while testing the new ShopCoach chat on staging ( SV-12805 )
