@@ -6,6 +6,10 @@ export const WP = { D: { n: 'Test-SV-13755 Location D', id: 'a76aae0d-1726-45dd-
 export const SPEC = {
   S1134: { techs: { ANA: ['C'] }, wos: [{ n: 1, loc: 'C', lines: [l('Line 1', 2, 200, ['ANA'], [], { open: 1 })] }] },
   S1136: { techs: { ELI: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, ['ELI'], [['ELI', 9, 0, 135]], { open: 1 })] }, { n: 2, lines: [l('Line 2', 1, 100, ['ELI'], [], { open: 1 })] }] },
+  D213: { techs: { Dea: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 3, 360, [], [['Dea', 0, 30, 60]], { part: 200 })] }] },
+  D41: { home: 'H', cust: { L: `Test-SV-13755 D41 R&D "'<> Fleet Services of the Northern Territories` }, techs: { 'Maximiliana Christobelle Montgomery-Featherstone': ['H'], 'D41-Bartholomewsonandersonvanderbilt': ['H'] }, rates: { 'Northern Territories heavy duty fleet long': 100 }, wos: [{ n: 1, loc: 'H', cust: 'L', lines: [] }, { n: 2, loc: 'H', cust: 'L', lines: [r('ReplaceUpperRadiatorHoseAndClampsAtTheEngineSide', 1, 'Northern Territories heavy duty fleet long', [], [['Maximiliana Christobelle Montgomery-Featherstone', 0, 30, 60]]), l('Line 2', 1, 100, [], [['D41-Bartholomewsonandersonvanderbilt', 0, 30, 60]])] }] },
+  D44: { techs: { Ana: ['F'], Ben: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 2, 200, [], [['Ana', 1, 0, 5 / 60, 0], ['Ben', 1, 10, 20 / 60, 0]])] }] },
+  D622: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, [], [['Ana', 1, 0, 14 / 60, 0]])] }, { n: 2, lines: [l('Line 2', 1, 100, [], [['Ana', 1, 10, 25 / 60, 0]])] }] },
   S221: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, [], [['Ana', 8, 0, 60]]), l('Line 2', 1, 100, [], [['Ana', 9, 0, 60]])] }, { n: 2, lines: [l('Line 3', 1, 100, [], [['Ana', 10, 0, 60]])] }] },
   S222: { techs: { Ana: ['F'] }, rates: { 'Rate-A': 100 }, wos: [{ n: 1, lines: [r('Line 1', 1, 'Rate-A', [], [['Ana', 8, 0, 60]], { part: 20 })] }] },
   S224: { techs: { Ana: ['F'] }, wos: [{ n: 1, lines: [l('Line 1', 1, 100, [], [['Ana', 8, 0, 60]])] }] },
