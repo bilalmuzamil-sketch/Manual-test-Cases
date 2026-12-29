@@ -424,3 +424,16 @@ Recall: tech hours, estimated, building → SV-15106, SV-15163 (other causes).
 - QA lead: ShopCoach testing is now a separate skill (`build/skills/shopcoach-llm-testing/`).
 
 Next (round 23): Stop right after an edit made during a build; edits while a later message is being built; a part changed by hand that the finished plan then renames or shares; the same on a phone. Prefixes used up to gf_b; next gg_.
+
+## Round 23 (29 December 2026; app v26.52.5-15cfb97, ShopCoach now 094e279 = PR #65 merged 19:03 UTC)
+Recall: typed hours, tech gets → SV-15197, SV-15221, SV-15145 (used below).
+- **ShopCoach changed on Staging without a new app version number.** Proof: "Set the wiper blades to 5000" answers "Enter a number from 0.005 to 999" (S2-82637), text that only exists in 094e279. SV-15096, 15105, 15106 (and 15141, 15145, 15163) are still in Code Review: not tested.
+- Open bugs re-tried on the new code, still there: 15197, 15203 (10 tires, 2 headlights, 3 marker lights), 15208 (swap and test), 15211 (doser), 15226, 15267, 15270, 15272, 15289, 15296, 15299. Looks right now: 15199 RTV instead of the gasket (S2-82656, 1 try).
+- **Filed SV-15318** (Functional, Joe): the "Guessed" label makes the first letter small: dD15, pACCAR, dEF, dT12 (S2-82708, 82030, 77624, 77663). Cause (kept here only): app planGuesses.ts line 14.
+- **Filed SV-15319** (Functional, Joe, linked SV-15197): hours given after the list of jobs are not used, 8 of 8 on a 2014 truck (S2-82745, 82738, 82742, 82743, 82747, 82748, 82749, 82744). Right with one job (82746) and with the hours right behind each job (82734, 82737, 82739, 82741, 82736, 82735). Cause (here only): each job is named in two places, so no place is chosen for its hours (laborSources).
+- **SV-15197 comment 85271, title widened**: also "not", "was", "without", "never", "took", "yesterday", "last month" before the hours, 7 of 7 on a 2014 truck (S2-82704 to 82709, 82711); control 82710. New with 094e279 (the old code had none of these words).
+- **SV-15221 comment 85272** (Mudassir's, LLM): tech's hours in their own sentence: 5 examples on the new code.
+- Annotation check: 4 pictures, 10 marks, all seen full size, clean.
+- Right: hand edits are kept after Stop (82713 to 82718), stopped drafts say "Not built"; an edit while a message is still being read makes ShopCoach drop the message and say "The plan changed while I was working on that ... Send it again" (82727, 82728); edits while a second message is built are refused until it is done (82725). Hours as 1h30, 2-1/2, 2 hours 15 minutes, half an hour, 45 min are read right.
+
+Next (round 24): more of the new code: "each" and shared hours with 3 jobs, corrections ("actually 4 hours"), a past time next to a new one, all on a 2014 truck; quantity limits (0, 0.001, 1200 grams); looking at the screen, not only the data, for every kind of label; the phone. Prefixes used up to gs_h; next gt_. Stop hunting at 04:55 UTC 30 Dec: then verify fixes (trig_01Dimn6P4KEyB3jZ98qWXxh7).
