@@ -63,7 +63,7 @@ def all_items(tms, rid):
     return out
 
 
-def snap(section, out, tms_folder=None):
+def snap(section, out, tms_folder=None, state_ids=None):
     tms = TMS()
     cases = tms_folder_cases(tms, tms_folder) if tms_folder else tracked_cases(tms, section)
     s = {"section": section, "tms_folder": tms_folder, "cases": sorted(cases), "runs": {}, "items": {},
@@ -72,7 +72,7 @@ def snap(section, out, tms_folder=None):
         c = tms.case(cid); c = c.get("data", c)
         return str(cid), {k: c.get(k) for k in ("version_no", "updated_by", "updated_at", "section_id", "deleted_at")}
     with ThreadPoolExecutor(8) as ex:
-        s["case_state"].update(ex.map(state, sorted(cases)))   # a failed read raises, so nothing is left out silently
+        s["case_state"].update(ex.map(state, sorted(set(state_ids) if state_ids else cases)))   # 29 Dec 2026: --state-ids = only the cases about to be written; a failed read raises, so nothing is left out silently
     for r in tms.get_all("/projects/1/runs"):
         hit = False; t0 = time.time()
         for it in all_items(tms, r["id"]):
@@ -134,9 +134,10 @@ if __name__ == "__main__":
     s1 = sub.add_parser("snap")
     s1.add_argument("--section", type=int)
     s1.add_argument("--tms-section", type=int, help="a TMS folder id (whole subtree); use instead of --section")
+    s1.add_argument("--state-ids", help="comma list: read version and editor of only these cases (the ones about to be written)")
     s1.add_argument("--out", required=True)
     s2 = sub.add_parser("compare")
     s2.add_argument("a")
     s2.add_argument("b")
     a = ap.parse_args()
-    sys.exit(snap(a.section, a.out, getattr(a, "tms_section", None)) if a.cmd == "snap" else compare(a.a, a.b))
+    sys.exit(snap(a.section, a.out, getattr(a, "tms_section", None), [int(x) for x in a.state_ids.split(",")] if a.state_ids else None) if a.cmd == "snap" else compare(a.a, a.b))

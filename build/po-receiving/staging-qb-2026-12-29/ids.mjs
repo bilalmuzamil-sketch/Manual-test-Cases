@@ -1,0 +1,7 @@
+import {open,Q} from './qb.mjs'; import fs from 'fs'; const T='/tmp/claude-0/s/009377708766/scratchpad/look/'; const h=await open(), p=h.p;
+await p.goto(Q+'/app/vendors',{waitUntil:'domcontentloaded',timeout:40000}).catch(()=>{}); await p.getByText('Make payment').first().waitFor({timeout:40000});
+const pg=p.locator('input[type=number]').filter({visible:true}).last(); await pg.fill('4'); await pg.press('Enter'); await p.getByText('PR-S15-S08 Vendor').first().waitFor({timeout:15000});
+const ids=await p.evaluate(()=>Object.fromEntries([...document.querySelectorAll('table tbody tr')].map(r=>[r.innerText.trim().split('\n')[0],(r.querySelector('input[type=checkbox]')?.value.match(/\d+/)||[])[0]]).filter(x=>/^PR-/.test(x[0])))); fs.writeFileSync('vendor-ids.json',JSON.stringify(ids,null,1)); console.log(JSON.stringify(ids));
+const V=['PR-S15-S08 Vendor','PR-S17-19 Vendor']; await Promise.all(V.map(async(v,i)=>{const q=await h.ctx.newPage(); await q.goto(Q+'/app/vendordetail?nameId='+ids[v],{waitUntil:'domcontentloaded',timeout:40000}).catch(()=>{}); await q.getByText(/INV|LEGACY/).first().waitFor({timeout:30000}).catch(()=>{}); await q.waitForTimeout(2500);
+ console.log(v,q.url(),(await q.evaluate(()=>[...document.querySelectorAll('table tbody tr')].map(r=>r.innerText.replace(/\s+/g,' ')+' '+[...r.querySelectorAll('a')].map(a=>a.href).join(','))).catch(()=>[])).slice(0,10)); await q.screenshot({path:T+'qbvd'+i+'.png'});}));
+await h.save(); await h.b.close();

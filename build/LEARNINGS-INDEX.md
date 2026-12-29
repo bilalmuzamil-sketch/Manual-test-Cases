@@ -78,6 +78,8 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - A test can't hold a file such as a CSV: TMS takes pictures only for a test (files only on a result). Write the file's columns or rows out in the preconditions (29 Dec 2026, `po-receiving/tms-2026-12-29/attach_staging.py`).
 - Before listing questions for the PO to the QA lead, check each one against the answers, the PRD, the design's own code (`Main.dc.html`) and staging FIRST: on 29 Dec 2026 seven of nine "open" questions were already settled → `po-receiving/questions-2026-12-29/WHY-NOT-ASKED.md`.
 - Vendor payment on staging: tick the invoice and the credit on the vendor's "Unpaid Invoices" tab, "New Payment"; "Make Payment" needs a payment method even at $0.00. Vendor page = `/parts/vendor/<id>/unpaid-invoices`; part sale = `/parts/part-sale/<id>/part-requests`; a part sale is set to Complete with `POST /api/work-orders/change-status {id,status:"complete"}` → `po-receiving/staging-look-2026-12-29/`.
+- QuickBooks "STAGING Canada" with the QA lead's sign-in: company chooser, supplier ids, one clean picture per bill (cookie banner hidden, wide window) → `po-receiving/staging-qb-2026-12-29/README.md`.
+- Before and after photographs for a small TMS write: `tms_results_snapshot.py snap --tms-section <folder> --state-ids <cases>` in the background without a time limit (about 6 minutes, all runs are read) → `testing-tools/tms_results_snapshot.py`.
 - The "Nightly Test Run" runs hold every test in TMS, ours too. Leave them alone; the photograph covers them.
 
 ## Jira tickets

@@ -1,0 +1,1240 @@
+{
+ "cases": [
+  {
+   "key": "PR-S4-29",
+   "tms_id": 10006853,
+   "title": "Order Details Complete can be used only once the first part has saved",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → Create & Edit'.",
+    "Work at one location for the whole test.",
+    "Have a vendor created for this test, \"PR-S4-29 Vendor\".",
+    "Have a reserved PO created for this test with vendor \"PR-S4-29 Vendor\" and no lines, marked ordered with \"Order\" after a phone order phoned in at 09:00, so it shows \"Parts Missing\".",
+    "Start on \"Tasks\"."
+   ],
+   "refs": "SV-13717 (S4-R18 S4-R14 S4-R17) SV-6941 (S3-R25)",
+   "why": "The PRD and the design settle it: the button is not there until a part is saved, and the window closes by itself after it.",
+   "steps": [
+    "Click the \"Drafts\" button.",
+    "Click \"Open PO\" on the PO's row.",
+    "Type \"PR-S4-29 Radiator\" in the part number box.",
+    "Type 1 in \"Quantity\".",
+    "Click \"Add\".",
+    "Look for \"Order Details Complete\" at the bottom of the window.",
+    "Click \"Save & Close\".",
+    "Click the \"Drafts\" button again.",
+    "Click \"Open PO\" on the PO's row.",
+    "Click \"Order Details Complete\".",
+    "Open the PO from \"Purchase Orders\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Drafts window lists the PO."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Add Part window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The window shows \"PR-S4-29 Radiator\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Quantity shows 1."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"PR-S4-29 Radiator\", quantity 1, moves into the parts list of the window. It is not saved yet."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Order Details Complete\" is not shown yet: the PO has no saved part."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The part saves. The Add Part window closes and Tasks shows. Note the number on the \"Drafts\" button."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Drafts window still lists the PO with \"Parts Missing\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Add Part window opens. \"PR-S4-29 Radiator\" is on the PO as \"Ordered\".",
+      "\"Order Details Complete\" can now be clicked."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The Add Part window closes by itself and Tasks shows.",
+      "The \"Drafts\" button shows one less than the noted number, or is gone if this was the only one.",
+      "The toolbar shows its other buttons, including \"Quick Receive\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The PO holds \"PR-S4-29 Radiator\", quantity 1, as \"Ordered\".",
+      "\"Parts Missing\" does not show on it."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "action": "update"
+  },
+  {
+   "key": "PR-S4-20",
+   "tms_id": 10006844,
+   "title": "Order Details Complete is disabled while added parts are unsaved",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → Create & Edit'.",
+    "Work at one location for the whole test.",
+    "Have a vendor created for this test, \"PR-S4-20 Vendor\".",
+    "Have a reserved PO created for this test with vendor \"PR-S4-20 Vendor\" marked ordered with \"Order\" after a phone order, showing \"Parts Missing\", with one saved line \"PR-S4-20 Belt\" (quantity 1).",
+    "Start on \"Tasks\"."
+   ],
+   "refs": "SV-13717 (S4-R18)",
+   "why": "The window closes after Order Details Complete, so the PO no longer shows in it.",
+   "steps": [
+    "Click the \"Drafts\" button.",
+    "Click \"Open PO\" on the PO's row.",
+    "Type \"PR-S4-20 Hose\" in the part number box.",
+    "Type 2 in \"Quantity\".",
+    "Click \"Add\".",
+    "Point the mouse at \"Order Details Complete\".",
+    "Remove \"PR-S4-20 Hose\" from the parts list of the window.",
+    "Click \"Order Details Complete\".",
+    "Open the PO from \"Purchase Orders\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Drafts window lists the PO."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Add Part window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The window shows \"PR-S4-20 Hose\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Quantity shows 2."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"PR-S4-20 Hose\", quantity 2, moves into the parts list of the window. It is not saved yet."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Order Details Complete\" is greyed out. The tooltip reads \"Save the parts you added first, or remove them.\""
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-S4-20 Hose\" is gone from the parts list. The window is still open.",
+      "\"Order Details Complete\" can now be clicked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Add Part window closes by itself and Tasks shows."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The PO holds \"PR-S4-20 Belt\" and no \"PR-S4-20 Hose\" line",
+      "\"Parts Missing\" does not show"
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "action": "update"
+  },
+  {
+   "key": "PR-S11-22",
+   "tms_id": 10007149,
+   "title": "Reversing the invoice opens the job again with its Freight line",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → View', 'Work orders → Delete', 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
+    "Work at one location where your role has these permissions.",
+    "Have a vendor created for this test, \"PR-S11-22 Vendor\", with no default tax.",
+    "Have a work order created for this test for customer \"PR-S11-22 Customer\", with a part line \"PR-S11-22 Bolt\" (quantity 1, cost $60.00, price $100.00), no other fee and no shop supplies.",
+    "Order those parts from \"PR-S11-22 Vendor\" so they sit on one placed PO that is not yet received.",
+    "Have its parts received from \"PR-S11-22 Vendor\" on vendor invoice 112201 with $15.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $15.00 Freight line, and then invoiced for $115.00 with no tax and not paid."
+   ],
+   "refs": "SV-13724 (S11-R21 S11-R25) SV-13723 (S10-N3)",
+   "why": "Reversing an invoice does not make a separate document with lines, so the test now checks what the tester can see: the job is open again, its Freight line is kept, and a new invoice totals $115.00.",
+   "steps": [
+    "Open the work order for \"PR-S11-22 Customer\".",
+    "Click the \"Finance\" tab.",
+    "Click the \"⋮\" of the invoice.",
+    "Click \"Reverse\".",
+    "Click \"Reverse\" in the warning.",
+    "Click the \"Lines\" tab.",
+    "Click the \"Finance\" tab.",
+    "Click \"Create Invoice\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The invoice totals $115.00 ($100.00 + $15.00).",
+      "The Freight row on the \"Lines\" tab shows $15.00 and has no ⋮."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Finance tab opens and lists the invoice."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A menu opens with \"Reverse\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A warning asks if you are sure: \"This action will re-open and undo the invoice. Are you sure you want to proceed?\""
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The work order is Complete again and \"Create Invoice\" shows again."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Freight row still shows $15.00.",
+      "The Freight row now has a ⋮, because the job is no longer invoiced."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Finance tab opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The invoice totals $115.00 ($100.00 + $15.00 freight)."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "action": "update"
+  },
+  {
+   "key": "PR-F5-6-02",
+   "tms_id": 10008366,
+   "title": "Add Part on Tasks drops letters and refuses a negative cost",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Every record below is at your active location.",
+    "Have a work order for customer \"PR-F5-6-02 Customer\" with one approved line. Note its number.",
+    "Start on the Parts page (top menu \"Parts\")."
+   ],
+   "refs": "SV-13715 (S1-R48)",
+   "why": "The exact message is known: it is today's own message for a negative cost.",
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the blue \"Add Part\" button in the toolbar.",
+    "Choose the noted work order in \"Destination\".",
+    "Type \"PR-F5-6-02 Clip\" in \"Description\".",
+    "Type 1 in \"Qty\".",
+    "Type \"abc\" in \"Cost\".",
+    "Type \"abc\" in \"Sell price\".",
+    "Type -5.00 in \"Cost\".",
+    "Click \"Save\".",
+    "Replace the cost with 10.00.",
+    "Click \"Save\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Add Part row opens with the cursor in \"Destination\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The description shows."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The quantity shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Cost\" stays empty: the letters are not kept."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Sell price\" stays empty: the letters are not kept.",
+      "\"Save\" can still be clicked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The amount is typed in \"Cost\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The message \"Cost cannot be negative.\" shows and the part is not added.",
+      "The Add Part row stays open with the description still in it."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"Cost\" shows 10.00."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The part is added and a message says it was added to the noted work order."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "action": "update"
+  },
+  {
+   "key": "PR-F5-2-18",
+   "tms_id": 10008242,
+   "title": "A credit reads Unapplied until all of it is used, then Applied",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Invoicing & payments → Create & Edit', 'See AP / AR Data' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+    "Have a vendor created for this test, \"PR-F5-2-18 Vendor\", with no tax rate.",
+    "Have an unpaid vendor invoice from \"PR-F5-2-18 Vendor\", \"PR-F5-2-18-40\", for $40.00.",
+    "Have a vendor credit created for this test for \"PR-F5-2-18 Vendor\", credit memo number \"PR-F5-2-18-C1\", for $100.00. $60.00 of it is already used: it paid vendor invoice \"PR-F5-2-18-60\" ($60.00) in full.",
+    "Have a second vendor credit for \"PR-F5-2-18 Vendor\", credit memo number \"PR-F5-2-18-C2\", for $25.00, none of it used."
+   ],
+   "refs": "SV-13720 (S7-R14) SV-13726 (S13-R16), INV-64",
+   "why": "The credit is ticked on the \"Unpaid Invoices\" tab together with the invoice, and a payment method is needed even for $0.00.",
+   "steps": [
+    "Click \"Returns\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Credits\" tab.",
+    "Type \"PR-F5-2-18-C\" in the list's search.",
+    "Click \"Vendors\" in the Parts left navigation (top menu \"Parts\").",
+    "Open \"PR-F5-2-18 Vendor\".",
+    "Click the \"Unpaid Invoices\" tab.",
+    "Tick \"PR-F5-2-18-40\".",
+    "Tick credit \"PR-F5-2-18-C1\".",
+    "Click \"New Payment\".",
+    "Choose any payment method in \"Payment Method\".",
+    "Click \"Make Payment\".",
+    "Click \"Returns\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Credits\" tab.",
+    "Type \"PR-F5-2-18-C1\" in the list's search."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Returns page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Credits tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-F5-2-18-C2\" ($25.00, none used) is listed with the marker \"Unapplied\".",
+      "\"PR-F5-2-18-C1\" also reads \"Unapplied\", because $40.00 is left ($100.00 − $60.00)."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Vendors page opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The vendor opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"PR-F5-2-18-40\" is listed at $40.00.",
+      "Credit \"PR-F5-2-18-C1\" is listed with $40.00 left."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-F5-2-18-40\" is ticked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"PR-F5-2-18-C1\" is ticked."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The \"New Vendor Payment\" window opens with \"PR-F5-2-18-40\" and with credit \"PR-F5-2-18-C1\" applied for $40.00.",
+      "The payment amount reads $0.00 ($40.00 − $40.00).",
+      "\"Make Payment\" is greyed out: no payment method is chosen yet."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The payment method shows and \"Make Payment\" can be clicked."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The payment is recorded."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The Returns page opens."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The Credits tab opens."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The marker reads \"Applied\": nothing is left ($40.00 − $40.00)."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "action": "update"
+  },
+  {
+   "key": "PR-S13-110",
+   "tms_id": 10007283,
+   "title": "An unpaid closed-period credit is settled by a $0.00 payment",
+   "preconditions": [
+    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\", \"Invoicing & payments → Create & Edit\", \"View and Manage AP/AR Data\" and \"See Financial Data\" at the location.",
+    "Work at one location for the whole test.",
+    "Make sure the location uses Accounting Hub with Fiscal Period Closure turned on.",
+    "Have a vendor created for this test, \"PR-S13-110 Vendor\" with no tax rate.",
+    "Have vendor invoice \"PR-S13-110-INV\" from \"PR-S13-110 Vendor\" for 1 part at $100.00, unpaid, dated in a month closed in Accounting Hub, with a correction \"PR-S13-110-INV-C1\" of $100.00 (Qty Received set to 0) waiting for confirmation."
+   ],
+   "refs": "SV-13726 (S13-R16 S13-R53)",
+   "why": "The credit is ticked on the \"Unpaid Invoices\" tab together with the invoice, and a payment method is needed even for $0.00.",
+   "steps": [
+    "Go to \"Vendor Invoices\".",
+    "Search \"PR-S13-110-INV\".",
+    "Click the row's \"⋮\".",
+    "Click \"Confirm Correction\".",
+    "Open vendor invoice \"PR-S13-110-INV\".",
+    "Click \"Vendors\" in the Parts left navigation (top menu \"Parts\").",
+    "Open \"PR-S13-110 Vendor\".",
+    "Click the \"Unpaid Invoices\" tab.",
+    "Tick \"PR-S13-110-INV\".",
+    "Tick credit \"PR-S13-110-INV-C1\".",
+    "Click \"New Payment\".",
+    "Choose any payment method in \"Payment Method\".",
+    "Click \"Make Payment\".",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type \"PR-S13-110-INV\" in the search box."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The list shows the \"PR-S13-110-INV\" row."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The menu lists \"Confirm Correction\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The reason \"Closed period correction waiting for confirmation\" is gone."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The page lists credit \"PR-S13-110-INV-C1\" for $100.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Vendors page opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The vendor opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"PR-S13-110-INV\" is listed at $100.00.",
+      "Credit \"PR-S13-110-INV-C1\" is listed for $100.00."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"PR-S13-110-INV\" is ticked."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-S13-110-INV-C1\" is ticked."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The \"New Vendor Payment\" window opens with \"PR-S13-110-INV\" and with credit \"PR-S13-110-INV-C1\" applied for $100.00.",
+      "The payment amount reads $0.00 ($100.00 − $100.00).",
+      "\"Make Payment\" is greyed out: no payment method is chosen yet."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The payment method shows and \"Make Payment\" can be clicked."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The payment is recorded."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "\"PR-S13-110-INV\" reads Paid."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "action": "update"
+  },
+  {
+   "key": "PR-INV-060",
+   "tms_id": 10007613,
+   "title": "QuickBooks US: a $0.00 vendor payment closes the bill and its credit",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data', 'View and Manage AP/AR Data' and 'Invoicing & payments → Create & Edit'.",
+    "Work at a US location that is connected to a QuickBooks US test company with bookkeeping on (Administration › Integrations › QuickBooks shows it connected).",
+    "Have a vendor created for this test, \"PR-INV-60 Vendor\", with no default tax, that also exists in the QuickBooks test company.",
+    "Have vendor invoice PR-INV-60-1 received for this test from \"PR-INV-60 Vendor\" for $100.00, unpaid, in an open accounting period and sent to QuickBooks.",
+    "Have a vendor credit created for this test for \"PR-INV-60 Vendor\", credit memo number PR-INV-60-C1, for $100.00, sent to QuickBooks, none of it used, so it reads \"Unapplied\" on Returns › Credits.",
+    "Have the QuickBooks test company open in a second browser tab."
+   ],
+   "refs": "SV-13726 (S13-R16), INV-60",
+   "why": "The credit is ticked on the \"Unpaid Invoices\" tab together with the invoice, and a payment method is needed even for $0.00.",
+   "steps": [
+    "Click \"Vendors\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"PR-INV-60 Vendor\".",
+    "Click the \"Unpaid Invoices\" tab.",
+    "Tick PR-INV-60-1.",
+    "Tick credit PR-INV-60-C1.",
+    "Click \"New Payment\".",
+    "Choose any payment method in \"Payment Method\".",
+    "Click \"Make Payment\".",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"Returns\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Credits\" tab.",
+    "Type \"PR-INV-60-C1\" in the list's search.",
+    "In QuickBooks, open the bill PR-INV-60-1 of \"PR-INV-60 Vendor\".",
+    "In QuickBooks, open the credit PR-INV-60-C1 of \"PR-INV-60 Vendor\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendors list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The page of \"PR-INV-60 Vendor\" opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "PR-INV-60-1 is listed with $100.00 owed.",
+      "Credit PR-INV-60-C1 is listed for $100.00."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "PR-INV-60-1 is ticked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "PR-INV-60-C1 is ticked."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The \"New Vendor Payment\" window opens with PR-INV-60-1 and with credit PR-INV-60-C1 applied for $100.00.",
+      "The payment amount reads $0.00 ($100.00 − $100.00).",
+      "\"Make Payment\" is greyed out: no payment method is chosen yet."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The payment method shows and \"Make Payment\" can be clicked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The payment is recorded with no error message."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Vendor Invoices list opens and the PR-INV-60-1 row reads Paid."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The Returns page opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The Credits tab opens."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "PR-INV-60-C1 is listed with the marker \"Applied\": all $100.00 of it is used."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "In QuickBooks, the bill is closed."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "In QuickBooks, the credit is closed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "action": "update"
+  },
+  {
+   "key": "PR-F8-3-19",
+   "tms_id": 10008759,
+   "title": "A $0.00 payment settles an unpaid additional invoice and its credit",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data', 'View and Manage AP/AR Data' and 'Invoicing & payments → Create & Edit'.",
+    "Work at one location for the whole test.",
+    "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+    "Have a vendor created for this test, \"PR-F8-3-19 Vendor\", with no default tax.",
+    "Have vendor invoice \"PR-F8-3-19-INV\" from \"PR-F8-3-19 Vendor\" with additional vendor invoice \"PR-F8-3-19-INV-A1\" for $20.00, unpaid. Then have everything on \"PR-F8-3-19-INV\" set to 0 with Edit Vendor Invoice, so it totals $0.00 and credit \"PR-F8-3-19-INV-C1\" for $20.00 is listed on Returns › Credits with the marker \"Unapplied\"."
+   ],
+   "refs": "SV-13726 (S13-R16)",
+   "why": "The credit is ticked on the \"Unpaid Invoices\" tab together with the invoice, and a payment method is needed even for $0.00.",
+   "steps": [
+    "Click \"Vendors\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"PR-F8-3-19 Vendor\".",
+    "Click the \"Unpaid Invoices\" tab.",
+    "Tick \"PR-F8-3-19-INV-A1\".",
+    "Tick credit \"PR-F8-3-19-INV-C1\".",
+    "Click \"New Payment\".",
+    "Choose any payment method in \"Payment Method\".",
+    "Click \"Make Payment\".",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"Returns\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Credits\" tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendors list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The page of \"PR-F8-3-19 Vendor\" opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-F8-3-19-INV-A1\" is listed with $20.00 owed.",
+      "Credit \"PR-F8-3-19-INV-C1\" is listed for $20.00."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F8-3-19-INV-A1\" is ticked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"PR-F8-3-19-INV-C1\" is ticked."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The \"New Vendor Payment\" window opens with \"PR-F8-3-19-INV-A1\" and with credit \"PR-F8-3-19-INV-C1\" applied for $20.00.",
+      "The payment amount reads $0.00 ($20.00 − $20.00).",
+      "\"Make Payment\" is greyed out: no payment method is chosen yet."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The payment method shows and \"Make Payment\" can be clicked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The payment is recorded with no error message."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Vendor Invoices list opens and \"PR-F8-3-19-INV-A1\" reads Paid."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The Returns page opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "\"PR-F8-3-19-INV-C1\" reads \"Applied\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "action": "update"
+  },
+  {
+   "key": "PR-F8-3-37",
+   "tms_id": 10008777,
+   "title": "An applied credit still shows that Accounting Hub did not get it",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data', 'View and Manage AP/AR Data' and 'Invoicing & payments → Create & Edit'.",
+    "Work at a location whose books are in Accounting Hub (not QuickBooks), in an open period.",
+    "Have a vendor created for this test, \"PR-F8-3-37 Vendor\", with no default tax.",
+    "Have vendor invoice \"PR-F8-3-37-INV\" from \"PR-F8-3-37 Vendor\" for 1 \"PR-F8-3-37 Strut\" at $100.00, sent to Accounting Hub and paid in full.",
+    "Have its cost lowered to $90.00 with Edit Vendor Invoice while Accounting Hub could not be reached (its connection was made to fail on the Accounting Hub side, which a developer can do on staging). That saved credit \"PR-F8-3-37-INV-C1\" for $10.00, which could not be sent.",
+    "Have a second vendor invoice, \"PR-F8-3-37-NEXT\", from \"PR-F8-3-37 Vendor\" for $10.00, unpaid.",
+    "Make sure Accounting Hub still cannot be reached."
+   ],
+   "refs": "SV-13731 (S18-R7) SV-13720 (S7-R14)",
+   "why": "The credit is ticked on the \"Unpaid Invoices\" tab together with the invoice, and a payment method is needed even for $0.00.",
+   "steps": [
+    "Click \"Vendors\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"PR-F8-3-37 Vendor\".",
+    "Click the \"Unpaid Invoices\" tab.",
+    "Tick \"PR-F8-3-37-NEXT\".",
+    "Tick credit \"PR-F8-3-37-INV-C1\".",
+    "Click \"New Payment\".",
+    "Choose any payment method in \"Payment Method\".",
+    "Click \"Make Payment\".",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"Returns\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Credits\" tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendors list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The page of \"PR-F8-3-37 Vendor\" opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-F8-3-37-NEXT\" is listed with $10.00 owed.",
+      "Credit \"PR-F8-3-37-INV-C1\" is listed for $10.00."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F8-3-37-NEXT\" is ticked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"PR-F8-3-37-INV-C1\" is ticked."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The \"New Vendor Payment\" window opens with \"PR-F8-3-37-NEXT\" and with credit \"PR-F8-3-37-INV-C1\" applied for $10.00.",
+      "The payment amount reads $0.00 ($10.00 − $10.00).",
+      "\"Make Payment\" is greyed out: no payment method is chosen yet."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The payment method shows and \"Make Payment\" can be clicked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The payment is recorded with no error message."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Vendor Invoices list opens and \"PR-F8-3-37-NEXT\" reads Paid."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The Returns page opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The \"PR-F8-3-37-INV-C1\" row now reads \"Applied\", still with \"The vendor credit could not be sent to Accounting Hub.\" and \"Retry\" under it."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "action": "update"
+  },
+  {
+   "key": "PR-N9-4-01",
+   "tms_id": 10008790,
+   "title": "QuickBooks Canada: a $0.00 vendor payment closes the bill and its credit",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data', 'View and Manage AP/AR Data' and 'Invoicing & payments → Create & Edit'.",
+    "Work at a Canadian location that is connected to a QuickBooks Canada test company with bookkeeping on (Administration › Integrations › QuickBooks shows it connected).",
+    "Have a vendor created for this test, \"PR-N9-4-01 Vendor\", with 5% tax, that also exists in the QuickBooks test company.",
+    "Have vendor invoice PR-N9-4-01-1 received for this test from \"PR-N9-4-01 Vendor\" for $105.00 ($100.00 + $5.00 tax), unpaid, in an open accounting period and sent to QuickBooks.",
+    "Have a vendor credit created for this test for \"PR-N9-4-01 Vendor\", credit memo number PR-N9-4-01-C1, for $105.00 ($100.00 + $5.00 tax), sent to QuickBooks, none of it used, so it reads \"Unapplied\" on Returns › Credits.",
+    "Have the QuickBooks test company open in a second browser tab."
+   ],
+   "refs": "SV-13726 (S13-R16), INV-60",
+   "why": "The credit is ticked on the \"Unpaid Invoices\" tab together with the invoice, and a payment method is needed even for $0.00.",
+   "steps": [
+    "Click \"Vendors\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"PR-N9-4-01 Vendor\".",
+    "Click the \"Unpaid Invoices\" tab.",
+    "Tick PR-N9-4-01-1.",
+    "Tick credit PR-N9-4-01-C1.",
+    "Click \"New Payment\".",
+    "Choose any payment method in \"Payment Method\".",
+    "Click \"Make Payment\".",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"Returns\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Credits\" tab.",
+    "Type \"PR-N9-4-01-C1\" in the list's search.",
+    "In QuickBooks, open the bill PR-N9-4-01-1 of \"PR-N9-4-01 Vendor\".",
+    "In QuickBooks, open the credit PR-N9-4-01-C1 of \"PR-N9-4-01 Vendor\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendors list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The page of \"PR-N9-4-01 Vendor\" opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "PR-N9-4-01-1 is listed with $105.00 owed.",
+      "Credit PR-N9-4-01-C1 is listed for $105.00."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "PR-N9-4-01-1 is ticked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "PR-N9-4-01-C1 is ticked."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The \"New Vendor Payment\" window opens with PR-N9-4-01-1 and with credit PR-N9-4-01-C1 applied for $105.00.",
+      "The payment amount reads $0.00 ($105.00 − $105.00).",
+      "\"Make Payment\" is greyed out: no payment method is chosen yet."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The payment method shows and \"Make Payment\" can be clicked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The payment is recorded with no error message."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Vendor Invoices list opens and the PR-N9-4-01-1 row reads Paid."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The Returns page opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The Credits tab opens."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "PR-N9-4-01-C1 is listed with the marker \"Applied\": all $105.00 of it is used."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "In QuickBooks, the bill is closed."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "In QuickBooks, the credit is closed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "action": "update"
+  },
+  {
+   "key": "PR-N9-8-01",
+   "tms_id": 10008791,
+   "title": "QuickBooks settings: Freight Item can be chosen, saved and cleared",
+   "preconditions": [
+    "Sign in as a user whose role has 'Settings → App Settings'.",
+    "Work at a location connected to a QuickBooks test company (Administration › Integrations › QuickBooks shows it connected).",
+    "Have an item created for this test in that QuickBooks test company, \"PR-N9-8-01 Freight\", with its own income account, that ShopView already offers in its item lists.",
+    "Make sure \"Fee Item\" is mapped to another item, and \"Freight Item\" is not set."
+   ],
+   "refs": "SV-13724 (S11-R22)",
+   "why": "The design shows how Freight Item is cleared, so the test uses its words and checks that the cleared choice is kept.",
+   "steps": [
+    "Click the profile button at the right end of the top bar.",
+    "Click \"Settings\" in the profile menu.",
+    "Click \"QuickBooks\" under \"Integrations\" in the left navigation.",
+    "Open the Fees & Discounts Items panel.",
+    "Choose \"PR-N9-8-01 Freight\" in \"Freight Item\".",
+    "Click \"Save\".",
+    "Refresh the page.",
+    "Open the Fees & Discounts Items panel.",
+    "Choose \"Not set (uses the Fee Item)\" in \"Freight Item\".",
+    "Click \"Save\".",
+    "Refresh the page.",
+    "Open the Fees & Discounts Items panel."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The profile menu opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The settings pages open with their left navigation."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The QuickBooks settings page opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Freight Item\" shows after \"Discount Item\" and reads \"Not set (uses the Fee Item)\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Freight Item\" shows \"PR-N9-8-01 Freight\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The settings save with no error message."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The QuickBooks settings page opens again."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"Freight Item\" still shows \"PR-N9-8-01 Freight\".",
+      "\"Fee Item\" still shows the item it had."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"Freight Item\" shows \"Not set (uses the Fee Item)\".",
+      "If a message shows now, it reads \"Freight Item cleared. The customer Freight line exports as the Fee Item.\""
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The settings save with no error message."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The QuickBooks settings page opens again."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"Freight Item\" still reads \"Not set (uses the Fee Item)\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "action": "update"
+  },
+  {
+   "key": "PR-N10-1-01",
+   "tms_id": null,
+   "folder": "Gather and follow parts needs",
+   "title": "The search text on Tasks stays when you switch tabs",
+   "refs": "SV-13715 (S1-R4)",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'Work orders → View'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Every record below is at your active location.",
+    "Have a vendor named \"PR-N10-1 Vendor\".",
+    "Have a work order for customer \"PR-N10-1 Find\" with two approved lines: one holds part \"PR-N10-1-FIND-A\" (not ordered), the other holds part \"PR-N10-1-FIND-B\" (ordered, not received). Add a third line that is not approved, holding part \"PR-N10-1-FIND-C\" with no cost and no sell price.",
+    "Have a work order for customer \"PR-N10-1 Other\" with two approved lines: one holds part \"PR-N10-1-OTHER-A\" (not ordered), the other holds part \"PR-N10-1-OTHER-B\" (ordered, not received).",
+    "Give the four parts on approved lines quantity 1, vendor \"PR-N10-1 Vendor\", cost $5.00 and sell price $10.00. Note both work order numbers.",
+    "Start on the Parts page (top menu \"Parts\")."
+   ],
+   "why": "New: no test checked that the search text stays when the tab changes. The design keeps it.",
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Type \"PR-N10-1-FIND\" in Search.",
+    "Click the \"Auth To Order\" tab.",
+    "Click the \"Receive\" tab.",
+    "Replace the text in Search with \"PR-N10-1\".",
+    "Click the \"Auth To Order\" tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"PR-N10-1 Find\" work order's group is listed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Search still shows \"PR-N10-1-FIND\".",
+      "The \"PR-N10-1 Find\" work order's group is listed. The \"PR-N10-1 Other\" work order's group is not listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Search still shows \"PR-N10-1-FIND\".",
+      "The \"PR-N10-1 Find\" work order's group is listed. The \"PR-N10-1 Other\" work order's group is not listed."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Both work orders' groups are listed."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Search shows \"PR-N10-1\".",
+      "Both work orders' groups are listed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/29/2026",
+   "action": "create"
+  }
+ ]
+}
