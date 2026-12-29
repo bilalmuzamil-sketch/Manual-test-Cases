@@ -12,4 +12,4 @@ Direct message, 16:50 UTC (ts 1798563024.530369): the same. PRD version 47 (16:4
 | Counts when the range includes today | 10006413 (today), 10008161 (This month), 10008625 step 4: covered |
 | After the clock-out: yesterday's and today's hours each on their own day | 10008625 rewritten, 10008084, 10008161 |
 
-Drafts: `../source-check-2026-12-29-v47/` (0 problems). NOT in TMS, waits for the QA lead's yes. The build verification session's ticket text 2 (running clock) must not be filed.
+In TMS since 29 Dec, 16:58 UTC (`../tms-2026-12-29g/`; S11-40 = 10008848). The build verification session's ticket text 2 (running clock) must not be filed.
