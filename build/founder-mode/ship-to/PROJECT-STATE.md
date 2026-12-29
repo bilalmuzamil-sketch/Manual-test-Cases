@@ -268,3 +268,7 @@ Change list and drafts: `answers-50-51-2026-12-23/CHANGE-LIST.md`, `DRAFTS-V38.j
 ## 28 Dec 2026 - 24 new tests written (PRD v43), QA lead: "Yes but where are they coming from, if you create anything give me the list"
 - 10008370 to 10008393 created and added to run 70 (525 -> 549). Rule 142: 525 entries and 1,248 results unchanged. None has been run on a build. Drafts `prd-v43-2026-12-28/make_drafts.py`, evidence `tms-2026-12-28-v43/`. Folder note 12/28/2026.
 - Still to do when SV-15114 is on the test site: 14 new tests, 4 replacements (ask first).
+
+## 29 Dec 2026 - QA lead: "Can you check once again if all the Test cases of Ship To are current?"
+- Yes, against PRD v43, both question pages, the design of 28 Dec, tickets and plan revision 11; report `source-check-2026-12-29/REPORT.md`. Run 70: 549, 545 Passed, 4 Skipped (3 retired; 10005682 cannot be done, retirement proposed).
+- One gap: SV-15020 (phone number in one piece) is only checked on the newer work order invoice. Four new tests proposed; NOT written, waits for his yes. SV-15114 still in Board Backlog (14 new + 4 replacements wait).
