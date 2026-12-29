@@ -102,6 +102,7 @@
 >   `AUTOMATION: READY` · `AUTOMATION: READY - EXPECT FAIL (SV-xxxx)` · `AUTOMATION: HOLD - <reason>`.
 >   A tool flag NEVER justifies HOLD — only a genuinely unobtainable thing (a real physical device, an
 >   external account we do not have) does.**
+> - **SHOPCOACH TESTING RUNS ON ITS OWN (QA lead, 29 Dec 2026, verbatim: *"Do not wait on me to say this, continue testing"*): when a round ends, start the next one without being asked; report as bugs land; stop only when he says so.**
 > - **SHOPCOACH BUGS (QA lead, 28 Dec 2026): check for duplicates first (Jira AND the Slack thread) · title starts "Shop Coach: " · Bug, Medium, assigned to Stefan Mitrovic (`557058:17189c93-b223-4b4c-8efe-c508356d0492`) · then post the ticket link in Slack thread C09C14ESM6Z / 1798456546.825439 with the QA lead's own Slack key (plain `curl https://slack.com/api/...`, key added by the network), NEVER the Slack connector.**
 > - **NEVER TEST A TICKET THAT IS IN CODE REVIEW. IF THE QA LEAD HANDS ME ONE, FIRST ASK: "This ticket is in Code Review. Do you really want to test it as an exception?" AND WAIT FOR HIS YES (Standing Rule 134).**
 > - **EVERY UPDATE HAS A HEADER ON ITS OWN LINE SAYING WHAT IT IS ABOUT, THEN THE TEXT BELOW: "Shop Coach testing" FOR A FEATURE, "Testing ticket: <full ticket link>" FOR A DAILY ROUTINE TICKET; TWO TOPICS = TWO HEADERS (Standing Rule 133, amended 29 Dec 2026).**
