@@ -1,0 +1,60 @@
+@@ -5 +5 @@
+-Draft - 2026-12-26
++Draft - 2026-12-29
+@@ -13 +13 @@
+-This PRD adds a new report, Technician Production, under Reports. It shows each technician's hours and labor and parts dollars for finished or invoiced work orders, with every line behind those figures. It also adds a summary card to My Timesheets, so a technician sees their own clocked, completed and invoiced hours without asking a manager for the report. Both are read only: they change no work order, invoice, timesheet or pay setting. From release, deleting a technician takes them off lines that are not finished and keeps them on finished lines. Clocked work is not affected (S4-E4 to S4-E5c). No other report changes, except that the Reports menu groups the technician reports together.
++This PRD adds a new report, Technician Production, under Reports. It shows each technician's hours and labor and parts dollars for finished or invoiced work orders, with every line behind those figures. It also adds a summary card to My Timesheets, so a technician sees their own clocked, completed and invoiced hours without asking a manager for the report. Both are read only: they change no work order, invoice, timesheet or pay setting. From release, a technician who has finished work can no longer be deleted, only deactivated (S4-E5). No other report changes, except that the Reports menu groups the technician reports together.
+@@ -48 +48 @@
+-Available on release to every shop, for every user with 'Page Access → Reports', with no feature flag.
++Released behind two switches set per shop, one for the report and one for the My Timesheets card, both off at release (Story 0). A few pilot shops use them for one pay period first, then every shop gets them. Where the report's switch is on, every user with 'Page Access → Reports' can open the report.
+@@ -70 +70 @@
+-A shop owner can read hours, labor and parts per technician for any period up to one year, with no setup.
++A shop owner can read hours, labor and parts per technician for any period up to one year and up to 4,000 work orders (S9-N4), with no setup.
+@@ -107 +107 @@
+-A deleted technician's clocked or finished work stays in the report, on one "Deleted technician" row. Every technician whose staff record was deleted is merged into that row, pinned right after Unassigned. Deactivated technicians keep their own names. Rationale: every counted dollar lands on a row, and the work was assigned, so it is not Unassigned. Rejected: dropping the work, or moving finished work to Unassigned just because the technician was deleted. Basis: owning PM, 2026-12-02.
++A deleted technician's clocked or finished work stays in the report, on one "Deleted technician" row. Every technician whose staff record was deleted is merged into that row, pinned right after Unassigned. Deactivated technicians keep their own names. From release this covers past deletions only, because a technician who has finished work can no longer be deleted (S4-E5). Rationale: every counted dollar lands on a row, and the work was assigned, so it is not Unassigned. Rejected: dropping the work, or moving finished work to Unassigned just because the technician was deleted. Basis: owning PM, 2026-12-02.
+@@ -109 +109,3 @@
+-A deleted technician keeps their share of a finished line nobody clocked until a manager takes them off it. Reopening the line does not take them off (S4-E5c). Rationale: a line reopened by mistake costs nobody their credit, and any change is a manager’s choice. Rejected: taking the deleted technician off as soon as the line is reopened; keeping their share after a manager took them off. Basis: owning PM, 2026-12-28.
++A technician who has finished work cannot be deleted, only deactivated. ShopView already blocks the delete once a technician has clocked time on a line; this adds finished lines they were assigned to and never clocked (S4-E5). Rationale: the work stays under the technician's own name, and a reopened line needs no special rules. Rejected: allowing the delete and keeping their share on the "Deleted technician" row until a manager took them off. Basis: owning PM, 2026-12-29.
++The report and the My Timesheets card each have a switch per shop. Rationale: pay figures can be turned off for one shop right away, without a new release, and pilot shops check them over one pay period first. Rejected: on for every shop on release day. Basis: owning PM, 2026-12-29.
++One report covers at most 4,000 work orders. Rationale: it keeps very large reports from running too long. Only 6 shops go over it, and only for a full year. Rejected: no limit. Basis: owning PM, 2026-12-29.
+@@ -129,0 +132,10 @@
++Story 0: Switches for the report and the My Timesheets card
++As ShopView, we want to turn the report and the My Timesheets card on or off for one shop so that pay figures can be checked with a few shops first and turned off quickly if something is wrong.
++Design: no new screens
++Jira: SV-13754 (report), SV-14146 (My Timesheets card)
++Requirements:
++S0-R1: There are two switches, set per shop: one for the Technician Production report and one for the My Timesheets card. Both are off for every shop at release. Each works on its own. ShopView turns them on and off; shops have no setting for them.
++S0-R2: With the report's switch off, Technician Production is not in the Reports menu, the other reports keep their order from before this release, the report's link opens the app's error page, and its data and exports are refused.
++S0-R3: With the card's switch off, My Timesheets has no summary card, does not mark forgotten clock-outs (S11-E1a), and its Totals row adds up only the rows loaded so far, as before this release. The card's data is refused too. The rest of the page is the same with the switch on or off.
++S0-R4: Turning a switch on or off needs no new release and changes no data.
++S0-R5: A few pilot shops have both switches on for one pay period before every shop gets them. The switches are removed once both are on for every shop.
+@@ -135,0 +148 @@
++The report's switch is on for the shop (S0-R1).
+@@ -268,5 +281,3 @@
+-S4-E5: A line nobody clocked that is assigned to a technician deleted while the line was finished goes to "Deleted technician", not Unassigned, until a manager takes them off (S4-E5c). For these deletion rules, a line is finished when it is Complete, or its work order is Complete, Invoiced or Paid.
+-S4-E5a: Deleting a technician takes them off every line that is not finished. If nobody clocks such a line, the technicians still assigned share it evenly (S4-R2); with nobody left, it goes to Unassigned (S4-R3).
+-S4-E5b: S4-E5, S4-E5a, S4-E5c and S4-E6 apply to technicians deleted once this report is released. For a technician deleted before then, a line nobody clocked goes to the technicians still assigned, shared evenly (S4-R2), finished or not. If only the deleted technician is still recorded on the line, it goes to "Deleted technician"; if nobody is, it goes to Unassigned. Clocked time always follows S4-R1 and S4-E4.
+-S4-E5c: Reopening a finished line does not take its deleted technicians off. While it is reopened, Edit Line shows each one as "Deleted technician" with an X. Selecting the X and saving takes that technician off the line and its even split; with nobody left, a line nobody clocked goes to Unassigned (S4-R3). Clocked time always follows S4-R1 and S4-E4. Outside this report, only Edit Line on a reopened line changes how a deleted technician appears. Edit Line on every other line, the work order page, Schedule, prints and other reports stay as they are today.
+-S4-E6: On a line nobody clocked, each deleted technician still on it counts as one technician in the even split, and their shares then add up on the "Deleted technician" row. A 3.00-hour line nobody clocked, assigned to Ana and two technicians deleted after it was finished, gives Ana 1.00 and Deleted technician 2.00.
++S4-E5: A technician who has finished work cannot be deleted, at any shop, whatever its switches (Story 0). Finished work is a line the technician is assigned to right now that is Complete, or whose work order is Complete, Invoiced or Paid. A line they are taken off, or one that is reopened, does not count until it is finished again with them on it. A technician with any clock record on a line, even one still running, cannot be deleted either, as today. In both cases Delete is greyed out in the staff window, with the tooltip "This person can't be deleted because they have work history. Deactivate the account instead." It replaces today's tooltip. The "Deactivate account" button stays beside it, as today. If either becomes true after the window was opened, the delete is refused with the same text in an error toast.
++S4-E5a: A technician who can still be deleted (S4-E5) is taken off every line they are assigned to. If nobody clocks such a line, the technicians still assigned share it evenly (S4-R2); with nobody left, it goes to Unassigned (S4-R3).
++S4-E5b: For a technician deleted before this report was released, a line nobody clocked goes to the other technicians still assigned, shared evenly (S4-R2), finished or not. If only the deleted technician is still recorded on the line, it goes to "Deleted technician"; if nobody is, it goes to Unassigned. Clocked time always follows S4-R1 and S4-E4.
+@@ -440,0 +452 @@
++If the export covers more than 4,000 work orders (S9-N4), an error toast shows "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." and fades after 5 seconds. This message wins over "Empty export" (S8-N1) and the row limits (S8-N2, S8-N3).
+@@ -460,0 +473 @@
++S9-N4: A report covers at most 4,000 work orders. The count is every work order with a counted line on the open tab for the chosen dates and locations, before the Lines, Technician and Labor Rate filters. When every technician or every labor rate is deselected, the empty state shows instead (S5-N5). Over 4,000, the report and its exports are refused with "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." The My Timesheets card does not have this limit.
+@@ -466,0 +480 @@
++If the report is refused under S9-N4, that message shows above the table with the "Retry" button. The table is empty, without the empty state (S9-R1). Changing the dates or locations loads the report again.
+@@ -488,0 +503 @@
++The My Timesheets card's switch is on for the shop (S0-R1).
+@@ -537 +552 @@
+-CSV over 50,000 rows, or any other export failure except S9-N3
++CSV over 50,000 rows, or any other export failure except S9-N3 and S9-N4
+@@ -557,0 +573,6 @@
++More than 4,000 work orders in the report or export (S9-N4)
++"This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations."
++Above the table, with "Retry"; for an export, error toast, fades after 5 seconds
++Deleting a technician who has finished work or clocked time (S4-E5)
++"This person can't be deleted because they have work history. Deactivate the account instead."
++Tooltip on the greyed-out Delete button; error toast if the work was finished or clocked after the window was opened
