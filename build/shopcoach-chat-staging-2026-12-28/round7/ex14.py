@@ -1,0 +1,2 @@
+from draw import *
+a=shot('P1',(868,780,2560,2240),'25% more was asked for, 46% was added (S2-77167)','7.0 h plus 25% is 8.75 h. The line says 10.25 h.',[('m',1)],[('c',2,{'badge_side':'bottom'}),('h',3,{'badge_side':'right'}),('w',4,{'badge_side':'left'})],['1: the advisor asks for 25% more time.','2: the line says the hours were increased 25%.','3 and 4: 10.25 h, was 7.0 h.'],'percent.png','rv/p')

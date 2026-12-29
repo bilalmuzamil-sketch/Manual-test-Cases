@@ -217,3 +217,6 @@ With a plan ready and no question open, "Don't build anything" gets "I can't hel
 
 **Filed (thirteenth):** "Replace the doser" (also doser valve, dosing module, urea pump, urea injector, exhaust filter) leaves the main part only optional on a truck with no engine recorded: 8 of 8. Right with "DEF doser" and "DEF pump". Annotation check: 3 marks viewed full size, clean.
 Passed, batches 60 to 66: typed undo (remove, hours, added job, one side, combine; one step only, as designed); shared parts and time across jobs that touch each other; shorthand and capitals, codes and regen, mud flaps and lug nuts, lists, patch or replace a tire, engine mounts, bumper and step.
+
+**Filed (fourteenth):** typed percentages on an older truck add the 15% age allowance twice (9 of 13; right on a 2026 truck 2 of 2). Details shows it: steps 8.75 h (7.0 + 25%) and then "Older truck: +15%". "Double the time" is refused 6 of 8 or has the same extra. Annotation check: 4 marks viewed full size, clean.
+Passed, batches 69 and hour changes: a typed check followed by a repair keeps both lines (8 of 8); "bring down 30 minutes", "subtract 1 hour", "cut in half", "drop two hours", "add 1 1/2 hours".
