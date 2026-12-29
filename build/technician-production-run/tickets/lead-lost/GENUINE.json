@@ -1,0 +1,83 @@
+{
+ "kind": "regular_bug",
+ "claim": "On a work order, a lead technician picked just before a line is opened is shown on the line in the Edit Line window, but Save & Close saves the line without any technician and no message says so.",
+ "title": "Work Orders - New Lead Technician Is Lost from an Unassigned Line When the Line Is Edited Right Away",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "line status and technician",
+    "value": "one line, Approved, nobody on it, nobody clocked in",
+    "why_it_could_cause_this": "a finished, clocked or explicitly assigned line does not follow the lead (SV-10047)"
+   },
+   {
+    "setting": "speed between picking the lead and opening the line",
+    "value": "0.1 to 4 s measured, plus a control with the page loaded again",
+    "why_it_could_cause_this": "the page needs a moment to read the line again after the lead is saved"
+   }
+  ],
+  "what_would_make_this_my_fault": "the lead not being saved at all, my script clicking another field, or the technician never having been on the line",
+  "how_ruled_out": "the lead field still shows the new lead after a reload, the window itself lists the technician before Save, and the control (page loaded again before the line is opened) keeps the technician 2 of 2 times",
+  "finding_gate": "n/a: pick, window, save and page after reload were all read on the screen, with a control"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-29",
+  "result": "reproduced_on_staging",
+  "evidence": "Staging v26.52.5-c960de8 and v26.52.5-15cfb97, work orders S2-82098, S2-82108, S2-82113; control S2-82104, S2-82112 kept the technician; pictures 1-window.png and 2-after.png"
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Jira SV-10047 Reassign or unassign the lead technician from the board or grouped table (Done), rule S4-R8",
+   "version": "as read 29 Dec 2026",
+   "section": "Supporting requirements from the spec: table 'Moves to the incoming lead technician?'",
+   "read_on": "2026-12-29",
+   "quote": "Work order line: Has no technician assigned. Moves to the incoming lead technician? Yes"
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "not possible with the key (no search right); the developer thread of 29 Dec read: nothing about it",
+  "jira_search": "summary ~ lead tech; text ~ lead technician with Edit Line: 50 tickets read, SV-11294 (Edit Work Order puts the old lead back) is another window and another fault",
+  "newest_po_statements": "none found about saving a line right after a lead change",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "Edit Line on the same work order after a page reload: the technician stays",
+   "SV-11128 (Done): the line follows the new lead"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 7,
+  "build": "v26.52.5-15cfb97",
+  "last_reproduced_at": "2026-12-29T17:47:00+00:00",
+  "evidence": "tests/110-lead-lost.spec.ts: Staging 3 of 3, test site sv13755 4 of 4 when opened within about 2 seconds"
+ },
+ "C6_duplicate": {
+  "jql": "project=SV AND summary ~ \"lead tech*\"; project=SV AND text ~ \"lead technician\" AND text ~ \"Edit Line\"",
+  "results_read": 50,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Bug",
+  "parent": "",
+  "priority": "Medium",
+  "other_type_reason": "not part of Technician Production: Staging, which does not have the report, does it too"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the window shows a technician that the save silently drops; the job then stands as unassigned"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "Lead Technician field, line title, Save & Close"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "lead technician field and Edit Line are on Staging today"
+ },
+ "C12_passed_on_qa_before": {
+  "passed_before": false,
+  "which_result": "no test covers editing a line right after picking the lead; seen first on 29 Dec while SV-15130 was retested"
+ }
+}
