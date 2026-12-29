@@ -1,0 +1,2 @@
+from draw import *
+shot('z12q',(868,680,2560,1990),'"Add 30 minutes" cut the time from 4 h to 1.5 h (S2-82029)','Staging, 29 December 2026',[('m1',1),('m2',2)],[('rep',3),('est',4,{'badge_side':'left'})],['1: the time is set to 4 hours.','2: the advisor asks for 30 minutes more, so 4.5 h.','3: ShopCoach says the hours were increased by 30 minutes.','4: Estimated is now 1.5 h.'],'minutes-off.png','rv36')
