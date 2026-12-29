@@ -1,0 +1,2563 @@
+## 10006197 Technician Production is third in the Performance group
+
+## 10006198 Performance keeps the same order without Internal Work Orders
+OPEN Sign in as the administrator of a second organization, made as below; its role Admin has 'Page Access → Reports'.
+OPEN Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView u
+OPEN Open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the adm
+OPEN Make its first location: click New Location, fill Name "TP-S1-2 Location", Shop Id "T1", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.
+OPEN Change nothing else: the Reports menu of a new organization does not list Internal Work Orders.
+
+## 10006199 The phone menu lists the Performance reports in the same order
+
+## 10006200 Technician Production has its own briefcase-with-clock icon
+
+## 10006201 Selecting Technician Production opens the report with its title
+
+## 10006202 The browser tab reads Technician Production - Report | ShopView
+
+## 10006203 Hovering the info icon beside the title explains the report
+
+## 10006204 Without Reports page access the report cannot be reached
+signs in: TP No Reports User at HERE
+
+## 10006205 Every shop has the report with no setting to turn on
+OPEN Sign in as the administrator of a second organization, made as below; its role Admin has 'Page Access → Reports'.
+OPEN Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView u
+OPEN Log out of ShopView first (click your initials at the top right, then Logout); while you are signed in as Admin the invitation only opens the Work Orders page. Then open the email that says you have b
+OPEN Make its first location: click New Location, fill Name "TP-S1-15 Location", Shop Id "T1", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close
+OPEN Change nothing else: nobody has changed any setting for this report in a new organization.
+
+## 10006206 The report opens on Completed with its default filters the first time
+signs in: TP Two Locations at TP Location-A
+
+## 10006207 Each credited technician gets one row with a bold name
+staff TP-S2-2 Ana, TP-S2-2 Ben
+job 1 TP-S2-2 Customer at HERE
+   TP-S2-2 Line 1: est 3 labor 360 parts 1x200 clocks TP-S2-2 Ana 2h d0; TP-S2-2 Ben 1h d0 complete d0
+
+## 10006208 A technician with no counted line has no row
+staff TP-S2-3 Ana, TP-S2-3 Cara
+job 1 TP-S2-3 Customer at HERE
+   TP-S2-3 Line 1: est 3 labor 360 parts 1x200 clocks TP-S2-3 Ana 1h d0 complete d0
+job 2 TP-S2-3 Customer at HERE
+   TP-S2-3 Line 2: est 1 labor 0 clocks TP-S2-3 Cara 1h d0 NOT COMPLETE
+
+## 10006209 A line nobody clocked or was assigned to goes on the Unassigned row
+job 1 TP-S2-4 Customer at HERE
+   TP-S2-4 Line 1: est 2 labor 200 complete d0
+
+## 10006210 Unassigned stays first whatever the sort
+staff TP-S2-5 Ana
+job 1 TP-S2-5 Customer at HERE
+   TP-S2-5 Line 1: est 3 labor 900 clocks TP-S2-5 Ana 3h d0 complete d0
+job 2 TP-S2-5 Customer at HERE
+   TP-S2-5 Line 2: est 1 labor 50 complete d0
+
+## 10006211 Work of every deleted technician merges onto one Deleted technician row
+staff TP-S2-6 Ana, TP-S2-6 Dan, TP-S2-6 Dee
+job 1 TP-S2-6 Customer at HERE
+   TP-S2-6 Line 1: est 2 labor 200 assigned TP-S2-6 Dan complete d0
+job 2 TP-S2-6 Customer at HERE
+   TP-S2-6 Line 2: est 1 labor 100 assigned TP-S2-6 Dee complete d0
+deleted after: TP-S2-6 Dan, TP-S2-6 Dee
+
+## 10006212 Deleted technician sits right after Unassigned with a bold name
+staff TP-S2-7 Aaron, TP-S2-7 Dan
+job 1 TP-S2-7 Customer at HERE
+   TP-S2-7 Line 1: est 1 labor 100 clocks TP-S2-7 Aaron 1h d0 complete d0
+job 2 TP-S2-7 Customer at HERE
+   TP-S2-7 Line 2: est 1 labor 100 assigned TP-S2-7 Dan complete d0
+job 3 TP-S2-7 Customer at HERE
+   TP-S2-7 Line 3: est 1 labor 100 complete d0
+deleted after: TP-S2-7 Dan
+
+## 10006213 A deactivated technician keeps their own name on the report
+staff TP-S2-8 Ana
+job 1 TP-S2-8 Customer at HERE
+   TP-S2-8 Line 1: est 3 labor 360 parts 1x200 clocks TP-S2-8 Ana 1h d0 complete d0
+deactivated: TP-S2-8 Ana
+
+## 10006214 A technician row shows hours, delta, ELR, jobs and money correctly
+staff TP-S2-9 Ana
+job 1 TP-S2-9 Customer at HERE
+   TP-S2-9 Line 1: est 3 labor 360 parts 1x200 clocks TP-S2-9 Ana 2.5h d0 complete d0
+
+## 10006215 Labor Delta is red below zero and plain at zero
+staff TP-S2-10 Ana, TP-S2-10 Ben
+job 1 TP-S2-10 Customer at HERE
+   TP-S2-10 Line 1: est 3 labor 300 clocks TP-S2-10 Ana 4h d0 complete d0
+job 2 TP-S2-10 Customer at HERE
+   TP-S2-10 Line 2: est 2 labor 200 clocks TP-S2-10 Ben 2h d0 complete d0
+
+## 10006216 Hours show two decimals with no thousands separator
+staff TP-S2-11 Ana
+job 1 TP-S2-11 Customer at HERE
+   TP-S2-11 Line 1: est 1234.5 labor 1234.56 parts 1x1000 clocks TP-S2-11 Ana 8h d0 complete d0
+
+## 10006217 Negative labor and ELR show in brackets with a minus sign
+staff TP-S2-12 Ana, TP-S2-12 Ben
+job 1 TP-S2-12 Customer at HERE
+   TP-S2-12 Line 1: est 1 labor 50 lab disc 95 clocks TP-S2-12 Ana 1h d0 complete d0
+   TP-S2-12 Line 2: est 1 labor 100 assigned TP-S2-12 Ben NOT COMPLETE
+
+## 10006218 The Totals row is bold and adds up the shown technicians
+staff TP-S2-13 Ana, TP-S2-13 Ben
+job 1 TP-S2-13 Customer at HERE
+   TP-S2-13 Line 1: est 3 labor 360 parts 1x200 clocks TP-S2-13 Ana 2h d0; TP-S2-13 Ben 1h d0 complete d0
+job 2 TP-S2-13 Customer at HERE
+   TP-S2-13 Line 2: est 1.5 labor 150 parts 1x40 clocks TP-S2-13 Ben 1h d0 complete d0
+
+## 10006219 Totals ELR divides total labor by total clocked hours
+staff TP-S2-14 Ana, TP-S2-14 Ben
+job 1 TP-S2-14 Customer at HERE
+   TP-S2-14 Line 1: est 1 labor 300 clocks TP-S2-14 Ana 1h d0 complete d0
+job 2 TP-S2-14 Customer at HERE
+   TP-S2-14 Line 2: est 3 labor 100 clocks TP-S2-14 Ben 3h d0 complete d0
+
+## 10006220 Totals ELR shows a dash when nobody clocked any time
+staff TP-S2-15 Ana
+job 1 TP-S2-15 Customer at HERE
+   TP-S2-15 Line 1: est 2 labor 200 assigned TP-S2-15 Ana complete d0
+
+## 10006221 Totals Jobs counts a work order shared by two technicians once
+staff TP-S2-16 Ana, TP-S2-16 Ben
+job 1 TP-S2-16 Customer at HERE
+   TP-S2-16 Line 1: est 3 labor 360 parts 1x200 clocks TP-S2-16 Ana 2h d0; TP-S2-16 Ben 1h d0 complete d0
+
+## 10006223 With nothing counted there are no rows and no Totals row
+
+## 10006224 A technician with only unclocked lines shows a dash in ELR
+staff TP-S2-19 Ana
+job 1 TP-S2-19 Customer at HERE
+   TP-S2-19 Line 1: est 3 labor 300 assigned TP-S2-19 Ana complete d0
+
+## 10008061 A credited part is taken off the Totals row
+staff TP-S2-20 Ana, TP-S2-20 Ben, TP-S2-20 Cara
+job 1 TP-S2-20 Customer at HERE
+   TP-S2-20 Line 1: est 1 labor 0 parts 1x100 clocks TP-S2-20 Ana 1h d0 complete d0
+job 2 TP-S2-20 Customer at HERE
+   TP-S2-20 Line 2: est 1 labor 0 parts 1x100 part disc 117.61 clocks TP-S2-20 Ben 1h d0 complete d0
+   TP-S2-20 Line 3: est 1 labor 100 assigned TP-S2-20 Cara NOT COMPLETE
+
+## 10006222 A year of work at one location loads within 5 seconds
+
+## 10008579 Jobs counts a work order once even when it has two lines
+staff TP-S2-21 Ana
+job 1 TP-S2-21 Customer at HERE
+   TP-S2-21 Line 1: est 1 labor 100 clocks TP-S2-21 Ana 1h d0 complete d0
+   TP-S2-21 Line 2: est 1 labor 100 clocks TP-S2-21 Ana 1h d0 complete d0
+job 2 TP-S2-21 Customer at HERE
+   TP-S2-21 Line 3: est 1 labor 100 clocks TP-S2-21 Ana 1h d0 complete d0
+
+## 10008580 Labor, parts and rates show without See Financial Data
+staff TP-S2-22 Ana
+signs in: TP No Financial Data User at HERE
+rate TP-S2-22 Rate-A $100 at HERE
+job 1 TP-S2-22 Customer at HERE
+   TP-S2-22 Line 1: est 1 labor 100 parts 1x20 rate TP-S2-22 Rate-A clocks TP-S2-22 Ana 1h d0 complete d0
+
+## 10008581 Clocked Hrs of 1,000 or more show no thousands separator
+
+## 10008582 Opened again from the menu, every filter is back on its default
+staff TP-S2-24 Ana
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S2-24 Customer at TP Location-A
+   TP-S2-24 Line 1: est 1 labor 100 clocks TP-S2-24 Ana 1h d0 complete d0
+
+## 10006225 The Invoiced and Completed tabs sit at the left of the filter row
+
+## 10006226 The tab labels are not in capitals and the active one is blue, underlined
+
+## 10006227 Invoiced counts only Invoiced or Paid work orders
+staff TP-S3-3 Ana
+job 1 TP-S3-3 Customer at HERE INVOICED
+   TP-S3-3 Line 1: est 1 labor 100 clocks TP-S3-3 Ana 1h d0 complete d0
+job 2 TP-S3-3 Customer at HERE INVOICED PAID
+   TP-S3-3 Line 2: est 2 labor 200 clocks TP-S3-3 Ana 2h d0 complete d0
+job 3 TP-S3-3 Customer at HERE
+   TP-S3-3 Line 3: est 4 labor 400 clocks TP-S3-3 Ana 4h d0 complete d0
+
+## 10006228 Completed counts a Complete line on its completion date, invoiced or not
+staff TP-S3-4 Ana
+job 1 TP-S3-4 Customer at HERE
+   TP-S3-4 Line 1: est 2 labor 200 clocks TP-S3-4 Ana 2h d0 complete d0
+
+## 10006229 Completed counts lines never marked Complete on the invoice date
+
+## 10006230 A Complete line invoiced later counts once, on its completion date
+staff TP-S3-6 Ana
+job 1 TP-S3-6 Customer at HERE INVOICED
+   TP-S3-6 Line 1: est 1 labor 100 clocks TP-S3-6 Ana 1h d-1 complete d-1
+
+## 10006231 Money headers read Invoiced or Earned while hours and Subtotal stay
+
+## 10006232 A shared link opens on the tab it was copied from
+
+## 10006233 A tab in the link wins over the tab this browser remembers
+
+## 10006234 A link with filters but no tab opens on Completed and is remembered
+
+## 10006235 Switching tabs is remembered in this browser at once
+
+## 10006236 A credit memo does not change the report on either tab
+staff TP-S3-12 Ana
+job 1 TP-S3-12 Customer at HERE INVOICED credit 40
+   TP-S3-12 Line 1: est 2 labor 200 parts 1x50 clocks TP-S3-12 Ana 2h d0 complete d0
+
+## 10006238 A work order whose only invoice is void is not on Invoiced
+staff TP-S3-14 Ana
+job 1 TP-S3-14 Customer at HERE INVOICED REVERSED
+   TP-S3-14 Line 1: est 1 labor 100 clocks TP-S3-14 Ana 1h d0 NOT COMPLETE
+
+## 10006239 A declined line never counts, even when it was clocked
+staff TP-S3-15 Ana
+job 1 TP-S3-15 Customer at HERE INVOICED
+   TP-S3-15 Line 1: est 1 labor 100 clocks TP-S3-15 Ana 1h d0 complete d0
+   TP-S3-15 Line 2: est 3 labor 300 parts 1x50 DECLINED clocks TP-S3-15 Ana 2h d0 NOT COMPLETE
+
+## 10006240 A part sale never counts on either tab
+staff TP-S3-16 Ana
+job 1 TP-S3-16 Customer at HERE INVOICED
+   TP-S3-16 Line 1: est 1 labor 100 parts 1x20 clocks TP-S3-16 Ana 1h d0 complete d0
+
+## 10006241 An unfinished line on an open work order is not on Completed
+staff TP-S3-17 Ana
+job 1 TP-S3-17 Customer at HERE
+   TP-S3-17 Line 1: est 2 labor 200 clocks TP-S3-17 Ana 2h d0 NOT COMPLETE
+
+## 10006242 An internal work order never counts on either tab
+staff TP-S3-18 Ana
+job 1 TP-S3-18 Customer at HERE internal
+   TP-S3-18 Line 1: est 2 labor 0 clocks TP-S3-18 Ana 2h d0 complete d0
+
+## 10006243 A no-charge work order never counts on either tab
+staff TP-S3-19 Ana
+job 1 TP-S3-19 Customer at HERE nocharge
+   TP-S3-19 Line 1: est 2 labor 200 clocks TP-S3-19 Ana 2h d0 complete d0
+
+## 10008583 A work order reversed and invoiced again counts only the new invoice
+staff TP-S3-20 Ana
+job 1 TP-S3-20 Customer at HERE
+   TP-S3-20 Line 1: est 1 labor 100 clocks TP-S3-20 Ana 1h d0 complete d0
+OPEN That invoice was then reversed (Reverse in the invoice's three-dot menu).
+
+## 10006244 A shared line splits hours, labor and parts by clocked time
+staff TP-S4-1 Ana, TP-S4-1 Ben
+job 1 TP-S4-1 Customer at HERE
+   TP-S4-1 Replace brake pads: est 3 labor 360 parts 1x200 clocks TP-S4-1 Ana 2h d0; TP-S4-1 Ben 1h d0 complete d0
+
+## 10006245 A line nobody clocked splits evenly between its assigned technicians
+staff TP-S4-2 Ana, TP-S4-2 Ben
+job 1 TP-S4-2 Customer at HERE
+   TP-S4-2 Oil service: est 1 labor 120 assigned TP-S4-2 Ana+TP-S4-2 Ben complete d0
+
+## 10006246 A line nobody clocked or was assigned to goes to Unassigned
+job 1 TP-S4-3 Customer at HERE
+   TP-S4-3 Line 1: est 2 labor 200 complete d0
+
+## 10006247 A line clocked for under 36 seconds in all splits evenly, untagged
+staff TP-S4-4 Ana, TP-S4-4 Ben
+job 1 TP-S4-4 Customer at HERE
+   TP-S4-4 Line 1: est 2 labor 200 secs:TP-S4-4 Ana 0.001 secs:TP-S4-4 Ben 0.006 complete d0
+
+## 10006248 The Hours chip switches between Estimated time and Tech time
+staff TP-S4-5 Ana
+job 1 TP-S4-5 Customer at HERE INVOICED
+   TP-S4-5 Line 1: est 2 tech 1.5 labor 200 clocks TP-S4-5 Ana 2h d0 complete d0
+
+## 10006249 Estimated time is read from the line on both tabs
+staff TP-S4-6 Ana
+job 1 TP-S4-6 Customer at HERE INVOICED
+   TP-S4-6 Line 1: est 2 tech 1.5 labor 200 clocks TP-S4-6 Ana 2h d0 complete d0
+
+## 10006250 Tech Hrs shows the line's current Tech time after it is changed
+staff TP-S4-7 Ana
+job 1 TP-S4-7 Customer at HERE
+   TP-S4-7 Line 1: est 2 tech 1.5 labor 200 clocks TP-S4-7 Ana 2h d0 complete d0
+
+## 10006251 A line counts at its work order's location, wherever its clocks came from
+staff TP-S4-8 Ana | both: TP-S4-8 Ana
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S4-8 Customer at TP Location-A
+   TP-S4-8 Line 1: est 2 labor 200 NOT COMPLETE
+
+## 10006252 A labor discount on one line comes off that line only
+staff TP-S4-9 Ana
+job 1 TP-S4-9 Customer at HERE INVOICED
+   TP-S4-9 Line A: est 1 labor 300 lab disc 50 clocks TP-S4-9 Ana 1h d0 complete d0
+   TP-S4-9 Line B: est 1 labor 100 clocks TP-S4-9 Ana 1h d0 complete d0
+
+## 10006253 A labor fee on one line is added to that line
+staff TP-S4-10 Ana
+job 1 TP-S4-10 Customer at HERE INVOICED
+   TP-S4-10 Line A: est 1 labor 300 clocks TP-S4-10 Ana 1h d0 complete d0
+   TP-S4-10 Line B: est 1 labor 100 lab fee 20 clocks TP-S4-10 Ana 1h d0 complete d0
+
+## 10006254 A labor fee not tied to a line spreads by labor price
+
+## 10006255 A labor fee spreads evenly when every line has $0.00 labor
+
+## 10006256 A line not yet invoiced earns the labor it would bill now
+staff TP-S4-13 Ana
+job 1 TP-S4-13 Customer at HERE
+   TP-S4-13 Line A: est 1 labor 300 lab disc 50 clocks TP-S4-13 Ana 1h d0 complete d0
+   TP-S4-13 Line B: est 1 labor 100 clocks TP-S4-13 Ana 1h d0 complete d0
+
+## 10006257 Invoice fees, shop supplies and adjustments stay out of the report
+staff TP-S4-14 Ana
+job 1 TP-S4-14 Customer at HERE INVOICED supplies 15 flat [{"kind":"fee","amt":25},{"kind":"discount","amt":10}]
+   TP-S4-14 Line 1: est 2 labor 300 parts 1x100 clocks TP-S4-14 Ana 2h d0 complete d0
+
+## 10006259 Parts Earned does not change when the work order is invoiced
+staff TP-S4-16 Ana
+job 1 TP-S4-16 Customer at HERE
+   TP-S4-16 Line 1: est 1 labor 0 parts 2x50 part disc 10 part fee 5 clocks TP-S4-16 Ana 1h d0 complete d0
+
+## 10006260 Negative parts keep their minus amount
+staff TP-S4-17 Ana, TP-S4-17 Ben
+job 1 TP-S4-17 Customer at HERE INVOICED
+   TP-S4-17 Line 1: est 1 labor 0 parts 1x100 part disc 117.61 clocks TP-S4-17 Ana 1h d0 complete d0
+   TP-S4-17 Line 2: est 1 labor 100 assigned TP-S4-17 Ben complete d0
+
+## 10006261 A three-way split rounds so the shares add back exactly
+staff TP-S4-18 Ana, TP-S4-18 Ben, TP-S4-18 Cal
+job 1 TP-S4-18 Customer at HERE
+   TP-S4-18 Line 1: est 1 labor 100 parts 1x50 assigned TP-S4-18 Ana+TP-S4-18 Ben+TP-S4-18 Cal complete d0
+
+## 10006262 Invoiced totals match Sales By Customer for the same day
+staff TP-S4-19 Ana
+job 1 TP-S4-19 Customer at HERE INVOICED supplies 15
+   TP-S4-19 Line 1: est 2 labor 300 parts 1x100 part fee 25 lab disc 50 clocks TP-S4-19 Ana 2h d0 complete d0
+
+## 10006264 A no-charge line counts no hours but keeps its clocked time
+staff TP-S4-21 Ana
+job 1 TP-S4-21 Customer at HERE
+   TP-S4-21 Line 1: est 2 tech 2 labor 200 NO CHARGE clocks TP-S4-21 Ana 1.5h d0 complete d0
+
+## 10006265 Internal shop time is not counted
+staff TP-S4-22 Ana
+job 1 TP-S4-22 Customer at HERE
+   TP-S4-22 Line 1: est 1 labor 100 clocks TP-S4-22 Ana 1h d0 complete d0
+shop time: {"TP-S4-22 Ana":2}
+
+## 10006266 A clock still running counts 0.00 hours until clock-out
+staff TP-S4-23 Ana, TP-S4-23 Ben
+job 1 TP-S4-23 Customer at HERE
+   TP-S4-23 Line 1: est 1 labor 100 assigned TP-S4-23 Ben open:TP-S4-23 Ana 0.200 complete d0
+
+## 10006267 A forgotten clock-out counts in full and shows the Forgotten tag
+staff TP-S4-24 Ana
+job 1 TP-S4-24 Customer at HERE
+   TP-S4-24 Line 1: est 3 labor 300 over24:TP-S4-24 Ana 25.500 complete d0
+
+## 10006268 A line clocked by one technician but assigned to another goes by the clock
+staff TP-S4-25 Ana, TP-S4-25 Ben
+job 1 TP-S4-25 Customer at HERE
+   TP-S4-25 Line 1: est 2 labor 200 assigned TP-S4-25 Ben clocks TP-S4-25 Ana 2h d0 complete d0
+
+## 10006269 A deleted technician's share of a clocked line goes to Deleted technician
+
+## 10006270 An unclocked line assigned to a deleted technician goes to Deleted technician
+staff TP-S4-27 Ben
+job 1 TP-S4-27 Customer at HERE
+   TP-S4-27 Line 1: est 2 labor 200 assigned TP-S4-27 Ben complete d0
+deleted after: TP-S4-27 Ben
+
+## 10006271 In an even split each deleted technician counts as one
+staff TP-S4-28 Ana, TP-S4-28 Dan, TP-S4-28 Dee
+job 1 TP-S4-28 Customer at HERE
+   TP-S4-28 Line 1: est 3 labor 300 assigned TP-S4-28 Ana+TP-S4-28 Dan+TP-S4-28 Dee complete d0
+deleted after: TP-S4-28 Dan, TP-S4-28 Dee
+
+## 10006258 A part discount on one line stays on that line
+staff TP-S4-15 Ana
+job 1 TP-S4-15 Customer at HERE INVOICED
+   TP-S4-15 Line A: est 1 labor 0 parts 1x300 part disc 40 clocks TP-S4-15 Ana 1h d0 complete d0
+   TP-S4-15 Line B: est 1 labor 0 parts 1x100 clocks TP-S4-15 Ana 1h d0 complete d0
+
+## 10008056 A part fee on one line stays on that line once it is invoiced
+staff TP-S4-29 Ana
+job 1 TP-S4-29 Customer at HERE
+   TP-S4-29 Line A: est 1 labor 0 parts 1x300 part fee 25 clocks TP-S4-29 Ana 1h d0 complete d0
+   TP-S4-29 Line B: est 1 labor 0 parts 1x100 clocks TP-S4-29 Ana 1h d0 complete d0
+
+## 10008057 Daily reports can add up to a few cents away from the report for both days
+
+## 10008090 Correcting a forgotten clock-out removes its Forgotten tag
+staff TP-S4-33 Ana
+job 1 TP-S4-33 Customer at HERE
+   TP-S4-33 Line 1: est 3 labor 300 over24:TP-S4-33 Ana 25.500 complete d0
+
+## 10008153 Saving a finished line again keeps a deleted technician's share
+staff TP-S4-35 Ana, TP-S4-35 Dan
+job 1 TP-S4-35 Customer at HERE
+   TP-S4-35 Line 1: est 2 labor 200 assigned TP-S4-35 Ana+TP-S4-35 Dan complete d0
+   TP-S4-35 Line 2: est 1 labor 100 NOT COMPLETE
+deleted after: TP-S4-35 Dan
+
+## 10008154 A leftover cent stays with the same technician after a sort or filter
+staff TP-S4-36 Ana, TP-S4-36 Ben, TP-S4-36 Cal
+job 1 TP-S4-36 Customer at HERE
+   TP-S4-36 Line 1: est 1 labor 100 assigned TP-S4-36 Ana+TP-S4-36 Ben+TP-S4-36 Cal complete d0
+
+## 10008155 A technician deleted before the line is finished leaves it to the others
+staff TP-S4-37 Ana, TP-S4-37 Ben, TP-S4-37 Cal
+job 1 TP-S4-37 Customer at HERE
+   TP-S4-37 Line 1: est 2 labor 200 assigned TP-S4-37 Ana+TP-S4-37 Cal+TP-S4-37 Ben complete d0
+deleted while open: TP-S4-37 Ben
+
+## 10008156 When the first technician on an unfinished line is deleted, the others get it
+staff TP-S4-38 Ana, TP-S4-38 Ben
+job 1 TP-S4-38 Customer at HERE
+   TP-S4-38 Line 1: est 2 labor 200 assigned TP-S4-38 Ben+TP-S4-38 Ana complete d0
+deleted while open: TP-S4-38 Ben
+
+## 10008157 When the only technician on an unfinished line is deleted, it goes to Unassigned
+staff TP-S4-39 Ben
+job 1 TP-S4-39 Customer at HERE
+   TP-S4-39 Line 1: est 2 labor 200 assigned TP-S4-39 Ben complete d0
+deleted while open: TP-S4-39 Ben
+
+## 10008394 Editing an unfinished line does not put a deleted technician back on it
+staff TP-S4-44 Ben
+job 1 TP-S4-44 Customer at HERE
+   TP-S4-44 Line 1: est 2 labor 200 assigned TP-S4-44 Ben NOT COMPLETE
+deleted while open: TP-S4-44 Ben
+
+## 10008395 A new lead technician keeps the line after a deleted technician and an edit
+staff TP-S4-45 Ben, TP-S4-45 Ana
+job 1 TP-S4-45 Customer at HERE
+   TP-S4-45 Line 1: est 2 labor 200 assigned TP-S4-45 Ben NOT COMPLETE
+deleted while open: TP-S4-45 Ben
+
+## 10008397 Reopening a finished line does not take a deleted technician's share
+staff TP-S4-47 Ana, TP-S4-47 Dan
+job 1 TP-S4-47 Customer at HERE
+   TP-S4-47 Line 1: est 2 labor 200 assigned TP-S4-47 Ana+TP-S4-47 Dan complete d0
+   TP-S4-47 Line 2: est 1 labor 100 NOT COMPLETE
+deleted after: TP-S4-47 Dan
+
+## 10008398 Taking a deleted technician off a reopened line gives the others all of it
+staff TP-S4-48 Ana, TP-S4-48 Dan
+job 1 TP-S4-48 Customer at HERE
+   TP-S4-48 Line 1: est 2 labor 200 assigned TP-S4-48 Ana+TP-S4-48 Dan complete d0
+   TP-S4-48 Line 2: est 1 labor 100 NOT COMPLETE
+deleted after: TP-S4-48 Dan
+
+## 10008399 Taking the only, deleted technician off a reopened line makes it Unassigned
+staff TP-S4-49 Dan
+job 1 TP-S4-49 Customer at HERE
+   TP-S4-49 Line 1: est 2 labor 200 assigned TP-S4-49 Dan complete d0
+   TP-S4-49 Line 2: est 1 labor 100 NOT COMPLETE
+deleted after: TP-S4-49 Dan
+
+## 10008400 A technician added to a reopened line shares it with the deleted one
+staff TP-S4-50 Carl, TP-S4-50 Dan
+job 1 TP-S4-50 Customer at HERE
+   TP-S4-50 Line 1: est 2 labor 200 assigned TP-S4-50 Dan complete d0
+   TP-S4-50 Line 2: est 1 labor 100 NOT COMPLETE
+deleted after: TP-S4-50 Dan
+
+## 10008401 A deleted technician stays on a reopened line when the X is not saved
+staff TP-S4-51 Ana, TP-S4-51 Dan
+job 1 TP-S4-51 Customer at HERE
+   TP-S4-51 Line 1: est 2 labor 200 assigned TP-S4-51 Ana+TP-S4-51 Dan complete d0
+   TP-S4-51 Line 2: est 1 labor 100 NOT COMPLETE
+deleted after: TP-S4-51 Dan
+
+## 10008588 Negative parts split between technicians keep their minus amounts
+staff TP-S4-54 Ana, TP-S4-54 Ben, TP-S4-54 Cal
+job 1 TP-S4-54 Customer at HERE
+   TP-S4-54 Line 1: est 3 labor 0 parts 1x100 part disc 117.61 clocks TP-S4-54 Ana 2h d0; TP-S4-54 Ben 1h d0 complete d0
+   TP-S4-54 Line 2: est 1 labor 100 assigned TP-S4-54 Cal complete d0
+
+## 10008589 A technician deleted after invoicing keeps the line on both tabs
+staff TP-S4-55 Ben
+job 1 TP-S4-55 Customer at HERE INVOICED
+   TP-S4-55 Line 1: est 2 labor 200 assigned TP-S4-55 Ben complete d0
+deleted after: TP-S4-55 Ben
+
+## 10008590 A technician who clocks a line twice gets both times, on both tabs
+staff TP-S4-56 Ana, TP-S4-56 Ben
+job 1 TP-S4-56 Customer at HERE INVOICED
+   TP-S4-56 Line 1: est 3 labor 360 parts 1x200 clocks TP-S4-56 Ana 1.25h d0; TP-S4-56 Ana 0.75h d0; TP-S4-56 Ben 1h d0 complete d0
+
+## 10008591 A line clocked for a few minutes splits by the clock, not evenly
+staff TP-S4-57 Ana, TP-S4-57 Ben
+job 1 TP-S4-57 Customer at HERE
+   TP-S4-57 Line 1: est 2 labor 200 clocks TP-S4-57 Ana 0.0167h d0; TP-S4-57 Ben 0.05h d0 complete d0
+
+## 10008592 Taking one of two deleted technicians off a line leaves the other on it
+staff TP-S4-58 Ana, TP-S4-58 Dan, TP-S4-58 Dee
+job 1 TP-S4-58 Customer at HERE
+   TP-S4-58 Line 1: est 3 labor 300 assigned TP-S4-58 Ana+TP-S4-58 Dan+TP-S4-58 Dee complete d0
+   TP-S4-58 Line 2: est 1 labor 100 NOT COMPLETE
+deleted after: TP-S4-58 Dan, TP-S4-58 Dee
+
+## 10008593 A technician who replaces the deleted one on a reopened line gets all of it
+staff TP-S4-59 Carl, TP-S4-59 Dan
+job 1 TP-S4-59 Customer at HERE
+   TP-S4-59 Line 1: est 3 labor 300 assigned TP-S4-59 Dan complete d0
+   TP-S4-59 Line 2: est 1 labor 100 NOT COMPLETE
+deleted after: TP-S4-59 Dan
+
+## 10008594 Parts Earned follows a part price changed before invoicing
+staff TP-S4-60 Ana
+job 1 TP-S4-60 Customer at HERE
+   TP-S4-60 Line 1: est 1 labor 0 parts 2x50 clocks TP-S4-60 Ana 1h d0 complete d0
+   TP-S4-60 Line 2: est 1 labor 100 NOT COMPLETE
+
+## 10008595 Changing the technician on a finished line moves its credit
+staff TP-S4-61 Ana, TP-S4-61 Ben
+job 1 TP-S4-61 Customer at HERE
+   TP-S4-61 Line 1: est 2 labor 200 assigned TP-S4-61 Ana complete d0
+   TP-S4-61 Line 2: est 1 labor 100 NOT COMPLETE
+
+## 10008647 A line whose Tech time was never filled in counts 0.00 Tech Hrs
+staff TP-S4-62 Ana
+job 1 TP-S4-62 Customer at HERE
+   TP-S4-62 Line 1: est 2 tech 0 labor 200 clocks TP-S4-62 Ana 1h d0 complete d0
+
+## 10006272 The filter chips sit in a fixed order to the right of the tabs
+signs in: TP Two Locations at TP Location-A
+
+## 10006273 Date offers ten ready ranges and a calendar, and starts on This month
+
+## 10006274 Each line counts on the day at its own location, whoever runs the report
+staff TP-S5-3 Ana | both: TP-S5-3 Ana
+signs in: TP Locations EW at TP Location-East
+job 1 TP-S5-3 Customer at TP Location-East
+   TP-S5-3 Line 1: est 1 labor 100 clocks TP-S5-3 Ana 1h d9 complete d0
+job 2 TP-S5-3 Customer at TP Location-West
+   TP-S5-3 Line 2: est 1 labor 100 clocks TP-S5-3 Ana 1h d9 complete d0
+
+## 10006275 A Custom range of 366 days is applied
+
+## 10006276 A Custom range over 366 days is not applied
+
+## 10006277 Hours offers Estimated time and Tech time, Estimated time first
+
+## 10006278 Without Full View, Hours offers only Estimated time
+signs in: TP No Full View User at HERE
+
+## 10006279 A Tech time link opens on Estimated time for a user without Full View
+
+## 10006280 Lines offers All lines and Clocked lines only, All lines first
+
+## 10006281 Clocked lines only drops every line nobody clocked
+staff TP-S5-10 Ana, TP-S5-10 Ben
+job 1 TP-S5-10 Customer at HERE
+   TP-S5-10 Line 1: est 1 labor 100 clocks TP-S5-10 Ana 1h d0 complete d0
+job 2 TP-S5-10 Customer at HERE
+   TP-S5-10 Line 2: est 2 labor 200 assigned TP-S5-10 Ben complete d0
+job 3 TP-S5-10 Customer at HERE
+   TP-S5-10 Line 3: est 1 labor 50 complete d0
+job 4 TP-S5-10 Customer at HERE
+   TP-S5-10 Line 4: est 3 labor 300 assigned TP-S5-10 Ana complete d0
+
+## 10006282 The Technician list puts Unassigned and Deleted technician first
+staff TP-S5-11 Zoe, TP-S5-11 Ana, TP-S5-11 Dan
+job 1 TP-S5-11 Customer at HERE
+   TP-S5-11 Line 1: est 1 labor 100 clocks TP-S5-11 Zoe 1h d0 complete d0
+job 2 TP-S5-11 Customer at HERE
+   TP-S5-11 Line 2: est 1 labor 100 clocks TP-S5-11 Ana 1h d0 complete d0
+job 3 TP-S5-11 Customer at HERE
+   TP-S5-11 Line 3: est 1 labor 100 complete d0
+job 4 TP-S5-11 Customer at HERE
+   TP-S5-11 Line 4: est 1 labor 100 assigned TP-S5-11 Dan complete d0
+deleted after: TP-S5-11 Dan
+
+## 10006283 Deleted technician is offered only when it has work in the range
+staff TP-S5-12 Dan
+job 1 TP-S5-12 Customer at HERE
+   TP-S5-12 Line 1: est 1 labor 100 assigned TP-S5-12 Dan complete d0
+deleted after: TP-S5-12 Dan
+
+## 10006284 The Technician list holds only technicians with work in the range
+staff TP-S5-13 Ana, TP-S5-13 Ben
+rate TP-S5-13 Rate-A $100 at HERE
+rate TP-S5-13 Rate-B $150 at HERE
+job 1 TP-S5-13 Customer at HERE
+   TP-S5-13 Line 1: est 1 labor 100 rate TP-S5-13 Rate-A clocks TP-S5-13 Ana 1h d0 complete d0
+
+## 10006285 Deselecting a technician removes the row and its share of Totals only
+staff TP-S5-14 Ana, TP-S5-14 Ben
+job 1 TP-S5-14 Customer at HERE
+   TP-S5-14 Replace brake pads: est 3 labor 360 parts 1x200 clocks TP-S5-14 Ana 2h d0; TP-S5-14 Ben 1h d0 complete d0
+
+## 10006286 Clearing every technician shows the empty state
+staff TP-S5-15 Ana
+job 1 TP-S5-15 Customer at HERE
+   TP-S5-15 Line 1: est 1 labor 100 clocks TP-S5-15 Ana 1h d0 complete d0
+
+## 10006287 The Labor Rate list puts No labor rate first, then rates A to Z
+staff TP-S5-16 Ana
+signs in: TP Two Locations at TP Location-A
+rate TP-S5-16 Rate-M $100 at TP Location-A
+rate TP-S5-16 Rate-Z $100 at TP Location-A
+rate TP-S5-16 Rate-B $100 at TP Location-B
+rate TP-S5-16 Rate-C $100 at TP Location-C
+job 1 TP-S5-16 Customer at TP Location-A
+   TP-S5-16 Line 1: est 1 labor 100 rate TP-S5-16 Rate-M assigned TP-S5-16 Ana complete d0
+
+## 10006288 Select all in the Labor Rate panel selects every labor rate
+
+## 10006289 Labor rates sharing a name show as one option
+staff TP-S5-18 Ana | both: TP-S5-18 Ana
+signs in: TP Two Locations at TP Location-A
+rate TP-S5-18 Diesel Rate $100 at TP Location-A
+rate TP-S5-18 diesel  rate $120 at TP Location-B
+job 1 TP-S5-18 Customer at TP Location-A
+   TP-S5-18 Line 1: est 1 labor 100 rate TP-S5-18 Diesel Rate assigned TP-S5-18 Ana complete d0
+job 2 TP-S5-18 Customer at TP Location-B
+   TP-S5-18 Line 2: est 1 labor 100 assigned TP-S5-18 Ana complete d0
+
+## 10006290 A deleted labor rate keeps its old name while a counted line uses it
+staff TP-S5-19 Ana
+rate TP-S5-19 Rate-X $100 at HERE
+rate TP-S5-19 Rate-Y $90 at HERE
+job 1 TP-S5-19 Customer at HERE
+   TP-S5-19 Line 1: est 1 labor 100 rate TP-S5-19 Rate-X clocks TP-S5-19 Ana 1h d0 complete d0
+rates deleted: TP-S5-19 Rate-X,TP-S5-19 Rate-Y
+
+## 10006291 The Labor Rate filter keeps or drops whole lines
+staff TP-S5-20 Ana
+rate TP-S5-20 Rate-A $100 at HERE
+rate TP-S5-20 Rate-B $150 at HERE
+job 1 TP-S5-20 Customer at HERE
+   TP-S5-20 Line 1: est 1 labor 100 parts 1x40 rate TP-S5-20 Rate-A clocks TP-S5-20 Ana 1h d0 complete d0
+job 2 TP-S5-20 Customer at HERE
+   TP-S5-20 Line 2: est 2 labor 300 parts 1x60 rate TP-S5-20 Rate-B clocks TP-S5-20 Ana 2h d0 complete d0
+
+## 10006292 A technician with no line left under the Labor Rate filter has no row
+staff TP-S5-21 Ana, TP-S5-21 Ben
+rate TP-S5-21 Rate-A $100 at HERE
+rate TP-S5-21 Rate-B $150 at HERE
+job 1 TP-S5-21 Customer at HERE
+   TP-S5-21 Line 1: est 1 labor 100 rate TP-S5-21 Rate-A clocks TP-S5-21 Ana 1h d0 complete d0
+job 2 TP-S5-21 Customer at HERE
+   TP-S5-21 Line 2: est 1 labor 150 rate TP-S5-21 Rate-B clocks TP-S5-21 Ben 1h d0 complete d0
+
+## 10006293 Each labor rate alone adds back to the all-rates figures
+staff TP-S5-22 Ana
+rate TP-S5-22 Rate-A $100 at HERE
+rate TP-S5-22 Rate-B $150 at HERE
+job 1 TP-S5-22 Customer at HERE
+   TP-S5-22 Line 1: est 1 labor 100 parts 1x40 rate TP-S5-22 Rate-A clocks TP-S5-22 Ana 1h d0 complete d0
+job 2 TP-S5-22 Customer at HERE
+   TP-S5-22 Line 2: est 2 labor 300 parts 1x60 rate TP-S5-22 Rate-B clocks TP-S5-22 Ana 2h d0 complete d0
+job 3 TP-S5-22 Customer at HERE
+   TP-S5-22 Line 3: est 1 labor 80 rate null clocks TP-S5-22 Ana 1h d0 complete d0
+
+## 10006294 Location lists only accessible locations and starts on the active one
+signs in: TP Two Locations at TP Location-A
+
+## 10006295 Selecting two locations covers both
+staff TP-S5-24 Ana | both: TP-S5-24 Ana
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S5-24 Customer at TP Location-A
+   TP-S5-24 Line 1: est 1 labor 100 clocks TP-S5-24 Ana 1h d0 complete d0
+job 2 TP-S5-24 Customer at TP Location-B
+   TP-S5-24 Line 2: est 1 labor 100 clocks TP-S5-24 Ana 1h d0 complete d0
+
+## 10006296 A list with more than 8 options gets a search box
+staff TP-S5-25 Tech1, TP-S5-25 Tech2, TP-S5-25 Tech3, TP-S5-25 Tech4, TP-S5-25 Tech5, TP-S5-25 Tech6, TP-S5-25 Tech7, TP-S5-25 Tech8, TP-S5-25 Tech9
+rate TP-S5-25 Rate-1 $91 at HERE
+rate TP-S5-25 Rate-2 $92 at HERE
+rate TP-S5-25 Rate-3 $93 at HERE
+rate TP-S5-25 Rate-4 $94 at HERE
+rate TP-S5-25 Rate-5 $95 at HERE
+rate TP-S5-25 Rate-6 $96 at HERE
+rate TP-S5-25 Rate-7 $97 at HERE
+rate TP-S5-25 Rate-8 $98 at HERE
+rate TP-S5-25 Rate-9 $99 at HERE
+job 1 TP-S5-25 Customer at HERE
+   TP-S5-25 Line 1: est 1 labor 100 rate TP-S5-25 Rate-1 clocks TP-S5-25 Tech1 1h d0 complete d0
+job 2 TP-S5-25 Customer at HERE
+   TP-S5-25 Line 2: est 1 labor 100 rate TP-S5-25 Rate-2 clocks TP-S5-25 Tech2 1h d0 complete d0
+job 3 TP-S5-25 Customer at HERE
+   TP-S5-25 Line 3: est 1 labor 100 rate TP-S5-25 Rate-3 clocks TP-S5-25 Tech3 1h d0 complete d0
+job 4 TP-S5-25 Customer at HERE
+   TP-S5-25 Line 4: est 1 labor 100 rate TP-S5-25 Rate-4 clocks TP-S5-25 Tech4 1h d0 complete d0
+job 5 TP-S5-25 Customer at HERE
+   TP-S5-25 Line 5: est 1 labor 100 rate TP-S5-25 Rate-5 clocks TP-S5-25 Tech5 1h d0 complete d0
+job 6 TP-S5-25 Customer at HERE
+   TP-S5-25 Line 6: est 1 labor 100 rate TP-S5-25 Rate-6 clocks TP-S5-25 Tech6 1h d0 complete d0
+job 7 TP-S5-25 Customer at HERE
+   TP-S5-25 Line 7: est 1 labor 100 rate TP-S5-25 Rate-7 clocks TP-S5-25 Tech7 1h d0 complete d0
+job 8 TP-S5-25 Customer at HERE
+   TP-S5-25 Line 8: est 1 labor 100 rate TP-S5-25 Rate-8 clocks TP-S5-25 Tech8 1h d0 complete d0
+job 9 TP-S5-25 Customer at HERE
+   TP-S5-25 Line 9: est 1 labor 100 rate TP-S5-25 Rate-9 clocks TP-S5-25 Tech9 1h d0 complete d0
+
+## 10006297 A list with 8 options or fewer has no search box
+signs in: TP Two Locations at TP Location-A
+
+## 10006298 A shared link opens with every filter the same
+
+## 10006299 A user with one location sees no Location chip
+signs in: TP One Location at TP Location-A
+
+## 10006300 A technician who appears after a date change comes in unselected
+
+## 10006301 A labor rate made after a link was narrowed comes in selected
+staff TP-S5-30 Ana
+rate TP-S5-30 Rate-A $100 at HERE
+rate TP-S5-30 Rate-B $150 at HERE
+job 1 TP-S5-30 Customer at HERE
+   TP-S5-30 Line 1: est 1 labor 100 rate TP-S5-30 Rate-A clocks TP-S5-30 Ana 1h d0 complete d0
+job 2 TP-S5-30 Customer at HERE
+   TP-S5-30 Line 2: est 1 labor 150 rate TP-S5-30 Rate-B clocks TP-S5-30 Ana 1h d0 complete d0
+job 3 TP-S5-30 Customer at HERE
+   TP-S5-30 Line 3: est 1 labor 90 clocks TP-S5-30 Ana 1h d0 complete d0
+
+## 10006302 Chips that do not fit move to their own line under the tabs
+signs in: TP Two Locations at TP Location-A
+
+## 10006303 Another location's labor rate is never called Deleted labor rate
+signs in: TP D Only at Test-SV-13755 Location D
+
+## 10008052 An invoice counts on the day at its own location
+staff TP-S5-37 Ana | both: TP-S5-37 Ana
+signs in: TP Locations EW at TP Location-East
+job 1 TP-S5-37 Customer at TP Location-East INVOICED
+   TP-S5-37 Line 1: est 1 labor 100 clocks TP-S5-37 Ana 1h d9 complete d0
+job 2 TP-S5-37 Customer at TP Location-West INVOICED
+   TP-S5-37 Line 2: est 1 labor 100 clocks TP-S5-37 Ana 1h d9 complete d0
+
+## 10008054 Clearing every location shows the empty state and No locations
+staff TP-S5-38 Ana | both: TP-S5-38 Ana
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S5-38 Customer at TP Location-A
+   TP-S5-38 Line 1: est 1 labor 100 clocks TP-S5-38 Ana 1h d0 complete d0
+job 2 TP-S5-38 Customer at TP Location-B
+   TP-S5-38 Line 2: est 1 labor 100 clocks TP-S5-38 Ana 1h d0 complete d0
+
+## 10008055 Clearing every labor rate shows the empty state
+staff TP-S5-39 Ana
+job 1 TP-S5-39 Customer at HERE
+   TP-S5-39 Line 1: est 1 labor 100 clocks TP-S5-39 Ana 1h d0 complete d0
+
+## 10008073 A shared link opens on the same location without touching Location
+staff TP-S5-40 Ana
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S5-40 Customer at TP Location-A
+   TP-S5-40 Line 1: est 1 labor 100 assigned TP-S5-40 Ana complete d0
+
+## 10008074 A link to a location the reader cannot open says so
+staff TP-S5-41 Ana
+signs in: TP Two Locations at TP Location-B
+job 1 TP-S5-41 Customer at TP Location-A
+   TP-S5-41 Line 1: est 1 labor 100 assigned TP-S5-41 Ana complete d0
+
+## 10008075 A link to two locations, one not available, opens on the reader's own location
+staff TP-S5-46 Ana
+signs in: TP Two Locations at TP Location-B
+job 1 TP-S5-46 Customer at TP Location-A
+   TP-S5-46 Line 1: est 1 labor 100 assigned TP-S5-46 Ana complete d0
+
+## 10008076 A reopened filter panel lists the ticked values first
+staff TP-S5-42 Ana, TP-S5-42 Ben, TP-S5-42 Zoe
+signs in: TP Two Locations at TP Location-A
+rate TP-S5-42 Rate-A $100 at HERE
+rate TP-S5-42 Rate-Z $100 at HERE
+job 101 TP-S5-42 Customer at HERE
+   TP-S5-42 Line 1: est 1 labor 100 clocks TP-S5-42 Ana 1h d0 complete d0
+job 102 TP-S5-42 Customer at HERE
+   TP-S5-42 Line 2: est 1 labor 100 clocks TP-S5-42 Ben 1h d0 complete d0
+job 103 TP-S5-42 Customer at HERE
+   TP-S5-42 Line 3: est 1 labor 100 clocks TP-S5-42 Zoe 1h d0 complete d0
+
+## 10008077 A technician who appears after a tab change comes in unselected
+
+## 10008078 A technician who appears after a location change comes in unselected
+staff TP-S5-44 Ana, TP-S5-44 Ben, TP-S5-44 Cal | both: TP-S5-44 Ana, TP-S5-44 Ben, TP-S5-44 Cal
+signs in: TP Two Locations at TP Location-A
+job 101 TP-S5-44 Customer at TP Location-A
+   TP-S5-44 Line 1: est 1 labor 100 clocks TP-S5-44 Ana 1h d0 complete d0
+job 102 TP-S5-44 Customer at TP Location-A
+   TP-S5-44 Line 2: est 1 labor 100 clocks TP-S5-44 Ben 1h d0 complete d0
+job 103 TP-S5-44 Customer at TP Location-B
+   TP-S5-44 Line 3: est 1 labor 100 clocks TP-S5-44 Cal 1h d0 complete d0
+
+## 10008079 A technician who appears after a Lines change comes in unselected
+staff TP-S5-45 Ana, TP-S5-45 Ben, TP-S5-45 Cal
+job 101 TP-S5-45 Customer at HERE
+   TP-S5-45 Line 1: est 1 labor 100 clocks TP-S5-45 Ana 1h d0 complete d0
+job 102 TP-S5-45 Customer at HERE
+   TP-S5-45 Line 2: est 1 labor 100 clocks TP-S5-45 Ben 1h d0 complete d0
+job 103 TP-S5-45 Customer at HERE
+   TP-S5-45 Line 3: est 1 labor 100 assigned TP-S5-45 Cal complete d0
+
+## 10008162 A technician left selected is still selected after leaving the list
+staff TP-S5-48 Ana, TP-S5-48 Ben, TP-S5-48 Cal
+job 101 TP-S5-48 Customer at HERE
+   TP-S5-48 Line 1: est 1 labor 100 clocks TP-S5-48 Ana 1h d0 complete d0
+job 102 TP-S5-48 Customer at HERE
+   TP-S5-48 Line 2: est 1 labor 100 clocks TP-S5-48 Ben 1h d0 complete d0
+job 103 TP-S5-48 Customer at HERE
+   TP-S5-48 Line 3: est 1 labor 100 assigned TP-S5-48 Cal complete d0
+
+## 10008163 After opening a filtered link, a technician new to the list comes in unselected
+staff TP-S5-49 Ana, TP-S5-49 Ben, TP-S5-49 Cal
+job 101 TP-S5-49 Customer at HERE
+   TP-S5-49 Line 1: est 1 labor 100 clocks TP-S5-49 Ana 1h d0 complete d0
+job 102 TP-S5-49 Customer at HERE
+   TP-S5-49 Line 2: est 1 labor 100 clocks TP-S5-49 Ben 1h d0 complete d0
+job 103 TP-S5-49 Customer at HERE
+   TP-S5-49 Line 3: est 1 labor 100 assigned TP-S5-49 Cal complete d0
+
+## 10008169 The report loads with only one labor rate selected from a long list
+staff TP-S5-50 Ana
+rate TP-S5-50 Rate-A $100 at HERE
+rate TP-S5-50 Rate-B $150 at HERE
+job 1 TP-S5-50 Customer at HERE
+   TP-S5-50 Line 1: est 1 labor 100 rate TP-S5-50 Rate-A assigned TP-S5-50 Ana complete d0
+job 2 TP-S5-50 Customer at HERE
+   TP-S5-50 Line 2: est 1 labor 150 rate TP-S5-50 Rate-B assigned TP-S5-50 Ana complete d0
+
+## 10008404 Unassigned comes in unselected when it appears in a narrowed Technician filter
+staff TP-S5-51 Ana, TP-S5-51 Ben
+job 1 TP-S5-51 Customer at HERE
+   TP-S5-51 Line 1: est 1 labor 100 complete d0
+   TP-S5-51 Line 2: est 1 labor 100 clocks TP-S5-51 Ana 1h d0 complete d0
+   TP-S5-51 Line 3: est 1 labor 100 clocks TP-S5-51 Ben 1h d0 complete d0
+
+## 10008405 Deleted technician comes in unselected when it appears in a narrowed filter
+staff TP-S5-52 Ana, TP-S5-52 Ben, TP-S5-52 Dan
+job 1 TP-S5-52 Customer at HERE
+   TP-S5-52 Line 1: est 1 labor 100 assigned TP-S5-52 Dan complete d0
+   TP-S5-52 Line 2: est 1 labor 100 clocks TP-S5-52 Ana 1h d0 complete d0
+   TP-S5-52 Line 3: est 1 labor 100 clocks TP-S5-52 Ben 1h d0 complete d0
+deleted after: TP-S5-52 Dan
+
+## 10008596 Each labor rate alone keeps its part of a work order's labor fee
+OPEN The records below cannot be made on the screens (a labor fee on the whole work order). They are put on the test site for this test. Do not make or change them yourself.
+OPEN Technician "TP-S5-53 Ana".
+OPEN Labor rates "TP-S5-53 Rate-A" and "TP-S5-53 Rate-B".
+OPEN One work order for "TP-S5-53 Customer", invoiced this month, with two lines and no parts: "TP-S5-53 Line A" on TP-S5-53 Rate-A (Estimated time 1.00 hours, labor $300.00) and "TP-S5-53 Line B" on TP-S5
+
+## 10008597 A link to another location opens for a user who has only one location
+staff TP-S5-54 Ana
+signs in: TP Two Locations at TP Location-B
+job 1 TP-S5-54 Customer at TP Location-A
+   TP-S5-54 Line 1: est 1 labor 100 clocks TP-S5-54 Ana 1h d0 complete d0
+job 2 TP-S5-54 Customer at TP Location-A
+   TP-S5-54 Line 2: est 2 labor 200 assigned TP-S5-54 Ana complete d0
+OPEN Have a second user, TP-S5-54 User-B, with 'Page Access → Reports' at TP Location-A only, signed in in a second browser, where Column Selection is on its default too.
+
+## 10008598 A link with a Custom range opens on the same two dates
+
+## 10008599 A link copied with nothing selected still opens on the empty state
+staff TP-S5-56 Ana
+job 1 TP-S5-56 Customer at HERE
+   TP-S5-56 Line 1: est 1 labor 100 assigned TP-S5-56 Ana complete d0
+
+## 10008600 Labor Rate, Lines and Technician filters together keep the right figures
+staff TP-S5-57 Ana, TP-S5-57 Ben
+rate TP-S5-57 Rate-A $100 at HERE
+rate TP-S5-57 Rate-B $150 at HERE
+job 1 TP-S5-57 Customer at HERE
+   TP-S5-57 Line 1: est 1 labor 100 parts 1x40 rate TP-S5-57 Rate-A clocks TP-S5-57 Ana 1h d0 complete d0
+job 2 TP-S5-57 Customer at HERE
+   TP-S5-57 Line 2: est 2 labor 200 rate TP-S5-57 Rate-A assigned TP-S5-57 Ana complete d0
+job 3 TP-S5-57 Customer at HERE
+   TP-S5-57 Line 3: est 1 labor 150 rate TP-S5-57 Rate-B clocks TP-S5-57 Ana 1h d0 complete d0
+job 4 TP-S5-57 Customer at HERE
+   TP-S5-57 Line 4: est 1 labor 100 rate TP-S5-57 Rate-A clocks TP-S5-57 Ben 1h d0 complete d0
+
+## 10008601 With every technician selected, one new to the list comes in selected
+staff TP-S5-58 Ana, TP-S5-58 Cal
+job 1 TP-S5-58 Customer at HERE
+   TP-S5-58 Line 1: est 1 labor 100 clocks TP-S5-58 Ana 1h d0 complete d0
+job 2 TP-S5-58 Customer at HERE
+   TP-S5-58 Line 2: est 1 labor 100 assigned TP-S5-58 Cal complete d0
+
+## 10008602 A labor rate list gets its search box at nine options, not at eight
+signs in: TP One Location at TP Location-A
+OPEN Have a location made for this test, "TP Location-A", with exactly seven labor rates and no work orders.
+
+## 10008603 Deleted technician is offered only for a location that has such work
+staff TP-S5-60 Dan
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S5-60 Customer at TP Location-B
+   TP-S5-60 Line 1: est 1 labor 100 assigned TP-S5-60 Dan complete d0
+deleted after: TP-S5-60 Dan
+OPEN Use a TP Location-A where no deleted technician has a counted line this month (a location made for this test, if yours has one).
+
+## 10008604 Week and quarter ranges cover the same dates as Sales By Customer
+OPEN Have one work order at this location invoiced last Saturday and one invoiced last Sunday, each with one approved line marked Complete: labor $110.00 on the Saturday one and $130.00 on the Sunday one, 
+OPEN Have at least one invoice with labor at this location from Monday to today, one in last week and one in last quarter.
+OPEN Use a location where no work order has two invoices that are not void or was reopened after it was invoiced this quarter or last quarter: the two reports count those differently on purpose.
+OPEN Sales By Customer shows this same location only, with every other filter as it opens.
+
+## 10008648 A link made with no location ticked opens with No locations
+staff TP-S5-62 Ana
+job 1 TP-S5-62 Customer at HERE
+   TP-S5-62 Line 1: est 1 labor 100 clocks TP-S5-62 Ana 1h d0 complete d0
+
+## 10006304 A technician's chevron shows and hides that technician's lines
+staff TP-S6-1 Ana
+job 1 TP-S6-1 Customer at HERE
+   TP-S6-1 Line 1: est 1 labor 100 clocks TP-S6-1 Ana 1h d0 complete d0
+
+## 10006305 The header chevron expands and collapses every technician
+staff TP-S6-2 Ana, TP-S6-2 Ben
+job 1 TP-S6-2 Customer at HERE
+   TP-S6-2 Line 1: est 1 labor 100 clocks TP-S6-2 Ana 1h d0 complete d0
+job 2 TP-S6-2 Customer at HERE
+   TP-S6-2 Line 2: est 1 labor 100 clocks TP-S6-2 Ben 1h d0 complete d0
+
+## 10006306 An expanded technician's row stays pinned while their lines scroll
+staff TP-S6-3 Ana, TP-S6-3 Ben
+job 101 TP-S6-3 Customer at HERE
+   TP-S6-3 Line 1: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 2: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 3: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 4: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 5: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 6: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 7: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 8: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 9: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 10: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 11: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 12: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 13: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 14: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 15: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 16: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 17: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 18: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 19: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 20: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 21: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 22: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 23: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 24: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 25: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 26: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 27: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 28: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 29: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+   TP-S6-3 Line 30: est 1 labor 100 clocks TP-S6-3 Ana 0.1h d0 complete d0
+job 131 TP-S6-3 Customer at HERE
+   TP-S6-3 Line 31: est 1 labor 100 clocks TP-S6-3 Ben 1h d0 complete d0
+
+## 10006307 The next technician's row pushes the pinned row off
+staff TP-S6-4 Ana, TP-S6-4 Ben
+job 101 TP-S6-4 Customer at HERE
+   TP-S6-4 Line 1: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 2: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 3: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 4: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 5: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 6: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 7: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 8: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 9: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 10: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 11: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 12: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 13: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 14: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 15: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 16: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 17: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 18: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 19: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 20: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 21: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 22: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 23: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 24: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 25: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 26: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 27: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 28: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 29: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+   TP-S6-4 Line 30: est 1 labor 100 clocks TP-S6-4 Ana 0.1h d0 complete d0
+job 131 TP-S6-4 Customer at HERE
+   TP-S6-4 Line 31: est 1 labor 100 clocks TP-S6-4 Ben 1h d0 complete d0
+
+## 10006308 The pinned row's chevron collapses that technician
+staff TP-S6-5 Ana
+job 101 TP-S6-5 Customer at HERE
+   TP-S6-5 Line 1: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 2: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 3: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 4: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 5: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 6: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 7: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 8: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 9: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 10: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 11: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 12: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 13: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 14: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 15: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 16: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 17: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 18: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 19: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 20: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 21: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 22: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 23: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 24: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 25: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 26: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 27: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 28: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 29: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+   TP-S6-5 Line 30: est 1 labor 100 clocks TP-S6-5 Ana 0.1h d0 complete d0
+
+## 10006309 Lines show newest first
+staff TP-S6-6 Ana
+job 1 TP-S6-6 Customer at HERE
+   TP-S6-6 Line 1: est 1 labor 100 clocks TP-S6-6 Ana 1h d-2 complete d-2
+job 2 TP-S6-6 Customer at HERE
+   TP-S6-6 Line 2: est 1 labor 100 clocks TP-S6-6 Ana 1h d-1 complete d-1
+job 3 TP-S6-6 Customer at HERE
+   TP-S6-6 Line 3: est 1 labor 100 clocks TP-S6-6 Ana 1h d0 complete d0
+
+## 10006310 A line on Completed shows Date, Work Order and every shown column
+staff TP-S6-7 Ana
+rate TP-S6-7 Rate-A $100 at HERE
+job 1 TP-S6-7 Customer at HERE
+   TP-S6-7 Line 1: est 2 labor 200 parts 1x50 lab disc 20 rate TP-S6-7 Rate-A clocks TP-S6-7 Ana 1.6h d0 complete d0
+
+## 10006311 A line on Invoiced shows the invoice number in the Invoice column
+staff TP-S6-8 Ana
+job 1 TP-S6-8 Customer at HERE INVOICED
+   TP-S6-8 Line 1: est 1 labor 100 clocks TP-S6-8 Ana 1h d0 complete d0
+
+## 10006312 Completed shows the work order number on invoiced and open lines alike
+staff TP-S6-9 Ana
+job 1 TP-S6-9 Customer at HERE INVOICED
+   TP-S6-9 Line 1: est 1 labor 100 clocks TP-S6-9 Ana 1h d0 complete d0
+job 2 TP-S6-9 Customer at HERE
+   TP-S6-9 Line 2: est 1 labor 100 clocks TP-S6-9 Ana 1h d0 complete d0
+
+## 10006313 Labor Delta on a line nobody clocked equals its hours
+staff TP-S6-10 Ana
+job 1 TP-S6-10 Customer at HERE
+   TP-S6-10 Line 1: est 1 labor 100 assigned TP-S6-10 Ana complete d0
+
+## 10006314 Jobs is blank on lines and Billed Labor Rate is blank on technician rows
+staff TP-S6-11 Ana
+job 1 TP-S6-11 Customer at HERE
+   TP-S6-11 Line 1: est 1 labor 100 clocks TP-S6-11 Ana 1h d0 complete d0
+
+## 10006315 A line nobody clocked shows the Not clocked tag in its Technician cell
+staff TP-S6-12 Ana
+job 1 TP-S6-12 Customer at HERE
+   TP-S6-12 Line 1: est 1 labor 100 assigned TP-S6-12 Ana complete d0
+
+## 10006316 On Invoiced the invoice number opens the work order's Finance page
+staff TP-S6-13 Ana
+job 1 TP-S6-13 Customer at HERE INVOICED
+   TP-S6-13 Line 1: est 1 labor 100 clocks TP-S6-13 Ana 1h d0 complete d0
+
+## 10006317 On Completed the work order number opens the work order's Lines page
+staff TP-S6-14 Ana
+job 1 TP-S6-14 Customer at HERE
+   TP-S6-14 Line 1: est 1 labor 100 clocks TP-S6-14 Ana 1h d0 complete d0
+
+## 10006318 The customer name opens the customer
+staff TP-S6-15 Ana
+job 1 TP-S6-15 Customer at HERE
+   TP-S6-15 Line 1: est 1 labor 100 clocks TP-S6-15 Ana 1h d0 complete d0
+
+## 10006319 Long technician, customer, line and location names end in an ellipsis
+staff TP-S6-16 Bartholomew-Alexandria Montgomery-Wellington
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S6-16 The Very Long Customer Company Name For Wrapping Incorporated at HERE
+   TP-S6-16 Replace front and rear brake pads, rotors and calipers on both axles: est 1 labor 100 clocks TP-S6-16 Bartholomew-Alexandria Montgomery-Wellington 1h d0 complete d0
+
+## 10006321 Without See Financial Data the invoice number is plain text
+staff TP-S6-18 Ana
+signs in: TP No Financial Data User at HERE
+job 1 TP-S6-18 Customer at HERE INVOICED
+   TP-S6-18 Line 1: est 1 labor 100 clocks TP-S6-18 Ana 1h d0 complete d0
+
+## 10006322 A line at another location shows its number as plain text
+staff TP-S6-19 Ana | both: TP-S6-19 Ana
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S6-19 Customer at TP Location-B INVOICED
+   TP-S6-19 Line 1: est 1 labor 100 clocks TP-S6-19 Ana 1h d0 complete d0
+
+## 10006323 Without Work Orders → View the work order number is plain text
+staff TP-S6-20 Ana
+signs in: TP No Work Orders View User at HERE
+job 1 TP-S6-20 Customer at HERE
+   TP-S6-20 Line 1: est 1 labor 100 clocks TP-S6-20 Ana 1h d0 complete d0
+
+## 10006324 Without Customers → View the customer name is plain text
+staff TP-S6-21 Ana
+signs in: TP No Customers View User at HERE
+job 1 TP-S6-21 Customer at HERE
+   TP-S6-21 Line 1: est 1 labor 100 clocks TP-S6-21 Ana 1h d0 complete d0
+
+## 10006325 A line clocked for under 36 seconds shows a dash in ELR
+staff TP-S6-22 Ana
+job 1 TP-S6-22 Customer at HERE
+   TP-S6-22 Line 1: est 1 labor 100 short:TP-S6-22 Ana 0.004 complete d0
+job 2 TP-S6-22 Customer at HERE
+   TP-S6-22 Line 2: est 1 labor 100 secs:TP-S6-22 Ana 0.007 complete d0
+
+## 10006326 A work order with no customer shows (No company) as plain text
+
+## 10006327 Changing a filter collapses every technician but sorting does not
+staff TP-S6-24 Ana
+job 1 TP-S6-24 Customer at HERE
+   TP-S6-24 Line 1: est 1 labor 100 clocks TP-S6-24 Ana 1h d0 complete d0
+
+## 10006328 Switching tab, Hours or Lines collapses every technician
+staff TP-S6-25 Ana
+job 1 TP-S6-25 Customer at HERE INVOICED
+   TP-S6-25 Line 1: est 1 labor 100 clocks TP-S6-25 Ana 1h d0 complete d0
+
+## 10006329 Changing Labor Rate or Location collapses every technician
+staff TP-S6-26 Ana
+signs in: TP Two Locations at TP Location-A
+rate TP-S6-26 Rate-A $100 at TP Location-A
+job 1 TP-S6-26 Customer at TP Location-A
+   TP-S6-26 Line 1: est 1 labor 100 clocks TP-S6-26 Ana 1h d0 complete d0
+
+## 10008053 A line's Date shows the day at its own location
+staff TP-S6-30 Ana | both: TP-S6-30 Ana
+signs in: TP Locations EW at TP Location-East
+job 1 TP-S6-30 Customer at TP Location-East
+   TP-S6-30 Line 1: est 1 labor 100 clocks TP-S6-30 Ana 1h d9 complete d0
+job 2 TP-S6-30 Customer at TP Location-West
+   TP-S6-30 Line 2: est 1 labor 100 clocks TP-S6-30 Ana 1h d9 complete d0
+
+## 10008069 On a shared line only the technician who forgot gets the Forgotten tag
+staff TP-S6-31 Ana, TP-S6-31 Ben
+job 1 TP-S6-31 Customer at HERE
+   TP-S6-31 Line 1: est 3 labor 300 clocks TP-S6-31 Ben 1h d0 over24:TP-S6-31 Ana 25.500 complete d0
+
+## 10008070 A clock-in just under 24 hours shows no Forgotten tag
+staff TP-S6-32 Ana
+job 1 TP-S6-32 Customer at HERE
+   TP-S6-32 Line 1: est 3 labor 300 under24:TP-S6-32 Ana 23.500 complete d0
+
+## 10008071 Without Invoicing & Payments → View the invoice number is plain text
+staff TP-S6-33 Ana
+signs in: TP No Invoicing View User at HERE
+job 1 TP-S6-33 Customer at HERE INVOICED
+   TP-S6-33 Line 1: est 1 labor 100 clocks TP-S6-33 Ana 1h d0 complete d0
+
+## 10008072 Without Work Orders → View the invoice number is plain text
+staff TP-S6-34 Ana
+signs in: TP No Work Orders View User at HERE
+job 1 TP-S6-34 Customer at HERE INVOICED
+   TP-S6-34 Line 1: est 1 labor 100 clocks TP-S6-34 Ana 1h d0 complete d0
+
+## 10008091 A corrected entry still over 24 hours long shows no Forgotten tag
+staff TP-S6-35 Ana
+job 1 TP-S6-35 Customer at HERE
+   TP-S6-35 Line 1: est 3 labor 300 moved:TP-S6-35 Ana 25.500 complete d0
+
+## 10008092 A 26-hour entry typed in by hand counts in full with no Forgotten tag
+staff TP-S6-36 Ana
+job 1 TP-S6-36 Customer at HERE
+   TP-S6-36 Line 1: est 3 labor 300 typed:TP-S6-36 Ana 26.000 complete d0
+
+## 10008101 Work Order shows the number as saved at a location with no Shop Id
+staff TP-S6-37 Ana
+job 1 TP-S6-37 Customer at HERE
+   TP-S6-37 Line 1: est 1 labor 100 clocks TP-S6-37 Ana 1h d0 complete d0
+no shop id: TP-S6-37 Location
+
+## 10008102 Invoice shows the number as saved at a location with no Shop Id
+staff TP-S6-38 Ana
+job 1 TP-S6-38 Customer at HERE INVOICED
+   TP-S6-38 Line 1: est 1 labor 100 clocks TP-S6-38 Ana 1h d0 complete d0
+no shop id: TP-S6-38 Location
+
+## 10008146 A technician with over 500 lines shows every line as you scroll
+
+## 10008147 Sorting a technician with over 500 lines sorts all of their lines
+
+## 10008148 Changing the date while lines are still loading leaves no old lines behind
+
+## 10008159 Expand all above 10,000 lines loads the technicians on screen first
+
+## 10008651 A fixed-price line shows a long dash in Billed Labor Rate, sorted last
+staff TP-S6-47 Ana
+rate TP-S6-47 Rate-A $100 at HERE
+rate TP-S6-47 Rate-Free $0 at HERE
+OPEN Have four work orders for "TP-S6-47 Customer" at this location, each with one approved line with Estimated time 1.00 hours and no parts. In Edit Line, Labor Rate is: TP-S6-47 Rate-A on "TP-S6-47 Line 
+
+## 10006330 The columns run in a fixed order from Technician to Subtotal
+staff TP-S7-1 Ana
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S7-1 Customer at TP Location-A
+   TP-S7-1 Line 1: est 1 labor 100 parts 1x50 clocks TP-S7-1 Ana 1h d0 complete d0
+
+## 10006331 Column Selection names the number column by tab and the hours column by Hours
+
+## 10006332 The Location column shows only when two or more locations are selected
+staff TP-S7-3 Ana
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S7-3 Customer at TP Location-A
+   TP-S7-3 Line 1: est 1 labor 100 parts 1x50 clocks TP-S7-3 Ana 1h d0 complete d0
+
+## 10006333 Jobs and Billed Labor Rate start hidden and every other column shown
+
+## 10006334 Turning a column off and on keeps the column order
+staff TP-S7-5 Ana
+job 1 TP-S7-5 Customer at HERE
+   TP-S7-5 Line 1: est 1 labor 100 parts 1x50 clocks TP-S7-5 Ana 1h d0 complete d0
+
+## 10006335 Subtotal is pinned at the right and bold
+staff TP-S7-6 Ana
+job 1 TP-S7-6 Customer at HERE
+   TP-S7-6 Line 1: est 1 labor 100 parts 1x50 clocks TP-S7-6 Ana 1h d0 complete d0
+
+## 10006336 The last money column is pinned when Subtotal is hidden
+staff TP-S7-7 Ana
+job 1 TP-S7-7 Customer at HERE
+   TP-S7-7 Line 1: est 1 labor 100 parts 1x50 clocks TP-S7-7 Ana 1h d0 complete d0
+
+## 10006337 Columns scroll under the pinned Subtotal
+staff TP-S7-8 Ana
+job 1 TP-S7-8 Customer at HERE
+   TP-S7-8 Line 1: est 1 labor 100 parts 1x50 clocks TP-S7-8 Ana 1h d0 complete d0
+
+## 10006338 With labor, parts and Subtotal hidden no column is pinned
+staff TP-S7-9 Ana
+job 1 TP-S7-9 Customer at HERE
+   TP-S7-9 Line 1: est 1 labor 100 parts 1x50 clocks TP-S7-9 Ana 1h d0 complete d0
+
+## 10006339 No column header wraps onto a second line
+staff TP-S7-10 Ana
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S7-10 Customer at TP Location-A
+   TP-S7-10 Line 1: est 1 labor 100 parts 1x50 clocks TP-S7-10 Ana 1h d0 complete d0
+
+## 10006340 Expanding, sorting and filtering never shift a column
+staff TP-S7-11 Ana, TP-S7-11 Ben
+job 1 TP-S7-11 The Very Long Customer Company Name For Wrapping Incorporated at HERE
+   TP-S7-11 Line 1: est 1 labor 100 clocks TP-S7-11 Ana 1h d0 complete d0
+job 2 TP-S7-11 The Very Long Customer Company Name For Wrapping Incorporated at HERE
+   TP-S7-11 Line 2: est 1 labor 100 clocks TP-S7-11 Ben 1h d0 complete d0
+
+## 10006341 The default columns fit a 1,640 px window without scrolling
+staff TP-S7-12 Ana
+job 1 TP-S7-12 Customer at HERE
+   TP-S7-12 Line 1: est 1 labor 100 parts 1x50 clocks TP-S7-12 Ana 1h d0 complete d0
+
+## 10006342 An optional column or the Location column makes the table scroll
+staff TP-S7-13 Ana
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S7-13 Customer at TP Location-A
+   TP-S7-13 Line 1: est 1 labor 100 parts 1x50 clocks TP-S7-13 Ana 1h d0 complete d0
+
+## 10006343 Text and numbers sort ascending first, figures descending first
+staff TP-S7-14 Ana, TP-S7-14 Ben
+job 1 TP-S7-14 Customer at HERE
+   TP-S7-14 Line 1: est 1 labor 300 clocks TP-S7-14 Ana 1h d0 complete d0
+job 2 TP-S7-14 Customer at HERE
+   TP-S7-14 Line 2: est 1 labor 100 clocks TP-S7-14 Ben 1h d0 complete d0
+
+## 10006344 The report opens sorted by Technician A to Z
+staff TP-S7-15 Zoe, TP-S7-15 Ana
+job 1 TP-S7-15 Customer at HERE
+   TP-S7-15 Line 1: est 1 labor 100 clocks TP-S7-15 Zoe 1h d0 complete d0
+job 2 TP-S7-15 Customer at HERE
+   TP-S7-15 Line 2: est 1 labor 100 clocks TP-S7-15 Ana 1h d0 complete d0
+
+## 10006345 Unassigned and Deleted technician stay on top whatever the sort
+staff TP-S7-16 Ana, TP-S7-16 Dan
+job 1 TP-S7-16 Customer at HERE
+   TP-S7-16 Line 1: est 1 labor 500 clocks TP-S7-16 Ana 1h d0 complete d0
+job 2 TP-S7-16 Customer at HERE
+   TP-S7-16 Line 2: est 1 labor 10 complete d0
+job 3 TP-S7-16 Customer at HERE
+   TP-S7-16 Line 3: est 1 labor 20 assigned TP-S7-16 Dan complete d0
+deleted after: TP-S7-16 Dan
+
+## 10006346 A line column sorts lines inside each technician only
+staff TP-S7-17 Ana, TP-S7-17 Ben
+job 1 TP-S7-17 Zeta Co at HERE
+   TP-S7-17 Line 1: est 1 labor 100 clocks TP-S7-17 Ana 1h d0 complete d0
+job 2 TP-S7-17 Alpha Co at HERE
+   TP-S7-17 Line 2: est 1 labor 100 clocks TP-S7-17 Ana 1h d0 complete d0
+job 3 TP-S7-17 Aaron Co at HERE
+   TP-S7-17 Line 3: est 1 labor 100 clocks TP-S7-17 Ben 1h d0 complete d0
+
+## 10006347 A figure column sorts lines inside each technician too
+staff TP-S7-18 Ana
+job 1 TP-S7-18 Customer at HERE
+   TP-S7-18 Line 1: est 1 labor 100 clocks TP-S7-18 Ana 1h d0 complete d0
+job 2 TP-S7-18 Customer at HERE
+   TP-S7-18 Line 2: est 1 labor 300 clocks TP-S7-18 Ana 1h d0 complete d0
+
+## 10006348 Names sort ignoring capitals and accents
+staff TP-S7-19 eve, TP-S7-19 Émile, TP-S7-19 Emma
+job 101 TP-S7-19 Customer at HERE
+   TP-S7-19 Line 1: est 1 labor 100 clocks TP-S7-19 eve 1h d0 complete d0
+job 102 TP-S7-19 Customer at HERE
+   TP-S7-19 Line 2: est 1 labor 100 clocks TP-S7-19 Émile 1h d0 complete d0
+job 103 TP-S7-19 Customer at HERE
+   TP-S7-19 Line 3: est 1 labor 100 clocks TP-S7-19 Emma 1h d0 complete d0
+
+## 10006349 Dates sort by the day shown
+staff TP-S7-20 Ana
+job 1 TP-S7-20 Customer at HERE
+   TP-S7-20 Line 1: est 1 labor 100 clocks TP-S7-20 Ana 1h d-1 complete d-1
+job 2 TP-S7-20 Customer at HERE
+   TP-S7-20 Line 2: est 1 labor 100 clocks TP-S7-20 Ana 1h d0 complete d0
+
+## 10006350 Numbers sort by the number after the location prefix
+staff TP-S7-21 Ana | both: TP-S7-21 Ana
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S7-21 Customer at TP Location-B
+   TP-S7-21 Line 1: est 1 labor 100 clocks TP-S7-21 Ana 1h d0 complete d0
+job 2 TP-S7-21 Customer at TP Location-A
+   TP-S7-21 Line 2: est 1 labor 100 clocks TP-S7-21 Ana 1h d0 complete d0
+
+## 10006351 Shorter numbers sort before longer ones
+
+## 10006352 Empty values sort last both ways
+staff TP-S7-23 Ana, TP-S7-23 Ben
+job 1 TP-S7-23 Customer at HERE
+   TP-S7-23 Line 1: est 1 labor 100 clocks TP-S7-23 Ben 1h d0 complete d0
+job 2 TP-S7-23 Customer at HERE
+   TP-S7-23 Line 2: est 1 labor 100 assigned TP-S7-23 Ana complete d0
+
+## 10006353 Ties fall back to the technician name
+staff TP-S7-24 Ana, TP-S7-24 Ben, TP-S7-24 Cal
+job 1 TP-S7-24 Customer at HERE
+   TP-S7-24 Line 1: est 1 labor 100 clocks TP-S7-24 Ben 1h d0 complete d0
+job 2 TP-S7-24 Customer at HERE
+   TP-S7-24 Line 2: est 1 labor 100 clocks TP-S7-24 Ana 1h d0 complete d0
+job 3 TP-S7-24 Customer at HERE
+   TP-S7-24 Line 3: est 1 labor 200 clocks TP-S7-24 Cal 1h d0 complete d0
+
+## 10006354 Column choice, sort and tab are remembered but other filters are not
+staff TP-S7-25 Ana
+job 1 TP-S7-25 Customer at HERE INVOICED
+   TP-S7-25 Line 1: est 1 labor 100 parts 1x50 clocks TP-S7-25 Ana 1h d0 complete d0
+
+## 10006355 Spare width goes to Customer first, up to about 28 characters
+staff TP-S7-26 Ana
+job 1 TP-S7-26 Harbor Trucks at HERE
+   TP-S7-26 A Very Long Work Order Line Description For Testing Widths: est 1 labor 100 clocks TP-S7-26 Ana 1h d0; TP-S7-26 Ana 1h d0 complete d0
+
+## 10006356 With WO Line hidden Customer does not grow
+staff TP-S7-27 Ana
+job 1 TP-S7-27 Harbor Trucks at HERE
+   TP-S7-27 Line 1: est 1 labor 100 clocks TP-S7-27 Ana 1h d0; TP-S7-27 Ana 1h d0 complete d0
+
+## 10008096 Customers that differ only in an accent are not mixed when sorted
+OPEN The records below are already on the test site. Do not make them again and do not change them: they cannot be made on the screens, because the site refuses a second customer whose name differs only in
+OPEN Technician "TP-S7-28n Ana".
+OPEN Customers "TP-S7-28n Jose Trucking" and "TP-S7-28n José Trucking", each with two finished work order lines clocked by TP-S7-28n Ana.
+
+## 10008097 Of two technicians that differ only in an accent, the plain name is first
+staff TP-S7-29 José, TP-S7-29 Jose
+job 1 TP-S7-29 Customer at HERE
+   TP-S7-29 Line 1: est 1 labor 100 clocks TP-S7-29 José 1h d0 complete d0
+job 2 TP-S7-29 Customer at HERE
+   TP-S7-29 Line 2: est 1 labor 100 clocks TP-S7-29 Jose 1h d0 complete d0
+
+## 10008605 Each figure column sorts the technicians, highest first
+staff TP-S7-30 Ana, TP-S7-30 Ben, TP-S7-30 Cal
+job 1 TP-S7-30 Customer at HERE
+   TP-S7-30 Line 1: est 2 labor 200 clocks TP-S7-30 Ana 3h d0 complete d0
+job 2 TP-S7-30 Customer at HERE
+   TP-S7-30 Line 2: est 1.5 labor 75 parts 1x15 clocks TP-S7-30 Ben 0.5h d0 complete d0
+job 3 TP-S7-30 Customer at HERE
+   TP-S7-30 Line 3: est 1.5 labor 75 parts 1x15 clocks TP-S7-30 Ben 0.5h d0 complete d0
+job 4 TP-S7-30 Customer at HERE
+   TP-S7-30 Line 4: est 1 labor 300 parts 1x10 clocks TP-S7-30 Cal 1.5h d0 complete d0
+
+## 10008606 A technician's lines sort by each figure and a dash stays last
+staff TP-S7-31 Ana
+job 1 TP-S7-31 Customer at HERE
+   TP-S7-31 Line 1: est 1 labor 100 clocks TP-S7-31 Ana 2h d0 complete d0
+job 2 TP-S7-31 Customer at HERE
+   TP-S7-31 Line 2: est 1 labor 300 assigned TP-S7-31 Ana complete d0
+job 3 TP-S7-31 Customer at HERE
+   TP-S7-31 Line 3: est 1 labor 200 clocks TP-S7-31 Ana 0.5h d0 complete d0
+
+## 10008607 WO Line, Location and Billed Labor Rate sort lines inside each technician
+staff TP-S7-32 Ana, TP-S7-32 Ben | both: TP-S7-32 Ana, TP-S7-32 Ben
+signs in: TP Two Locations at TP Location-A
+rate TP-S7-32 Rate-A $100 at TP Location-A
+rate TP-S7-32 Rate-C $200 at TP Location-A
+rate TP-S7-32 Rate-B $150 at TP Location-B
+job 1 TP-S7-32 Customer at TP Location-A
+   TP-S7-32 Brake check: est 1 labor 100 rate TP-S7-32 Rate-A clocks TP-S7-32 Ana 1h d0 complete d0
+job 2 TP-S7-32 Customer at TP Location-B
+   TP-S7-32 Alignment: est 1 labor 150 rate TP-S7-32 Rate-B clocks TP-S7-32 Ana 1h d0 complete d0
+job 3 TP-S7-32 Customer at TP Location-A
+   TP-S7-32 Air test: est 1 labor 200 rate TP-S7-32 Rate-C clocks TP-S7-32 Ben 1h d0 complete d0
+
+## 10008608 Lines finished on the same day sort by work order number, not by time
+staff TP-S7-33 Ana
+job 1 TP-S7-33 Customer at HERE
+   TP-S7-33 Line 1: est 1 labor 100 clocks TP-S7-33 Ana 1h d0 complete d0
+job 2 TP-S7-33 Customer at HERE
+   TP-S7-33 Line 2: est 1 labor 100 clocks TP-S7-33 Ana 1h d0 complete d0
+job 3 TP-S7-33 Customer at HERE
+   TP-S7-33 Line 3: est 1 labor 100 clocks TP-S7-33 Ana 1h d0 complete d0
+
+## 10008609 Equal lines of one work order keep the newest first
+staff TP-S7-34 Ana
+job 1 TP-S7-34 Customer at HERE
+   TP-S7-34 Line 1: est 1 labor 100 clocks TP-S7-34 Ana 1h d-1 complete d-1
+   TP-S7-34 Line 2: est 1 labor 100 clocks TP-S7-34 Ana 1h d0 complete d0
+   TP-S7-34 Line 3: est 1 labor 300 clocks TP-S7-34 Ana 1h d-1 complete d-1
+
+## 10008610 On Invoiced the Invoice column sorts by the number after the prefix
+staff TP-S7-35 Ana | both: TP-S7-35 Ana
+signs in: TP Two Locations at TP Location-A
+OPEN Have one work order for "TP-S7-35 Customer" at each location, each with one approved line (Estimated time 1.00 hours, labor $100.00, no parts) that TP-S7-35 Ana clocked into for exactly 1.00 hour toda
+OPEN The invoice whose prefix is first in the alphabet has the larger number (for example S2-10000 and S3-9999). The app gives the numbers, so use as Location-A the location whose prefix comes first and wh
+
+## 10008650 (No company) sorts as text, first from A to Z in Customer
+OPEN Invoice S-19920 is already on the test site. Do not make it again and do not change it: it cannot be made on the screens. Its work order has no customer, and its line "Test-SV-13755 No Company Line" i
+OPEN Have two work orders created for this test at this location, one for customer "3 Kings TP-S7-36" and one for customer "Alpha TP-S7-36". Each has one approved line (Estimated time 1.00 hours, labor $10
+OPEN The report opens on This month. If you run this test after December 2026, first click the Date chip and pick a range that covers both Dec 26, 2026 and today.
+
+## 10006357 The three-dot menu offers four downloads
+
+## 10006358 The Summary PDF holds technician rows and Totals with the screen's figures
+staff TP-S8-2 Ana, TP-S8-2 Ben
+job 1 TP-S8-2 Customer at HERE
+   TP-S8-2 Line 1: est 2 labor 200 parts 1x50 clocks TP-S8-2 Ana 1.5h d0 complete d0
+job 2 TP-S8-2 Customer at HERE
+   TP-S8-2 Line 2: est 1 labor 100 clocks TP-S8-2 Ben 1.5h d0 complete d0
+
+## 10006359 The Expanded PDF holds every line under its technician
+staff TP-S8-3 Ana, TP-S8-3 Ben
+job 1 TP-S8-3 Customer at HERE
+   TP-S8-3 Line 1: est 2 labor 200 parts 1x50 clocks TP-S8-3 Ana 1.5h d0 complete d0
+job 2 TP-S8-3 Customer at HERE
+   TP-S8-3 Line 2: est 1 labor 100 clocks TP-S8-3 Ben 1.5h d0 complete d0
+
+## 10006360 The Expanded CSV on Invoiced shows the Invoice column
+staff TP-S8-4 Ana, TP-S8-4 Ben
+job 1 TP-S8-4 Customer at HERE INVOICED
+   TP-S8-4 Line 1: est 2 labor 200 parts 1x50 clocks TP-S8-4 Ana 1.5h d0 complete d0
+job 2 TP-S8-4 Customer at HERE INVOICED
+   TP-S8-4 Line 2: est 1 labor 100 clocks TP-S8-4 Ben 1.5h d0 complete d0
+
+## 10006361 An export follows the screen's filters, sort and shown columns
+staff TP-S8-5 Ana, TP-S8-5 Ben
+job 1 TP-S8-5 Customer at HERE
+   TP-S8-5 Line 1: est 2 labor 200 parts 1x50 clocks TP-S8-5 Ben 1.5h d0 complete d0
+job 2 TP-S8-5 Customer at HERE
+   TP-S8-5 Line 2: est 1 labor 100 clocks TP-S8-5 Ana 1.5h d0 complete d0
+
+## 10006362 Location is in the Expanded export only when it covers several locations
+staff TP-S8-6 Ana, TP-S8-6 Ben
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S8-6 Customer at HERE
+   TP-S8-6 Line 1: est 2 labor 200 parts 1x50 clocks TP-S8-6 Ana 1.5h d0 complete d0
+job 2 TP-S8-6 Customer at HERE
+   TP-S8-6 Line 2: est 1 labor 100 clocks TP-S8-6 Ben 1.5h d0 complete d0
+
+## 10006363 Unassigned is the first row in an export, then Deleted technician
+staff TP-S8-7 Ana, TP-S8-7 Dan
+job 1 TP-S8-7 Customer at HERE
+   TP-S8-7 Line 1: est 1 labor 100 clocks TP-S8-7 Ana 1h d0 complete d0
+job 2 TP-S8-7 Customer at HERE
+   TP-S8-7 Line 2: est 1 labor 100 complete d0
+job 3 TP-S8-7 Customer at HERE
+   TP-S8-7 Line 3: est 1 labor 100 assigned TP-S8-7 Dan complete d0
+deleted after: TP-S8-7 Dan
+
+## 10006364 Export header lines name the range, tab, hours, lines and locations
+staff TP-S8-8 Ana, TP-S8-8 Ben
+job 1 TP-S8-8 Customer at HERE
+   TP-S8-8 Line 1: est 2 labor 200 parts 1x50 clocks TP-S8-8 Ana 1.5h d0 complete d0
+job 2 TP-S8-8 Customer at HERE
+   TP-S8-8 Line 2: est 1 labor 100 clocks TP-S8-8 Ben 1.5h d0 complete d0
+
+## 10006365 A narrowed Technician filter adds a Technicians line
+staff TP-S8-9 Ana, TP-S8-9 Ben
+job 1 TP-S8-9 Customer at HERE
+   TP-S8-9 Line 1: est 2 labor 200 parts 1x50 clocks TP-S8-9 Ana 1.5h d0 complete d0
+job 2 TP-S8-9 Customer at HERE
+   TP-S8-9 Line 2: est 1 labor 100 clocks TP-S8-9 Ben 1.5h d0 complete d0
+
+## 10006366 A narrowed Labor Rate filter adds a Labor Rates line
+staff TP-S8-10 Ana
+rate TP-S8-10 Rate-B $100 at HERE
+rate TP-S8-10 Rate-A $150 at HERE
+rate TP-S8-10 Rate-C $90 at HERE
+job 1 TP-S8-10 Customer at HERE
+   TP-S8-10 Line 1: est 1 labor 100 rate TP-S8-10 Rate-B clocks TP-S8-10 Ana 1h d0 complete d0
+job 2 TP-S8-10 Customer at HERE
+   TP-S8-10 Line 2: est 1 labor 90 rate TP-S8-10 Rate-C assigned TP-S8-10 Ana complete d0
+
+## 10006367 All locations in an export means every location the user can open
+staff TP-S8-11 Ana, TP-S8-11 Ben
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S8-11 Customer at HERE
+   TP-S8-11 Line 1: est 2 labor 200 parts 1x50 clocks TP-S8-11 Ana 1.5h d0 complete d0
+job 2 TP-S8-11 Customer at HERE
+   TP-S8-11 Line 2: est 1 labor 100 clocks TP-S8-11 Ben 1.5h d0 complete d0
+
+## 10006368 The CSV repeats the PDF's header lines word for word
+staff TP-S8-12 Ana, TP-S8-12 Ben
+job 1 TP-S8-12 Customer at HERE
+   TP-S8-12 Line 1: est 2 labor 200 parts 1x50 clocks TP-S8-12 Ana 1.5h d0 complete d0
+job 2 TP-S8-12 Customer at HERE
+   TP-S8-12 Line 2: est 1 labor 100 clocks TP-S8-12 Ben 1.5h d0 complete d0
+
+## 10006369 The PDF shows bold rows, coloured Labor Delta and ELR per hour
+staff TP-S8-13 Ana, TP-S8-13 Ben
+job 1 TP-S8-13 Customer at HERE
+   TP-S8-13 Line 1: est 2 labor 200 parts 1x50 clocks TP-S8-13 Ana 1.5h d0 complete d0
+job 2 TP-S8-13 Customer at HERE
+   TP-S8-13 Line 2: est 1 labor 100 clocks TP-S8-13 Ben 1.5h d0 complete d0
+
+## 10006370 The CSV holds plain numbers with signed Labor Delta
+staff TP-S8-14 Ana, TP-S8-14 Ben, TP-S8-14 Cal
+job 1 TP-S8-14 Customer at HERE
+   TP-S8-14 Line 1: est 2 labor 1500 parts 1x50 clocks TP-S8-14 Ana 1.5h d0 complete d0
+job 2 TP-S8-14 Customer at HERE
+   TP-S8-14 Line 2: est 1 labor 100 clocks TP-S8-14 Ben 1.5h d0 complete d0
+job 3 TP-S8-14 Customer at HERE
+   TP-S8-14 Line 3: est 1 labor 100 clocks TP-S8-14 Cal 1h d0 complete d0
+
+## 10006371 In the CSV a figure with no value is an empty cell
+staff TP-S8-15 Ana
+job 1 TP-S8-15 Customer at HERE
+   TP-S8-15 Line 1: est 1 labor 100 assigned TP-S8-15 Ana complete d0
+
+## 10006372 Exports trim spaces around text values
+staff TP-S8-16 Ana
+job 1 TP-S8-16 Spaced Customer at HERE
+   TP-S8-16 Line 1: est 1 labor 100 clocks TP-S8-16 Ana 1h d0 complete d0
+
+## 10006373 File names carry the preset or the custom dates
+staff TP-S8-17 Ana, TP-S8-17 Ben
+job 1 TP-S8-17 Customer at HERE
+   TP-S8-17 Line 1: est 2 labor 200 parts 1x50 clocks TP-S8-17 Ana 1.5h d0 complete d0
+job 2 TP-S8-17 Customer at HERE
+   TP-S8-17 Line 2: est 1 labor 100 clocks TP-S8-17 Ben 1.5h d0 complete d0
+
+## 10006374 The success toast fades after 5 seconds
+staff TP-S8-18 Ana, TP-S8-18 Ben
+job 1 TP-S8-18 Customer at HERE
+   TP-S8-18 Line 1: est 2 labor 200 parts 1x50 clocks TP-S8-18 Ana 1.5h d0 complete d0
+job 2 TP-S8-18 Customer at HERE
+   TP-S8-18 Line 2: est 1 labor 100 clocks TP-S8-18 Ben 1.5h d0 complete d0
+
+## 10006375 A running export shows a spinner and cannot be clicked again
+
+## 10006376 An export with no rows makes no file and warns
+
+## 10006377 A PDF over 1,000 rows is refused
+
+## 10006379 The Expanded CSV starts with Unassigned, then Deleted technician
+staff TP-S8-23 Ana, TP-S8-23 Dan
+job 1 TP-S8-23 Customer at HERE
+   TP-S8-23 Line 1: est 1 labor 100 clocks TP-S8-23 Ana 1h d0 complete d0
+job 2 TP-S8-23 Customer at HERE
+   TP-S8-23 Line 2: est 1 labor 100 complete d0
+job 3 TP-S8-23 Customer at HERE
+   TP-S8-23 Line 3: est 1 labor 100 assigned TP-S8-23 Dan complete d0
+deleted after: TP-S8-23 Dan
+
+## 10008080 The Expanded CSV repeats the technician and gives each line a Clock Status
+staff TP-S8-24 Ana
+job 1 TP-S8-24 Customer at HERE
+   TP-S8-24 Line 1: est 3 labor 300 over24:TP-S8-24 Ana 25.500 complete d0
+job 2 TP-S8-24 Customer at HERE
+   TP-S8-24 Line 2: est 1 labor 100 clocks TP-S8-24 Ana 1h d-1 complete d0
+job 3 TP-S8-24 Customer at HERE
+   TP-S8-24 Line 3: est 1 labor 100 assigned TP-S8-24 Ana complete d0
+
+## 10008081 The Expanded PDF prints Forgotten and Not clocked as plain text
+staff TP-S8-25 Ana
+job 1 TP-S8-25 Customer at HERE
+   TP-S8-25 Line 1: est 3 labor 300 over24:TP-S8-25 Ana 25.500 complete d0
+job 2 TP-S8-25 Customer at HERE
+   TP-S8-25 Line 2: est 1 labor 100 clocks TP-S8-25 Ana 1h d-1 complete d0
+job 3 TP-S8-25 Customer at HERE
+   TP-S8-25 Line 3: est 1 labor 100 assigned TP-S8-25 Ana complete d0
+
+## 10008082 The Summary CSV has no Clock Status column
+staff TP-S8-26 Ana
+job 1 TP-S8-26 Customer at HERE
+   TP-S8-26 Line 1: est 3 labor 300 over24:TP-S8-26 Ana 25.500 complete d0
+job 2 TP-S8-26 Customer at HERE
+   TP-S8-26 Line 2: est 1 labor 100 clocks TP-S8-26 Ana 1h d-1 complete d0
+job 3 TP-S8-26 Customer at HERE
+   TP-S8-26 Line 3: est 1 labor 100 assigned TP-S8-26 Ana complete d0
+
+## 10008083 A PDF with seven columns or fewer is portrait
+staff TP-S8-27 Ana
+job 1 TP-S8-27 Customer at HERE
+   TP-S8-27 Line 1: est 1 labor 100 clocks TP-S8-27 Ana 1h d0 complete d0
+
+## 10008093 Exports show no Forgotten for a typed entry or a corrected one
+staff TP-S8-28 Ana
+job 1 TP-S8-28 Customer at HERE
+   TP-S8-28 Line 1: est 1 labor 100 typed:TP-S8-28 Ana 26.000 complete d0
+job 2 TP-S8-28 Customer at HERE
+   TP-S8-28 Line 2: est 1 labor 100 moved:TP-S8-28 Ana 25.500 complete d0
+
+## 10008103 The Expanded CSV shows a number as saved when there is no Shop Id
+staff TP-S8-29 Ana
+job 1 TP-S8-29 Customer at HERE INVOICED
+   TP-S8-29 Line 1: est 1 labor 100 clocks TP-S8-29 Ana 1h d0 complete d0
+no shop id: TP-S8-29 Location
+
+## 10008104 The Expanded PDF shows a number as saved when there is no Shop Id
+staff TP-S8-30 Ana
+job 1 TP-S8-30 Customer at HERE INVOICED
+   TP-S8-30 Line 1: est 1 labor 100 clocks TP-S8-30 Ana 1h d0 complete d0
+no shop id: TP-S8-30 Location
+
+## 10008406 A download made after a change has the newer figures
+staff TP-S8-31 Ana
+job 1 TP-S8-31 Customer at HERE
+   TP-S8-31 Line 1: est 1 labor 100 assigned TP-S8-31 Ana complete d0
+job 2 TP-S8-31 Customer at HERE
+   TP-S8-31 Line 2: est 2 labor 200 assigned TP-S8-31 Ana NOT COMPLETE
+
+## 10008611 An export of clocked lines only says so and leaves the other lines out
+staff TP-S8-32 Ana, TP-S8-32 Ben
+job 1 TP-S8-32 Customer at HERE
+   TP-S8-32 Line 1: est 1 labor 100 clocks TP-S8-32 Ana 1h d0 complete d0
+job 2 TP-S8-32 Customer at HERE
+   TP-S8-32 Line 2: est 2 labor 200 assigned TP-S8-32 Ben complete d0
+
+## 10008612 The Technicians line starts with Unassigned, then Deleted technician
+staff TP-S8-33 Ana, TP-S8-33 Ben, TP-S8-33 Cal, TP-S8-33 Dan
+job 1 TP-S8-33 Customer at HERE
+   TP-S8-33 Line 1: est 1 labor 100 assigned TP-S8-33 Ben complete d0
+job 2 TP-S8-33 Customer at HERE
+   TP-S8-33 Line 2: est 1 labor 100 assigned TP-S8-33 Ana complete d0
+job 3 TP-S8-33 Customer at HERE
+   TP-S8-33 Line 3: est 1 labor 100 assigned TP-S8-33 Cal complete d0
+job 4 TP-S8-33 Customer at HERE
+   TP-S8-33 Line 4: est 1 labor 100 complete d0
+job 5 TP-S8-33 Customer at HERE
+   TP-S8-33 Line 5: est 1 labor 100 assigned TP-S8-33 Dan complete d0
+deleted after: TP-S8-33 Dan
+
+## 10008613 The Summary leaves out Location and Billed Labor Rate shown on screen
+staff TP-S8-34 Ana
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S8-34 Customer at TP Location-A
+   TP-S8-34 Line 1: est 1 labor 100 clocks TP-S8-34 Ana 1h d0 complete d0
+
+## 10008614 In the Expanded CSV lines have no Jobs and technicians no labor rate
+staff TP-S8-35 Ana
+rate TP-S8-35 Rate $100 at HERE
+job 1 TP-S8-35 Customer at HERE
+   TP-S8-35 Line 1: est 2 labor 200 rate TP-S8-35 Rate clocks TP-S8-35 Ana 1h d0 complete d0
+
+## 10008615 The Locations line names the two locations picked out of three
+staff TP-S8-36 Ana
+job 1 TP-S8-36 Customer at TP Location-A
+   TP-S8-36 Line 1: est 1 labor 100 assigned TP-S8-36 Ana complete d0
+job 2 TP-S8-36 Customer at TP Location-B
+   TP-S8-36 Line 2: est 1 labor 100 assigned TP-S8-36 Ana complete d0
+job 3 TP-S8-36 Customer at TP Location-C
+   TP-S8-36 Line 3: est 1 labor 100 assigned TP-S8-36 Ana complete d0
+
+## 10008616 With every technician unticked a download makes no file
+staff TP-S8-37 Ana
+job 1 TP-S8-37 Customer at HERE
+   TP-S8-37 Line 1: est 1 labor 100 assigned TP-S8-37 Ana complete d0
+
+## 10008617 Negative parts keep their minus amount in the PDF and the CSV
+staff TP-S8-38 Ana, TP-S8-38 Ben
+job 1 TP-S8-38 Customer at HERE INVOICED
+   TP-S8-38 Line 1: est 1 labor 0 parts 1x100 part disc 117.61 clocks TP-S8-38 Ana 1h d0 complete d0
+   TP-S8-38 Line 2: est 1 labor 100 assigned TP-S8-38 Ben complete d0
+
+## 10008618 With Subtotal hidden the PDF shows Parts Earned in bold
+staff TP-S8-39 Ana
+job 1 TP-S8-39 Customer at HERE
+   TP-S8-39 Line 1: est 1 labor 100 parts 1x50 clocks TP-S8-39 Ana 1h d0 complete d0
+
+## 10008619 A download that fails says so and works again afterwards
+staff TP-S8-40 Ana
+job 1 TP-S8-40 Customer at HERE
+   TP-S8-40 Line 1: est 1 labor 100 assigned TP-S8-40 Ana complete d0
+
+## 10008620 Names that look like formulas get an apostrophe in the CSV, not in the PDF
+staff TP-S8-41 Ana
+OPEN Have four customers named exactly "=2+3 TP-S8-41", "+1 Trucking TP-S8-41", "-Fleet TP-S8-41" and "@Hauling TP-S8-41".
+OPEN Have work order 1 for "=2+3 TP-S8-41", work order 2 for "+1 Trucking TP-S8-41", work order 3 for "-Fleet TP-S8-41" and work order 4 for "@Hauling TP-S8-41", all at this location. Work orders 1, 3 and 
+OPEN Work order 2 has a first approved line, "TP-S8-41 Line 2": Estimated time 1.00 hours, no labor, and one $100.00 part with a $117.61 discount on it (the part's three-dot menu → Add Part Fee / Discount)
+OPEN The line of work orders 1, 3 and 4 and "TP-S8-41 Line 2" are assigned to TP-S8-41 Ana. Nobody clocked them. All lines are marked Complete today.
+
+## 10008621 A download right after a tab change has the new tab's figures
+
+## 10006380 The empty state offers Clear all filters when a filter is narrowed
+staff TP-S9-1 Ana
+job 1 TP-S9-1 Customer at HERE
+   TP-S9-1 Line 1: est 1 labor 100 clocks TP-S9-1 Ana 1h d0 complete d0
+
+## 10006381 The empty state has no Clear all filters when only the date differs
+
+## 10006382 Clear all filters resets Lines, Technician, Labor Rate and Location only
+staff TP-S9-3 Ana
+signs in: TP Two Locations at TP Location-A
+rate TP-S9-3 Rate-A $100 at HERE
+job 1 TP-S9-3 Customer at HERE INVOICED last month
+   TP-S9-3 Line 1: est 1 labor 100 clocks TP-S9-3 Ana 1h d0 complete d0
+
+## 10006383 Work at a location the user cannot access never shows
+staff TP-S9-4 Ana | both: TP-S9-4 Ana
+signs in: TP One Location at TP Location-A
+job 101 TP-S9-4 Customer at TP Location-A
+   TP-S9-4 Line 1: est 1 labor 100 clocks TP-S9-4 Ana 1h d0 complete d0
+job 102 TP-S9-4 Customer at TP Location-C
+   TP-S9-4 Line 2: est 2 labor 200 clocks TP-S9-4 Ana 1h d0 complete d0
+
+## 10006384 Switching location in the top bar keeps the tab and every filter
+staff TP-S9-5 Ana, TP-S9-5 Ben
+signs in: TP Two Locations at TP Location-A
+rate TP-S9-5 Rate-A $100 at TP Location-A
+rate TP-S9-5 Rate-B $100 at TP Location-A
+job 1 TP-S9-5 Customer at TP Location-A INVOICED last month
+   TP-S9-5 Line 1: est 1 labor 100 rate TP-S9-5 Rate-A clocks TP-S9-5 Ana 1h d0 complete d0
+job 2 TP-S9-5 Customer at TP Location-A INVOICED last month
+   TP-S9-5 Line 2: est 1 labor 100 rate TP-S9-5 Rate-B clocks TP-S9-5 Ben 1h d0 complete d0
+
+## 10006385 A deselected technician stays deselected after a location switch
+staff TP-S9-6 Ana, TP-S9-6 Ben | both: TP-S9-6 Ben
+signs in: TP Two Locations at TP Location-A
+job 1 TP-S9-6 Customer at TP Location-A
+   TP-S9-6 Line 1: est 1 labor 100 clocks TP-S9-6 Ana 1h d0 complete d0
+   TP-S9-6 Line 2: est 1 labor 100 clocks TP-S9-6 Ben 1h d0 complete d0
+job 2 TP-S9-6 Customer at TP Location-B
+   TP-S9-6 Line 3: est 1 labor 100 clocks TP-S9-6 Ben 1h d0 complete d0
+
+## 10006386 While the report loads the previous rows stay on screen
+
+## 10006388 A line reopened and completed again moves to its new date
+staff TP-S9-9 Ana
+job 1 TP-S9-9 Customer at HERE
+   TP-S9-9 Line 1: est 1 labor 100 clocks TP-S9-9 Ana 1h d-1 complete d-1
+
+## 10006387 A date range over one year sent in a link is refused
+
+## 10008065 Clicking Invoiced then Completed quickly ends on the Completed rows
+staff TP-S9-10 Ana
+job 1 TP-S9-10 Customer at HERE
+   TP-S9-10 Line 1: est 2 labor 200 clocks TP-S9-10 Ana 2h d0 complete d0
+
+## 10006389 The page uses the same layout as Sales By Customer
+
+## 10006390 Margins and table corners match Sales By Customer
+
+## 10006391 The gap above the column headers is 24 px
+
+## 10006392 In dark mode every part of the page takes the dark background
+staff TP-S10-4 Ana
+job 1 TP-S10-4 Customer at HERE
+   TP-S10-4 Line 1: est 1 labor 100 clocks TP-S10-4 Ana 1h d0 complete d0
+
+## 10006393 Labor Delta keeps the same green and red in dark mode
+staff TP-S10-5 Ana, TP-S10-5 Ben
+job 1 TP-S10-5 Customer at HERE
+   TP-S10-5 Line 1: est 2 labor 200 clocks TP-S10-5 Ana 1.5h d0 complete d0
+job 2 TP-S10-5 Customer at HERE
+   TP-S10-5 Line 2: est 1 labor 100 clocks TP-S10-5 Ben 1.5h d0 complete d0
+
+## 10006394 The Not clocked tag is smaller and in muted text
+staff TP-S10-6 Ana
+job 1 TP-S10-6 Customer at HERE
+   TP-S10-6 Line 1: est 1 labor 100 assigned TP-S10-6 Ana complete d0
+
+## 10006395 Below 1,024 px the filters become the mobile chip row
+
+## 10006396 A summary card with three sections sits above the table
+staff TP-S11-1 Ana
+signs in: TP-S11-1 Ana as Admin
+job 1 TP-S11-1 Customer at HERE
+   TP-S11-1 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-1 Ana 2.25h d0 complete d0
+
+## 10006397 WO Hours counts only time clocked on work orders
+staff TP-S11-2 Ana
+signs in: TP-S11-2 Ana as Admin
+job 1 TP-S11-2 Customer at HERE
+   TP-S11-2 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-2 Ana 2.25h d0 complete d0
+shop time: {"TP-S11-2 Ana":1}
+
+## 10006398 WO Hours equals the WO Hours of the table's Totals row
+staff TP-S11-3 Ana
+signs in: TP-S11-3 Ana as Admin
+job 1 TP-S11-3 Customer at HERE
+   TP-S11-3 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-3 Ana 2.25h d0 complete d0
+
+## 10006399 The Totals row covers the whole range before every row loads
+staff TP-S11-4 Ana
+signs in: TP-S11-4 Ana as Admin
+job 1 TP-S11-4 Customer at HERE
+   TP-S11-4 Line 1: est 10 labor 100 NOT COMPLETE
+
+## 10006400 Completed Hours matches Technician Production's Completed tab
+staff TP-S11-5 Ana
+signs in: TP-S11-5 Ana as Admin
+job 1 TP-S11-5 Customer at HERE
+   TP-S11-5 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-5 Ana 2.25h d0 complete d0
+
+## 10006401 Invoiced Hours matches Technician Production's Invoiced tab
+staff TP-S11-6 Ana
+signs in: TP-S11-6 Ana as Admin
+job 1 TP-S11-6 Customer at HERE INVOICED
+   TP-S11-6 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-6 Ana 2.25h d0 complete d0
+
+## 10006402 A Tech view user sees only Tech Time rows
+staff TP-S11-7 Ana
+signs in: TP-S11-7 Ana as TP No Full View
+job 1 TP-S11-7 Customer at HERE
+   TP-S11-7 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-7 Ana 2.25h d0 complete d0
+
+## 10006403 Every figure has two decimals and zero reads 0.00
+staff TP-S11-8 Ana
+signs in: TP-S11-8 Ana as Admin
+job 1 TP-S11-8 Customer at HERE
+   TP-S11-8 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-8 Ana 2.25h d0 complete d0
+
+## 10006404 Changing the Date Range updates every figure
+staff TP-S11-9 Ana
+signs in: TP-S11-9 Ana as Admin
+job 1 TP-S11-9 Customer at HERE INVOICED
+   TP-S11-9 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-9 Ana 2.25h d0 complete d0
+
+## 10006405 The card shows hours only and nothing on it can be clicked
+staff TP-S11-10 Ana
+signs in: TP-S11-10 Ana as Admin
+job 1 TP-S11-10 Customer at HERE
+   TP-S11-10 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-10 Ana 2.25h d0 complete d0
+
+## 10006406 The card shows a placeholder while loading, never old figures
+staff TP-S11-11 Ana
+signs in: TP-S11-11 Ana as Admin
+job 1 TP-S11-11 Customer at HERE
+   TP-S11-11 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-11 Ana 2.25h d0 complete d0
+
+## 10006407 On a phone the card sections stack with dividers
+staff TP-S11-12 Ana
+signs in: TP-S11-12 Ana as Admin
+job 1 TP-S11-12 Customer at HERE
+   TP-S11-12 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-12 Ana 2.25h d0 complete d0
+
+## 10006408 The card shows only the user's own hours and share
+staff TP-S11-13 Ana, TP-S11-13 Ben
+signs in: TP-S11-13 Ana as Admin
+job 1 TP-S11-13 Customer at HERE INVOICED
+   TP-S11-13 Replace brake pads: est 3 labor 360 clocks TP-S11-13 Ana 2h d0; TP-S11-13 Ben 1h d0 complete d0
+job 2 TP-S11-13 Customer at HERE
+   TP-S11-13 Line 2: est 4 labor 400 clocks TP-S11-13 Ben 4h d0 complete d0
+
+## 10006409 Without a Work Orders view mode only Clocked Hours shows
+staff TP-S11-14 Ana
+signs in: TP-S11-14 Ana as TP No Work Orders View
+job 1 TP-S11-14 Customer at HERE
+   TP-S11-14 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-14 Ana 2.25h d0 complete d0
+
+## 10006411 With only one date picked the card and table keep the last range
+staff TP-S11-16 Ana
+signs in: TP-S11-16 Ana as Admin
+job 1 TP-S11-16 Customer at HERE
+   TP-S11-16 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-16 Ana 2.25h d0 complete d0
+
+## 10006412 A user without Time Clock cannot open My Timesheets
+signs in: TP One Location at TP Location-A
+
+## 10006413 A clock running for less than 24 hours counts up to now
+staff TP-S11-18 Ana
+signs in: TP-S11-18 Ana as Admin
+job 1 TP-S11-18 Customer at HERE
+   TP-S11-18 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-18 Ana 2.25h d0 open:TP-S11-18 Ana 0.500 NOT COMPLETE
+
+## 10006414 Switching location from My Timesheets goes to Work Orders
+staff TP-S11-19 Ana | both: TP-S11-19 Ana
+signs in: TP-S11-19 Ana as Admin
+
+## 10008066 Picking two date ranges quickly shows the figures of the second one
+staff TP-S11-20 Ana
+signs in: TP-S11-20 Ana as Admin
+job 1 TP-S11-20 Customer at HERE
+   TP-S11-20 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-20 Ana 2.25h d0 complete d0
+
+## 10008084 Totals count only the hours inside the range of a clock-in over midnight
+staff TP-S11-21 Ana
+signs in: TP-S11-21 Ana as Admin
+job 1 TP-S11-21 Customer at HERE
+   TP-S11-21 Line 1: est 1 labor 100 midnight:TP-S11-21 Ana 2.000 NOT COMPLETE
+
+## 10008085 A forgotten clock-out is listed as Not counted and left out of the totals
+staff TP-S11-22 Ana
+signs in: TP-S11-22 Ana as Admin
+job 1 TP-S11-22 Customer at HERE
+   TP-S11-22 Line 1: est 1 labor 100 over24:TP-S11-22 Ana 25.500 complete d0
+job 2 TP-S11-22 Customer at HERE
+   TP-S11-22 Line 2: est 1 labor 100 clocks TP-S11-22 Ana 2.25h d-1 NOT COMPLETE
+
+## 10008086 A clock still open after 24 hours is listed as Not counted
+staff TP-S11-23 Ana
+signs in: TP-S11-23 Ana as Admin
+job 1 TP-S11-23 Customer at HERE
+   TP-S11-23 Line 1: est 1 labor 100 open:TP-S11-23 Ana 25.500 NOT COMPLETE
+job 2 TP-S11-23 Customer at HERE
+   TP-S11-23 Line 2: est 1 labor 100 clocks TP-S11-23 Ana 2.25h d-1 NOT COMPLETE
+
+## 10008094 My Timesheets counts a 26-hour entry typed in by hand, with no tag
+staff TP-S11-24 Ana
+signs in: TP-S11-24 Ana as Admin
+job 1 TP-S11-24 Customer at HERE
+   TP-S11-24 Line 1: est 1 labor 100 typed:TP-S11-24 Ana 26.000 NOT COMPLETE
+
+## 10008095 My Timesheets counts a forgotten clock-out again once it is corrected
+staff TP-S11-25 Ana
+signs in: TP-S11-25 Ana as Admin
+job 1 TP-S11-25 Customer at HERE
+   TP-S11-25 Line 1: est 1 labor 100 moved:TP-S11-25 Ana 25.500 NOT COMPLETE
+
+## 10008161 A clock still running past midnight stays one row until the clock-out
+staff TP-S11-28 Ana
+signs in: TP-S11-28 Ana as Admin
+job 1 TP-S11-28 Customer at HERE
+   TP-S11-28 Line 1: est 2 labor 200 open:TP-S11-28 Ana 6.028 NOT COMPLETE
+
+## 10008407 A new shop sees the My Timesheets summary card with no setting to turn on
+OPEN Sign in as the administrator of a second organization, made as below; its role Admin has 'Work orders → View mode → Full View'.
+OPEN Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView u
+OPEN Log out of ShopView first (click your initials at the top right, then Logout); while you are signed in as Admin the invitation only opens the Work Orders page. Then open the email that says you have b
+OPEN Make its first location: click New Location, fill Name "TP-S11-30 Location", Shop Id "T1", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Clos
+OPEN Make a department in it (Settings → Departments → New Department): a new organization has none.
+OPEN In Settings → Staff, on your own row, click "0 Department", pick that department in Select Department, click "Enroll" and close the window.
+OPEN On the same row click the pencil icon, choose "TP-S11-30 Location" in Location, turn Time Clock on and click "Save & Close". ShopView then signs you out: sign in again as the same administrator. My Ti
+OPEN Change nothing else: nobody has changed any setting for this card in a new organization, and nobody has clocked in.
+
+## 10008622 The My Timesheets card counts only the location you are signed in to
+staff TP-S11-31 Ana | both: TP-S11-31 Ana
+signs in: TP-S11-31 Ana as Admin
+job 1 TP-S11-31 Customer at TP Location-A INVOICED
+   TP-S11-31 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-31 Ana 1h d0 complete d0
+job 2 TP-S11-31 Customer at TP Location-B INVOICED
+   TP-S11-31 Line 2: est 5 tech 4 labor 500 clocks TP-S11-31 Ana 3h d0 complete d0
+
+## 10008623 The card counts clocked, completed and invoiced work each on its own day
+staff TP-S11-32 Ana
+signs in: TP-S11-32 Ana as Admin
+job 1 TP-S11-32 Customer at HERE
+   TP-S11-32 Line 1: est 2 labor 200 clocks TP-S11-32 Ana 2.25h d-1 complete d0
+job 2 TP-S11-32 Customer at HERE INVOICED
+   TP-S11-32 Line 2: est 1 labor 100 assigned TP-S11-32 Ana complete d-1
+
+## 10008624 The card counts lines assigned to the technician that nobody clocked
+staff TP-S11-33 Ana, TP-S11-33 Ben
+signs in: TP-S11-33 Ana as Admin
+job 1 TP-S11-33 Customer at HERE
+   TP-S11-33 Line 1: est 2 labor 200 assigned TP-S11-33 Ana complete d0
+job 2 TP-S11-33 Customer at HERE INVOICED
+   TP-S11-33 Line 2: est 3 labor 300 assigned TP-S11-33 Ana+TP-S11-33 Ben complete d0
+
+## 10008625 A clock running since yesterday counts only the hours after midnight
+staff TP-S11-34 Ana
+signs in: TP-S11-34 Ana as Admin
+job 1 TP-S11-34 Customer at HERE
+   TP-S11-34 Line 1: est 2 labor 200 NOT COMPLETE
+OPEN TP-S11-34 Ana clocked into "TP-S11-34 Line 1" yesterday at about 6:00 PM with Clock In in the top bar and has not clocked out. Run the test the next morning, less than 24 hours after that.
+
+## 10008626 The day changes at the location's midnight, not the computer's
+staff TP-S11-35 Ana
+signs in: TP-S11-35 Ana as Admin
+job 1 TP-S11-35 Customer at HERE
+   TP-S11-35 Line 1: est 1 labor 100 NOT COMPLETE
+OPEN With the computer's time zone set to the location's, TP-S11-35 Ana was given one clock record on "TP-S11-35 Line 1" from yesterday 11:00 PM to today 1:00 AM, 2.00 hours in all (Reports → Timesheet Act
+OPEN After that, the computer's time zone was set about 5 hours ahead of the location's, and the browser was closed and opened again. Set the time zone back when the test is done.
+
+## 10008627 My Timesheets and Timesheet Activities give the same totals
+staff TP-S11-36 Ana
+signs in: TP-S11-36 Ana as Admin
+job 1 TP-S11-36 Customer at HERE
+   TP-S11-36 Line 1: est 1 labor 100 clocks TP-S11-36 Ana 2.25h d-1 NOT COMPLETE
+job 2 TP-S11-36 Customer at HERE
+   TP-S11-36 Line 2: est 1 labor 100 over24:TP-S11-36 Ana 25.500 NOT COMPLETE
+OPEN TP-S11-36 Ana also has exactly 1.00 hour of internal time today, after that clock-out (Reports → Timesheet Activities → New, with a department and no work order).
+
+## 10008628 The next user on the same computer sees only their own figures
+staff TP-S11-37 Ana
+signs in: TP-S11-37 Ana as Admin
+job 1 TP-S11-37 Customer at HERE
+   TP-S11-37 Line 1: est 2 tech 1.5 labor 200 clocks TP-S11-37 Ana 2.25h d0 complete d0
+job 2 TP-S11-37 Customer at HERE
+   TP-S11-37 Line 2: est 1 tech 0.75 labor 100 clocks TP-S11-37 Ben 1h d0 complete d0
+OPEN Have a second technician "TP-S11-37 Ben" at this location, whose staff record has Time Clock on, whose role has 'Work orders → View mode → Tech view'. Have that sign-in ready.
+
+## 10008629 A forgotten internal clock-in is left out of the Totals row
+staff TP-S11-38 Ana
+signs in: TP-S11-38 Ana as Admin
+OPEN TP-S11-38 Ana has exactly 1.00 hour of internal time yesterday (Reports → Timesheet Activities → New, with a department and no work order).
+OPEN After that, TP-S11-38 Ana clocked in on a department yesterday with Clock In in the top bar and has not clocked out. Run the test more than 24 hours after that clock-in.
+
+## 10008649 My Timesheets does not apply a date range over 366 days
+staff TP-S11-39 Ana
+signs in: TP-S11-39 Ana as Admin
+
+## 10006415 Opening and exporting the report changes no work order or timesheet
+staff TP-INV-1 Ana
+job 1 TP-INV-1 Customer at HERE INVOICED
+   TP-INV-1 Line 1: est 2 labor 300 parts 1x100 clocks TP-INV-1 Ana 2h d0 complete d0
+
+## 10006421 Tech time with clocked lines only matches Technician Efficiency's hours
+staff TP-INV-7 Ana
+job 1 TP-INV-7 Customer at HERE
+   TP-INV-7 Line 1: est 2 tech 1.8 labor 200 clocks TP-INV-7 Ana 1.6h d0 complete d0
+
+## 10006422 ELR matches Service Advisor Analysis for the same work
+staff TP-INV-8 Ana
+job 1 TP-INV-8 Customer at HERE INVOICED
+   TP-INV-8 Line 1: est 2 labor 300 clocks TP-INV-8 Ana 1.5h d0 complete d0
+
+## 10006423 Sales takes off credits and supplies that this report leaves out
+staff TP-INV-9 Ana
+job 1 TP-INV-9 Customer at HERE INVOICED credit 40 supplies 15
+   TP-INV-9 Line 1: est 2 labor 300 parts 1x100 clocks TP-INV-9 Ana 2h d0 complete d0
+
+## 10006424 Technician Utilization dates clock time by the day it was clocked
+staff TP-INV-10 Ana
+job 1 TP-INV-10 Customer at HERE
+   TP-INV-10 Line 1: est 2 labor 200 clocks TP-INV-10 Ana 2h d-1 complete d0
+
+## 10006425 Estimated Hrs read the same line estimate as Technician Efficiency
+staff TP-INV-11 Ana
+job 1 TP-INV-11 Customer at HERE INVOICED
+   TP-INV-11 Line 1: est 2.5 tech 2.5 labor 250 clocks TP-INV-11 Ana 2h d0 complete d0
+
+## 10008584 Labor Delta matches Sales By Customer for the same work
+staff TP-INV-12 Ana
+job 1 TP-INV-12 Customer at HERE INVOICED
+   TP-INV-12 Line 1: est 3 labor 300 clocks TP-INV-12 Ana 2.5h d0 complete d0
+   TP-INV-12 Line 2: est 1 labor 100 assigned TP-INV-12 Ana complete d0
+
+## 10006426 Design: Technician Production sits third in Performance, highlighted when open
+
+## 10006427 Design: The report page looks as in the design on first opening
+staff TP-D-2 Ana, TP-D-2 Ben
+job 1 TP-D-2 Customer at HERE
+   TP-D-2 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-2 Ana 1.5h d0 complete d0
+job 2 TP-D-2 Customer at HERE
+   TP-D-2 Line 2: est 1 labor 100 clocks TP-D-2 Ben 1.5h d0 complete d0
+job 3 TP-D-2 Customer at HERE
+   TP-D-2 Line 3: est 1 labor 100 complete d0
+
+## 10006428 Design: The info icon turns blue and shows a dark tooltip
+
+## 10006429 Design: The active tab is blue with a blue underline
+staff TP-D-4 Ana, TP-D-4 Ben
+job 1 TP-D-4 Customer at HERE
+   TP-D-4 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-4 Ana 1.5h d0 complete d0
+job 2 TP-D-4 Customer at HERE
+   TP-D-4 Line 2: est 1 labor 100 clocks TP-D-4 Ben 1.5h d0 complete d0
+job 3 TP-D-4 Customer at HERE
+   TP-D-4 Line 3: est 1 labor 100 complete d0
+
+## 10006430 Design: At 1,600 px the chips move to their own lines under the tabs
+staff TP-D-5 Ana, TP-D-5 Ben
+signs in: TP Two Locations at TP Location-A
+job 1 TP-D-5 Customer at HERE
+   TP-D-5 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-5 Ana 1.5h d0 complete d0
+job 2 TP-D-5 Customer at HERE
+   TP-D-5 Line 2: est 1 labor 100 clocks TP-D-5 Ben 1.5h d0 complete d0
+job 3 TP-D-5 Customer at HERE
+   TP-D-5 Line 3: est 1 labor 100 complete d0
+
+## 10006431 Design: The Date panel has a calendar beside a list of ready ranges
+
+## 10006432 Design: The Hours and Lines panels show two radio options each
+
+## 10006433 Design: The Technician panel has a search box and blue checkboxes
+staff TP-D-8 Ana, TP-D-8 Ben, TP-D-8 Cal, TP-D-8 Dee, TP-D-8 Eva, TP-D-8 Fay, TP-D-8 Gus, TP-D-8 Hal, TP-D-8 Ivy
+job 1 TP-D-8 Customer at HERE
+   TP-D-8 Line 1: est 1 labor 100 assigned TP-D-8 Ana complete d0
+   TP-D-8 Line 2: est 1 labor 100 assigned TP-D-8 Ben complete d0
+   TP-D-8 Line 3: est 1 labor 100 assigned TP-D-8 Cal complete d0
+   TP-D-8 Line 4: est 1 labor 100 assigned TP-D-8 Dee complete d0
+   TP-D-8 Line 5: est 1 labor 100 assigned TP-D-8 Eva complete d0
+   TP-D-8 Line 6: est 1 labor 100 assigned TP-D-8 Fay complete d0
+   TP-D-8 Line 7: est 1 labor 100 assigned TP-D-8 Gus complete d0
+   TP-D-8 Line 8: est 1 labor 100 assigned TP-D-8 Hal complete d0
+   TP-D-8 Line 9: est 1 labor 100 assigned TP-D-8 Ivy complete d0
+
+## 10006434 Design: The Labor Rate panel lists No labor rate first, then A to Z
+staff TP-D-9 Ana
+rate TP-D-9 Zeta rate $150 at HERE
+rate TP-D-9 alpha rate $120 at HERE
+job 1 TP-D-9 Customer at HERE
+   TP-D-9 Line 1: est 1 labor 100 rate TP-D-9 Zeta rate clocks TP-D-9 Ana 1h d0 complete d0
+   TP-D-9 Line 2: est 1 labor 100 rate TP-D-9 alpha rate clocks TP-D-9 Ana 1h d0 complete d0
+   TP-D-9 Line 3: est 1 labor 100 clocks TP-D-9 Ana 1h d0 complete d0
+
+## 10006435 Design: The Location panel ticks the current location only
+signs in: TP Two Locations at TP Location-A
+
+## 10006436 Design: Without Full View the Hours panel shows one option
+signs in: TP No Full View User at HERE
+
+## 10006437 Design: Expanded lines show blue links, colored deltas and a bold Subtotal
+staff TP-D-12 Ana
+job 1 TP-D-12 Customer with a long company name for the cut-off test at HERE
+   TP-D-12 Line 1 Replace both hoses at the upper radiator pipe: est 1 labor 100 parts undefinedx20 clocks TP-D-12 Ana 0.75h d0 complete d0
+   TP-D-12 Line 2: est 1 labor 100 clocks TP-D-12 Ana 1h d0 complete d0
+   TP-D-12 Line 3: est 1 labor 100 assigned TP-D-12 Ana complete d0
+
+## 10006438 Design: The Not clocked tag is small grey text with no pill
+staff TP-D-13 Ana
+job 1 TP-D-13 Customer with a long company name for the cut-off test at HERE
+   TP-D-13 Line 1 Replace both hoses at the upper radiator pipe: est 1 labor 100 parts undefinedx20 clocks TP-D-13 Ana 0.75h d0 complete d0
+   TP-D-13 Line 2: est 1 labor 100 clocks TP-D-13 Ana 1h d0 complete d0
+   TP-D-13 Line 3: est 1 labor 100 assigned TP-D-13 Ana complete d0
+
+## 10006439 Design: Pointing at a cut-off cell shows its full text in a dark box
+staff TP-D-14 Ana
+job 1 TP-D-14 Customer with a long company name for the cut-off test at HERE
+   TP-D-14 Line 1 Replace both hoses at the upper radiator pipe: est 1 labor 100 parts undefinedx20 clocks TP-D-14 Ana 0.75h d0 complete d0
+   TP-D-14 Line 2: est 1 labor 100 clocks TP-D-14 Ana 1h d0 complete d0
+   TP-D-14 Line 3: est 1 labor 100 assigned TP-D-14 Ana complete d0
+
+## 10006440 Design: Negative money shows in brackets in the normal text colour
+staff TP-D-15 Ana, TP-D-15 Ben
+job 1 TP-D-15 Customer at HERE INVOICED
+   TP-D-15 Line 1: est 1 labor 0 parts 1x100 part disc 117.61 clocks TP-D-15 Ana 1h d0 complete d0
+   TP-D-15 Line 2: est 1 labor 100 assigned TP-D-15 Ben complete d0
+
+## 10006441 Design: The pinned technician row covers the lines scrolled under it
+staff TP-D-16 Ana, TP-D-16 Ben
+job 101 TP-D-16 Customer at HERE
+   TP-D-16 Line 1: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 2: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 3: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 4: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 5: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 6: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 7: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 8: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 9: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 10: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 11: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 12: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 13: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 14: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 15: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 16: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 17: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 18: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 19: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 20: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 21: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 22: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 23: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 24: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 25: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 26: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 27: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 28: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 29: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+   TP-D-16 Line 30: est 1 labor 100 clocks TP-D-16 Ana 0.1h d0 complete d0
+job 131 TP-D-16 Customer at HERE
+   TP-D-16 Line 31: est 1 labor 100 clocks TP-D-16 Ben 1h d0 complete d0
+
+## 10006442 Design: Expand all shows every technician's lines, Unassigned first
+staff TP-D-17 Ana, TP-D-17 Ben
+job 1 TP-D-17 Customer at HERE
+   TP-D-17 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-17 Ana 1.5h d0 complete d0
+job 2 TP-D-17 Customer at HERE
+   TP-D-17 Line 2: est 1 labor 100 clocks TP-D-17 Ben 1.5h d0 complete d0
+job 3 TP-D-17 Customer at HERE
+   TP-D-17 Line 3: est 1 labor 100 complete d0
+
+## 10006443 Design: Column Selection shows on and off toggles
+staff TP-D-18 Ana, TP-D-18 Ben
+job 1 TP-D-18 Customer at HERE
+   TP-D-18 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-18 Ana 1.5h d0 complete d0
+job 2 TP-D-18 Customer at HERE
+   TP-D-18 Line 2: est 1 labor 100 clocks TP-D-18 Ben 1.5h d0 complete d0
+job 3 TP-D-18 Customer at HERE
+   TP-D-18 Line 3: est 1 labor 100 complete d0
+
+## 10006444 Design: Turning on Jobs and Billed Labor Rate keeps Subtotal at the right
+staff TP-D-19 Ana, TP-D-19 Ben
+job 1 TP-D-19 Customer at HERE
+   TP-D-19 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-19 Ana 1.5h d0 complete d0
+job 2 TP-D-19 Customer at HERE
+   TP-D-19 Line 2: est 1 labor 100 clocks TP-D-19 Ben 1.5h d0 complete d0
+job 3 TP-D-19 Customer at HERE
+   TP-D-19 Line 3: est 1 labor 100 complete d0
+
+## 10006445 Design: Scrolled sideways, only Subtotal stays in view
+staff TP-D-20 Ana, TP-D-20 Ben
+job 1 TP-D-20 Customer at HERE
+   TP-D-20 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-20 Ana 1.5h d0 complete d0
+job 2 TP-D-20 Customer at HERE
+   TP-D-20 Line 2: est 1 labor 100 clocks TP-D-20 Ben 1.5h d0 complete d0
+job 3 TP-D-20 Customer at HERE
+   TP-D-20 Line 3: est 1 labor 100 complete d0
+
+## 10006446 Design: A Location column appears when both locations are selected
+staff TP-D-21 Ana | both: TP-D-21 Ana
+signs in: TP Two Locations at TP Location-A
+job 1 TP-D-21 Customer at TP Location-A
+   TP-D-21 Line 1: est 1 labor 100 clocks TP-D-21 Ana 1h d0 complete d0
+job 2 TP-D-21 Customer at TP Location-B
+   TP-D-21 Line 2: est 1 labor 100 clocks TP-D-21 Ana 1h d0 complete d0
+
+## 10006447 Design: The sort arrow shows only on the sorted header
+staff TP-D-22 Ana, TP-D-22 Ben
+job 1 TP-D-22 Customer at HERE
+   TP-D-22 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-22 Ana 1.5h d0 complete d0
+job 2 TP-D-22 Customer at HERE
+   TP-D-22 Line 2: est 1 labor 100 clocks TP-D-22 Ben 1.5h d0 complete d0
+job 3 TP-D-22 Customer at HERE
+   TP-D-22 Line 3: est 1 labor 100 complete d0
+
+## 10006448 Design: At 1,920 px Customer widens and no line hides behind Totals
+staff TP-D-23 Ana
+job 1 TP-D-23 Customer with a long company name for the cut-off test at HERE
+   TP-D-23 Line 1 Replace both hoses at the upper radiator pipe: est 1 labor 100 parts undefinedx20 clocks TP-D-23 Ana 0.75h d0 complete d0
+   TP-D-23 Line 2: est 1 labor 100 clocks TP-D-23 Ana 1h d0 complete d0
+   TP-D-23 Line 3: est 1 labor 100 assigned TP-D-23 Ana complete d0
+
+## 10006449 Design: The three-dot menu lists four downloads with no icons
+
+## 10006450 Design: The Summary PDF reads like the screen
+staff TP-D-25 Ana, TP-D-25 Ben
+job 1 TP-D-25 Customer at HERE
+   TP-D-25 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-25 Ana 1.5h d0 complete d0
+job 2 TP-D-25 Customer at HERE
+   TP-D-25 Line 2: est 1 labor 100 clocks TP-D-25 Ben 1.5h d0 complete d0
+job 3 TP-D-25 Customer at HERE
+   TP-D-25 Line 3: est 1 labor 100 complete d0
+
+## 10006451 Design: The Expanded PDF shows each line in full under its technician
+staff TP-D-26 Ana
+job 1 TP-D-26 Customer with a long company name for the cut-off test at HERE
+   TP-D-26 Line 1 Replace both hoses at the upper radiator pipe: est 1 labor 100 parts undefinedx20 clocks TP-D-26 Ana 0.75h d0 complete d0
+   TP-D-26 Line 2: est 1 labor 100 clocks TP-D-26 Ana 1h d0 complete d0
+   TP-D-26 Line 3: est 1 labor 100 assigned TP-D-26 Ana complete d0
+
+## 10006452 Design: The CSV files are plain grids with the filter lines on top
+staff TP-D-27 Ana, TP-D-27 Ben
+job 1 TP-D-27 Customer at HERE
+   TP-D-27 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-27 Ana 1.5h d0 complete d0
+job 2 TP-D-27 Customer at HERE
+   TP-D-27 Line 2: est 1 labor 100 clocks TP-D-27 Ben 1.5h d0 complete d0
+job 3 TP-D-27 Customer at HERE
+   TP-D-27 Line 3: est 1 labor 100 complete d0
+
+## 10006453 Design: The PDF-too-large message is a red toast with a warning icon
+
+## 10006454 Design: The Invoiced Summary PDF uses the Invoiced headers
+staff TP-D-48 Ana, TP-D-48 Ben
+job 1 TP-D-48 Customer at HERE INVOICED
+   TP-D-48 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-48 Ana 1.5h d0 complete d0
+job 2 TP-D-48 Customer at HERE INVOICED
+   TP-D-48 Line 2: est 1 labor 100 clocks TP-D-48 Ben 1.5h d0 complete d0
+job 3 TP-D-48 Customer at HERE INVOICED
+   TP-D-48 Line 3: est 1 labor 100 complete d0
+
+## 10006455 Design: Each chip shows its current value and grows with it
+staff TP-D-49 Ana, TP-D-49 Ben
+signs in: TP Two Locations at TP Location-A
+job 1 TP-D-49 Customer at HERE
+   TP-D-49 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-49 Ana 1.5h d0 complete d0
+job 2 TP-D-49 Customer at HERE
+   TP-D-49 Line 2: est 1 labor 100 clocks TP-D-49 Ben 1.5h d0 complete d0
+job 3 TP-D-49 Customer at HERE
+   TP-D-49 Line 3: est 1 labor 100 complete d0
+
+## 10006456 Design: The empty state shows a magnifier and two lines of text
+
+## 10006457 Design: With every technician cleared, Clear all filters is an outlined button
+staff TP-D-30 Ana, TP-D-30 Ben
+job 1 TP-D-30 Customer at HERE
+   TP-D-30 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-30 Ana 1.5h d0 complete d0
+job 2 TP-D-30 Customer at HERE
+   TP-D-30 Line 2: est 1 labor 100 clocks TP-D-30 Ben 1.5h d0 complete d0
+job 3 TP-D-30 Customer at HERE
+   TP-D-30 Line 3: est 1 labor 100 complete d0
+
+## 10006458 Design: The Deleted technician row looks like any technician row
+staff TP-D-31 Aaron, TP-D-31 Dan
+job 1 TP-D-31 Customer at HERE
+   TP-D-31 Line 1: est 1 labor 100 clocks TP-D-31 Aaron 1h d0 complete d0
+job 2 TP-D-31 Customer at HERE
+   TP-D-31 Line 2: est 1 labor 100 assigned TP-D-31 Dan complete d0
+job 3 TP-D-31 Customer at HERE
+   TP-D-31 Line 3: est 1 labor 100 complete d0
+job 4 TP-D-31 Customer at HERE
+   TP-D-31 Line 4: est 1 labor 100 complete d-1
+deleted after: TP-D-31 Dan
+
+## 10006459 Design: In dark mode the report, chips and tabs look as in the design
+staff TP-D-32 Ana, TP-D-32 Ben
+job 1 TP-D-32 Customer at HERE
+   TP-D-32 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-32 Ana 1.5h d0 complete d0
+job 2 TP-D-32 Customer at HERE
+   TP-D-32 Line 2: est 1 labor 100 clocks TP-D-32 Ben 1.5h d0 complete d0
+job 3 TP-D-32 Customer at HERE
+   TP-D-32 Line 3: est 1 labor 100 complete d0
+
+## 10006460 Design: In dark mode the panels and the export menu are dark cards
+
+## 10006461 Design: In dark mode expanded lines keep blue links and a bold Subtotal
+staff TP-D-34 Ana
+job 1 TP-D-34 Customer with a long company name for the cut-off test at HERE
+   TP-D-34 Line 1 Replace both hoses at the upper radiator pipe: est 1 labor 100 parts undefinedx20 clocks TP-D-34 Ana 0.75h d0 complete d0
+   TP-D-34 Line 2: est 1 labor 100 clocks TP-D-34 Ana 1h d0 complete d0
+   TP-D-34 Line 3: est 1 labor 100 assigned TP-D-34 Ana complete d0
+
+## 10006462 Design: The My Timesheets card has three bordered sections side by side
+staff TP-D-35 Ana
+signs in: TP-D-35 Ana as Admin
+job 1 TP-D-35 Customer at HERE
+   TP-D-35 Line 1: est 2 tech 1.5 labor 200 clocks TP-D-35 Ana 2.25h d0 complete d0
+
+## 10006463 Design: The My Timesheets Totals row is bold and matches WO Hours
+staff TP-D-36 Ana
+signs in: TP-D-36 Ana as Admin
+job 1 TP-D-36 Customer at HERE
+   TP-D-36 Line 1: est 2 tech 1.5 labor 200 clocks TP-D-36 Ana 2.25h d0 complete d0
+
+## 10006464 Design: In dark mode the My Timesheets card is a dark card
+staff TP-D-37 Ana
+signs in: TP-D-37 Ana as Admin
+job 1 TP-D-37 Customer at HERE
+   TP-D-37 Line 1: est 2 tech 1.5 labor 200 clocks TP-D-37 Ana 2.25h d0 complete d0
+
+## 10006465 Design: At phone width the card's sections stack with dividers
+staff TP-D-38 Ana
+signs in: TP-D-38 Ana as Admin
+job 1 TP-D-38 Customer at HERE
+   TP-D-38 Line 1: est 2 tech 1.5 labor 200 clocks TP-D-38 Ana 2.25h d0 complete d0
+
+## 10006466 Design: With Tech view the card shows one row per section
+staff TP-D-39 Ana
+signs in: TP-D-39 Ana as TP No Full View
+job 1 TP-D-39 Customer at HERE
+   TP-D-39 Line 1: est 2 tech 1.5 labor 200 clocks TP-D-39 Ana 2.25h d0 complete d0
+
+## 10006467 Design: At 1,440 and 1,536 px the table scrolls with Subtotal in view
+staff TP-D-40 Ana, TP-D-40 Ben
+job 1 TP-D-40 Customer at HERE
+   TP-D-40 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-40 Ana 1.5h d0 complete d0
+job 2 TP-D-40 Customer at HERE
+   TP-D-40 Line 2: est 1 labor 100 clocks TP-D-40 Ben 1.5h d0 complete d0
+job 3 TP-D-40 Customer at HERE
+   TP-D-40 Line 3: est 1 labor 100 complete d0
+
+## 10006468 Design: Long and special names stay on one line on the report
+staff TP-D-41 Maximiliana Christobelle Montgomery-Featherstone, TP-D-41-Bartholomewsonandersonvanderbilt Ng
+job 1 TP-D-41 R&D"'<> Fleet Services of the Northern Territories at HERE
+   TP-D-41-ReplaceUpperRadiatorHoseAndClampsAtTheEngineSide: est 1 labor 100 clocks TP-D-41 Maximiliana Christobelle Montgomery-Featherstone 1h d0 complete d0
+   TP-D-41 Line 2: est 1 labor 100 clocks TP-D-41-Bartholomewsonandersonvanderbilt Ng 1h d0 complete d0
+
+## 10006469 Design: Long names stay inside the filter panels
+staff TP-D-42 Maximiliana Christobelle Montgomery-Featherstone, TP-D-42-Bartholomewsonandersonvanderbilt Ng
+rate TP-D-42 Northern Territories heavy duty fleet rate long $100 at HERE
+job 1 TP-D-42 R&D"'<> Fleet Services of the Northern Territories at HERE
+   TP-D-42-ReplaceUpperRadiatorHoseAndClampsAtTheEngineSide: est 1 labor 100 rate TP-D-42 Northern Territories heavy duty fleet rate long clocks TP-D-42 Maximiliana Christobelle Montgomery-Featherstone 1h d0 complete d0
+   TP-D-42 Line 2: est 1 labor 100 clocks TP-D-42-Bartholomewsonandersonvanderbilt Ng 1h d0 complete d0
+
+## 10006470 Design: Long and special names show in full in the exports
+staff TP-D-43 Maximiliana Christobelle Montgomery-Featherstone, TP-D-43-Bartholomewsonandersonvanderbilt Ng
+job 1 TP-D-43 R&D"'<> Fleet Services of the Northern Territories at HERE
+   TP-D-43-ReplaceUpperRadiatorHoseAndClampsAtTheEngineSide: est 1 labor 100 clocks TP-D-43 Maximiliana Christobelle Montgomery-Featherstone 1h d0 complete d0
+   TP-D-43 Line 2: est 1 labor 100 clocks TP-D-43-Bartholomewsonandersonvanderbilt Ng 1h d0 complete d0
+
+## 10006471 Design: Opening and closing a technician keeps every column in place
+staff TP-D-44 Ana
+job 1 TP-D-44 Customer with a long company name for the cut-off test at HERE
+   TP-D-44 Line 1 Replace both hoses at the upper radiator pipe: est 1 labor 100 parts undefinedx20 clocks TP-D-44 Ana 0.75h d0 complete d0
+   TP-D-44 Line 2: est 1 labor 100 clocks TP-D-44 Ana 1h d0 complete d0
+   TP-D-44 Line 3: est 1 labor 100 assigned TP-D-44 Ana complete d0
+
+## 10006472 Design: Expand all and collapse all keep every column in place
+staff TP-D-45 Ana, TP-D-45 Ben
+job 1 TP-D-45 Customer at HERE
+   TP-D-45 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-45 Ana 1.5h d0 complete d0
+job 2 TP-D-45 Customer at HERE
+   TP-D-45 Line 2: est 1 labor 100 clocks TP-D-45 Ben 1.5h d0 complete d0
+job 3 TP-D-45 Customer at HERE
+   TP-D-45 Line 3: est 1 labor 100 complete d0
+
+## 10006473 Design: Sorting keeps every column in place
+staff TP-D-46 Ana, TP-D-46 Ben
+job 1 TP-D-46 Customer at HERE
+   TP-D-46 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-46 Ana 1.5h d0 complete d0
+job 2 TP-D-46 Customer at HERE
+   TP-D-46 Line 2: est 1 labor 100 clocks TP-D-46 Ben 1.5h d0 complete d0
+job 3 TP-D-46 Customer at HERE
+   TP-D-46 Line 3: est 1 labor 100 complete d0
+
+## 10006474 Design: Changing a filter keeps every column in place
+staff TP-D-47 Ana, TP-D-47 Ben
+job 1 TP-D-47 Customer at HERE
+   TP-D-47 Line 1: est 2 labor 200 parts 1x50 clocks TP-D-47 Ana 1.5h d0 complete d0
+job 2 TP-D-47 Customer at HERE
+   TP-D-47 Line 2: est 1 labor 100 clocks TP-D-47 Ben 1.5h d0 complete d0
+job 3 TP-D-47 Customer at HERE
+   TP-D-47 Line 3: est 1 labor 100 complete d0
+
+## 10006475 Design: The Expanded CSV has a Clock Status column after Technician
+staff TP-D-50 Ana
+job 1 TP-D-50 Customer with a long company name for the cut-off test at HERE
+   TP-D-50 Line 1 Replace both hoses at the upper radiator pipe: est 1 labor 100 parts undefinedx20 clocks TP-D-50 Ana 0.75h d0 complete d0
+   TP-D-50 Line 2: est 1 labor 100 clocks TP-D-50 Ana 1h d0 complete d0
+   TP-D-50 Line 3: est 1 labor 100 assigned TP-D-50 Ana complete d0
+
+## 10006479 Design: Filter panels have Select all, a grey count and Clear selection
+staff TP-D-93 Ana, TP-D-93 Ben, TP-D-93 Cal, TP-D-93 Dee, TP-D-93 Eva, TP-D-93 Fay, TP-D-93 Gus, TP-D-93 Hal, TP-D-93 Ivy
+job 1 TP-D-93 Customer at HERE
+   TP-D-93 Line 1: est 1 labor 100 assigned TP-D-93 Ana complete d0
+   TP-D-93 Line 2: est 1 labor 100 assigned TP-D-93 Ben complete d0
+   TP-D-93 Line 3: est 1 labor 100 assigned TP-D-93 Cal complete d0
+   TP-D-93 Line 4: est 1 labor 100 assigned TP-D-93 Dee complete d0
+   TP-D-93 Line 5: est 1 labor 100 assigned TP-D-93 Eva complete d0
+   TP-D-93 Line 6: est 1 labor 100 assigned TP-D-93 Fay complete d0
+   TP-D-93 Line 7: est 1 labor 100 assigned TP-D-93 Gus complete d0
+   TP-D-93 Line 8: est 1 labor 100 assigned TP-D-93 Hal complete d0
+   TP-D-93 Line 9: est 1 labor 100 assigned TP-D-93 Ivy complete d0
+
+## 10006480 Design: Labor rates starting with a bracket come before an asterisk
+staff TP-D-94 Ana
+rate TP-D-94 (2025) rate $150 at HERE
+rate TP-D-94 ***old rate $120 at HERE
+job 1 TP-D-94 Customer at HERE
+   TP-D-94 Line 1: est 1 labor 100 rate TP-D-94 (2025) rate clocks TP-D-94 Ana 1h d0 complete d0
+   TP-D-94 Line 2: est 1 labor 100 rate TP-D-94 ***old rate clocks TP-D-94 Ana 1h d0 complete d0
+
+## 10006481 Design: With no records the Technician chip looks like other reports' chips
+
+## 10006483 Design: The pinned technician row shows only the name and chevron
+staff TP-D-97 Ana, TP-D-97 Ben
+job 101 TP-D-97 Customer at HERE
+   TP-D-97 Line 1: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 2: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 3: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 4: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 5: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 6: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 7: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 8: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 9: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 10: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 11: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 12: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 13: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 14: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 15: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 16: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 17: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 18: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 19: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 20: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 21: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 22: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 23: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 24: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 25: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 26: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 27: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 28: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 29: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+   TP-D-97 Line 30: est 1 labor 100 clocks TP-D-97 Ana 0.1h d0 complete d0
+job 131 TP-D-97 Customer at HERE
+   TP-D-97 Line 31: est 1 labor 100 clocks TP-D-97 Ben 1h d0 complete d0
+
+## 10008059 Design: The grey count in the Technician panel follows the ticks
+staff TP-D-98 Ana, TP-D-98 Ben, TP-D-98 Cal
+job 1 TP-D-98 Customer at HERE
+   TP-D-98 Line 1: est 1 labor 100 assigned TP-D-98 Ana complete d0
+   TP-D-98 Line 2: est 1 labor 100 assigned TP-D-98 Ben complete d0
+   TP-D-98 Line 3: est 1 labor 100 assigned TP-D-98 Cal complete d0
+
+## 10008060 Design: In dark mode the pinned technician name stays readable
+staff TP-D-99 Ana
+job 1 TP-D-99 Customer at HERE
+   TP-D-99 Line 1: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 2: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 3: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 4: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 5: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 6: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 7: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 8: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 9: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 10: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 11: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 12: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 13: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 14: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 15: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 16: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 17: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 18: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 19: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 20: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 21: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 22: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 23: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 24: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 25: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 26: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 27: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 28: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 29: est 1 labor 100 assigned TP-D-99 Ana complete d0
+   TP-D-99 Line 30: est 1 labor 100 assigned TP-D-99 Ana complete d0
+
+## 10008062 Design: Clear selection works the same in all three filter panels
+staff TP-D-100 Ana
+signs in: TP Two Locations at TP Location-A
+job 1 TP-D-100 Customer at TP Location-A
+   TP-D-100 Line 1: est 1 labor 100 clocks TP-D-100 Ana 1h d0 complete d0
+
+## 10008063 Design: Hours of 1,000 or more on the card show a comma
+signs in: Carolyn Avery at South Dallas Service Center
+
+## 10008087 Design: The unavailable location line sits between the chips and the table
+staff TP-D-102 Ana
+signs in: TP Two Locations at TP Location-B
+job 1 TP-D-102 Customer at TP Location-A
+   TP-D-102 Line 1: est 1 labor 100 assigned TP-D-102 Ana complete d0
+
+## 10008088 Design: The Forgotten tag is an orange box with a warning sign
+staff TP-D-103 Ana
+job 1 TP-D-103 Customer at HERE
+   TP-D-103 Line 1: est 3 labor 300 over24:TP-D-103 Ana 25.500 complete d0
+job 2 TP-D-103 Customer at HERE
+   TP-D-103 Line 2: est 1 labor 100 assigned TP-D-103 Ana complete d0
+
+## 10008089 Design: A forgotten clock-in on My Timesheets is marked and struck through
+staff TP-D-104 Ana
+signs in: TP-D-104 Ana as Admin
+job 1 TP-D-104 Customer at HERE
+   TP-D-104 Line 1: est 1 labor 100 over24:TP-D-104 Ana 25.500 NOT COMPLETE
+
+## 10008585 Design: The Location chip shows how many locations are ticked
+
+## 10008586 Design: Three blue dots show under a technician while the lines load
+
+## 10006378 A CSV over 50,000 rows is refused
+OPEN RUN THIS TEST AT THE END. Before you run it, discuss with Bilal what is needed to run it.
+OPEN The data is already on the test site: over 50,000 rows on the Completed tab for the year 2026 with every location chosen (50,613 on 12/26/2026). Do not add or delete any of it.
+OPEN What the data is, in case the test site is ever emptied
+OPEN One row is one technician on one finished work order line, so a line shared by two technicians makes two rows.
+OPEN About 20,400 rows are the site's own. The other 30,000 are about 1,000 finished lines at Test-SV-13755 Location C, each shared by the 30 technicians Test-SV-13755 Load 01 to Test-SV-13755 Load 30.
+OPEN The build verification session added them in bulk; it takes about 6 minutes.
+
+## 10006320 Expand all on a year opens every technician within 1 second

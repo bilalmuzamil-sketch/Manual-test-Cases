@@ -1,7 +1,7 @@
 // data.ts — reads a run 90 test's own preconditions and makes exactly that data on the QA site (staff, customer, labor rates, work orders, lines, parts, fees, clock records, Complete marks, invoices, deletions).
 // Every sentence must be understood; a sentence with no rule is returned in `open` and the test is not judged on it (no silent skip).
 import type { Session } from '../../bill-to/e2e/fixtures/boot.js';
-import * as A from '../../bill-to/e2e/fixtures/api.js'; import { call } from '../../bill-to/e2e/fixtures/api.js'; import fs from 'fs';
+import * as A from '../../bill-to/e2e/fixtures/api.js'; import { call } from '../../bill-to/e2e/fixtures/api.js'; import fs from 'fs'; import { extra } from './data3.js';
 export const SET = JSON.parse(fs.readFileSync('/tmp/claude-0/tp/setup.json', 'utf8')); export const TZ = process.env.TZ || 'America/Los_Angeles';
 export type Case = { id: string; item: string; title: string; section: string; refs: string; pre: string[]; steps: string[]; exp: Record<string, string[]> };
 export type Line = { name: string; est: number; labor: number; parts: number; qty?: number; partDisc?: number; partFee?: number; labDisc?: number; labFee?: number; tech?: number; rate?: string | null; nc?: boolean; declined?: boolean; assigned: string[]; clocks: { who: string; h: number; day: number }[]; complete?: number | null; forgot?: { who: string; h: number; kind: string }[]; rec?: Record<string, string>; id?: string; partReq?: string };
@@ -12,11 +12,11 @@ const N = String.raw`TP-(?:S\d+-\d+|INV-\d+|ST-\d+|D-\d+)\w* [A-Za-zÀ-ž][\wÀ-
 const NOOP: RegExp[] = [/^Work order 1 is reviewed: on its Finance tab/, /^Have the Technician Production page link/, /^Use a desktop browser window/, /^Sign in as a user whose role has 'Page Access → Reports'(?: and 'Work orders → View mode → Full View')?, at the test location/, /^Sign in as a user whose role has .*'Page Access → Reports'(?!.*\b(not|without|but)\b).*$/, /^Every clock record, Complete mark/, /^Prepare this case/, /^Make each Complete mark/, /^Use a browser that has not opened/,
   /^Work order \d+ is not invoiced/, /is signed in in a second browser/, /^Have work order 1 open/, /^Use a location where no (other )?deleted/, /^Use an organization whose Reports menu/, /^Note /, /^Make sure Column Selection is on its default/, /^Open both pages in one sitting/, /^Have work order \d+ open in a second browser tab/, /^Technician Production is set to this location only/, /has no other clocked work this month/, /has no (other )?clock(ed|) /, /^Use a (phone|second browser)/, /^Have Work Orders open/, /^Have (Sales By Customer|Reports → Timesheet|Settings →)/, /has no counted work order line finished or invoiced this month/, /^Have a stopwatch/, /^Make sure (Jobs|every column|Billed Labor|Technician Production|Lines)/, /^Take a screenshot/, /^Run this test on the/, /^Make sure nothing was finished/, /^No line is on/, /^(Make sure )?[Bb]oth locations are selected/, /^Make sure both locations/, /is the active location\.$/, /^Nobody has changed/];
 /** One line's wording after its title: "Estimated time 3.00 hours, labor $360.00 and parts $200.00, Tech time …" */
-function spec(name: string, t: string): Line {
+export function spec(name: string, t: string): Line {
   const g = (re: RegExp) => { const m = t.match(re); return m ? num(m[1]) : undefined; }; const q = t.match(/(\d+) of one part at a sell price of \$([\d,.]+)/);
   const l: Line = { name, est: g(/Estimated time ([\d.,]+\d)/) ?? 1, labor: g(/labor \$([\d,]+\.?\d*)/) ?? 0, parts: q ? num(q[2]) : g(/parts \$([\d,]+\.?\d*)/) ?? g(/one \$([\d,]+\.?\d*) part/) ?? 0, qty: q ? num(q[1]) : 1, tech: g(/Tech time ([\d.]+)/), nc: /marked no-charge/.test(t), declined: /declined/.test(t), assigned: [], clocks: [] };
   if (/part with a \$/.test(t)) l.partDisc = g(/part with a \$([\d,.]+\d) discount/); if (/labor discount put on/.test(t)) l.labDisc = g(/with a \$([\d,.]+\d) labor discount/);
-  const r = t.match(/on labor rate "?(TP-\S+ Rate-\S+?)"?(?=[:,.]|\s|$)/) || t.match(/on labor rate "([^"]+)"/); if (r) l.rate = r[1]; else if (/on labor rate/.test(t)) throw new Error('labor rate not read: ' + t.slice(0, 160)); if (/with no labor rate/.test(t)) l.rate = null;
+  const r = t.match(/on labor rate "?(TP-\S+ Rate(?:-\S+?)?)"?(?=[:,.]|\s|$)/) || t.match(/on labor rate "([^"]+)"/); if (r) l.rate = r[1]; else if (/on labor rate/.test(t)) throw new Error('labor rate not read: ' + t.slice(0, 160)); if (/with no labor rate/.test(t)) l.rate = null;
   const as = t.match(new RegExp(`assigned to (${N}(?:(?:, | and )${N})*)`)); if (as) l.assigned = NAMES(as[1]);
   for (const m of t.matchAll(new RegExp(`(${N}) clocked into (?:it )?for exactly ([\\d.]+) hours? (today|yesterday)`, 'g'))) l.clocks.push({ who: m[1], h: num(m[2]), day: m[3] === 'today' ? 0 : -1 });
   if (/marked Complete today|marked Complete just now/.test(t)) l.complete = 0; if (/marked Complete yesterday/.test(t)) l.complete = -1; return l;
@@ -29,14 +29,14 @@ export function read(c: Case, loc: string): Data {
   const auto = (who: string, l: string, o: Partial<Line> = {}) => { const t = who.split(' ')[0]; const k = D.wos.reduce((a, w) => a + w.lines.length, 0) + 1; if (!D.custs.length) D.custs.push(t + ' Customer'); D.wos.push({ n: 100 + k, loc: l, cust: D.custs[0], lines: [{ name: `${t} Line ${k}`, est: 1, labor: 100, parts: 0, assigned: [], clocks: [{ who, h: 1, day: 0 }], complete: 0, ...o }] }); };
   const rest: string[] = [];
   for (const p0 of c.pre) {
-    const p = p0.trim(); let m: RegExpMatchArray | null, hit = false; const q = [...p.matchAll(/"([^"]+)"/g)].map((x) => x[1]);
+    const p = p0.trim(); let m: RegExpMatchArray | null, hit = false; const q = [...p.matchAll(/"([^"]+)"/g)].map((x) => x[1]); if (process.env.TP_ROUND && extra(p, D, { L, W: W as any, spec, loc, locOf })) continue;
     if ((m = p.match(/^Have (?:a technician|technicians|\w+ technicians) (".+")(?::| \(a long name\)| with Time Clock)/))) { for (const n of [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1])) { D.staff[n] = {}; if (/both locations/.test(p)) D.both.add(n); } continue; }
     if ((m = p.match(/^Have a (?:second )?labor rate (?:named )?"([^"]+)"(?: at \$([\d,.]+\d) per hour)?(?: at (this location|\S+))?/))) { D.rates[m[1]] = { amt: m[2] ? num(m[2]) : 100, loc: m[3] && m[3] !== 'this location' ? locOf(p) : loc }; continue; }
     if ((m = p.match(/^Have a customer (?:named )?"([^"]+)"\.?$/))) { D.custs.push(m[1]); continue; }
     if ((m = p.match(/^Have work order (\d+)(.*)$/)) && !/open in a second/.test(p) && !/and work order 2 at/.test(p)) {
       const w: WO = { n: +m[1], loc: locOf(p), lines: [], cust: p.match(/for "([^"]+)"/)?.[1] }; const body = m[2]; let a: RegExpMatchArray | null;
       if ((a = body.match(/with (?:one|a first) approved line, "([^"]+)"(.*)$/))) w.lines.push(spec(a[1], a[2]));
-      else if ((a = body.match(/with two (?:approved )?lines: "([^"]+)" (?:approved )?\(([^)]*)\)(.*?),? and "([^"]+)"( declined)? ?\(([^)]*)\)(.*)$/))) { const both = a[7] || ''; w.lines.push(spec(a[1], a[2] + ' ' + a[3])); w.lines.push(spec(a[4], a[6] + ' ' + both + (a[5] || ''))); if (/both with no parts/.test(both)) w.lines.forEach((l) => (l.parts = 0)); }
+      else if ((a = body.match(/with two (?:approved )?lines: "([^"]+)" (?:approved )?\(([^)]*)\)(.*?),? and "([^"]+)"( declined)? ?\(([^)]*)\)(.*)$/))) { const both = a[7] || ''; w.lines.push(spec(a[1], a[2] + ' ' + a[3])); w.lines.push(spec(a[4], a[6] + ' ' + both + (a[5] || ''))); if (/both with no parts/.test(both)) w.lines.forEach((l) => (l.parts = 0)); if (/both marked Complete today/.test(both)) w.lines.forEach((l) => (l.complete = 0)); }
       else if ((a = body.match(/with two approved lines, "([^"]+)" and "([^"]+)"(.*)$/))) { for (const nm of [a[1], a[2]]) w.lines.push(spec(nm, a[3])); }
       else { D.open.push(p); continue; }
       D.wos.push(w); last = w; continue;
