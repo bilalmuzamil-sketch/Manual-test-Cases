@@ -194,3 +194,8 @@ Passed: "Delete the DPF cleaning / line / diagnosis" takes the draft off (4 of 4
 
 **Filed (sixth): SV-15199** "use RTV instead of the gasket" says the gasket was removed, but it stays on the line: 6 of 6 on water pump and brake shoes (S2-76652 added; 76708, 76711, 76721, 76722, 76723). Right on oil pan, thermostat, reman starter and alternator, synthetic oil. Annotation check: 4 marks, all viewed full size, clean.
 Passed: diagnose after customer's own work, install bumper and flaps, remove plow frame, test drive only, broken leaf, glad hand seals. Questions about past work or the truck get the fixed greeting: switched off on purpose (SV-13883).
+
+**Filed (seventh): SV-15200** "How long will the whole job take?" is answered with "[amount removed] estimated hours": 5 of 8, plus 2 other messages (S2-76666, 76668, 76671, 76680, 76702, 76773, 76787). Cause proven by running MoneyScrub alone: "total <number> estimated hours" is taken as money.
+**Filed (eighth): SV-15201** "we supply it" after a customer-supplied radiator adds the coolant, not the radiator: 3 of 3 (S2-76747, 76780, 76798); right when the radiator is named (76801) and on six other jobs.
+Annotation check: 2 + 2 marks, all viewed full size, clean.
+Passed: merge and split again, add and take back a second job on the same line, axle 3 added and dropped, "remove the last two", left/right changes, rename plus an hour, half an hour off, 30 minutes more, cut in half, an hour and a half more, tech and billed hours in one message. A total for the whole job can't be set by message; ShopCoach says so (3 of 5 clearly).
