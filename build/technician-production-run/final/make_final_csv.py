@@ -14,6 +14,14 @@ items, n = [], 1
 while True:
     d = g(f'/runs/90/items?per_page=200&page={n}')['data']; items += d; n += 1
     if len(d) < 200: break
+# the run keeps the folder name of the day a test was added; when the library moved it since (30 Dec 2026: "On hold" emptied into the story folders), show the folder of today
+def folder(i, _s={}):
+    n = i['section_name']
+    if not n.startswith('On hold'): return n
+    k = json.load(open('folders.json')) if os.path.exists('folders.json') else {}; c = str(i['case_id'])
+    if c not in k:
+        x = g(f'/cases/{c}'); sid = (x.get('data') or x)['section_id']; _s.setdefault(sid, None); _s[sid] = _s[sid] or g(f'/sections/{sid}')['name']; k[c] = _s[sid]; json.dump(k, open('folders.json', 'w'), indent=0, sort_keys=True)
+    return k[c]
 rows = []; CASE = {c['id']: c for c in json.load(open('cases.json'))}
 for i in items:
     r = i.get('latest_result') or {}; c = str(i['case_id'])
@@ -29,7 +37,7 @@ for i in items:
     elif c in ran: st = 'Run, being checked'
     else: st = 'Not run yet'
     if not new: tk = tk if st == 'Failed' else ''
-    rows.append(dict(test=i['id'], case=c, area=re.sub(r' - discuss with.*|^(Story \d+: |\d+ )', '', i['section_name']).replace('waiting for the developer', 'waiting for Nikola - Developer'), title=t, state=st, waiting_on=w, ticket=tk, site='Staging' if stg else 'Test site', tested_at=at.replace('T', ' ')[:16] + ' UTC' if new else ''))
+    rows.append(dict(test=i['id'], case=c, area=re.sub(r' - discuss with.*|^(Story \d+: |\d+ )', '', folder(i)).replace('waiting for the developer', 'waiting for Nikola - Developer'), title=t, state=st, waiting_on=w, ticket=tk, site='Staging' if stg else 'Test site', tested_at=at.replace('T', ' ')[:16] + ' UTC' if new else ''))
 with open('status.csv', 'w', newline='') as f: w = csv.DictWriter(f, rows[0].keys(), lineterminator='\n'); w.writeheader(); w.writerows(rows)
 print(len(rows), 'tests', dict(collections.Counter(r['state'] for r in rows)), '| start', START or 'not started')
 # 29 Dec 2026 (QA lead): two blocks on the page: the defects of THIS run (tickets.csv: reported since the start) and all defects of the feature so far (all-defects.csv)
