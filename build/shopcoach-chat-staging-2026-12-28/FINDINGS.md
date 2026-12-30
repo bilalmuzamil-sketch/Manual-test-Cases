@@ -702,3 +702,10 @@ Recall: "not built", draft number → rounds 28, 49, 50, 51.
 - Lessons: run the ticket's own steps on the example order before filing. My earlier tries had left a second draft there, so "already in the plan" looked right and the steps no longer showed the bug. Search the findings for a case that WORKED before writing "can't": 83045 changed the title. A pale badge needs `ink: False` in draw.py marks.
 
 Next (round 53, only if started before 04:30 UTC): long pause and return to a chat with a failed answer; two failed answers in a row then Undo. Prefixes used up to ll_; next lm_. From 04:55 UTC: verify fixes on Staging.
+
+## Round 53 (30 December 2026, 04:23 to 04:27 UTC; short, last round before the fix checks)
+Recall: draft number after Add → rounds 50, 52.
+- **SV-15344 extended:** a draft removed by mistake can't be put back by its number ("Put Draft 2 back." 83859, "Bring Draft 4 back." 83860: "no longer available to edit", 2 of 2); by name it works ("Put the starter back.").
+- Right: after Add, a change to an added draft says it is on the work order (83861); numbering goes on after a removal (Draft 4) and "Remove Draft 4." takes the right one; "Undo the split." before Add works (83860), after Add the plan is read only (83862); combining by name on a second plan works (83862).
+
+Prefixes used up to lm_; next ln_. Next: 04:55 UTC, verify fixes on Staging (tickets I created that are in a testing status or have a "fixed" comment; never Code Review).
