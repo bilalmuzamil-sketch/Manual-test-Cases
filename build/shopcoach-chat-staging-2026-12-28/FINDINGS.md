@@ -626,3 +626,13 @@ Recall: hours each → line 445 ("2 hours each" for three jobs is right); SV-152
 - "… and also the horn" left out without a word, 1 of 4 (83710); right in 83720 to 83722. Noted.
 
 Next (round 45): other amounts per item or per side: quantities ("2 bolts per wheel", "a filter for each tank", "3 quarts per side" in the first message), prices left out; hours per axle; totals with "each" in the middle of a list of jobs. Prefixes used up to kw_; next kx_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 45 (30 December 2026; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
+Recall: two times in one message → SV-15221; warranty, sublet, recall, comeback → nothing saved.
+- **SV-15331 extended:** "per axle", "per wheel" and "per tire" hours aren't multiplied either, 4 of 4 (83736, 83740, 83742, 83743); the ticket now lists 15 of 15.
+- Billed and tech hours in one message (16 tries): the shorter time is billed 7 times when the tech's time has no label ("Replace starter 2 hours, bill 3 hours." = 2 h: 83754, 83756, 83761, 83764, 83765, 83767, 83769); right when either time is labelled. This is SV-15221 (Mudassir), already well covered, so no comment added.
+- Quantities per item or side are right: 2 drums per axle, 10 studs per wheel, a filter for each of 2 tanks, 2 U-joints per driveshaft, 4 bolts each side, 3 quarts per side (83732 to 83735, 83738, 83739); the last two are listed unticked = SV-15149.
+- Right: "but don't replace the rotors", reman alternator, tire swap, recall FL-912, comeback, "stop at 1 hour", "customer declined the thermostat" (83744, 83745, 83749 to 83753). "Do the same as last time." asks for the work (83746).
+- "Warranty job … no charge to the customer" is billed (83748) = SV-15190. "Sublet flywheel resurfacing" gets 1.25 h of own labor plus a "Sublet" part (83747): one try, noted.
+
+Next (round 46): sublet and outside work in other wordings (does the shop bill own hours for it); body, paint and welding jobs; taps on the draft boxes with odd values (quantity 0.5, 0, empty, text pasted with spaces or a comma) followed by Add. Prefixes used up to ky_; next kz_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
