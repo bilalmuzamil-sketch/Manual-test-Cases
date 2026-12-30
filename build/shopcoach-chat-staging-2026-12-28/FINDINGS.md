@@ -555,3 +555,11 @@ Recall: engine in the chat → SV-15326; one wheel end → SV-15276.
 - "The bolts are rusted." asks what to change; "The studs are broken off." offers to add the work: sensible (83379, 83381).
 
 Next (round 36): facts split over two messages before the job: customer's own part, hours limit, side, "customer approved up to 5 hours", "do it the cheap way"; a question first and the job after it; a job after "Don't build anything". Prefixes used up to iz_; next ja_ is taken? check W before use (next jz_). Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 36 (30 December 2026; app v26.52.5-e27884c, ShopCoach develop af3b06e)
+Recall: condition before the job, customer's own part → SV-15326, SV-15325, SV-15142 (different: wrong reading / comes back later).
+- **SV-15326, comment 85281 (picture):** a condition sent before the job is lost, 6 of 7 (own starter 83435, own tires 83450, customer has all parts 83451, labor only 83441, left side 83437, right side 83453). Right: own batteries 83448. In one message right 3 of 3 (83454 to 83456). Not counted: "Customer does not want new belts", then "Replace the alternator and the belts" (the second message asks for belts).
+- The same conditions after the plan are right: own starter, labor only (part unticked), 2 hours max (says 1 hour over), left side (asks which job) (83468 to 83471).
+- "Replace the starter, but wait, don't build it yet.", then "OK, go ahead." is refused (83467). One try, nothing wrong is planned, not filed.
+
+Next (round 37): screen flows not yet covered on this version: two browser tabs on the same work order (change in one, Add in the other), Add while a reply is still running, line deleted on the work order after Add and then asked again, work order moved to Complete or invoiced with an open plan, another user opening the same chat. Prefixes used up to kb_; next kc_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.

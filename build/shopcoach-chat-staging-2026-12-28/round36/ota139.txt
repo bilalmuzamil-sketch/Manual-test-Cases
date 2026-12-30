@@ -1,0 +1,55 @@
+## kb_h S-83473
+> How long does a clutch take? [200 7s]
+   SC: I build line items for this work order. Tell me the problem and I'll plan the lines.
+> OK, add it. [200 17s]
+   SC: I can't help with that here yet. On this work order I can build lines from the jobs you describe and change the plan with you.
+## kb_b S-83467
+> Replace the starter, but wait, don't build it yet. [200 7s]
+   SC: I couldn't find a job to build in that. Describe the work, for example "wheel seal leaking on the drive axle".
+> OK, go ahead. [200 17s]
+   SC: I can't help with that here yet. On this work order I can build lines from the jobs you describe and change the plan with you.
+## kb_e S-83470
+> Replace the alternator. [200 18s]
+   SC: **Plan ready: 1 line, 2.25 h estimated time.** - Alternator: 2.25 h recommended (estimate 2.1 h). No history for this job on this unit.
+     1[x]Replace alternator|done|est 2.25 tech 2.25|1xAlternator|
+> No parts, labor only. [200 10s]
+   SC: **Changed the plan.** The plan is 1 line, 2.25 h selected. As you asked: “No parts, labor only.”
+     1[x]Replace alternator|done|est 2.25 tech 2.25|-1xAlternator|
+## kb_f S-83471
+> Replace the starter and the horn. [200 27s]
+   SC: **Plan ready: 2 lines, 3 h estimated time.** - Starter: 2 h recommended (estimate 2 h). No history for this job on this unit. - Horn: 1 h recommended (estimate 0.8 h). No history for this job on this unit. - Assumed the horn: Horn type and location are not recorded; estimate assumes one air horn assembly. Change any of them on t
+     1[x]Replace starter|done|est 2 tech 2|1xStarter assembly|
+     2[x]Replace horn|done|est 1 tech 1|1xAir horn assembly|
+> Customer approved 2 hours max. [200 4s]
+   SC: The plan is 3 hours across 2 lines, which is 1 hour over the 2-hour limit. The starter takes the most time at 2 hours.
+     1[x]Replace starter|done|est 2 tech 2|1xStarter assembly|
+     2[x]Replace horn|done|est 1 tech 1|1xAir horn assembly|
+## kb_d S-83469
+> Replace the headlights and the mirrors. [200 25s]
+   SC: **Plan ready: 2 lines, 3.5 h estimated time.** - Headlights: 1.5 h recommended (estimate 1.5 h). No history for this job on this unit. - Mirrors: 2 h recommended (estimate 1.9 h). No history for this job on this unit. - Assumed the headlights: Estimate assumes replacement of both complete headlamp assemblies; the mirrors: Estima
+     1[x]Replace headlights|done|est 1.5 tech 1.5|1xLeft headlamp assembly; 1xRight headlamp assembly|
+     2[x]Mirrors|done|est 2 tech 2|2xOutside mirror assembly; 2xOutside mirror mounting gasket|
+> Only work on the left side today. [200 7s]
+   SC: Which job should be limited to the left side: the headlights, the mirrors, or both?
+     1[x]Replace headlights|done|est 1.5 tech 1.5|1xLeft headlamp assembly; 1xRight headlamp assembly|
+     2[x]Mirrors|done|est 2 tech 2|2xOutside mirror assembly; 2xOutside mirror mounting gasket|
+## kb_a S-83466
+> Don't build anything yet, I'm still talking to the customer. [200 10s]
+   SC: I can't help with that here yet. On this work order I can build lines from the jobs you describe and change the plan with you.
+> Replace the starter. [200 22s]
+   SC: **Plan ready: 1 line, 2 h estimated time.** - Starter: 2 h recommended (estimate 2 h). No history for this job on this unit.
+     1[x]Replace starter|done|est 2 tech 2|1xStarter|
+## kb_c S-83468
+> Replace the starter. [200 33s]
+   SC: **Plan ready: 1 line, 2 h estimated time.** - Starter: 2 h recommended (estimate 2 h). No history for this job on this unit.
+     1[x]Replace starter|done|est 2 tech 2|1xStarter|
+> Customer brings his own starter. [200 4s]
+   SC: **Changed the plan.** The plan is 1 line, 2 h selected. As you asked: “Customer brings his own starter.”
+     1[x]Replace starter|done|est 2 tech 2|-1xStarter|
+## kb_g S-83472
+> Replace the water pump. [200 35s]
+   SC: **Plan ready: 1 line, 5.25 h estimated time.** - Water pump: 5.25 h recommended (estimate 5.1 h). No history for this job on this unit. - Assumed the water pump: Estimate uses the longer access allowance for fan/shroud removal. Change any of them on the line. - Recommended, not ticked: engine coolant. Tick them if the tech uses 
+     1[x]Replace water pump|done|est 5.25 tech 5.25|1xEngine water pump; 1xWater pump gasket; -12xEngine coolant; 1xParts cleaner|
+> This is a warranty job. [200 19s]
+   SC: **Updated 1 line.** The plan is 1 line, 5.25 h selected. - Water pump: hours unchanged at 5.25 h. Changed only what your note asked for: “This is a warranty job.”
+     1[x]Replace water pump|done|est 5.25 tech 5.25|1xEngine water pump; 1xWater pump gasket; -12xEngine coolant; 1xParts cleaner|
