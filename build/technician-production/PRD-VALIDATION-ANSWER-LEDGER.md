@@ -62,3 +62,11 @@ New test numbers, 25 Dec 2026: S4-33 = C10008090, S6-35 = C10008091, S6-36 = C10
 | 13 | note of 29 Dec: a technician with finished work can only be deactivated; the rules for reopened lines are gone (S4-E5c, S4-E6). It replaces both answers of 28 Dec. | 10008397 to 10008402, 10008592, 10008593, 10006271, 10008153 removed 29 Dec; new S4-63 to S4-78 = 10008829 to 10008844 |
 
 Questions page, answers changed 29 Dec: 27 (two switches, both off: new S0-01 to S0-13, 10006205 and 10008407 rewritten), 30 (example unchanged; rest only for technicians deleted before the release: 10008165 to 10008168), 39 (dash is on the QA site: 10008651 ready), 44 (Edit Line exception gone: 10008652, 10008665, 10008666 lose the reference). Word for word: `po-answers-2026-12-29/`.
+
+## 30 Dec 2026 (PRD versions 48 and 49)
+| Question | Answer in force | Tests |
+|---|---|---|
+| 15 | A: any clock record blocks the delete, shop time included, for all staff | 10008860, 10008861 new; 10008834, 10008835, 10008840 |
+| T17 | A: an open clock is listed and counted only when the range includes today | 10008862, 10008863, 10008864 new; 10008625, 10008848 |
+
+Questions page: 47 (b, declined line is not finished work): 10008832, 10008833 rewritten; 10008855 to 10008859 new. Word for word: `po-answers-2026-12-30/`.
