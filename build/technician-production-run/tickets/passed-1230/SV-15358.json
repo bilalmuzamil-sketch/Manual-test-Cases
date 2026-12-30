@@ -1,0 +1,17 @@
+{
+ "key": "SV-15358",
+ "site": "https://sv13755.qa.shopview.com",
+ "build": "v26.52.5-dba937e (checks 1 and 2) and v26.52.5-42a1b5e (check 3)",
+ "date": "30 Dec 2026",
+ "intro": "The empty page is gone. Tested with a real change of the switch for TP-S0-8 Organization, while the report was open. Tests: https://tms.shopview.com/cases/10008803 and https://tms.shopview.com/cases/10008809 in https://tms.shopview.com/runs/90. Accepted as it is: within 15 minutes after the report is turned on again, a browser that still remembers \"off\" can show the error page once; opening the address again shows the report.",
+ "checks": [
+  "The report is open, ShopView turns it off, the page is reloaded once: the error page shows at once, no empty page. (Picture 1)",
+  "The Reports menu no longer lists Technician Production. (Picture 2)",
+  "The report is turned on again and its address is opened after 15 minutes: the report opens with the same row and the same figures. (Picture 3)"
+ ],
+ "pictures": [
+  "15358-1.png",
+  "15358-2.png",
+  "15358-3.png"
+ ]
+}

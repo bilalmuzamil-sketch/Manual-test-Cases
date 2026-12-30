@@ -3317,7 +3317,7 @@
 {
 "id": "10006266",
 "item": "587421",
-"title": "SV-15321 - A clock still running counts 0.00 hours until clock-out",
+"title": "A clock still running counts 0.00 hours until clock-out",
 "section": "04",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E1, T-RUNNING",
@@ -4621,6 +4621,473 @@
 "pics": [],
 "site": "test",
 "why_staging": ""
+},
+{
+"id": "10008855",
+"item": "864125",
+"title": "A technician only on a declined line of a paid work order can be deleted",
+"section": "04",
+"area": "Story 4: How a line is credited",
+"refs": "SV-13757, S4-E5, S4-E5a",
+"pre": [
+"Sign in as a user whose role has 'Settings → App Settings' and 'Work Orders → View mode → Full View', at the test location.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Have technicians \"TP-S4-82 Ana\", \"TP-S4-82 Ben\": active staff members at this location with Time Clock on.",
+"Have a customer named \"TP-S4-82 Customer\".",
+"Have work order 1 for \"TP-S4-82 Customer\" at this location with two lines: \"TP-S4-82 Line 1\" approved and assigned to TP-S4-82 Ana, and \"TP-S4-82 Line 2\" declined and assigned to TP-S4-82 Ben only. Nobody clocks into them. \"TP-S4-82 Line 1\" is marked Complete today, and work order 1 is invoiced and paid in full today (status Paid).",
+"TP-S4-82 Ben has no other work and has never clocked in.",
+"Have work order 1 open in a second browser tab."
+],
+"steps": [
+"Click your initials at the top right.",
+"Click Settings.",
+"Click Staff.",
+"Click Search at the top.",
+"Type TP-S4-82 Ben.",
+"Click the pencil icon on the TP-S4-82 Ben row.",
+"Point at Delete.",
+"Click Delete.",
+"Click Delete in the confirmation.",
+"In the second browser tab, reload the page."
+],
+"exp": {
+"1": [
+"The profile menu opens."
+],
+"2": [
+"The Settings pages open."
+],
+"3": [
+"The Staff page opens on the Active tab."
+],
+"4": [
+"You can type in Search."
+],
+"5": [
+"TP-S4-82 Ben is listed."
+],
+"6": [
+"The \"Edit Staff Member\" window opens."
+],
+"7": [
+"Delete is not greyed out and has no tooltip."
+],
+"8": [
+"A confirmation asks \"Are you sure you want to delete this staff member?\"."
+],
+"9": [
+"The window closes and TP-S4-82 Ben is no longer on the Staff page."
+],
+"10": [
+"\"TP-S4-82 Line 2\" still reads Declined, and it reads Unassigned instead of TP-S4-82 Ben."
+]
+},
+"pics": [],
+"site": "hold",
+"why_staging": "Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December"
+},
+{
+"id": "10008856",
+"item": "864126",
+"title": "A declined line approved after the delete goes to Unassigned",
+"section": "04",
+"area": "Story 4: How a line is credited",
+"refs": "SV-13757, S4-E5, S4-E5a, S4-R3",
+"pre": [
+"Sign in as a user whose role has 'Settings → App Settings', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit', 'Work order lines → Create & Edit' and 'Page Access → Reports', at the test location.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+"Have technicians \"TP-S4-83 Ana\", \"TP-S4-83 Ben\": active staff members at this location with Time Clock on.",
+"Have a customer named \"TP-S4-83 Customer\".",
+"Have work order 1 for \"TP-S4-83 Customer\" at this location with two lines, \"TP-S4-83 Line 1\" and \"TP-S4-83 Line 2\". Line 2 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN. Line 1 is approved and assigned to TP-S4-83 Ana. Line 2 is assigned to TP-S4-83 Ben only. Nobody clocks into them.",
+"\"TP-S4-83 Line 2\" was declined (the three-dot menu of the line, then Decline). After that, \"TP-S4-83 Line 1\" was marked Complete today, and work order 1 has the status Complete and is not invoiced.",
+"TP-S4-83 Ben has no other work and has never clocked in.",
+"Have work order 1 open in a second browser tab."
+],
+"steps": [
+"Click your initials at the top right.",
+"Click Settings.",
+"Click Staff.",
+"Click Search at the top.",
+"Type TP-S4-83 Ben.",
+"Click the pencil icon on the TP-S4-83 Ben row.",
+"Point at Delete.",
+"Click Delete.",
+"Click Delete in the confirmation.",
+"In the second browser tab, reload the page.",
+"Click Approve on \"TP-S4-83 Line 2\".",
+"Click Complete on \"TP-S4-83 Line 2\".",
+"Wait 30 seconds.",
+"Click Reports in the top menu.",
+"Click Technician Production in the Performance group.",
+"Click the chevron on the \"Unassigned\" row.",
+"If there is a \"Deleted technician\" row, click its chevron."
+],
+"exp": {
+"1": [
+"The profile menu opens."
+],
+"2": [
+"The Settings pages open."
+],
+"3": [
+"The Staff page opens on the Active tab."
+],
+"4": [
+"You can type in Search."
+],
+"5": [
+"TP-S4-83 Ben is listed."
+],
+"6": [
+"The \"Edit Staff Member\" window opens."
+],
+"7": [
+"Delete is not greyed out and has no tooltip."
+],
+"8": [
+"A confirmation asks \"Are you sure you want to delete this staff member?\"."
+],
+"9": [
+"The window closes and TP-S4-83 Ben is no longer on the Staff page."
+],
+"10": [
+"\"TP-S4-83 Line 2\" reads Declined, and TP-S4-83 Ben is not on it."
+],
+"11": [
+"The line reads Approved."
+],
+"12": [
+"The line reads Complete. If a window opens first, type a short text in Tech Story and complete the line there."
+],
+"13": [
+"30 seconds have passed."
+],
+"14": [
+"The Reports menu opens."
+],
+"15": [
+"The \"Technician Production\" report opens on the Completed tab."
+],
+"16": [
+"\"TP-S4-83 Line 2\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+],
+"17": [
+"\"TP-S4-83 Line 2\" is not listed under it."
+]
+},
+"pics": [],
+"site": "hold",
+"why_staging": "Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December"
+},
+{
+"id": "10008857",
+"item": "864127",
+"title": "A declined line approved after the delete goes to the technician left on it",
+"section": "04",
+"area": "Story 4: How a line is credited",
+"refs": "SV-13757, S4-E5a, S4-R2",
+"pre": [
+"Sign in as a user whose role has 'Settings → App Settings', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit', 'Work order lines → Create & Edit' and 'Page Access → Reports', at the test location.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+"Have technicians \"TP-S4-84 Ana\", \"TP-S4-84 Ben\": active staff members at this location with Time Clock on.",
+"Have a customer named \"TP-S4-84 Customer\".",
+"Have work order 1 for \"TP-S4-84 Customer\" at this location with two lines, \"TP-S4-84 Line 1\" and \"TP-S4-84 Line 2\". Line 2 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN. Line 1 is approved and assigned to TP-S4-84 Ana. Line 2 is assigned to TP-S4-84 Ana and TP-S4-84 Ben. Nobody clocks into them.",
+"\"TP-S4-84 Line 2\" was declined (the three-dot menu of the line, then Decline). After that, \"TP-S4-84 Line 1\" was marked Complete today, and work order 1 has the status Complete and is not invoiced.",
+"TP-S4-84 Ben has no other work and has never clocked in.",
+"Have work order 1 open in a second browser tab."
+],
+"steps": [
+"Click your initials at the top right.",
+"Click Settings.",
+"Click Staff.",
+"Click Search at the top.",
+"Type TP-S4-84 Ben.",
+"Click the pencil icon on the TP-S4-84 Ben row.",
+"Point at Delete.",
+"Click Delete.",
+"Click Delete in the confirmation.",
+"In the second browser tab, reload the page.",
+"Click Approve on \"TP-S4-84 Line 2\".",
+"Click Complete on \"TP-S4-84 Line 2\".",
+"Wait 30 seconds.",
+"Click Reports in the top menu.",
+"Click Technician Production in the Performance group.",
+"Click the chevron on the TP-S4-84 Ana row.",
+"If there is a \"Deleted technician\" row, click its chevron."
+],
+"exp": {
+"1": [
+"The profile menu opens."
+],
+"2": [
+"The Settings pages open."
+],
+"3": [
+"The Staff page opens on the Active tab."
+],
+"4": [
+"You can type in Search."
+],
+"5": [
+"TP-S4-84 Ben is listed."
+],
+"6": [
+"The \"Edit Staff Member\" window opens."
+],
+"7": [
+"Delete is not greyed out and has no tooltip."
+],
+"8": [
+"A confirmation asks \"Are you sure you want to delete this staff member?\"."
+],
+"9": [
+"The window closes and TP-S4-84 Ben is no longer on the Staff page."
+],
+"10": [
+"\"TP-S4-84 Line 2\" reads Declined, and TP-S4-84 Ben is not on it."
+],
+"11": [
+"The line reads Approved."
+],
+"12": [
+"The line reads Complete. If a window opens first, type a short text in Tech Story and complete the line there."
+],
+"13": [
+"30 seconds have passed."
+],
+"14": [
+"The Reports menu opens."
+],
+"15": [
+"The \"Technician Production\" report opens on the Completed tab."
+],
+"16": [
+"\"TP-S4-84 Line 2\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+],
+"17": [
+"\"TP-S4-84 Line 2\" is not listed under it."
+]
+},
+"pics": [],
+"site": "hold",
+"why_staging": "Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December"
+},
+{
+"id": "10008858",
+"item": "864128",
+"title": "A technician with clocked time on a declined line cannot be deleted",
+"section": "04",
+"area": "Story 4: How a line is credited",
+"refs": "SV-13757, S4-E5",
+"pre": [
+"Sign in as a user whose role has 'Settings → App Settings', at the test location.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Have technicians \"TP-S4-85 Ana\", \"TP-S4-85 Ben\": active staff members at this location with Time Clock on.",
+"Have a customer named \"TP-S4-85 Customer\".",
+"Have work order 1 for \"TP-S4-85 Customer\" at this location with two approved lines: \"TP-S4-85 Line 1\" assigned to TP-S4-85 Ana, and \"TP-S4-85 Line 2\" assigned to TP-S4-85 Ben only.",
+"TP-S4-85 Ben clocked into \"TP-S4-85 Line 2\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart). TP-S4-85 Ben has no other clocked time.",
+"After that, \"TP-S4-85 Line 2\" was declined (the three-dot menu of the line, then Decline).",
+"After that, \"TP-S4-85 Line 1\" was marked Complete today, and work order 1 has the status Complete and is not invoiced."
+],
+"steps": [
+"Click your initials at the top right.",
+"Click Settings.",
+"Click Staff.",
+"Click Search at the top.",
+"Type TP-S4-85 Ben.",
+"Click the pencil icon on the TP-S4-85 Ben row.",
+"Point at Delete."
+],
+"exp": {
+"1": [
+"The profile menu opens."
+],
+"2": [
+"The Settings pages open."
+],
+"3": [
+"The Staff page opens on the Active tab."
+],
+"4": [
+"You can type in Search."
+],
+"5": [
+"TP-S4-85 Ben is listed."
+],
+"6": [
+"The \"Edit Staff Member\" window opens."
+],
+"7": [
+"Delete is greyed out and cannot be clicked.",
+"A tooltip reads \"This person can't be deleted because they have work history. Deactivate the account instead.\"",
+"The Deactivate Account button is beside it and can be clicked."
+]
+},
+"pics": [],
+"site": "hold",
+"why_staging": "Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December"
+},
+{
+"id": "10008859",
+"item": "864129",
+"title": "A technician still clocked into a declined line cannot be deleted",
+"section": "04",
+"area": "Story 4: How a line is credited",
+"refs": "SV-13757, S4-E5",
+"pre": [
+"Sign in as a user whose role has 'Settings → App Settings', at the test location.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Have technicians \"TP-S4-86 Ana\", \"TP-S4-86 Ben\": active staff members at this location with Time Clock on.",
+"Have a customer named \"TP-S4-86 Customer\".",
+"Have work order 1 for \"TP-S4-86 Customer\" at this location with two approved lines: \"TP-S4-86 Line 1\" assigned to TP-S4-86 Ana and not complete, and \"TP-S4-86 Line 2\" assigned to TP-S4-86 Ben only.",
+"TP-S4-86 Ben is clocked into \"TP-S4-86 Line 2\" and has not clocked out. It is the first time TP-S4-86 Ben has ever clocked in.",
+"After that, \"TP-S4-86 Line 2\" was declined (the three-dot menu of the line, then Decline) while the clock was still running."
+],
+"steps": [
+"Click your initials at the top right.",
+"Click Settings.",
+"Click Staff.",
+"Click Search at the top.",
+"Type TP-S4-86 Ben.",
+"Click the pencil icon on the TP-S4-86 Ben row.",
+"Point at Delete."
+],
+"exp": {
+"1": [
+"The profile menu opens."
+],
+"2": [
+"The Settings pages open."
+],
+"3": [
+"The Staff page opens on the Active tab."
+],
+"4": [
+"You can type in Search."
+],
+"5": [
+"TP-S4-86 Ben is listed."
+],
+"6": [
+"The \"Edit Staff Member\" window opens."
+],
+"7": [
+"Delete is greyed out and cannot be clicked.",
+"A tooltip reads \"This person can't be deleted because they have work history. Deactivate the account instead.\"",
+"The Deactivate Account button is beside it and can be clicked."
+]
+},
+"pics": [],
+"site": "hold",
+"why_staging": "Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December"
+},
+{
+"id": "10008860",
+"item": "864130",
+"title": "An office user with only shop time cannot be deleted",
+"section": "04",
+"area": "Story 4: How a line is credited",
+"refs": "SV-13757, S4-E5",
+"pre": [
+"Sign in as a user whose role has 'Settings → App Settings', at the test location.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Have a staff member \"TP-S4-87 Pat\" who is not a technician: active at this location, role Office User, with Time Clock on and Technician off.",
+"Have a department at this location with \"Enable time clock?\" on (Settings → Departments). TP-S4-87 Pat belongs to it (Settings → Staff, the department link on that row → Select Department → Enroll).",
+"TP-S4-87 Pat has exactly 1.00 hour of internal time today (Reports → Timesheet Activities → New, with a department and no work order).",
+"TP-S4-87 Pat is not on any work order line and has no other clocked time."
+],
+"steps": [
+"Click your initials at the top right.",
+"Click Settings.",
+"Click Staff.",
+"Click Search at the top.",
+"Type TP-S4-87 Pat.",
+"Click the pencil icon on the TP-S4-87 Pat row.",
+"Point at Delete."
+],
+"exp": {
+"1": [
+"The profile menu opens."
+],
+"2": [
+"The Settings pages open."
+],
+"3": [
+"The Staff page opens on the Active tab."
+],
+"4": [
+"You can type in Search."
+],
+"5": [
+"TP-S4-87 Pat is listed."
+],
+"6": [
+"The \"Edit Staff Member\" window opens."
+],
+"7": [
+"Delete is greyed out and cannot be clicked.",
+"A tooltip reads \"This person can't be deleted because they have work history. Deactivate the account instead.\"",
+"The Deactivate Account button is beside it and can be clicked."
+]
+},
+"pics": [],
+"site": "hold",
+"why_staging": "Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December"
+},
+{
+"id": "10008861",
+"item": "864131",
+"title": "A technician whose shop time is still running cannot be deleted",
+"section": "04",
+"area": "Story 4: How a line is credited",
+"refs": "SV-13757, S4-E5",
+"pre": [
+"Sign in as a user whose role has 'Settings → App Settings', at the test location.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Have a technician \"TP-S4-88 Ben\": active staff member at this location with Time Clock on.",
+"Have a department at this location with \"Enable time clock?\" on (Settings → Departments). TP-S4-88 Ben belongs to it (Settings → Staff, the department link on that row → Select Department → Enroll).",
+"TP-S4-88 Ben is clocked in on that department, not on a work order, and has not clocked out. It is the first time TP-S4-88 Ben has ever clocked in.",
+"TP-S4-88 Ben is not on any work order line."
+],
+"steps": [
+"Click your initials at the top right.",
+"Click Settings.",
+"Click Staff.",
+"Click Search at the top.",
+"Type TP-S4-88 Ben.",
+"Click the pencil icon on the TP-S4-88 Ben row.",
+"Point at Delete."
+],
+"exp": {
+"1": [
+"The profile menu opens."
+],
+"2": [
+"The Settings pages open."
+],
+"3": [
+"The Staff page opens on the Active tab."
+],
+"4": [
+"You can type in Search."
+],
+"5": [
+"TP-S4-88 Ben is listed."
+],
+"6": [
+"The \"Edit Staff Member\" window opens."
+],
+"7": [
+"Delete is greyed out and cannot be clicked.",
+"A tooltip reads \"This person can't be deleted because they have work history. Deactivate the account instead.\"",
+"The Deactivate Account button is beside it and can be clicked."
+]
+},
+"pics": [],
+"site": "hold",
+"why_staging": "Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December"
 },
 {
 "id": "10006272",
@@ -14099,7 +14566,7 @@
 {
 "id": "10008616",
 "item": "787111",
-"title": "SV-15294 - With every technician unticked a download makes no file",
+"title": "With every technician unticked a download makes no file",
 "section": "08",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-N1, S5-N5",
@@ -17097,6 +17564,174 @@
 "pics": [],
 "site": "test",
 "why_staging": ""
+},
+{
+"id": "10008862",
+"item": "864132",
+"title": "Yesterday does not list a clock still open after 24 hours",
+"section": "11",
+"area": "Story 11: My Timesheets summary",
+"refs": "SV-14146, S11-E1, S11-E1a",
+"pre": [
+"Sign in as \"TP-S11-41 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+"Have a customer named \"TP-S11-41 Customer\".",
+"Have work order 1 for \"TP-S11-41 Customer\" at this location with one approved line, \"TP-S11-41 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+"Prepare this case the day before, or add the clock-ins in Reports → Timesheet Activities → New (for the open one, leave End empty).",
+"TP-S11-41 Ana clocked into \"TP-S11-41 Line 1\" yesterday for exactly 2.25 hours, before the open clock-in below (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+"TP-S11-41 Ana clocked into \"TP-S11-41 Line 1\" yesterday, more than 24 hours ago, and has not clocked out. For example: the finished one from 6:00 AM to 8:15 AM, the open one since 8:30 AM, and you run the test after 8:30 AM today.",
+"TP-S11-41 Ana has no other clocked work yesterday or today."
+],
+"steps": [
+"Click your name at the top right.",
+"Click My Timesheets.",
+"Click the Date Range chip.",
+"Click \"Yesterday\".",
+"Click the Date Range chip.",
+"Click \"Today\"."
+],
+"exp": {
+"1": [
+"The profile menu opens."
+],
+"2": [
+"My Timesheets opens."
+],
+"3": [
+"The Date Range panel opens."
+],
+"4": [
+"Only the finished clock-in of 2.25 hours is listed. The clock-in that is still open is not listed.",
+"WO Hours on the card and in the Totals row read 2.25."
+],
+"5": [
+"The Date Range panel opens."
+],
+"6": [
+"The \"TP-S11-41 Line 1\" clock-in that is still open is listed with the \"Forgotten\" tag. Its hours are struck through, with \"Not counted\" under them.",
+"WO Hours on the card reads 0.00: the open clock-in is not counted."
+]
+},
+"pics": [],
+"site": "hold",
+"why_staging": "Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December"
+},
+{
+"id": "10008863",
+"item": "864133",
+"title": "A date range in the future leaves out a running clock",
+"section": "11",
+"area": "Story 11: My Timesheets summary",
+"refs": "SV-14146, S11-E1b, S11-R10",
+"pre": [
+"Sign in as \"TP-S11-42 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+"Have a customer named \"TP-S11-42 Customer\".",
+"Have work order 1 for \"TP-S11-42 Customer\" at this location with one approved line, \"TP-S11-42 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+"TP-S11-42 Ana clocked into \"TP-S11-42 Line 1\" about 30 minutes ago and has not clocked out.",
+"TP-S11-42 Ana has no other clocked work today."
+],
+"steps": [
+"Click your name at the top right.",
+"Click My Timesheets.",
+"Click the Date Range chip.",
+"Click \"Today\".",
+"Click the Date Range chip.",
+"In the calendar, click tomorrow's date. Use the arrow beside the month first if tomorrow is in the next month.",
+"Click the date one week after tomorrow. Use the arrow beside the month first if it is in the next month.",
+"Click \"Apply\"."
+],
+"exp": {
+"1": [
+"The profile menu opens."
+],
+"2": [
+"My Timesheets opens."
+],
+"3": [
+"The Date Range panel opens."
+],
+"4": [
+"The running clock-in is listed.",
+"WO Hours on the card reads the time since the clock-in (about 0.50 after 30 minutes)."
+],
+"5": [
+"The Date Range panel opens."
+],
+"6": [
+"The start date is set."
+],
+"7": [
+"The end date is set."
+],
+"8": [
+"The clock-in that is still open is not listed.",
+"WO Hours on the card reads 0.00. It is not a negative number."
+]
+},
+"pics": [],
+"site": "hold",
+"why_staging": "Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December"
+},
+{
+"id": "10008864",
+"item": "864134",
+"title": "A date range in the future leaves out a clock open more than 24 hours",
+"section": "11",
+"area": "Story 11: My Timesheets summary",
+"refs": "SV-14146, S11-E1, S11-E1a, S11-R10",
+"pre": [
+"Sign in as \"TP-S11-43 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+"Have a customer named \"TP-S11-43 Customer\".",
+"Have work order 1 for \"TP-S11-43 Customer\" at this location with one approved line, \"TP-S11-43 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+"TP-S11-43 Ana clocked into \"TP-S11-43 Line 1\" yesterday, more than 24 hours ago, and has not clocked out. You can add it in Reports → Timesheet Activities → New: Start more than 24 hours ago, End empty.",
+"TP-S11-43 Ana has no other clocked work yesterday or today."
+],
+"steps": [
+"Click your name at the top right.",
+"Click My Timesheets.",
+"Click the Date Range chip.",
+"Click \"Today\".",
+"Click the Date Range chip.",
+"In the calendar, click tomorrow's date. Use the arrow beside the month first if tomorrow is in the next month.",
+"Click the date one week after tomorrow. Use the arrow beside the month first if it is in the next month.",
+"Click \"Apply\"."
+],
+"exp": {
+"1": [
+"The profile menu opens."
+],
+"2": [
+"My Timesheets opens."
+],
+"3": [
+"The Date Range panel opens."
+],
+"4": [
+"The \"TP-S11-43 Line 1\" clock-in that is still open is listed with the \"Forgotten\" tag. Its hours are struck through, with \"Not counted\" under them.",
+"WO Hours on the card reads 0.00: the open clock-in is not counted."
+],
+"5": [
+"The Date Range panel opens."
+],
+"6": [
+"The start date is set."
+],
+"7": [
+"The end date is set."
+],
+"8": [
+"The clock-in that is still open is not listed.",
+"WO Hours on the card reads 0.00. It is not a negative number."
+]
+},
+"pics": [],
+"site": "hold",
+"why_staging": "Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December"
 },
 {
 "id": "10006415",
@@ -23465,7 +24100,7 @@
 {
 "id": "10008815",
 "item": "848754",
-"title": "SV-15337 - Over 4,000 work orders the report shows a message with Retry",
+"title": "Over 4,000 work orders the report shows a message with Retry",
 "section": "17",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4",
@@ -23536,7 +24171,7 @@
 {
 "id": "10008816",
 "item": "848755",
-"title": "SV-15337 - The report still loads at exactly 4,000 work orders and stops at 4,001",
+"title": "The report still loads at exactly 4,000 work orders and stops at 4,001",
 "section": "17",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4",
@@ -23639,7 +24274,7 @@
 {
 "id": "10008817",
 "item": "848756",
-"title": "SV-15337 - Picking a shorter date range loads the report again after the limit message",
+"title": "Picking a shorter date range loads the report again after the limit message",
 "section": "17",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4",
@@ -23725,7 +24360,7 @@
 {
 "id": "10008818",
 "item": "848757",
-"title": "SV-15337 - Unticking a location loads the report again after the limit message",
+"title": "Unticking a location loads the report again after the limit message",
 "section": "17",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4",
@@ -23803,7 +24438,7 @@
 {
 "id": "10008819",
 "item": "848758",
-"title": "SV-15337 - The 4,000 limit counts every work order, also with one technician selected",
+"title": "The 4,000 limit counts every work order, also with one technician selected",
 "section": "17",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4",
@@ -23907,7 +24542,7 @@
 {
 "id": "10008820",
 "item": "848759",
-"title": "SV-15339 - The 4,000 limit counts every work order, also with Lines and Labor Rate narrowed",
+"title": "The 4,000 limit counts every work order, also with Lines and Labor Rate narrowed",
 "section": "17",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4",
@@ -24022,7 +24657,7 @@
 {
 "id": "10008821",
 "item": "848760",
-"title": "SV-15340 - With every technician unticked the empty state shows, not the limit message",
+"title": "With every technician unticked the empty state shows, not the limit message",
 "section": "17",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4, S5-N5",
@@ -24121,7 +24756,7 @@
 {
 "id": "10008822",
 "item": "848761",
-"title": "SV-15340 - With every labor rate unticked the empty state shows, not the limit message",
+"title": "With every labor rate unticked the empty state shows, not the limit message",
 "section": "17",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4, S5-N5",
@@ -24220,7 +24855,7 @@
 {
 "id": "10008823",
 "item": "848762",
-"title": "SV-15337 - The 4,000 limit counts only the work orders of the open tab",
+"title": "The 4,000 limit counts only the work orders of the open tab",
 "section": "17",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4",
@@ -24294,7 +24929,7 @@
 {
 "id": "10008824",
 "item": "848763",
-"title": "SV-15337 - A quick change from a too long range to this month leaves no limit message",
+"title": "A quick change from a too long range to this month leaves no limit message",
 "section": "17",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4, S9-R7",
@@ -24370,7 +25005,7 @@
 {
 "id": "10008825",
 "item": "848764",
-"title": "SV-15337 - A link to a range over 4,000 work orders opens with the limit message",
+"title": "A link to a range over 4,000 work orders opens with the limit message",
 "section": "17",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4, S5-R21",
@@ -24446,7 +25081,7 @@
 {
 "id": "10008826",
 "item": "848765",
-"title": "SV-15337, SV-15338 - Over 4,000 work orders all four downloads are refused",
+"title": "Over 4,000 work orders all four downloads are refused",
 "section": "17",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13761, S9-N4, S8-N2",
@@ -24544,7 +25179,7 @@
 {
 "id": "10008827",
 "item": "848766",
-"title": "SV-15337, SV-15338 - The 4,000 limit message comes before the 50,000 row message",
+"title": "The 4,000 limit message comes before the 50,000 row message",
 "section": "17",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13761, S9-N4, S8-N3",
@@ -24623,7 +25258,7 @@
 {
 "id": "10008828",
 "item": "848767",
-"title": "SV-15338, SV-15339 - The 4,000 limit message comes before the Empty export message",
+"title": "The 4,000 limit message comes before the Empty export message",
 "section": "17",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13761, S9-N4, S8-N1",
@@ -24892,16 +25527,18 @@
 {
 "id": "10008832",
 "item": "848771",
-"title": "A technician on a declined line of a Complete work order cannot be deleted",
+"title": "A technician only on a declined line of a Complete work order can be deleted",
 "section": "17",
 "area": "On hold - waiting for the developer",
-"refs": "SV-13757, S4-E5",
+"refs": "SV-13757, S4-E5, S4-E5a",
 "pre": [
-"Sign in as a user whose role has 'Settings → App Settings', at the test location.",
+"Sign in as a user whose role has 'Settings → App Settings' and 'Work Orders → View mode → Full View', at the test location.",
 "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
 "Have technicians \"TP-S4-66 Ana\", \"TP-S4-66 Ben\": active staff members at this location with Time Clock on.",
 "Have a customer named \"TP-S4-66 Customer\".",
-"Have work order 1 for \"TP-S4-66 Customer\" at this location with two lines: \"TP-S4-66 Line 1\" approved and assigned to TP-S4-66 Ana, and \"TP-S4-66 Line 2\" declined and assigned to TP-S4-66 Ben only. Nobody clocks into them. \"TP-S4-66 Line 1\" is marked Complete today, and work order 1 has the status Complete and is not invoiced."
+"Have work order 1 for \"TP-S4-66 Customer\" at this location with two lines: \"TP-S4-66 Line 1\" approved and assigned to TP-S4-66 Ana, and \"TP-S4-66 Line 2\" declined and assigned to TP-S4-66 Ben only. Nobody clocks into them. \"TP-S4-66 Line 1\" is marked Complete today, and work order 1 has the status Complete and is not invoiced.",
+"TP-S4-66 Ben has no other work and has never clocked in.",
+"Have work order 1 open in a second browser tab."
 ],
 "steps": [
 "Click your initials at the top right.",
@@ -24910,7 +25547,10 @@
 "Click Search at the top.",
 "Type TP-S4-66 Ben.",
 "Click the pencil icon on the TP-S4-66 Ben row.",
-"Point at Delete."
+"Point at Delete.",
+"Click Delete.",
+"Click Delete in the confirmation.",
+"In the second browser tab, reload the page."
 ],
 "exp": {
 "1": [
@@ -24932,9 +25572,16 @@
 "The \"Edit Staff Member\" window opens."
 ],
 "7": [
-"Delete is greyed out and cannot be clicked.",
-"A tooltip reads \"This person can't be deleted because they have work history. Deactivate the account instead.\"",
-"The Deactivate Account button is beside it and can be clicked."
+"Delete is not greyed out and has no tooltip."
+],
+"8": [
+"A confirmation asks \"Are you sure you want to delete this staff member?\"."
+],
+"9": [
+"The window closes and TP-S4-66 Ben is no longer on the Staff page."
+],
+"10": [
+"\"TP-S4-66 Line 2\" still reads Declined, and it reads Unassigned instead of TP-S4-66 Ben."
 ]
 },
 "pics": [],
@@ -24944,16 +25591,18 @@
 {
 "id": "10008833",
 "item": "848772",
-"title": "A technician on a declined line of an invoiced work order cannot be deleted",
+"title": "A technician only on a declined line of an invoiced work order can be deleted",
 "section": "17",
 "area": "On hold - waiting for the developer",
-"refs": "SV-13757, S4-E5",
+"refs": "SV-13757, S4-E5, S4-E5a",
 "pre": [
-"Sign in as a user whose role has 'Settings → App Settings', at the test location.",
+"Sign in as a user whose role has 'Settings → App Settings' and 'Work Orders → View mode → Full View', at the test location.",
 "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
 "Have technicians \"TP-S4-67 Ana\", \"TP-S4-67 Ben\": active staff members at this location with Time Clock on.",
 "Have a customer named \"TP-S4-67 Customer\".",
-"Have work order 1 for \"TP-S4-67 Customer\" at this location with two lines: \"TP-S4-67 Line 1\" approved and assigned to TP-S4-67 Ana, and \"TP-S4-67 Line 2\" declined and assigned to TP-S4-67 Ben only. Nobody clocks into them. \"TP-S4-67 Line 1\" is marked Complete today, and work order 1 is invoiced today (status Invoiced)."
+"Have work order 1 for \"TP-S4-67 Customer\" at this location with two lines: \"TP-S4-67 Line 1\" approved and assigned to TP-S4-67 Ana, and \"TP-S4-67 Line 2\" declined and assigned to TP-S4-67 Ben only. Nobody clocks into them. \"TP-S4-67 Line 1\" is marked Complete today, and work order 1 is invoiced today (status Invoiced).",
+"TP-S4-67 Ben has no other work and has never clocked in.",
+"Have work order 1 open in a second browser tab."
 ],
 "steps": [
 "Click your initials at the top right.",
@@ -24962,7 +25611,10 @@
 "Click Search at the top.",
 "Type TP-S4-67 Ben.",
 "Click the pencil icon on the TP-S4-67 Ben row.",
-"Point at Delete."
+"Point at Delete.",
+"Click Delete.",
+"Click Delete in the confirmation.",
+"In the second browser tab, reload the page."
 ],
 "exp": {
 "1": [
@@ -24984,9 +25636,16 @@
 "The \"Edit Staff Member\" window opens."
 ],
 "7": [
-"Delete is greyed out and cannot be clicked.",
-"A tooltip reads \"This person can't be deleted because they have work history. Deactivate the account instead.\"",
-"The Deactivate Account button is beside it and can be clicked."
+"Delete is not greyed out and has no tooltip."
+],
+"8": [
+"A confirmation asks \"Are you sure you want to delete this staff member?\"."
+],
+"9": [
+"The window closes and TP-S4-67 Ben is no longer on the Staff page."
+],
+"10": [
+"\"TP-S4-67 Line 2\" still reads Declined, and it reads Unassigned instead of TP-S4-67 Ben."
 ]
 },
 "pics": [],
@@ -25360,7 +26019,7 @@
 {
 "id": "10008840",
 "item": "848779",
-"title": "SV-15335 - A clock-in made while the staff window is open still stops the delete",
+"title": "A clock-in made while the staff window is open still stops the delete",
 "section": "17",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5",

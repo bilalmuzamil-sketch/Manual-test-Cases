@@ -1,8 +1,10 @@
-**Failed at steps 5 and 7** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026.
-**Fails against:** Technician Production Report PRD, version 47, S0-R2: "With the report's switch off, Technician Production is not in the Reports menu, the other reports keep their order from before this release, the report's link opens the app's error page, and its data and exports are refused."
-- What to do: open Technician Production, ask the developers to turn it off for the shop and reload the page. Then ask them to turn it on again and open its address.
-- **Step 5: after the first reload the page beside the list of reports is empty. The error page shows only after a second reload.** (Screenshot 1)
-- **Step 7: the report was on again, but its address showed the app's error page (opened 9 minutes after the last look, the browser still remembered "off").** (Screenshot 2)
-- Opened later, when the browser had forgotten the old setting, the report showed the same row, the same figures and the same Totals as before: 2.00, 1.50, +0.50, $133.33/hr, $200.00. So turning it off and on changed no figures. (Screenshot 3)
-- What to do next: nothing new to report, both steps have the same cause. Run this test again when the ticket is fixed.
-Follow the status here https://shopview.atlassian.net/browse/SV-15358
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-42a1b5e, 30 Dec 2026, 16:12 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Turning the report off and on again changes no figures. → Passed
+- Step 1: The Reports menu opens. Seen: the menu lists: Timesheet Activities, PERFORMANCE, Sales, Technician Efficiency, Technician Production, Technician Utilization, Advisor Analysis, Shop Efficiency, Work In Progress, Sales By Customer, Sales By Representative, PARTS, Sales By Tier, Sales By …. → Verified (Screenshot 1)
+- Step 2: The report opens with your own row. Seen: [["tech","ZZAUTOTEST Owner …. → Verified (Screenshot 2)
+- Step 3: The screenshot is saved. Seen: the picture of this step. → Verified (Screenshot 3)
+- Step 4: They confirm that it is off. Seen: the switch "Technician Production" reads off for this shop; version v26.52.5-dba937e (at the start v26.52.5-dba937e). → Verified (Screenshot 4)
+- Step 5: The app's error page shows. Seen: the page reads: otifications TP-S0-8 Location 1.50 Hrs Today ZS Looks like this page took a coffee break... permanently ☕ home Back To Work Orders. → Verified (Screenshot 5)
+- Step 6: They confirm that it is on. Seen: Nikola turned the report on again; the switch "Technician Production" reads on for this shop. The site got version v26.52.5-42a1b5e in between (steps 1 to 5 ran on v26.52.5-dba937e). → Verified (Screenshot 6)
+- Step 7: The report opens. Seen: the report is open, tab Completed. → Verified (Screenshot 7)
+- Step 8: The rows, every figure and the Totals row are the same. Seen: every row and figure is the same: [["tech","ZZAUTOTEST Owner …. → Verified (Screenshot 8)

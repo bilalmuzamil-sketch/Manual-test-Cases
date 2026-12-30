@@ -93,6 +93,13 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 787089,10008594,How a line is credited,Parts Earned follows a part price changed before invoicing,Passed,,,Test site,2026-12-30 03:50 UTC
 787090,10008595,How a line is credited,Changing the technician on a finished line moves its credit,Passed,,,Test site,2026-12-29 17:53 UTC
 787146,10008647,How a line is credited,A line whose Tech time was never filled in counts 0.00 Tech Hrs,Passed,,,Test site,2026-12-29 19:42 UTC
+864125,10008855,How a line is credited,A technician only on a declined line of a paid work order can be deleted,Not run yet,,,Test site,
+864126,10008856,How a line is credited,A declined line approved after the delete goes to Unassigned,Not run yet,,,Test site,
+864127,10008857,How a line is credited,A declined line approved after the delete goes to the technician left on it,Not run yet,,,Test site,
+864128,10008858,How a line is credited,A technician with clocked time on a declined line cannot be deleted,Not run yet,,,Test site,
+864129,10008859,How a line is credited,A technician still clocked into a declined line cannot be deleted,Not run yet,,,Test site,
+864130,10008860,How a line is credited,An office user with only shop time cannot be deleted,Not run yet,,,Test site,
+864131,10008861,How a line is credited,A technician whose shop time is still running cannot be deleted,Not run yet,,,Test site,
 587427,10006272,Filters,The filter chips sit in a fixed order to the right of the tabs,Passed,,,Test site,2026-12-29 18:40 UTC
 587428,10006273,Filters,"Date offers ten ready ranges and a calendar, and starts on This month",Passed,,,Test site,2026-12-29 18:49 UTC
 587429,10006274,Filters,"Each line counts on the day at its own location, whoever runs the report",Passed,,,Test site,2026-12-29 19:51 UTC
@@ -318,6 +325,9 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 787123,10008628,My Timesheets summary,The next user on the same computer sees only their own figures,Passed,,,Test site,2026-12-29 20:35 UTC
 787124,10008629,My Timesheets summary,A forgotten internal clock-in is left out of the Totals row,Passed,,,Test site,2026-12-29 17:42 UTC
 787150,10008649,My Timesheets summary,My Timesheets does not apply a date range over 366 days,Passed,,,Test site,2026-12-29 21:23 UTC
+864132,10008862,My Timesheets summary,Yesterday does not list a clock still open after 24 hours,Not run yet,,,Test site,
+864133,10008863,My Timesheets summary,A date range in the future leaves out a running clock,Not run yet,,,Test site,
+864134,10008864,My Timesheets summary,A date range in the future leaves out a clock open more than 24 hours,Not run yet,,,Test site,
 587567,10006415,What must not change,"Opening and exporting the report changes no work order, timesheet or pay",Passed,,,Test site,2026-12-30 03:50 UTC
 587568,10006421,What must not change,Tech time with clocked lines only matches Technician Efficiency's hours,Passed,,,Test site,2026-12-29 20:13 UTC
 587569,10006422,What must not change,ELR matches Service Advisor Analysis for the same work,Passed,,,Test site,2026-12-29 19:29 UTC
@@ -434,18 +444,18 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 786611,10006320,Run at the end,Expand all on a year opens every technician within 1 second,Passed,,,Test site,2026-12-30 04:23 UTC
 848787,10008848,Prepare the day before - needs a wait past midnight,Timesheet Activities also leaves a running clock out of Yesterday,Passed,,,Test site,2026-12-29 20:31 UTC
 848743,10008802,Turn the report and the card on or off for a shop,Turning the report on for a shop makes it appear at once,Passed,,,Test site,2026-12-30 11:00 UTC
-848744,10008803,Turn the report and the card on or off for a shop,Turning the report off for a shop closes it for someone who has it open,Failed,"Bilal - QA Lead: Decides how we close the defect SV-15358: the empty page is fixed and retested, one small part is open. Document: [Technician Production Report PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552). Asked on 30 Dec",SV-15358,Test site,2026-12-30 10:59 UTC
+848744,10008803,Turn the report and the card on or off for a shop,Turning the report off for a shop closes it for someone who has it open,Passed,,,Test site,2026-12-30 15:52 UTC
 848745,10008804,Turn the report and the card on or off for a shop,"With only the report on, My Timesheets has no summary card",Passed,,,Test site,2026-12-30 09:57 UTC
 848746,10008805,Turn the report and the card on or off for a shop,"With only the summary card on, My Timesheets has it but the report is absent",Passed,,,Test site,2026-12-30 10:25 UTC
 848747,10008806,Turn the report and the card on or off for a shop,"With the summary card off, a forgotten clock-out has no mark on My Timesheets",Not run yet,"Bilal - QA Lead: Planned for 30 Dec 2026, about 10:20 PM Canada time (Eastern). We run this test ourselves, nobody else has to do anything. It needs a clock-in that is a day old, and we made that clock-in on 29 Dec. Story: SV-14146. Document: [Technician Production Report PRD, Story 0](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552)",,Test site,
 848748,10008807,Turn the report and the card on or off for a shop,"With the summary card off, Totals adds up only the rows loaded so far",Passed,,,Test site,2026-12-30 03:52 UTC
 848749,10008808,Turn the report and the card on or off for a shop,Turning the summary card on changes nothing else on My Timesheets,Passed,,,Test site,2026-12-30 11:12 UTC
-848750,10008809,Turn the report and the card on or off for a shop,Turning the report off and on again changes no figures,Failed,"Bilal - QA Lead: Decides how we close the defect SV-15358: the empty page is fixed and retested, one small part is open. Document: [Technician Production Report PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552). Asked on 30 Dec",SV-15358,Test site,2026-12-30 11:12 UTC
+848750,10008809,Turn the report and the card on or off for a shop,Turning the report off and on again changes no figures,Passed,,,Test site,2026-12-30 16:12 UTC
 848751,10008810,Turn the report and the card on or off for a shop,Turning the summary card off and on again changes no hours,Passed,,,Test site,2026-12-30 11:12 UTC
 848752,10008811,Turn the report and the card on or off for a shop,A shop has no setting for the report or the summary card,Passed,,,Test site,2026-12-30 03:52 UTC
 848753,10008812,Turn the report and the card on or off for a shop,"With the report off, the phone menu does not list it",Passed,,,Test site,2026-12-30 03:52 UTC
 848754,10008815,Edge and permission states,"Over 4,000 work orders the report shows a message with Retry",Passed,,,Test site,2026-12-30 14:43 UTC
-848755,10008816,Edge and permission states,"The report still loads at exactly 4,000 work orders and stops at 4,001",Failed,"Bilal - QA Lead: Says yes or no to one corrected word in the test (the screen shows 4000, the test says 4,000). The defect SV-15337 is fixed and retested. Document: [Technician Production Report PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552). Asked on 30 Dec",SV-15337,Test site,2026-12-30 03:35 UTC
+848755,10008816,Edge and permission states,"The report still loads at exactly 4,000 work orders and stops at 4,001",Passed,,,Test site,2026-12-30 15:52 UTC
 848756,10008817,Edge and permission states,Picking a shorter date range loads the report again after the limit message,Passed,,,Test site,2026-12-30 14:43 UTC
 848757,10008818,Edge and permission states,Unticking a location loads the report again after the limit message,Passed,,,Test site,2026-12-30 14:44 UTC
 848758,10008819,Edge and permission states,"The 4,000 limit counts every work order, also with one technician selected",Passed,,,Test site,2026-12-30 14:43 UTC
@@ -457,12 +467,12 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 848764,10008825,Edge and permission states,"A link to a range over 4,000 work orders opens with the limit message",Passed,,,Test site,2026-12-30 14:43 UTC
 848765,10008826,Exports,"Over 4,000 work orders all four downloads are refused",Passed,,,Test site,2026-12-30 14:43 UTC
 848766,10008827,Exports,"The 4,000 limit message comes before the 50,000 row message",Passed,,,Test site,2026-12-30 14:43 UTC
-848767,10008828,Exports,"The 4,000 limit message comes before the Empty export message",Failed,"Bilal - QA Lead: Says yes or no to corrected steps in the test, the present ones do not lead to an empty table. The defects SV-15338 and SV-15339 are fixed and retested. Document: [Technician Production Report PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552). Asked on 30 Dec","SV-15338, SV-15339",Test site,2026-12-30 03:35 UTC
+848767,10008828,Exports,"The 4,000 limit message comes before the Empty export message",Passed,,,Test site,2026-12-30 15:52 UTC
 848768,10008829,How a line is credited,A technician with a finished line cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
 848769,10008830,How a line is credited,A technician with a line on an invoiced work order cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
 848770,10008831,How a line is credited,A technician with a line on a paid work order cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
-848771,10008832,How a line is credited,A technician on a declined line of a Complete work order cannot be deleted,Waiting for a setting or an answer,"Chris Ward - Product Owner: Answers question 47: can a technician be deleted whose only line on a finished work order was declined? Story: SV-13757. Document: [Sales by Technician questions, question 47](https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci) and [Technician Production Report PRD, rule S4-E5](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552). Asked on 29 Dec",,Test site,
-848772,10008833,How a line is credited,A technician on a declined line of an invoiced work order cannot be deleted,Waiting for a setting or an answer,"Chris Ward - Product Owner: Answers question 47: can a technician be deleted whose only line on a finished work order was declined? Story: SV-13757. Document: [Sales by Technician questions, question 47](https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci) and [Technician Production Report PRD, rule S4-E5](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552). Asked on 29 Dec",,Test site,
+848771,10008832,How a line is credited,A technician only on a declined line of a Complete work order can be deleted,Waiting for a setting or an answer,"Bilal - QA Lead: Says yes or no to new words. Chris decided on 30 Dec that such a technician can be deleted, the test still says the opposite. The report already does what Chris decided. Story: SV-13757. Document: [Technician Production Report PRD, rule S4-E5](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552). Asked on 30 Dec",,Test site,
+848772,10008833,How a line is credited,A technician only on a declined line of an invoiced work order can be deleted,Waiting for a setting or an answer,"Bilal - QA Lead: Says yes or no to new words. Chris decided on 30 Dec that such a technician can be deleted, the test still says the opposite. The report already does what Chris decided. Story: SV-13757. Document: [Technician Production Report PRD, rule S4-E5](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552). Asked on 30 Dec",,Test site,
 848773,10008834,How a line is credited,A technician with clocked time on an unfinished line cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
 848774,10008835,How a line is credited,A technician who is clocked in right now cannot be deleted,Passed,,,Test site,2026-12-30 03:22 UTC
 848775,10008836,How a line is credited,A technician with finished work at another location cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
