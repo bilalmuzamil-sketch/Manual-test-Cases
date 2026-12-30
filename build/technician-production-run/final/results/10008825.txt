@@ -1,8 +1,17 @@
-**Failed at steps 11 and 13** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026.
-**Fails against:** Technician Production Report PRD, version 47, S9, error handling: "If the report is refused under S9-N4, that message shows above the table with the "Retry" button."
-- What to do: open Technician Production, tab Completed, tick South Dallas Service Center and Fort Worth Fleet Center, and pick May 9, 2025 to May 9, 2026. Then open the link of the page in a new browser tab.
-- **Steps 11 and 13: The message is inside the empty table, under the column headings, and there is no "Retry" button. It should stand above the table with "Retry". It is the same in the new browser tab.** (Screenshot 1)
-- The same text also comes as a red message at the bottom right for about 5 seconds.
-- It was the same each time it was tried again.
-- What to do next: nothing new to report. Run this test again when the ticket is fixed.
-Follow the status here https://shopview.atlassian.net/browse/SV-15337
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-dba937e, 30 Dec 2026, 14:35 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: A link to a range over 4,000 work orders opens with the limit message. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 2)
+- Step 3: The Location panel opens. Seen: the panel is open. → Verified (Screenshot 3)
+- Step 4: Both locations are ticked. Seen: ticked: South Dallas Service Center, Fort Worth Fleet Center (3 listed). → Verified (Screenshot 4)
+- Step 5: The panel closes. The report shows both locations. Seen: the panel is closed; the chip reads "Location: 2 locations"; the report asked for 2 locations; 51 technician rows drawn. → Verified (Screenshot 5)
+- Step 6: The Date panel opens. Seen: the panel is open. → Verified (Screenshot 6)
+- Step 7: The calendar shows May 2025. Seen: May 2025. → Verified (Screenshot 7)
+- Step 8: The start date is set. Seen: the picked day is blue in the calendar; May 9, 2025. → Verified (Screenshot 8)
+- Step 9: The calendar shows May 2026. Seen: May 2026. → Verified (Screenshot 9)
+- Step 10: The end date is set. Seen: the panel reads "Range: 366 days". → Verified (Screenshot 10)
+- Step 11: Above the table, "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." shows with a "Retry" button. Seen: Completed tab: "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." above the table, with a "Retry" button; Date: May 9, 2025 – May 9, 2026. → Verified (Screenshot 11)
+- Step 12: The address is copied. Seen: the address: /reports/technician-production?dateRange=custom&dateRange=2025-05-09&dateRange=2026-05-09&locationIds=b3c8c820-f815-4cf1-8938-10956c5ee71a&locationIds=f8a8b802-7780-4b16-bf10-343caeb616b2. → Verified (Screenshot 12)
+- Step 13: The report opens with the same dates and both locations. Seen: new tab: Date: May 9, 2025 – May 9, 2026 · Hours: Estimated time · Lines: All lines · Technician: All technicians · Labor Rate: All labor rates · Location: 2 locations. → Verified (Screenshot 13)
+- Step 13: Above the table, "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." shows with a "Retry" button. Seen: Completed tab: "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." above the table, with a "Retry" button; Date: May 9, 2025 – May 9, 2026. → Verified (Screenshot 13)
+- Step 13: The table is empty. Seen: no technician row and no Totals row; "No record matches these filters" does not show. → Verified (Screenshot 13)

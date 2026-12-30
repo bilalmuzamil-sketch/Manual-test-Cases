@@ -1,9 +1,17 @@
-**Failed at steps 12 and 14** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026.
-**Fails against:** Technician Production Report PRD, version 47, Story 8, error handling: "If the export covers more than 4,000 work orders (S9-N4), an error toast shows "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." … This message wins over "Empty export" (S8-N1)" and S9, error handling: "If the report is refused under S9-N4, that message shows above the table with the "Retry" button."
-- What to do: open Technician Production, tick the locations and pick the dates as the test says, then click the download.
-- **Step 12: The message is inside the empty table, under the column headings, and there is no "Retry" button. It should stand above the table with "Retry".** (Screenshot 1)
-- **Step 14: the download says "Empty export" instead of the message about more than 4,000 work orders.** (Screenshot 2)
-- The same text also comes as a red message at the bottom right for about 5 seconds.
-- It was the same each time it was tried again.
-- What to do next: nothing new to report. Run this test again when the ticket is fixed.
-Follow the status here https://shopview.atlassian.net/browse/SV-15338 and https://shopview.atlassian.net/browse/SV-15337
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-dba937e, 30 Dec 2026, 14:37 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: SV-15337, SV-15338 - The 4,000 limit message comes before the 50,000 row message. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 2)
+- Step 3: The Location panel opens. Seen: the panel is open. → Verified (Screenshot 3)
+- Step 4: Both locations are ticked. Seen: ticked: South Dallas Service Center, Fort Worth Fleet Center (3 listed). → Verified (Screenshot 4)
+- Step 5: Three locations are ticked. Seen: ticked: South Dallas Service Center, Test-SV-13755 Location C, Fort Worth Fleet Center (3 listed). → Verified (Screenshot 5)
+- Step 6: The panel closes. Seen: the panel is closed; Date: This month · Hours: Estimated time · Lines: All lines · Technician: All technicians · Labor Rate: All labor rates · Location: All locations. → Verified (Screenshot 6)
+- Step 7: The Date panel opens. Seen: the panel is open. → Verified (Screenshot 7)
+- Step 8: The calendar shows January 2026. Seen: January 2026. → Verified (Screenshot 8)
+- Step 9: The start date is set. Seen: the picked day is blue in the calendar; Jan 1, 2026. → Verified (Screenshot 9)
+- Step 10: The calendar shows December 2026. Seen: December 2026. → Verified (Screenshot 10)
+- Step 11: The end date is set. Seen: the panel reads "Range: 365 days". → Verified (Screenshot 11)
+- Step 12: Above the table, "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." shows with a "Retry" button. Seen: Completed tab: "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." above the table, with a "Retry" button; Date: Jan 1 – Dec 31, 2026. → Verified (Screenshot 12)
+- Step 13: The menu opens. Seen: Download Summary (PDF) Download Expanded View (PDF) Download Summary (CSV) Download Expanded View (CSV). → Verified (Screenshot 13)
+- Step 14: No file downloads. An error toast shows "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." and fades after about 5 seconds. Seen: toast "warning This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations. Close", on screen for 7.2 seconds; file: none in 20 seconds. → Verified (Screenshot 14)
+- Step 14: It does not say "This report is too large to export.". Seen: the toast says "warning This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations. Close". → Verified (Screenshot 14)

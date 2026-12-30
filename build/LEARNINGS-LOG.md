@@ -753,3 +753,12 @@
 - **A task for the Product Owner** (not a defect): `tickets/locations-100/file.py`: type Task, Product Area "Platform Features", nobody assigned, the question with his mention at the end, not posted in the defects thread.
 - **Speed test 10006320 again:** `100-final` for the five steps, `49-speed-film` ROUNDS=3, then VH=2700 ROUNDS=1, `evidence-10006320/compose_1230.py`, `final/extra_pics.json` + `final/extra_notes.json`; about five minutes.
 - In search words: same on production no data, own organization on production, add question for Chris, task for product owner, speed test repeat.
+
+## L1038 — 2026-12-30 — Retest after a developer's round: icon words in a button's text, "Unassigned" with "Clocked lines only", and a test that stays Failed although its defect is closed
+- **A button "not found" by its exact name can carry an icon word in front** (`refresh Retry`): find it by a pattern that allows the word before it. My check said "no Retry button" about a page that had one; look at the picture before believing a "still not fixed".
+- **"Unassigned" ticked + "Clocked lines only" does not give an empty result, it empties the filter** ("No technicians"), and then the empty table comes before the 4,000 message by the requirements. For "empty report over the limit" tick only a labor rate without work ("Bear Tracks" in March 2026 at South Dallas + Fort Worth).
+- **Switch turned ON again:** a browser that remembers "off" (15 minutes for every switch) shows the error page once, the second opening shows the report. Turned OFF: error page at the first reload since v26.52.5-dba937e.
+- **Failed tests whose defect is closed** get their own line in `final/waiting.json` (who has it now); `make_final_csv.py` uses it before "Nikola - Developer".
+- `feature_defects.py` had two things called RETEST: "Waiting for our retest" printed the set of status names instead of the person. Look at the who column after the first ticket goes to Ready for QA.
+- `testing-tools/tms_case_text.py <ids>` prints a test's live words with step numbers; `tickets/pics_passed_dba937e.py` makes the pictures of the Passed comments. A whole round for one developer version: `final/retest.sh ALL 3`, post_run90, qa_pass_ticket, prefix sweep, page: 35 minutes.
+- In search words: retry button not found icon, retest all fixed tickets, unassigned clocked lines only empty, limit message before empty export, switch on again error page, failed test ticket closed, page shows set of status names.

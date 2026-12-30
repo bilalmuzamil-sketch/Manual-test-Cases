@@ -28,7 +28,7 @@ for i in items:
     if i.get('case_deleted') or ST.get(i['current_status']) == 'Skipped': continue
     m = re.match(r'^\s*((?:SV-\d+[,\s]*)+)-\s+', i['title']); tk = m.group(1).strip() if m else ''; t = i['title'][m.end():] if m else i['title']; at = str(r.get('created_at') or '')[:19]; new = bool(START and at and at >= START[:19]); s = ST.get(r.get('status')) if new else None; w = ''; hold = CASE.get(c, {}).get('site') == 'hold'; stg = CASE[c]['site'] == 'staging' if c in CASE else bool(re.search(r'on staging', i['section_name'], re.I))   # where it runs: read from its words (fetch.py)
     if s == 'Passed': st = 'Passed'
-    elif s == 'Failed': st, w = 'Failed', f'Nikola - Developer: Fixes the defect {tk}'
+    elif s == 'Failed': st, w = 'Failed', W.get(c) or f'Nikola - Developer: Fixes the defect {tk}'   # an entry in waiting.json says who has it once the defect is fixed
     elif s in ('Blocked', 'Retest'): st, w = 'Blocked', W.get(c, 'See the comment in the test run')
     elif c in W and W[c].startswith('PLANNED: '): st, w = 'Not run yet', W[c][9:]   # runs by itself on a later day; it stays in the people table with a name (QA lead 30 Dec 2026: "do not hide it I want everything to be trasparent")
     elif c in W: st, w = 'Waiting for a setting or an answer', W[c]
