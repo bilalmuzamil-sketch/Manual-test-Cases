@@ -1,0 +1,13 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-42a1b5e, 30 Dec 2026, 16:17 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: A technician only on a declined line of an invoiced work order can be deleted. → Passed
+- Step 1: The profile menu opens. Seen: the menu is open. → Verified (Screenshot 1)
+- Step 2: The Settings pages open. Seen: Settings is open at /administration/locations. → Verified (Screenshot 2)
+- Step 3: The Staff page opens on the Active tab. Seen: the Staff page; the open tab: Active(653). → Verified (Screenshot 3)
+- Step 4: You can type in Search. Seen: the cursor stands in the Search field. → Verified (Screenshot 4)
+- Step 5: TP-S4-67fb Ben is listed. Seen: TP-S4-67fb Ben is on the page. → Verified (Screenshot 5)
+- Step 6: The "Edit Staff Member" window opens. Seen: Edit Staff Member is open for TP-S4-67fb Ben. → Verified (Screenshot 6)
+- Step 7: Delete is not greyed out and has no tooltip. Seen: Delete is not greyed out; text beside it: none. → Verified (Screenshot 7)
+- Step 8: A confirmation asks "Are you sure you want to delete this staff member?". Seen: the confirmation: Confirmation close Are you sure you want to delete this staff member? Cancel Delete. → Verified (Screenshot 8)
+- Step 9: The window closes and TP-S4-67fb Ben is no longer on the Staff page. Seen: the window is closed; Search still says "TP-S4-67fb Ben" and lists nobody (step 5 listed TP-S4-67fb Ben with the same search); messages: none. → Verified (Screenshot 9)
+- Step 10: "TP-S4-67fb Line 2" still reads Declined, and it reads Unassigned instead of TP-S4-67fb Ben. Seen: line 2: 2 TP-S4-67fb Line 2 0.00 / 2.00 Declined $0 N/A $200 Labor Unassigned $200. → Verified (Screenshot 10)
+- The records of this run carry the letter "fb" after the number in their names (every run makes its own records). They are at the location "TP Main", work order S13755-21577.
