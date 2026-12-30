@@ -675,7 +675,8 @@
 
 ## L1030 — 2026-12-30 — Status page: one row per person with a number tablet and a pop-up that only its x closes; ticket and document links inside the texts
 - In the data (`final/waiting.json`, `closed.csv`, `make_final_csv.py`) write `SV-nnnnn` and `[Document name](https://…)`; the page's `rich()` makes them links. The page may write only inside `data-draw` elements, so the pop-up is its own element `data-draw="pop"` and its state is `window.btPop`; that is why it survives a redraw.
-- Prove it before saving: `build/testing-tools/status-page-draw-check.cjs` (tablet click, outside click, Esc, redraw, x). After saving read the page's own check document.
+- Prove it before saving: `build/testing-tools/status-page-popup-check.cjs` (in a frame as tall as the page: the pop-up is on the screen beside the number, stays on outside click, Esc and redraw, closes by x).
+- **Mistake of mine, same day:** the first pop-up used `position: fixed` and I checked it in a plain window; he saw it at the top of the page and had to scroll up. An artifact page stands in a frame as tall as its content: place a pop-up at the clicked element (absolute, inside `.bt`), no `vh` sizes alone, and check it in such a frame. After saving read the page's own check document.
 - Where: `build/technician-production-run/final/docs/index.json`. Rule 167.
 
 ## L1029 — 2026-12-30 — Checking "is it like this on Production too?" when Production has no such data: make it in an own company there; a question for Chris in three minutes; the speed test again
