@@ -618,3 +618,11 @@ Recall: numbers that aren't labor → SV-15203 (counts), SV-15330 (hours).
 - A customer without tax, a no-charge line and the portal copy are not run separately: round 38 showed that a ShopCoach line is stored the same as a hand-made one in every field, and these screens read only that.
 
 Next (round 44): same trades, longer and rougher wording from a phone (voice typing: "five hundred hour service", "one and a half hours", "two fifty hour PM"), numbers written as words for hours, quantities and sides. Prefixes used up to kt_; next ku_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 44 (30 December 2026; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
+Recall: hours each → line 445 ("2 hours each" for three jobs is right); SV-15252 (varying estimates, obsolete) is something else.
+- **Filed SV-15331 (functional, Joe):** "Replace 8 drive tires, 0.5 hours each." gives 0.5 h in total, not 4 h; 11 of 11 with each / apiece / per tire / a side in the first message (83714, 83716 to 83719, 83723 to 83725, 83727, 83729, 83731). Right as a second message (83726), for two jobs with "1 hour each" (83730) and with a total beside it (83728). Cause for the developer, not in the ticket: EACH_TIME_PATTERN in LineBuilderV2Assistant only thinks of "each job". Annotation check: 2 marks, clean.
+- Numbers as words: "one and a half hours", "two and a quarter hours", "six hours … half an hour", "four batteries", "eight drive tires" right (83709, 83711 quantity, 83712, 83713, 83715). "three quarters of an hour" is not used (83711). "forklift five hundred hour service" gives 5 filters (83708) = SV-15203 kind.
+- "… and also the horn" left out without a word, 1 of 4 (83710); right in 83720 to 83722. Noted.
+
+Next (round 45): other amounts per item or per side: quantities ("2 bolts per wheel", "a filter for each tank", "3 quarts per side" in the first message), prices left out; hours per axle; totals with "each" in the middle of a list of jobs. Prefixes used up to kw_; next kx_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
