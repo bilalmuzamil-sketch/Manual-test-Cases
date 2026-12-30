@@ -683,6 +683,7 @@
 - **"The same as before" with numbers:** with the card off the Totals row leaves out a closing zero (3.5), with it on two decimals (3.50), as the requirement says. Compare numbers, not text, and let the test say so.
 - **Asking a developer for flips:** scripts that wait by themselves, one message per round with everything in it, first check read-only that exactly the asked shops changed (`136-sw-state`). First answer after 6 hours in the night, second after one hour.
 - **Retest prepared before the fix arrives:** `technician-production-run/final/retest.sh <ticket>` repeats every Failed test of one ticket and prints only the lines that are not right; proved on the version WITHOUT the fix (it must show the faults there). Two lanes with the same user switch the location under each other: each lane gets its own user (`TP_AS`, `TP_AS_NAME`); a test that uses its technician up (10008840) needs its `made/` file moved away first.
+- **Waiting for a developer's tickets:** `testing-tools/watch_tickets.py` (tickets, Slack thread, site version) in the background; it ends when something changes and so wakes the session.
 - In search words: feature flag off reload blank page, organization features remembered in the browser, developer has to flip a switch.
 
 ## L1035 — 2026-12-30 — Before proposing new words for a test, look for a test that already does the same; a list that opens below the window only on its first opening
