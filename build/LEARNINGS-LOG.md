@@ -657,3 +657,8 @@
 - **Never write a new file into `e2e/cases/` without `ls` first:** 97.json was an old proposal file; mine is 96.json.
 - **`next_round.py 31 32 <version> [epoch]`** makes the next Ship To repeat from the last one.
 - In search words: server older than the page, version not deployed, credit memo two rates refused, could not calculate tax, GST PST, group rate QuickBooks.
+
+## L1027 — 2026-12-30 — Quick proof that the SERVER runs the new version: ask for an address that only the new code has; and a repeat of only the tests the new version touches
+- **Server version check without signing in:** `git diff <old> <new> -- api/src/OpenApi | grep '#\[Route'` gives an address that only the new version has, e.g. `/api/v1/inspections`. `curl https://api.staging.shopview.com/api/v1/inspections`: "Missing or invalid Authorization header" (401) = the new code runs; "was not found" (404) = the server is still old. The page's `app-version` alone proves nothing (L1026).
+- **Staging changed version in the middle of a repeat** (e27884c → 16c3ca9, 30 Dec 00:45 UTC): `look.py` shows it under "versions". Then: `git log --merges` + `git diff --stat` between the two, choose the groups of `lists.json` that it touches, `next_round.py 32 33 16c3ca9`, take the tests out of groups AND lanes that already ran on the new version, run with `ONLY="…"`.
+- In search words: which version does the server run, staging deployed during run, version changed mid run, api route exists check.
