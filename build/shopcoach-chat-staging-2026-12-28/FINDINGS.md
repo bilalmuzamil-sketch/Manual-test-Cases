@@ -570,3 +570,12 @@ Recall: two tabs, lost Add, completed order → already passed on 28 December (l
 - Noted, not filed: on a work order that is Complete with no lines at all, opening the chat by its link shows the New Line window on top of the chat (83508). Nobody completes an empty order.
 
 Next (round 38): Story and "AI Analyze" on lines that came from a plan (parts, hours, two lines) on this version; ShopCoach lines on the printed estimate, the invoice and the portal; canned line with the same name as a planned job; inspection findings as a source. Prefixes used up to kc_; next kd_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 38 (30 December 2026; app v26.52.5-e27884c, ShopCoach develop af3b06e)
+Recall: printed estimate, part number → SV-15107 (known), round 20 (stock parts by number right).
+- No new bug. A line added by ShopCoach is stored the same as one typed by hand in New Line, every field compared (labor type HD Fleet Rate, rate, hours, status, totals; 83509). A part without a number too. Both show "$299.9" (the missing zero is not a ShopCoach fault).
+- A part number written in the message goes into the part's name, no number and no price (83543); by hand the same number gives cost 629.78 and price 724.25 = SV-15107, not filed again.
+- Schedule: a technician booked for the whole work order gets the ShopCoach lines that are approved on Add, not the others; they join when approved later (83543: 2 of 3 joined, the mirrors after Approve). The booking keeps its length, by design of that feature (it adds the line, not the time).
+- Useful: booking by request: `POST /api/schedule/shifts` with `coverage: "whole_work_order"`, `departmentId: null` when `staffId` is set; board needs from/to as UTC times.
+
+Next (round 39): portal copy of an estimate with ShopCoach lines (approve or decline there, then ask again in the chat); a customer with their own fees and tax exemption; an internal / no-charge work order; canned line with the same name as a planned job. Prefixes used up to kd_; next ke_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.

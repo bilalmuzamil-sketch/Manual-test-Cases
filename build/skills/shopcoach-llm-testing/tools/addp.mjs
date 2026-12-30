@@ -1,0 +1,7 @@
+import {start} from '../q/ql.mjs'; const s=await start('st',{dpr:1,vp:{width:1440,height:950},tag:'life'}); const W=ms=>new Promise(r=>setTimeout(r,ms));
+const o=await s.tab(s.W.kc_g.id,false); const p=o.p,T=o.T; p.on('response',async r=>{if(r.request().method()=='POST'&&/part/.test(r.url())&&/api\.staging/.test(r.url()))console.log(r.status(),r.url().replace(/.*\/api/,''),(r.request().postData()||'').slice(0,600))});
+await p.waitForTimeout(1200); await T('button_add_part').nth(2).click(); await W(1500); const f=await p.evaluate(()=>[...document.querySelectorAll('input,textarea')].filter(e=>e.offsetParent).map(e=>(e.dataset.testId||e.closest('[data-test-id]')?.dataset.testId||'?')+' | '+(e.placeholder||e.getAttribute('aria-label')||'')+' | '+e.value)); console.log(f); await p.screenshot({path:'addp1.png'});
+const I=k=>T(k).evaluate(e=>e.tagName).then(g=>g=='INPUT'?T(k):T(k).locator('input'));
+if(process.argv[2]=='plain'){ await (await I('input_inline_part_description')).fill('Starter assembly'); await (await I('input_inline_part_quantity')).fill('1'); }
+else { await (await I('select_inline_part_number')).click(); await p.keyboard.type('2-90123-210-0'); await W(2500); await p.locator('.q-menu').getByText('2-90123-210-0').first().click(); await W(1200); await (await I('input_inline_part_quantity')).fill('1'); }
+await W(500); await p.screenshot({path:'addp2.png'}); await p.getByRole('button',{name:/^Save$/}).last().click(); await W(4000); await p.screenshot({path:'addp3.png'}); process.exit(0)
