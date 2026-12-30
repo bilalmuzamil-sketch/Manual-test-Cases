@@ -1145,3 +1145,41 @@ Step 14:
  - Now that it is saved, "ST-V43-16 Aspen Yard" is listed first, then "ST-V43-16 Birch Yard" and "ST-V43-16 Cedar Yard".
 Last checked against build v26.52.3-bf6f0e9 (QA site sv13755) on 12/28/2026.
 AUTOMATION: READY
+
+### item 864123 · case 10008853 · On a slow computer the Ship To list still shows every saved address
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
+ - Use the Chrome browser on a computer.
+ - Have a customer with two saved Ship To addresses (for example "Lake Yard" and "River Yard").
+ - Have an Estimate work order for this customer whose Ship To is the first of the two addresses, A to Z.
+ - Have an Estimate part sale for this customer whose Ship To is the same address.
+STEPS:
+- Open the work order (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X.
+ - Press F12, click "Console", paste this line and press Enter: const r = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => setTimeout(() => r(f), 600); If Chrome refuses to paste, type allow pasting, press Enter and paste again.
+ - Click the "Ship To" field on the Customer card and wait 4 seconds.
+ - Press Escape and click the "Ship To" field again.
+ - Open the part sale (type its number in the search box and click its row), then press F5. If an "Add Part" window opens by itself, close it with its X.
+ - Paste the line of step 2 into the Console again and press Enter.
+ - Click the "Ship To" field on the Customer card and wait 4 seconds.
+EXPECTED:
+Step 1:
+ - The work order opens.
+ - Ship To on the Customer card shows the first address.
+Step 2:
+ - The line is accepted without a red error.
+ - Until the page is loaded again, the browser is as slow as on a very busy computer.
+Step 3:
+ - The first row is the customer with "This customer" under it.
+ - Both saved addresses are listed under it, A to Z.
+ - "Add Address" is the last row.
+Step 4:
+ - The same rows show.
+Step 5:
+ - The part sale opens.
+ - Ship To on the Customer card shows the first address.
+Step 6:
+ - The line is accepted without a red error.
+Step 7:
+ - Both saved addresses are listed, A to Z, and "Add Address" is the last row.
+Last checked against build v26.52.5-16c3ca9 (QA site sv15283) on 12/30/2026.
+AUTOMATION: READY
