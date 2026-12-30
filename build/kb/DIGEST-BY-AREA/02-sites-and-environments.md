@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/SITE-FACTS.md (read before any probe, Rule 156) · playbook §B. Environment / location · playbook §K. PRODUCTION access · playbook "CREATING A SECOND ORGANISATION ON A QA BRANCH" · playbook "HOW SHOPVIEW WORKS ON v26.50.x" · build/PROD-VS-STAGING-COMPARE-METHOD.md
 
-## Facts (53)
+## Facts (54)
 
+- Checking "is it like this on Production too?" when Production has no such data: make it in an own company there; a question for Chris in three minutes; the speed test again · The "Change Location" list cannot be read to its end by scrolling in a script (it stops at 45 names). (L1029 · 2026-12-30)
 - Quick proof that the SERVER runs the new version: ask for an address that only the new code has; and a repeat of only the tests the new version touches · In search words: which version does the server run, staging deployed during run, version changed mid run, api route exists check. (L1027 · 2026-12-30)
 - Staging's page showed the new version while its server still ran older code; how to prove which one runs · post.sh auto-loop keeps its lock while it sleeps: judge scripts are run directly, and to post something else first stop the loop AND its sleeping child. (L1026 · 2026-12-29)
 - Technician Production final run live: the site changed twice while it ran, a switched-off card looked like failures, and the script faults the first hour showed · Names must be long enough to be cut: a technician row may use the empty cells beside it, so about 100 characters are needed; the location must be a long one too. (L1024 · 2026-12-29)

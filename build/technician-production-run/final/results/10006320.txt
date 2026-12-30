@@ -1,0 +1,11 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026, 04:19 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Expand all on a year opens every technician within 1 second. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 2)
+- Step 3: The Date panel opens. Seen: the panel is open. → Verified (Screenshot 3)
+- Step 4: The report shows last year. Seen: Date: Last year; Totals 20002.57 hours, $5,386,019.78. → Verified (Screenshot 4)
+- Step 5: Every technician opens within 1 second of the click. Seen: every technician on the screen is open 0.03 seconds after the click, all 22 rows after 0.16 seconds (Screenshots 6, 7 and 8). → Verified (Screenshot 5)
+- Step 5: A loading indicator shows under each technician until its lines arrive. Seen: right after the click a loading sign stands under each technician; when it goes the lines stand there. → Verified (Screenshot 5)
+- Note: How it was measured (agreed with Bilal on 27 Dec 2026): a script inside the page took the time from the click until every technician on the screen was open. Three rounds, each on a fresh page: 0.032, 0.030 and 0.031 seconds (Screenshot 8).
+- Note: The browser's own film of the screen shows the same: before the click, 0.04 seconds after it with every technician on the screen open, and 4.31 seconds after it with the lines (Screenshot 6).
+- Note: In a very tall window, where all 22 rows fit on the screen, every row is open in the film's picture 0.16 seconds after the click (Screenshot 7).

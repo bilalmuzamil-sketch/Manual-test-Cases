@@ -672,3 +672,11 @@
 - **A test that marks its own line Complete cannot run a second time on the same records:** move `made/<id>.json` away first (10008406).
 - **New-shop tests** (10006205, 10008407, 10006198) run in the shops TP-S0-1, -6 and -3 with `tests/132-sw-run.spec.ts`; no further shop is needed.
 - In search words: Unknown location, location missing from the list, more than 100 locations, Fort Worth not in the list, run hangs after sign in, lines still loading.
+
+## L1029 — 2026-12-30 — Checking "is it like this on Production too?" when Production has no such data: make it in an own company there; a question for Chris in three minutes; the speed test again
+- **Own company on Production:** never fill the shared test company. `technician-production-run/prod_locations.py make 102` signs in with /tmp/shopview/prod-neworg.json and made 102 locations in under a minute; `/tmp/claude-0/tp/prodloc.sh <spec>` runs a browser script there (specs 155 to 158).
+- **The "Change Location" list** cannot be read to its end by scrolling in a script (it stops at 45 names). Say what the server gives instead: `/api/staff/my-workplaces`.
+- **A question for Chris on Technician Production:** page https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci (slug 5d81d96b-fbf6-42c3-a627-fcb5cda2f427), read `questions`, highest `n` + 1, `set questions/qNN` in the same shape, then the DM with the number and the link (`slack_as_him.py send U0ATN28NV71`). Question 47 = a technician on a declined line.
+- **A task for the Product Owner** (not a defect): `tickets/locations-100/file.py`: type Task, Product Area "Platform Features", nobody assigned, the question with his mention at the end, not posted in the defects thread.
+- **Speed test 10006320 again:** `100-final` for the five steps, `49-speed-film` ROUNDS=3, then VH=2700 ROUNDS=1, `evidence-10006320/compose_1230.py`, `final/extra_pics.json` + `final/extra_notes.json`; about five minutes.
+- In search words: same on production no data, own organization on production, add question for Chris, task for product owner, speed test repeat.

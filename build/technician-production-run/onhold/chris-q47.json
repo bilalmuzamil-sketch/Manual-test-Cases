@@ -1,0 +1,36 @@
+{
+ "n": 47,
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 4 (How a line is credited)",
+ "title": "Can a technician be deleted when their only line on a finished work order was declined?",
+ "stem": "A work order has two lines. Ana did the first one. Ben is on the second one, and the customer declined it. Nobody clocked into Ben's line. The work order is Complete or Invoiced. Someone then opens Ben in Settings → Staff. Is Delete greyed out for Ben, or can Ben be deleted?",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "Greyed out. Every line of a Complete, Invoiced or Paid work order is finished work, a declined line too, so Ben can only be deactivated.",
+   "why": "This is what S4-E5 says as it is written. After a delete, the declined line of the finished work order reads Unassigned, and nobody can see any more that it was Ben's."
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "Ben can be deleted. A declined line is no finished work, because it never counts in the report.",
+   "why": ""
+  },
+  {
+   "k": "d",
+   "rec": false,
+   "t": "Something else (please say).",
+   "why": ""
+  }
+ ],
+ "context": "S4-E5: \"Finished work is a line the technician is assigned to right now that is Complete, or whose work order is Complete, Invoiced or Paid.\" It does not mention declined lines. S3-N1: \"A declined line never counts on either tab: no hours, no clocked time, no labor and no parts, even on an invoiced work order and even when someone clocked it.\" On the test site (v26.52.5-6d91f64, 30 Dec) Ben can be deleted, and the declined line then reads Unassigned. Two tests wait for this answer. The rule is new, so production has nothing to compare with.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v47)",
+ "pictures": [],
+ "held_cases": [
+  "10008832",
+  "10008833"
+ ],
+ "held_keys": [],
+ "waiting": 2
+}
