@@ -90,3 +90,10 @@ Scripts are in scripts/ (sign-ins read from /tmp, none stored); raw readings in 
 - Comments 85303 (what passed) and 85304 (still to be fixed, tags Sinisa Nogic). Ticket moved to Rejected from Testing; no label.
 - Pre-post gate: QA build unchanged, ticket TESTING QA with 84846 as newest comment, all five pictures viewed, both comments read back.
 - Open question for the QA lead: raise the order PDF total (item-order-pdf-ASK-FIRST.txt) or not.
+
+## Follow-up filed: SV-15359 (30 Dec 2026, 11:30 UTC, on the QA lead's yes)
+"Purchase order PDF: Order Total is a few cents off the parts listed above it". Bug, Medium, Parts, no parent (SV-8736 has none), Relates SV-8736, QA assignee Mudassir Qamar (QA lead's word), no developer assigned.
+- Searched first (order total + PDF, purchase order PDF, PO rounding, all statuses): no ticket.
+- Steps walked on Production v26.53.0-ca1966b. PDFs read: S2-2326 2,288.64 against 2,288.65; S2-2332 30.02 / 30.03; S2-2333 30.01 / 30.00; S2-2337 120.05 / 120.00 (12 parts left). QA site: picture 05.
+- Pictures: 3 marks, 3 crops viewed, clean. Read back: headings, 6 steps, 2 pictures, table, link, QA assignee. Not checked: the emailed PDF.
+- Learning check: path to the order PDF added to the playbook (§BT).

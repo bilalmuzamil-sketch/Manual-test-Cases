@@ -1,0 +1,47 @@
+Found while testing [SV-8736|https://shopview.atlassian.net/browse/SV-8736]
+
+h3. Summary
+
+The PDF of a purchase order prints an Order Total that doesn't match the parts listed above it. It can be a few cents too low or too high. The Purchase Orders list shows the right amount for the same order.
+
+*Where it happens:* Reproducible on production, and also on the QA environment it was found on: [https://sv8736.qa.shopview.com|https://sv8736.qa.shopview.com/].
+
+h3. Steps to reproduce
+
+Open production: [https://app.shopview.com|https://app.shopview.com/] (Admin, location Trucks Hill 2).
+
+# In the top menu, click *Parts*.
+# In the menu on the left, click *Purchase Orders*.
+# Find order *S2-2326*. Its *Total Cost* is $2,288.65.
+# Click that row to open the order.
+# To the right of the vendor name *ZZ 8736 Vendor A*, click the first small blue icon (an arrow pointing down). A PDF is downloaded:
+!01-where-to-click-hd.png|width=952,height=476!
+# Open the PDF and look at *Order Total* at the bottom right. It says $2,288.64:
+!02-order-total-1-cent-off-hd.png|width=702,height=530!
+
+*Fastest way to see it:* open [order S2-2326|https://app.shopview.com/order/176102df-2068-4059-828c-e496711db46b], click the same blue icon and look at *Order Total* in the PDF.
+
+To make a new one, order 2 or more parts from one vendor with costs that have more than 2 decimals, for example 10.00444, 10.00333 and 10.00222.
+
+h3. Expected behaviour
+
+Order Total is the sum of the part totals printed above it, the same as Total Cost in the Purchase Orders list. For this order that is $2,288.65.
+
+*Where this comes from:*
+
+* [SV-8736|https://shopview.atlassian.net/browse/SV-8736], Expected: _"One consistent rounding method should be used for the PO aggregate across all surfaces."_
+* Milos Vasic in the same ticket, 25 December 2026: _"Round each extended line total to cents before summing."_ He named the two receive screens and the list. He didn't name the PDF.
+
+h3. Current behaviour
+
+The PDF adds up the costs with all their decimals and rounds only at the end. All 4 orders I tried were wrong:
+
+||Order||Parts on the PDF add up to||Order Total on the PDF||Difference||
+|S2-2326|$2,288.65|$2,288.64|1 cent too low|
+|S2-2332|$30.03|$30.02|1 cent too low|
+|S2-2333|$30.00|$30.01|1 cent too high|
+|S2-2337 (12 parts still to receive)|$120.00|$120.05|5 cents too high|
+
+*In the code:* the total adds the full costs and rounds once at the end ([here|https://github.com/ShopView/shopview/blob/3227785b7176895b17464858694ec5eb51d96960/api/src/Inventory/Orders/Application/Pdf/PurchaseOrderPdfQueryHandler.php#L48-L57]). The fix for SV-8736 (PR 5340) doesn't change this file.
+
+Production v26.53.0-ca1966b, Chrome on a desktop, 30 December 2026. Not checked: the PDF sent with the email icon.
