@@ -12,6 +12,7 @@ def tz(q): return {'MAIN': Z['main'], 'NIGHT': Z['night']}.get(q['tz'], q['tz'])
 def cmd(q):
     e = f"export TP_ROUND={RD} TP_TZ={tz(q)} TP_IDS={','.join(q['ids'])} BT_WORKPLACE='{Z['nightloc'] if q['tz'] == 'NIGHT' else q['at']}'" + (f" TP_FORCE='{Z['nightloc']}'" if q['tz'] == 'NIGHT' else ''); L = f"'{os.environ.get('TP_LANE', H + '/lane.sh')}'"; T = 'tests/100-final.spec.ts'; m = q['mode']; n = q['name']
     if q.get('as'): e += f" TP_AS='TP Main' TP_AS_NAME='TP R {n} {time.strftime('%H%M', time.gmtime())}' BT_WORKPLACE='TP Main'"; q = {**q, 'make': 0}   # 30 Dec 2026: the site's admin sees only 100 of 112 locations, so the group gets its own administrator
+    if q.get('force'): e += f" TP_FORCE='{q['force']}'"   # another standing location in place of one the admin's list of 100 leaves out
     mk = f"TP_MAKE=1 {L} {n}.make {T}; sleep 31; " if q.get('make') else ''
     if m == 'day-1': return f"{e}; for i in 1 2; do TP_DAY=-1 TP_MAKE=1 {L} {n}.make {T}; done"   # the second time only what the first did not make
     if m == 'day0': return f"{e}; TP_DAY=0 TP_MAKE=1 {L} {n}.make {T}; sleep 31; {L} {n} {T}"
