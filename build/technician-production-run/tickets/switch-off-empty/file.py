@@ -1,0 +1,14 @@
+"""file.py — the Story Defect "empty page instead of the error page on the first reload after the report was switched off" (30 Dec 2026, tests 10008803 and 10008809)"""
+import os, sys; H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H+'/..'); from lib import *
+PRD='https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552'; ST='https://sv13755.qa.shopview.com/reports/technician-production'
+def doc(fig): return {'type':'doc','version':1,'content':[HD('Description'),
+ P(B('What the PRD requires:'),' with the report\'s switch off for a shop, the report\'s link opens ',B('the app\'s error page'),'.'),
+ P(B('What happens instead:'),' the first time, the link opens an ',B('empty page'),'. Only the second reload shows the error page.'),
+ P('For example:'),UL(LI(P('A manager has Technician Production open. ShopView turns the report off for the shop. The manager reloads the page: the list of reports is there, without Technician Production, and the rest of the page is empty.')),LI(P('It stays empty, there is no message and no button. It was still empty after 30 seconds.')),LI(P('Reloaded once more, the app\'s error page shows with ',B('Back To Work Orders'),'.'))),
+ P('It happens to a user whose browser still remembers that the report is on, so to everyone who used the report before it was turned off.'),
+ HD('Steps to Reproduce'),OL(LI(P('Use a shop with the ',B('Technician Production'),' switch on. Sign in as Admin and open ',B('Reports'),' > ',B('Technician Production'),'.')),LI(P('Leave the report open and turn the switch off for this shop (ShopView does this, the shop has no setting for it).')),LI(P('Reload the page.'),UL(LI(P('The page beside the list of reports is empty.')))),LI(P('Reload the page again.'),UL(LI(P('The app\'s error page shows.'))))),
+ P(B('Actual Result:'),' an empty page the first time.'),P(B('Expected Result:'),' the app\'s error page the first time.'),
+ HD('Screenshots')]+([fig] if fig else [])+[HD('Environment'),P('Test site: ',A(ST,ST),' (build v26.52.5-6d91f64), organizations TP-S0-2 Organization and TP-S0-8 Organization, seen 30 Dec 2026 in both (2 of 2).'),P('The report and its switch are not on Staging or Production yet.'),
+ HD('Sources'),UL(LI(P(B('Technician Production Report PRD, version 47, S0-R2'),' (',A('Confluence page 1042710552',PRD),', read 30 Dec 2026): ',I('"With the report\'s switch off, Technician Production is not in the Reports menu, the other reports keep their order from before this release, the report\'s link opens the app\'s error page, and its data and exports are refused."')))),
+ HD('Test case'),P(A('https://tms.shopview.com/cases/10008803','https://tms.shopview.com/cases/10008803')),P(A('https://tms.shopview.com/cases/10008809','https://tms.shopview.com/cases/10008809'))]}
+if __name__=='__main__': file(H,doc,'empty-page.png','Story Defect',parent='SV-13754')

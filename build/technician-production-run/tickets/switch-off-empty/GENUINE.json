@@ -1,0 +1,86 @@
+{
+ "claim": "When the report's switch is turned off for a shop, the first reload of the report by a user who had it open shows an empty page; only the second reload shows the app's error page.",
+ "title": "Technician Production - Empty Page Shows Instead of the Error Page the First Time the Report Is Reloaded After It Was Switched Off",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "switch",
+    "value": "turned off by the developer for the whole shop while the report was open; the shop's own list of features read as off before the reload",
+    "why_it_could_cause_this": "a switch only changed in my browser would prove nothing"
+   },
+   {
+    "setting": "waiting time",
+    "value": "30 seconds after the reload, still empty",
+    "why_it_could_cause_this": "a slow page looks empty at first"
+   }
+  ],
+  "what_would_make_this_my_fault": "the picture taken before the page had loaded",
+  "how_ruled_out": "30 seconds of waiting, the list of reports was complete, and the next reload of the same page in the same browser showed the error page in 30 seconds or less",
+  "finding_gate": "n/a: positive control in both shops (second reload shows the error page)"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-30",
+  "result": "not_on_production",
+  "evidence": "Production and Staging have no Technician Production report",
+  "not_on_production_reason": "the report and its switch are new and not released"
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Technician Production Report PRD, Confluence page 1042710552",
+   "version": "47",
+   "section": "Story 0, S0-R2",
+   "read_on": "2026-12-30",
+   "quote": "With the report's switch off, Technician Production is not in the Reports menu, the other reports keep their order from before this release, the report's link opens the app's error page, and its data and exports are refused."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "thread with the developer about the switches, 29 and 30 Dec: he says the app keeps the switches from the sign-in (29 Dec 21:54, about the card that did not show yet); nothing says an empty page is accepted",
+  "jira_search": "text blank page / empty page / white page since 60 days, feature flag with error page or blank: 80 titles read, none about it",
+  "newest_po_statements": "PRD version 47 of 29 Dec 2026, read live 30 Dec, keeps the sentence",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "the same address reloaded a second time: the app's error page",
+   "the report's own rule in the site's code: with the switch off it is meant to go to the error page; it does not ask again when the browser remembers the switch as on"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 2,
+  "build": "v26.52.5-6d91f64",
+  "last_reproduced_at": "2026-12-30T10:57:00+00:00",
+  "evidence": "test 10008803 in TP-S0-2 Organization and test 10008809 in TP-S0-8 Organization; the same in two rehearsals in the night"
+ },
+ "C6_duplicate": {
+  "jql": "project=SV AND created>=-60d AND (text ~ \"blank page\" OR text ~ \"empty page\" OR text ~ \"white page\"); project=SV AND text ~ \"feature flag\" AND (text ~ \"error page\" OR text ~ blank)",
+  "results_read": 80,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13754",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the page lets the user in because the browser remembers the switch, then takes the report away and puts nothing in its place"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "a user of a shop whose report is turned off reloads or opens a saved link"
+ },
+ "C10_tolerance": {
+  "agreed_tolerance": "none found",
+  "inside_it": false
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "the switch is on the site since v26.52.5-472a6b0"
+ },
+ "C12_passed_on_qa_before": {
+  "passed_before": false,
+  "which_result": "none: tests 10008803 and 10008809 had no result before 30 Dec 2026, they waited for the switch"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "case": "10008803",
+ "status": 5,
+ "defects": "SV-15358",
+ "lines": [
+  "**Failed at step 6** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026.",
+  "**Fails against:** Technician Production Report PRD, version 47, S0-R2: \"With the report's switch off, Technician Production is not in the Reports menu, the other reports keep their order from before this release, the report's link opens the app's error page, and its data and exports are refused.\"",
+  "- What to set up: a shop with Technician Production turned on (here TP-S0-2 Organization). Open the report and leave it open.",
+  "- What to do: ShopView turns the report off for the shop. Then reload the page.",
+  "- **Step 6: the page beside the list of reports is empty. There is no report, no message and no button. It was still empty after 30 seconds.** (Screenshot 1)",
+  "- **Step 6, reloaded a second time: now the app's error page shows. It should show the first time.** (Screenshot 2)",
+  "- It was the same in a second shop (TP-S0-8 Organization, test 10008809).",
+  "- What to do next: nothing new to report. Run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-15358"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/tp/final/final1/out/sw-c-095516/sw-10008803/step-6.png",
+   "title": "Step 6 · After the first reload",
+   "marks": [
+    "520,120,2840,1840:bad:Empty. The app's error page should show here"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/tp/final/final1/out/sw-c-095516/sw-10008803/step-6-second-reload.png",
+   "title": "Step 6 · After the second reload",
+   "marks": [
+    "1180,980,1000,360:good:The app's error page, only now"
+   ]
+  }
+ ]
+}

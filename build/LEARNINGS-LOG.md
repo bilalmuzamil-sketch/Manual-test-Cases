@@ -673,6 +673,15 @@
 - **New-shop tests** (10006205, 10008407, 10006198) run in the shops TP-S0-1, -6 and -3 with `tests/132-sw-run.spec.ts`; no further shop is needed.
 - In search words: Unknown location, location missing from the list, more than 100 locations, Fort Worth not in the list, run hangs after sign in, lines still loading.
 
+## L1036 — 2026-12-30 — Switch tests with the developer: an on/off switch turned off while the page is open gives an empty page once (SV-15358); how to read the cause in the site's code
+**Tags:** #technician-production #switch #feature-flag #empty-page #error-page #developer-flip
+- **What happens:** the browser remembers the shop's switches. The page asks "is it on?" from that memory and lets the user in, then the fresh list arrives, the report is taken away and nothing stands in its place. Second reload: error page. Seen in two shops and in two rehearsals before.
+- **Read the reason in a minute:** the start page names `/js/index.<hash>.js`; in it look for the route name and its `beforeEnter` function (`organizationHasFeature`).
+- **The message "This report is too large to export" also shows when the switch is off:** it is the app's general message for a refused download, not a fault of the switch.
+- **"The same as before" with numbers:** with the card off the Totals row leaves out a closing zero (3.5), with it on two decimals (3.50), as the requirement says. Compare numbers, not text, and let the test say so.
+- **Asking a developer for flips:** scripts that wait by themselves, one message per round with everything in it, first check read-only that exactly the asked shops changed (`136-sw-state`). First answer after 6 hours in the night, second after one hour.
+- In search words: feature flag off reload blank page, organization features remembered in the browser, developer has to flip a switch.
+
 ## L1035 — 2026-12-30 — Before proposing new words for a test, look for a test that already does the same; a list that opens below the window only on its first opening
 **Tags:** #case-edit #duplicate #new-words #long-list #production-compare #ship-to
 - **Mistake of mine:** I proposed to rewrite 10005635 as a by-hand test (address deleted in a second tab) and he said yes. 10007808 has done exactly that since December. **Before showing him new words or a new test: search the whole library and run for the same action and the same message** (here: grep the case texts for "was not found", "second tab"), and name the nearest existing test in the question. When it comes out after his yes: do not write it, tell him the same hour.
