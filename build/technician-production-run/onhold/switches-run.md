@@ -53,6 +53,14 @@ Send message 2 when `waiting-10008803`, `waiting-10008809` and `waiting-10008810
 
 ## Good to know
 
+- **Read both switches of all ten shops at any time (changes nothing):** `TP_ROUND=swtest final/lane.sh sw-state tests/136-sw-state.spec.ts`, about two minutes; result in the log under `/tmp/claude-0/tp/final/swtest/logs/`.
+
 - Results: `/tmp/claude-0/tp/final/final1/out/<group>/sw-<test>/` (result.json, step-n.png). Sign-ins of the shops: `/tmp/qa-cookies/tp-s0-<n>.json` (never in the repository); a fresh site cookie in `/tmp/qa-cookies/sv13755-sso.txt` is taken at each start, so a script that waits past the cookie's end must be started again.
 - Making a shop again: `SW=<n> final/lane.sh sw-make tests/130-sw-make.spec.ts`, records: `SW=<n> final/lane.sh sw-data tests/131-sw-data.spec.ts` (both skip what is there; notes in `/tmp/claude-0/tp/sw/<n>/made.json`).
 - "Control" for 10008803 step 5 (no file downloads): 10008804 downloads the same file with the switch on.
+
+## What to look at when the developer has flipped
+
+- **10008803 step 6 and 10008809 step 5 will probably differ:** in rehearsals (the switch changed in my own browser only) one reload after the switch goes off gave an empty page beside the list of reports, and only a second reload gave the error page. The scripts wait 30 seconds, take the picture and then note what a second reload shows (`step-<n>-second-reload.png`).
+- **10008805 step 2 cannot come true as written** (Escape closes nothing on a desktop window): it is marked for a look, not as a fault of the product.
+- **A rehearsal without the developer:** `TP_ROUND=swtest FAKE=1 TP_IDS=<test> final/lane.sh sw-fake tests/132-sw-run.spec.ts` changes the switch answer in this browser only; the server still refuses the figures. Never a result, and kept out of the round's folder.

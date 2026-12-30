@@ -1,0 +1,96 @@
+{
+ "10008802": {
+  "verdict": "not run",
+  "group": "",
+  "version": "v26.52.5-6d91f64",
+  "judged": {},
+  "note": "Shop ready, both switches off. Waits for the developer (message 1). Step 1 rehearsed: Technician Production is not in the list.",
+  "words": ""
+ },
+ "10008803": {
+  "verdict": "not run",
+  "group": "",
+  "version": "v26.52.5-6d91f64",
+  "judged": {},
+  "note": "Shop ready (work order ST1-2, 1.50 hours, line Complete). Waits for the developer (messages 1 and 2). Expect a difference at step 6: in three rehearsals (shops TP-S0-1, TP-S0-2, TP-S0-8; the switch answer changed in my own browser only, not a result) one reload after the switch goes off gave an EMPTY page beside the list of reports for as long as I waited (45 seconds), not the error page; only a second reload gave the error page. Pictures: /tmp/claude-0/tp/sw/1/w-b-off-reload-45s.png and w-b-second-reload-3s.png. To be confirmed with the real switch; the script waits 30 seconds, takes the picture, then notes what a second reload shows.",
+  "words": "After the sentence that makes the first location, add: 'In Settings → Staff, on your own row, click the pencil icon, choose \"TP-S0-2 Location\" in Location, turn Time Clock on and click \"Save & Close\". ShopView then signs you out: sign in again as the same administrator.' Without it the list Select Staff in Timesheet Activities → New is empty (\"No results\") and the clock record cannot be made; seen in this shop and proved the other way round: with Time Clock on (no department needed) the administrator is offered. Pictures: /tmp/claude-0/tp/sw/2/q-list-as-the-test-says.png and q-list-with-time-clock-only.png."
+ },
+ "10008804": {
+  "verdict": "not run",
+  "group": "",
+  "version": "v26.52.5-6d91f64",
+  "judged": {},
+  "note": "Shop ready. Waits for the developer (message 1).",
+  "words": ""
+ },
+ "10008805": {
+  "verdict": "not run",
+  "group": "",
+  "version": "v26.52.5-6d91f64",
+  "judged": {},
+  "note": "Shop ready. Waits for the developer (message 1). Step 2 cannot come true as written, see words.",
+  "words": "Step 2 'Press Escape.' with 'The menu closes.': on a desktop window Reports opens no menu that can close; it opens the Timesheet Activities page with the list of reports on the left, and Escape changes nothing (tried twice, pictures /tmp/claude-0/tp/final/swtest/out/sw-off-*/sw-10008805/step-1.png and step-2.png). Proposal: take step 2 and its expected line out; step 3 works from that page as it is."
+ },
+ "10008806": {
+  "verdict": "not run",
+  "group": "",
+  "version": "v26.52.5-6d91f64",
+  "judged": {},
+  "note": "Prepared: clocked in on 30 Dec 2026 at 03:13:52 UTC with Clock In in the top bar, still running. Clock out not before 31 Dec 03:15 UTC and run before midnight UTC of 31 Dec (step 4 picks This month). See prepared-switches.json.",
+  "words": "The line must have the tester as its technician: without that, Clock In says 'You are not currently assigned to any Work Orders or Departments that you can clock into' (seen in shop TP-S0-7, picture /tmp/claude-0/tp/sw/7/n-clockin-unassigned.png). Proposal in the last precondition: 'one approved line, \"TP-S0-5 Line 1\", with yourself as its technician. You clocked into it yesterday with Clock In in the top bar (choose the work order, then click Start on the line) …'"
+ },
+ "10008807": {
+  "verdict": "match",
+  "group": "sw-run807-031801",
+  "version": "v26.52.5-6d91f64",
+  "judged": {
+   "5.1": "30 rows loaded, Total Hours in the Totals row reads 3",
+   "6.1": "60 rows loaded, Total Hours in the Totals row reads 6 (60 records of 0.10 hours)"
+  },
+  "note": "The sum is right; with the summary card off the Totals row leaves out the zeros after the point: 3 and 6, not 3.00 and 6.00 (Timesheet Activities shows its WO Hours and Internal Hours totals the same way). The test names 6.00 only as an example of the amount, so I call it a match; decide if the exact look counts.",
+  "words": "Step 6: '(6.00 in the example)' → '(6 in the example)', because the Totals row shows no zeros after the point while the card is off."
+ },
+ "10008808": {
+  "verdict": "not run",
+  "group": "",
+  "version": "v26.52.5-6d91f64",
+  "judged": {},
+  "note": "Shop ready with five records (three on the work order, two shop time). Waits for the developer (message 1). Steps 1 to 5 rehearsed: they come true.",
+  "words": ""
+ },
+ "10008809": {
+  "verdict": "not run",
+  "group": "",
+  "version": "v26.52.5-6d91f64",
+  "judged": {},
+  "note": "Shop ready. Waits for the developer (messages 1, 2 and 3). Expect a difference at step 5: in three rehearsals (shops TP-S0-1, TP-S0-2, TP-S0-8; the switch answer changed in my own browser only, not a result) one reload after the switch goes off gave an EMPTY page beside the list of reports for as long as I waited (45 seconds), not the error page; only a second reload gave the error page. Pictures: /tmp/claude-0/tp/sw/1/w-b-off-reload-45s.png and w-b-second-reload-3s.png. To be confirmed with the real switch; the script waits 30 seconds, takes the picture, then notes what a second reload shows.",
+  "words": "After the sentence that makes the first location, add: 'In Settings → Staff, on your own row, click the pencil icon, choose \"TP-S0-8 Location\" in Location, turn Time Clock on and click \"Save & Close\". ShopView then signs you out: sign in again as the same administrator.' Without it the list Select Staff in Timesheet Activities → New is empty (\"No results\") and the clock record cannot be made; seen in this shop and proved the other way round: with Time Clock on (no department needed) the administrator is offered. Pictures: /tmp/claude-0/tp/sw/8/q-list-as-the-test-says.png and q-list-with-time-clock-only.png."
+ },
+ "10008810": {
+  "verdict": "not run",
+  "group": "",
+  "version": "v26.52.5-6d91f64",
+  "judged": {},
+  "note": "Shop ready. Waits for the developer (messages 1, 2 and 3).",
+  "words": ""
+ },
+ "10008811": {
+  "verdict": "match",
+  "group": "sw-run807-031801",
+  "version": "v26.52.5-6d91f64",
+  "judged": {
+   "3.1": "the three tabs Organization, Invoice and Work Orders read from top to bottom (72 texts): none names Technician Production, the summary card or My Timesheets",
+   "4.1": "all 23 other pages of the list opened with their tabs (Staff to Invoices) and looked at: none has a setting for Technician Production or the My Timesheets summary card"
+  },
+  "note": "Extra pictures of every page beside the steps (page-*.png, settings-*.png).",
+  "words": "Small: Settings in the profile menu opens the Locations page, not the Settings page. Step 3 could begin 'Click Settings in the list on the left and read …'."
+ },
+ "10008812": {
+  "verdict": "match",
+  "group": "sw-run-031358",
+  "version": "v26.52.5-6d91f64",
+  "judged": {},
+  "note": "Window 500 px wide. The Performance group lists the eight reports in the order of the test, Technician Production is not in the list.",
+  "words": ""
+ }
+}
