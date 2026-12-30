@@ -5,6 +5,9 @@ Short, current, one block per site. The session-start hook prints this file, so 
 Each line: the fact · since when · where it is written up. Keep a line short; the detail lives in the learning it points to.
 
 
+## Production — https://app.shopview.com (release state)
+- **30 Dec 2026: v26.53.0-ca1966b (merged 10:13 UTC) = Ship To is released.** It holds the tested Staging version v26.52.5-16c3ca9 plus SV-14396, SV-12410, SV-14847, SV-15075, SV-15287 (read with `gh api repos/ShopView/shopview/compare/16c3ca9...ca1966b`; no Ship To line touched). Technician Production is not in it. The QA lead moved the Ship To tickets to Done himself at 14:27 UTC.
+
 ## sv13755 — https://sv13755.qa.shopview.com (Technician Production, epic SV-12778)
 - **30 Dec 2026 (L1028):** v26.52.5-6d91f64 since about 01:00 UTC. The organization has 112 locations and the admin's list holds only 100: Fort Worth Fleet Center, TP Deleted, TP S7, TP D6, TP X8 are not in it; run tests there with `TP_AS`. Ten own shops TP-S0-1 to -9 and -11 for the switch tests (`technician-production-run/onhold/switches-run.md`); only the developer turns their switches (asked 30 Dec 03:46 UTC).
 - **29 Dec 2026 ~18:04 UTC (during the run of 390 tests):** v26.52.5-15cfb97 in place of v26.52.5-1bc8dfc. New: the two on/off switches per shop (organization features TechnicianProduction and TechnicianProductionMyTimesheets). For Iron Ridge the report is ON, the My Timesheets card is OFF (no card, old Totals row): asked Nikola in the thread 18:14 UTC. Read them with `technician-production-run/e2e/tests/115-switches.spec.ts`. A result can carry another version than the one the round began with: each result.json has its own `build`.
