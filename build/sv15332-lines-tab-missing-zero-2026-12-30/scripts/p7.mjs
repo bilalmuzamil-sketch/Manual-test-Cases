@@ -1,0 +1,7 @@
+import fs from 'fs'; import {open} from '/home/user/Manual-test-Cases/build/testing-tools/qa-session.mjs';
+const C=fs.readFileSync('/tmp/prod/creds','utf8').split('\n'); const s=await open({env:'prod',dir:'/tmp/qaPZ',user:C[0].trim(),pw:C[1].trim(),vp:{width:1440,height:950},dpr:2}); const p=s.page; const W=ms=>p.waitForTimeout(ms); const id=fs.readFileSync('/tmp/coach/n/pwo.txt','utf8'); const T=t=>p.locator(`[data-test-id="${t}"]`);
+await p.goto(`https://app.shopview.com/workorders/${id}/lines`); await W(4500);
+if(!await T('select_line_canned_line').count()){ await T('button_new_line').first().click(); await W(1200);} await T('select_line_canned_line').first().click(); await p.keyboard.type('ZZ Replace mirror'); await W(900); await p.keyboard.press('Enter'); await W(300); await p.getByText('New Line',{exact:true}).last().click().catch(()=>{});
+await p.getByText('General Labor',{exact:true}).last().click(); await W(900); await p.locator('.q-menu .q-item').filter({hasText:'4226'}).first().click(); await W(600);
+for(const t of ['input_time_estimate','input_tech_time']){let l=T(t); if(await l.evaluate(e=>e.tagName)!='INPUT') l=l.locator('input'); await l.first().fill('2');} await T('button_save_close').click(); await W(3500);
+await p.screenshot({path:'pp4.png'}); console.log(await p.evaluate(()=>[...document.querySelectorAll('tr')].map(e=>e.innerText.replace(/\s+/g,' ')).filter(t=>/mirror/.test(t)).join('\n'))); process.exit(0)
