@@ -5875,6 +5875,7 @@ Still unchanged: Rules 103/134/141/151/161 (plain words, full questions, ticket 
 
 **RULE 167, AMENDMENT 30 Dec 2026, no vague words under a number (QA lead, word for word, about "1 Not run yet - Still to come in this run."): "This is too vague"**
 - Under every number of a status page stands exactly what it is: which test (link), when it runs, who does it and why it waits, with the ticket numbers as links. Few tests are named one by one; many are summed up by person or area. A zero is said in words ("No test is blocked.").
+- **Same day: "these details should appear upon mouse hover on Passed/Not run yet And each portion should show the details for itself only" and "Also this should appeqar under the heading Testing Status: {{Running}} or {{Complete}}".** The words stay hidden until the mouse is on their number (keyboard focus and a tap too), only its own, with links that can be reached. The page opens with "Testing Status: Running" (something is still to come) or "Complete" (every test has a result), the sentence under it. A test that waits is never counted as run.
 - Ready-made: `build/testing-tools/page_tiles.py <docs/index.json> --feature … --site …` writes these words from the data; every waiting text in the data therefore says the day and the reason.
 
 **RULE 167, AMENDMENT 30 Dec 2026, name the run (QA lead, word for word, about "Defects found on Staging: reported, fixed, still to be fixed"): "If that is the status of the current RUN then it should mention it that this is the stuats of the current run for whateve rit is"**

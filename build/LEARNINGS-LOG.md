@@ -685,6 +685,8 @@
 - **Mistake of mine, same day:** the first pop-up used `position: fixed` and I checked it in a plain window; he saw it at the top of the page and had to scroll up. An artifact page stands in a frame as tall as its content: place a pop-up at the clicked element (absolute, inside `.bt`), no `vh` sizes alone, and check it in such a frame. After saving read the page's own check document.
 - The words under the numbers come from `build/testing-tools/page_tiles.py` (which test, when, who, why, tickets), run on the page after a change; "Still to come in this run" was too vague for him.
 - The page's own check document: `passed` = good, `failed` = its `page` list says what, `not_shown` = his browser tab is hidden (no fault, it says `passed` when he looks at the page), `still_loading` / `checking` = read again.
+- Hover words and "Testing Status": also `page_tiles.py`; proof `status-page-hover-check.cjs`. The page already had a class `tip` with `pointer-events:none`: search the page for a class name before using it.
+- Mistake of mine: the sentence said "437 of the 438 tests have run" although 10 of them wait for a person; run = Passed + Failed + Blocked only.
 - Numbers of a list are written as text: the dashboard page draws `<ol>` without numbers (seen on his screen, not in my own drawing). No link inside a `<summary>`.
 - Where: `build/technician-production-run/final/docs/index.json`. Rule 167.
 
