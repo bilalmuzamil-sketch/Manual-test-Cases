@@ -21,3 +21,7 @@ Expected: no written rule names the Lines tab's Total column. Sources used: Fixe
 Annotation check: 6 marks, 6 review crops viewed, all clean. Pictures are from Production.
 Pre-post check: builds read live, ticket read back (2 pictures stored in Jira, one numbered list, link to SV-12805, Medium, Work Orders). One sentence narrowed after reading back ("everywhere else in the work order" -> "the Finance tab"), because only the Finance tab was checked.
 Learning check: `qa-session.mjs` needs its `dir` folder to exist before `open()`; Production sign-in file is line 1 = login, line 2 = password (scripts read it themselves; a variable set in one command is gone in the next).
+
+## Added later the same evening: the Stats tab
+Production S2-2321, Stats tab: Sell price and Margin $299.9, $2999, Total $3448.85, Cost $0 (Staging S2-83781: $299.9). Code: Statistics.vue L139, L142, L155 (same in L216 to L220 and L290 to L306). Ticket extended with a third picture and a dated note; title now names both tabs. Annotation check: 3 marks, clean.
+Lesson: when a money format is wrong on one tab, open every tab of the same record before filing (Rule 119a). I had checked Finance only.

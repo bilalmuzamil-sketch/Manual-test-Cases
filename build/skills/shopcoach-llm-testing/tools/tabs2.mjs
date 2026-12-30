@@ -1,0 +1,4 @@
+import {start} from '../q/ql.mjs'; const k=process.argv[2]; const s=await start('st',{dpr:1,vp:{width:1440,height:900},tag:'t2'+k}); const W=ms=>new Promise(r=>setTimeout(r,ms)); const o=await s.tab(s.W[k].id,false); const p=o.p; await p.getByText(/^Lines \(/).first().waitFor({timeout:20000}); await W(1500);
+const cut=t=>t.replace(/\s+/g,' ').replace(/^.*?License Plate/,'').slice(0,1500);
+for(const [n,rx] of [['Lines',/^Lines \(/],['Parts',/^Parts \(/],['Notes',/^Notes \(/],['Stats',/^Stats/],['Finance',/^Finance/]]){ const t=p.locator('a,button,[role=tab]').filter({hasText:rx}).filter({visible:true}).first(); await t.click().catch(e=>console.log(n,'click failed')); await W(n=='Finance'?5000:2500); await p.screenshot({path:`tb_${k}_${n}.png`}); console.log('##',n,cut(await p.evaluate(()=>document.querySelector('main,.q-page')?.innerText||document.body.innerText))); }
+process.exit(0)

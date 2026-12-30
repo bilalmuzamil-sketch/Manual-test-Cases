@@ -647,3 +647,11 @@ Recall: outside work → SV-15198 (my comment there); hour and quantity limits �
 - Checked, not a bug: Add seemed lost 4 times. My script had measured the button before the box opened (it moves up to 28 px), and six browsers at once made saving slow. Lesson: measure the button after typing, and repeat a suspected lost click one browser at a time.
 
 Next (round 47): the reading side of what ShopCoach adds: the order's Notes tab (it wrote a note on add), Parts tab, Stats and the estimate PDF for lines added with changed hours, changed quantity and a renamed part; add two plans one after the other on the same order. Prefixes used up to kz_; next la_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 47 (30 December 2026; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
+Recall: notes tab → line 96 (a note with only a line tag is as the guide says).
+- No new ShopCoach bug. Two and three plans added one after the other on one order (83780, 83781), and a renamed part with quantity 2 and 3.25 h (83784): right on Lines, Parts, Notes, Stats and the estimate; totals add up (637.29 + 66.92 = 704.21, + GST 35.22 = 739.43; 449.86 + 47.24 + 24.86 = 521.96). Reader: `tools/tabs2.mjs`.
+- My first try sent the part change with a wrong field name; ShopCoach refused it (422) and kept the old part, which is right. Field names: `quantity` for set_part_quantity, `name` for set_part_name.
+- Outside ShopCoach: the Stats tab writes $299.9 too, on Production as well. Added to SV-15332.
+
+Next (round 48): the same order used by two people at once with ShopCoach (one adds by hand while the other adds a plan), an order whose customer or unit is changed after the plan is ready, and an order that becomes Complete or Declined while the plan is open. Check first what rounds 1 to 47 already did on this. Prefixes used up to la_; next lb_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
