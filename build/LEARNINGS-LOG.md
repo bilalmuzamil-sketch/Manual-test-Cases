@@ -673,6 +673,11 @@
 - **New-shop tests** (10006205, 10008407, 10006198) run in the shops TP-S0-1, -6 and -3 with `tests/132-sw-run.spec.ts`; no further shop is needed.
 - In search words: Unknown location, location missing from the list, more than 100 locations, Fort Worth not in the list, run hangs after sign in, lines still loading.
 
+## L1037 — 2026-12-30 — Sign-ins for Staging and the QA sites come only from the QA lead, never from a colleague
+**Tags:** #sign-in #cookies #staging #qa-site #nikola #vacation
+- QA lead: "I will keep on sharing the cookies for Staging and QA environment when needed, dont ask Nikola about these two things". So: never ask Nikola or another colleague for a sign-in or cookie. When one is really needed (a ticket is Ready for QA and the present one has ended), ask HIM, with the full web address (Rule 138), also while he is away until 5 January 2027; everything that needs no sign-in goes on meanwhile.
+- In search words: sign-in ended while the QA lead is on vacation, who gives new cookies.
+
 ## L1036 — 2026-12-30 — Switch tests with the developer: an on/off switch turned off while the page is open gives an empty page once (SV-15358); how to read the cause in the site's code
 **Tags:** #technician-production #switch #feature-flag #empty-page #error-page #developer-flip
 - **What happens:** the browser remembers the shop's switches. The page asks "is it on?" from that memory and lets the user in, then the fresh list arrives, the report is taken away and nothing stands in its place. Second reload: error page. Seen in two shops and in two rehearsals before.
