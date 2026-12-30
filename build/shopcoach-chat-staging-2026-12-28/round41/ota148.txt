@@ -1,0 +1,101 @@
+## kk_e S-83635
+> Remplacer le démarreur et le klaxon. [200 33s]
+   SC: **Plan ready: 2 lines, 3 h estimated time.** - Démarreur: 2 h recommended (estimate 2 h). No history for this job on this unit. - Klaxon: 1 h recommended (estimate 0.8 h). No history for this job on this unit. - Assumed the klaxon: Assume one electrically operated horn with ordinary access. Change any of them on the line.
+     1[x]Remplacer le démarreur|done|est 2 tech 2|1xStarter|
+     2[x]Remplacer le klaxon|done|est 1 tech 1|1xHorn assembly|
+> Enlève le klaxon. [200 10s]
+   SC: **Changed the plan.** The plan is 1 line, 2 h selected. - Removed the klaxon: Le remplacement du klaxon est annulé par le conseiller. As you asked: “Enlève le klaxon.”
+     1[x]Remplacer le démarreur|done|est 2 tech 2|1xStarter|
+     2[ ]Remplacer le klaxon|removed|est None tech None||
+> Le client fournit le démarreur. [200 8s]
+   SC: **Changed the plan.** The plan is 1 line, 2 h selected. As you asked: “Le client fournit le démarreur.”
+     1[x]Remplacer le démarreur|done|est 2 tech 2|-1xStarter|
+     2[ ]Remplacer le klaxon|removed|est None tech None||
+* Add -> 200 {'data': {'plan': {'id': '01a2c499-0fa4-7022-9c92-abea400f29a2', 'thread_id': '01a2c498-f307-7311-86f0-4be2fa681bab', 'work_order_id': '090e6f78-07a8-42d9-822c-
+## kk_f S-83636
+> need ujoint on frt driveshaft + carier brg [200 63s]
+   SC: **Plan ready: 2 lines, 4 h estimated time.** - Frt driveshaft u-joint: 2.75 h recommended (estimate 2.7 h). No history for this job on this unit. - Carrier brg: 1.25 h recommended (estimate 2.6 h, −1.4 h shared with the frt driveshaft u-joint). No history for this job on this unit. - Assumed the frt driveshaft u-joint: The truck
+     1[x]U-joint on frt driveshaft|done|est 2.75 tech 2.75|1xDriveshaft U-joint kit; -1xGrease|
+     2[x]Carrier brg|done|est 1.25 tech 1.25|1xFront driveshaft carrier bearing s|
+> make carrier brg 1.5 [200 7s]
+   SC: **Changed the plan.** The plan is 2 lines, 4.25 h selected. - Changed the carrier brg: estimated time set to 1.5 h. As you asked: “make carrier brg 1.5”
+     1[x]U-joint on frt driveshaft|done|est 2.75 tech 2.75|1xDriveshaft U-joint kit; -1xGrease|
+     2[x]Carrier brg|done|est 1.5H tech 1.5|1xFront driveshaft carrier bearing s|
+> no grease pls [200 7s]
+   SC: Grease is already not included on the frt driveshaft u-joint.
+     1[x]U-joint on frt driveshaft|done|est 2.75 tech 2.75|1xDriveshaft U-joint kit; -1xGrease|
+     2[x]Carrier brg|done|est 1.5H tech 1.5|1xFront driveshaft carrier bearing s|
+* Add -> 200 {'data': {'plan': {'id': '01a2c499-3630-72d0-9871-f6b8940051fd', 'thread_id': '01a2c498-f37d-71cf-95ca-c635041220be', 'work_order_id': '28f24609-3539-4d46-9baa-
+## kk_d S-83634
+> rplc strtr, brk chmbr rr rt, mud flaps [200 43s]
+   SC: **Plan ready: 3 lines, 4.5 h estimated time.** - Starter: 2 h recommended (estimate 2 h). No history for this job on this unit. - Brk chmbr: 1.5 h recommended (estimate 1.3 h). No history for this job on this unit. - Mud flaps: 1 h recommended (estimate 0.8 h). No history for this job on this unit. - Assumed the brk chmbr: Assum
+     1[x]Replace starter|done|est 2 tech 2|1xStarter|
+     2[x]Brk chmbr rr rt|done|est 1.5 tech 1.5|1xRear-right brake chamber, matching|
+     3[x]Mud flaps|done|est 1 tech 1|2xMud flap; -1xMud flap mounting hardware|
+> both sides on the chmbr [200 28s]
+   SC: **Updated 1 line.** The plan is 3 lines, 5 h selected. - Rear brake chambers: hours 1.5 → 2 h; added Rear brake chamber, matching existing configuration. Changed only what your note asked for: “both sides on the chmbr”
+     1[x]Replace starter|done|est 2 tech 2|1xStarter|
+     2[x]Replace rear brake chambers|done|est 2 tech 2|2xRear brake chamber, matching exist; -1xRear-right brake chamber, matching|
+     3[x]Mud flaps|done|est 1 tech 1|2xMud flap; -1xMud flap mounting hardware|
+> cust has mud flaps [200 7s]
+   SC: **Changed the plan.** The plan is 3 lines, 5 h selected. As you asked: “cust has mud flaps”
+     1[x]Replace starter|done|est 2 tech 2|1xStarter|
+     2[x]Replace rear brake chambers|done|est 2 tech 2|2xRear brake chamber, matching exist|
+     3[x]Mud flaps|done|est 1 tech 1|-1xMud flap mounting hardware; -2xMud flap|
+* Add -> 200 {'data': {'plan': {'id': '01a2c499-1672-7105-845a-2b67485fec82', 'thread_id': '01a2c498-f35b-73fa-ba1c-9886746b0b4c', 'work_order_id': 'ef6b83d5-1326-43fe-8030-
+## kk_c S-83633
+> Hay una fuga de aire en la parte trasera y no prende la luz izquierda. [200 59s]
+   SC: **Plan ready: 2 lines, 2.25 h estimated time.** - Aire diagnosis: 1.25 h recommended (estimate 1.2 h). No history for this job on this unit. - Luz diagnosis: 1 h recommended (estimate 1 h). No history for this job on this unit. - Assumed the luz diagnosis: Use the left rear exterior lamp as the likely location; the lamp position
+     1[x]Diagnose fuga de aire|done|est 1.25 tech 1.25||
+     2[x]Diagnose luz izquierda|done|est 1 tech 1||
+> Cambia el foco izquierdo. [200 22s]
+   SC: **Changed the plan.** The plan is 3 lines, 2.75 h selected. - Added the left rear lamp bulb (0.5 h). Changed only what your note asked for: “Cambia el foco izquierdo.”
+     1[x]Diagnose fuga de aire|done|est 1.25 tech 1.25||
+     2[x]Diagnose luz izquierda|done|est 1 tech 1||
+     3[x]Replace left rear exterior lamp bulb|done|est 0.5 tech 0.5|1xLeft rear exterior lamp bulb, posi|
+> El cliente trae su propio foco. [200 7s]
+   SC: **Changed the plan.** The plan is 3 lines, 2.75 h selected. As you asked: “El cliente trae su propio foco.”
+     1[x]Diagnose fuga de aire|done|est 1.25 tech 1.25||
+     2[x]Diagnose luz izquierda|done|est 1 tech 1||
+     3[x]Replace left rear exterior lamp bulb|done|est 0.5 tech 0.5|-1xLeft rear exterior lamp bulb, posi|
+* Add -> 200 {'data': {'plan': {'id': '01a2c499-3ce4-709a-b830-bc65f34b75c2', 'thread_id': '01a2c498-f419-717d-8f0e-6ed1ec165bc0', 'work_order_id': 'be8784e5-06cb-4a69-8989-
+## kk_b S-83632
+> repalce teh altenator an chek teh a/c [200 61s]
+   SC: **Plan ready: 2 lines, 2.5 h estimated time.** - Alternator: 2 h recommended (estimate 2 h). No history for this job on this unit. - AC check: 0.5 h recommended (estimate 0.5 h). No history for this job on this unit. - Listed but not ticked: alternator drive belt. Tick them if you replace them.
+     1[x]Replace alternator|done|est 2 tech 2|1xAlternator; -1xAlternator drive belt|
+     2[x]A/C|done|est 0.5 tech 0.5||
+> take of the ac [200 4s]
+   SC: **Changed the plan.** The plan is 1 line, 2 h selected. - Removed the AC check: A/C check no longer needed. As you asked: “take of the ac”
+     1[x]Replace alternator|done|est 2 tech 2|1xAlternator; -1xAlternator drive belt|
+     2[ ]A/C|removed|est None tech None||
+> ad new weiper blads both sids [200 16s]
+   SC: **Added 1 line to the plan, 0.5 h.** The plan is now 2 lines, 2.5 h selected. - Wiper blades: 0.5 h recommended (estimate 0.5 h). No history for this job on this unit.
+     1[x]Replace alternator|done|est 2 tech 2|1xAlternator; -1xAlternator drive belt|
+     2[ ]A/C|removed|est None tech None||
+     3[x]Add new wiper blades both sides|done|est 0.5 tech 0.5|2xWindshield wiper blade|
+> altenator shud be 2 hrs [200 4s]
+   SC: **Changed the plan.** The plan is 2 lines, 2.5 h selected. - Changed the alternator: estimated time set to 2 h. As you asked: “altenator shud be 2 hrs”
+     1[x]Replace alternator|done|est 2H tech 2|1xAlternator; -1xAlternator drive belt|
+     2[ ]A/C|removed|est None tech None||
+     3[x]Add new wiper blades both sides|done|est 0.5 tech 0.5|2xWindshield wiper blade|
+* Add -> 200 {'data': {'plan': {'id': '01a2c499-0fe4-72a5-ac8f-0f7d0dc157f7', 'thread_id': '01a2c498-f13a-71c8-9db3-0f74d36e04d4', 'work_order_id': '0b8fa4d3-7505-4fea-a5b1-
+## kk_a S-83631
+> Cambiar el motor de arranque y la bocina. [200 52s]
+   SC: **Plan ready: 2 lines, 3 h estimated time.** - Motor de arranque: 2 h recommended (estimate 2 h). No history for this job on this unit. - Bocina: 1 h recommended (estimate 0.8 h). No history for this job on this unit. - Assumed the bocina: Estimate assumes ordinary external access without removing cab trim. Change any of them on
+     1[x]Cambiar el motor de arranque|done|est 2 tech 2|1xStarter motor|
+     2[x]Cambiar la bocina|done|est 1 tech 1|1xAir horn assembly|
+> Quita la bocina. [200 4s]
+   SC: **Changed the plan.** The plan is 1 line, 2 h selected. - Removed the bocina: Se canceló el reemplazo de la bocina. As you asked: “Quita la bocina.”
+     1[x]Cambiar el motor de arranque|done|est 2 tech 2|1xStarter motor|
+     2[ ]Cambiar la bocina|removed|est None tech None||
+> Agrega cambio de aceite, 40 cuartos de 15W-40. [200 27s]
+   SC: **Added 1 line to the plan, 1 h.** The plan is now 2 lines, 3 h selected. - Aceite: 1 h recommended (estimate 1 h). No history for this job on this unit. - Recommended, not ticked: 15w-40 engine oil. Tick them if the tech uses them.
+     1[x]Cambiar el motor de arranque|done|est 2 tech 2|1xStarter motor|
+     2[ ]Cambiar la bocina|removed|est None tech None||
+     3[x]Cambio de aceite|done|est 1 tech 1|-40x15W-40 engine oil; 1xFull-flow oil filter element; 1xBypass oil filter element; 2xOil filter housing cap O-ring|
+> El arranque son 3 horas. [200 4s]
+   SC: **Changed the plan.** The plan is 2 lines, 4 h selected. - Changed the motor de arranque: estimated time set to 3 h. As you asked: “El arranque son 3 horas.”
+     1[x]Cambiar el motor de arranque|done|est 3H tech 3|1xStarter motor|
+     2[ ]Cambiar la bocina|removed|est None tech None||
+     3[x]Cambio de aceite|done|est 1 tech 1|-40x15W-40 engine oil; 1xFull-flow oil filter element; 1xBypass oil filter element; 2xOil filter housing cap O-ring|
+* Add -> 200 {'data': {'plan': {'id': '01a2c499-132d-7372-9af8-c5dc873b8b6f', 'thread_id': '01a2c498-efd2-7238-93eb-42fe8293de91', 'work_order_id': '6eadb40e-ec0a-46db-9579-

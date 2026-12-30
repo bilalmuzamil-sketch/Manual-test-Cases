@@ -595,3 +595,10 @@ Recall: "can't help with that here yet" → SV-15262; diagnosis after the cause 
 - **Checked, not a bug:** after a diagnosis plan, "It's the starter, replace it." adds the repair and keeps the diagnosis, 7 of 8 (83609 to 83614, 83616); "We already checked it, it's the relay" removes it (83617). The service's own instructions count a confirmed diagnosis as work that stays.
 
 Next (round 41): the same long style in Spanish and with typing mistakes; a customer without tax and a no-charge line beside ShopCoach lines; the portal copy. Prefixes used up to kj_; next kk_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 41 (30 December 2026; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
+Recall: Spanish, French, typos → line 467 (typed hours lost in the first message, not filed).
+- No new bug. Six longer chats in Spanish, French, with typing mistakes and in shop short form end right (83631 to 83636): remove, both sides, customer's own part, hours sent as a follow-up ("El arranque son 3 horas." = 3 h).
+- **Automatic check over everything saved so far** (`tools/inv.py`, `tools/inv2.py`): 389 of 389 added drafts have the same name, estimated hours, tech hours and number of parts on the work order; 2 more belong to my split/delete tests (do_k, do_s). 3,422 planned jobs: no zero or negative part quantity, no broken text except the known "[amount removed]" (SV-15226); a "race set" twice on wheel ends 5 times (SV-15157 kind).
+
+Next (round 42): a customer without tax and a no-charge line beside ShopCoach lines; the portal copy; trailers and equipment (reefer, liftgate, forklift) in longer chats. Prefixes used up to kk_; next kl_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
