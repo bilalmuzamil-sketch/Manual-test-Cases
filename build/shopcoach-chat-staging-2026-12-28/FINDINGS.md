@@ -650,7 +650,7 @@ Next (round 47): the reading side of what ShopCoach adds: the order's Notes tab 
 
 ## Round 47 (30 December 2026; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
 Recall: notes tab → line 96 (a note with only a line tag is as the guide says).
-- No new ShopCoach bug. Two and three plans added one after the other on one order (83780, 83781), and a renamed part with quantity 2 and 3.25 h (83784): right on Lines, Parts, Notes, Stats and the estimate; totals add up (637.29 + 66.92 = 704.21, + GST 35.22 = 739.43; 449.86 + 47.24 + 24.86 = 521.96). Reader: `tools/tabs2.mjs`.
+- No new ShopCoach bug. Two and three plans added one after the other on one order (83780, 83781), and a renamed part with quantity 2 and 3.25 h (83783): right on Lines, Parts, Notes, Stats and the estimate; totals add up (637.29 + 66.92 = 704.21, + GST 35.22 = 739.43; 449.86 + 47.24 + 24.86 = 521.96). Reader: `tools/tabs2.mjs`.
 - My first try sent the part change with a wrong field name; ShopCoach refused it (422) and kept the old part, which is right. Field names: `quantity` for set_part_quantity, `name` for set_part_name.
 - Outside ShopCoach: the Stats tab writes $299.9 too, on Production as well. Added to SV-15332.
 
