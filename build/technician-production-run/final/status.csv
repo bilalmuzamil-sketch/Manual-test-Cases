@@ -1,13 +1,13 @@
 test,case,area,title,state,waiting_on,ticket,site,tested_at
 587356,10006197,Find the report,Technician Production is third in the Performance group,Passed,,,Test site,2026-12-29 19:29 UTC
-587357,10006198,Find the report,Performance keeps the same order without Internal Work Orders,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
+587357,10006198,Find the report,Performance keeps the same order without Internal Work Orders,Waiting for a colleague,Developer: he turns the on/off switches for our new shops (asked 30 Dec),,Test site,
 587358,10006199,Find the report,The phone menu lists the Performance reports in the same order,Passed,,,Test site,2026-12-29 19:29 UTC
 587359,10006200,Find the report,Technician Production has its own briefcase-with-clock icon,Passed,,,Test site,2026-12-29 19:42 UTC
 587360,10006201,Find the report,Selecting Technician Production opens the report with its title,Passed,,,Test site,2026-12-29 17:28 UTC
 587361,10006202,Find the report,The browser tab reads Technician Production - Report | ShopView,Passed,,,Test site,2026-12-29 19:33 UTC
 587362,10006203,Find the report,Hovering the info icon beside the title explains the report,Passed,,,Test site,2026-12-29 19:33 UTC
 587363,10006204,Find the report,Without Reports page access the report cannot be reached,Passed,,,Test site,2026-12-29 18:45 UTC
-587364,10006205,Find the report,A new shop does not have the report until ShopView turns it on,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
+587364,10006205,Find the report,A new shop does not have the report until ShopView turns it on,Passed,,,Test site,2026-12-30 03:55 UTC
 587365,10006206,Report at a glance,The report opens on Completed with its default filters the first time,Passed,,,Test site,2026-12-29 18:49 UTC
 587366,10006207,Report at a glance,Each credited technician gets one row with a bold name,Passed,,,Test site,2026-12-29 19:33 UTC
 587367,10006208,Report at a glance,A technician with no counted line has no row,Passed,,,Test site,2026-12-29 19:33 UTC
@@ -36,7 +36,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 587384,10006226,Invoiced and Completed tabs,"The tab labels are not in capitals and the active one is blue, underlined",Passed,,,Test site,2026-12-29 19:42 UTC
 587385,10006227,Invoiced and Completed tabs,Invoiced counts only Invoiced or Paid work orders,Passed,,,Test site,2026-12-29 19:37 UTC
 587386,10006228,Invoiced and Completed tabs,"Completed counts a Complete line on its completion date, invoiced or not",Passed,,,Test site,2026-12-29 19:33 UTC
-587387,10006229,Invoiced and Completed tabs,Completed counts lines never marked Complete on the invoice date,Passed,,,Test site,2026-12-29 20:18 UTC
+587387,10006229,Invoiced and Completed tabs,Completed counts lines never marked Complete on the invoice date,Passed,,,Test site,2026-12-30 03:52 UTC
 587388,10006230,Invoiced and Completed tabs,"A Complete line invoiced later counts once, on its completion date",Passed,,,Test site,2026-12-29 20:35 UTC
 587389,10006231,Invoiced and Completed tabs,Money headers read Invoiced or Earned while hours and Subtotal stay,Passed,,,Test site,2026-12-29 19:24 UTC
 587390,10006232,Invoiced and Completed tabs,A shared link opens on the tab it was copied from,Passed,,,Test site,2026-12-29 19:24 UTC
@@ -46,7 +46,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 587394,10006236,Invoiced and Completed tabs,A credit memo does not change the report on either tab,Passed,,,Test site,2026-12-29 19:33 UTC
 587395,10006238,Invoiced and Completed tabs,A work order whose only invoice was reversed is not on Invoiced,Passed,,,Test site,2026-12-29 20:04 UTC
 587396,10006239,Invoiced and Completed tabs,"A declined line never counts, even when it was clocked",Passed,,,Test site,2026-12-29 18:19 UTC
-587397,10006240,Invoiced and Completed tabs,A part sale never counts on either tab,Passed,,,Test site,2026-12-29 18:32 UTC
+587397,10006240,Invoiced and Completed tabs,A part sale never counts on either tab,Passed,,,Test site,2026-12-30 03:51 UTC
 587398,10006241,Invoiced and Completed tabs,An unfinished line on an open work order is not on Completed,Passed,,,Test site,2026-12-29 19:33 UTC
 587399,10006242,Invoiced and Completed tabs,An internal work order never counts on either tab,Passed,,,Test site,2026-12-29 19:33 UTC
 587400,10006243,Invoiced and Completed tabs,A no-charge work order never counts on either tab,Passed,,,Test site,2026-12-29 19:33 UTC
@@ -61,11 +61,11 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 587408,10006251,How a line is credited,"A line counts at its work order's location, not where its clock was ended",Passed,,,Test site,2026-12-29 18:40 UTC
 587409,10006252,How a line is credited,A labor discount on one line comes off that line only,Passed,,,Test site,2026-12-29 19:37 UTC
 587410,10006253,How a line is credited,A labor fee on one line is added to that line,Passed,,,Test site,2026-12-29 19:37 UTC
-587411,10006254,How a line is credited,A labor fee not tied to a line spreads by labor price,Passed,,,Test site,2026-12-29 20:27 UTC
-587412,10006255,How a line is credited,A labor fee spreads evenly when every line has $0.00 labor,Passed,,,Test site,2026-12-29 20:22 UTC
+587411,10006254,How a line is credited,A labor fee not tied to a line spreads by labor price,Passed,,,Test site,2026-12-30 03:52 UTC
+587412,10006255,How a line is credited,A labor fee spreads evenly when every line has $0.00 labor,Passed,,,Test site,2026-12-30 03:51 UTC
 587413,10006256,How a line is credited,A line not yet invoiced earns the labor it would bill now,Passed,,,Test site,2026-12-29 19:42 UTC
 587414,10006257,How a line is credited,"Invoice fees, shop supplies and adjustments stay out of the report",Passed,,,Test site,2026-12-29 19:42 UTC
-587415,10006259,How a line is credited,Parts Earned does not change when the work order is invoiced,Passed,,,Test site,2026-12-29 19:25 UTC
+587415,10006259,How a line is credited,Parts Earned does not change when the work order is invoiced,Passed,,,Test site,2026-12-30 03:51 UTC
 587416,10006260,How a line is credited,Negative parts keep their minus amount,Passed,,,Test site,2026-12-29 19:20 UTC
 587417,10006261,How a line is credited,A three-way split rounds so the shares add back exactly,Passed,,,Test site,2026-12-29 18:23 UTC
 587418,10006262,How a line is credited,Invoiced totals match Sales By Customer for the same day,Passed,,,Test site,2026-12-29 18:50 UTC
@@ -74,23 +74,23 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 587421,10006266,How a line is credited,A clock still running counts 0.00 hours until clock-out,Failed,Developer fix (SV-15321),SV-15321,Test site,2026-12-29 21:26 UTC
 587422,10006267,How a line is credited,A forgotten clock-out counts in full and shows the Forgotten tag,Passed,,,Test site,2026-12-29 19:16 UTC
 587423,10006268,How a line is credited,A line clocked by one technician but assigned to another goes by the clock,Passed,,,Test site,2026-12-29 19:42 UTC
-587424,10006269,How a line is credited,A deleted technician's share of a clocked line goes to Deleted technician,Passed,,,Test site,2026-12-29 18:32 UTC
-587425,10006270,How a line is credited,An unclocked line assigned to a deleted technician goes to Deleted technician,Passed,,,Test site,2026-12-29 18:50 UTC
+587424,10006269,How a line is credited,A deleted technician's share of a clocked line goes to Deleted technician,Passed,,,Test site,2026-12-30 03:52 UTC
+587425,10006270,How a line is credited,An unclocked line assigned to a deleted technician goes to Deleted technician,Passed,,,Test site,2026-12-30 03:52 UTC
 587666,10006258,How a line is credited,A part discount on one line stays on that line,Passed,,,Test site,2026-12-29 19:42 UTC
-742101,10008056,How a line is credited,A part fee on one line stays on that line once it is invoiced,Passed,,,Test site,2026-12-29 19:25 UTC
+742101,10008056,How a line is credited,A part fee on one line stays on that line once it is invoiced,Passed,,,Test site,2026-12-30 03:50 UTC
 742102,10008057,How a line is credited,Daily reports can add up to a few cents away from the report for both days,Passed,,,Test site,2026-12-29 18:50 UTC
-771706,10008090,How a line is credited,Correcting a forgotten clock-out removes its Forgotten tag,Passed,,,Test site,2026-12-29 19:25 UTC
-786632,10008154,How a line is credited,A leftover cent stays with the same technician after a sort or filter,Passed,,,Test site,2026-12-29 19:16 UTC
+771706,10008090,How a line is credited,Correcting a forgotten clock-out removes its Forgotten tag,Passed,,,Test site,2026-12-30 03:51 UTC
+786632,10008154,How a line is credited,A leftover cent stays with the same technician after a sort or filter,Passed,,,Test site,2026-12-30 03:52 UTC
 786640,10008155,How a line is credited,A technician deleted before the line is finished leaves it to the others,Passed,,,Test site,2026-12-29 18:32 UTC
 786641,10008156,How a line is credited,"When the first technician on an unfinished line is deleted, the others get it",Passed,,,Test site,2026-12-29 19:55 UTC
 786642,10008157,How a line is credited,"When the only technician on an unfinished line is deleted, it goes to Unassigned",Passed,,,Test site,2026-12-29 19:55 UTC
 786884,10008394,How a line is credited,Editing an unfinished line does not bring back a deleted technician,Passed,,,Test site,2026-12-29 17:57 UTC
 786885,10008395,How a line is credited,A new lead technician keeps an edited line of a deleted technician,Passed,,,Test site,2026-12-29 18:23 UTC
 787083,10008588,How a line is credited,Negative parts split between technicians keep their minus amounts,Passed,,,Test site,2026-12-29 18:16 UTC
-787084,10008589,How a line is credited,A technician deleted after invoicing keeps the line on both tabs,Passed,,,Test site,2026-12-29 18:09 UTC
+787084,10008589,How a line is credited,A technician deleted after invoicing keeps the line on both tabs,Passed,,,Test site,2026-12-30 03:51 UTC
 787085,10008590,How a line is credited,"A technician who clocks a line twice gets both times, on both tabs",Passed,,,Test site,2026-12-29 18:15 UTC
 787086,10008591,How a line is credited,"A line clocked for a few minutes splits by the clock, not evenly",Passed,,,Test site,2026-12-29 17:52 UTC
-787089,10008594,How a line is credited,Parts Earned follows a part price changed before invoicing,Passed,,,Test site,2026-12-29 18:54 UTC
+787089,10008594,How a line is credited,Parts Earned follows a part price changed before invoicing,Passed,,,Test site,2026-12-30 03:50 UTC
 787090,10008595,How a line is credited,Changing the technician on a finished line moves its credit,Passed,,,Test site,2026-12-29 17:53 UTC
 787146,10008647,How a line is credited,A line whose Tech time was never filled in counts 0.00 Tech Hrs,Passed,,,Test site,2026-12-29 19:42 UTC
 587427,10006272,Filters,The filter chips sit in a fixed order to the right of the tabs,Passed,,,Test site,2026-12-29 18:40 UTC
@@ -137,7 +137,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 771689,10008079,Filters,A technician who appears after a Lines change comes in unselected,Passed,,,Test site,2026-12-29 18:59 UTC
 786646,10008162,Filters,A technician left selected is still selected after leaving the list,Passed,,,Test site,2026-12-29 18:59 UTC
 786647,10008163,Filters,"After opening a filtered link, a technician new to the list comes in unselected",Passed,,,Test site,2026-12-29 18:36 UTC
-786652,10008169,Filters,The report loads with only one labor rate selected from a long list,Passed,,,Test site,2026-12-29 18:36 UTC
+786652,10008169,Filters,The report loads with only one labor rate selected from a long list,Passed,,,Test site,2026-12-30 03:52 UTC
 786893,10008404,Filters,Unassigned comes in unselected when it appears in a narrowed Technician filter,Passed,,,Test site,2026-12-29 20:00 UTC
 786894,10008405,Filters,Deleted technician comes in unselected when it appears in a narrowed filter,Passed,,,Test site,2026-12-29 18:50 UTC
 787091,10008596,Filters,Each labor rate alone keeps its part of a work order's labor fee,Passed,,,Test site,2026-12-29 18:10 UTC
@@ -151,7 +151,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 787099,10008604,Filters,Week and quarter ranges cover the same dates as Sales By Customer,Passed,,,Test site,2026-12-29 20:31 UTC
 787147,10008648,Filters,A link made with no location ticked opens with No locations,Passed,,,Test site,2026-12-29 20:31 UTC
 587459,10006304,Technician lines,A technician's chevron shows and hides that technician's lines,Passed,,,Test site,2026-12-29 19:03 UTC
-587460,10006305,Technician lines,The header chevron expands and collapses every technician,Passed,,,Test site,2026-12-29 19:03 UTC
+587460,10006305,Technician lines,The header chevron expands and collapses every technician,Passed,,,Test site,2026-12-30 03:51 UTC
 587461,10006306,Technician lines,An expanded technician's row stays pinned while their lines scroll,Passed,,,Test site,2026-12-29 19:25 UTC
 587462,10006307,Technician lines,The next technician's row pushes the pinned row off,Passed,,,Test site,2026-12-29 20:22 UTC
 587463,10006308,Technician lines,The pinned row's chevron collapses that technician,Passed,,,Test site,2026-12-29 19:25 UTC
@@ -184,11 +184,11 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 771709,10008092,Technician lines,A 26-hour entry typed in by hand counts in full with no Forgotten tag,Passed,,,Test site,2026-12-29 19:03 UTC
 771715,10008101,Technician lines,Work Order shows the number as saved at a location with no Shop Id,Passed,,,Test site,2026-12-29 19:12 UTC
 771716,10008102,Technician lines,Invoice shows the number as saved at a location with no Shop Id,Passed,,,Test site,2026-12-29 19:16 UTC
-786633,10008146,Technician lines,A technician with over 500 lines shows every line as you scroll,Passed,,,Test site,2026-12-29 21:07 UTC
-786634,10008147,Technician lines,Sorting a technician with over 500 lines sorts all of their lines,Passed,,,Test site,2026-12-29 18:50 UTC
+786633,10008146,Technician lines,A technician with over 500 lines shows every line as you scroll,Passed,,,Test site,2026-12-30 03:52 UTC
+786634,10008147,Technician lines,Sorting a technician with over 500 lines sorts all of their lines,Passed,,,Test site,2026-12-30 03:52 UTC
 786635,10008148,Technician lines,Changing the date while lines are still loading leaves no old lines behind,Passed,,,Test site,2026-12-29 20:27 UTC
 786643,10008159,Technician lines,"Expand all above 10,000 lines loads the technicians on screen first",Passed,,,Test site,2026-12-29 21:07 UTC
-787148,10008651,Technician lines,"A fixed-price line shows a long dash in Billed Labor Rate, sorted last",Passed,,,Test site,2026-12-29 20:04 UTC
+787148,10008651,Technician lines,"A fixed-price line shows a long dash in Billed Labor Rate, sorted last",Passed,,,Test site,2026-12-30 03:50 UTC
 587484,10006330,Columns and sorting,The columns run in a fixed order from Technician to Subtotal,Passed,,,Test site,2026-12-29 18:17 UTC
 587485,10006331,Columns and sorting,Column Selection names the number column by tab and the hours column by Hours,Passed,,,Test site,2026-12-29 19:47 UTC
 587486,10006332,Columns and sorting,The Location column shows only when two or more locations are selected,Passed,,,Test site,2026-12-29 18:44 UTC
@@ -209,7 +209,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 587501,10006347,Columns and sorting,A figure column sorts lines inside each technician too,Passed,,,Test site,2026-12-29 18:09 UTC
 587502,10006348,Columns and sorting,Names sort ignoring capitals and accents,Passed,,,Test site,2026-12-29 19:51 UTC
 587503,10006349,Columns and sorting,Dates sort by the day shown,Passed,,,Test site,2026-12-29 20:35 UTC
-587504,10006350,Columns and sorting,Numbers sort by the number after the location prefix,Passed,,,Test site,2026-12-29 18:45 UTC
+587504,10006350,Columns and sorting,Numbers sort by the number after the location prefix,Passed,,,Test site,2026-12-30 03:50 UTC
 587505,10006351,Columns and sorting,Shorter numbers sort before longer ones,Passed,,,Test site,2026-12-29 20:18 UTC
 587506,10006352,Columns and sorting,Empty values sort last both ways,Passed,,,Test site,2026-12-29 18:05 UTC
 587507,10006353,Columns and sorting,Ties fall back to the technician name,Passed,,,Test site,2026-12-29 18:05 UTC
@@ -219,57 +219,57 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 771710,10008096,Columns and sorting,Customers that differ only in an accent are not mixed when sorted,Passed,,,Test site,2026-12-29 21:07 UTC
 771711,10008097,Columns and sorting,"Of two technicians that differ only in an accent, the plain name is first",Passed,,,Test site,2026-12-29 19:25 UTC
 787100,10008605,Columns and sorting,"Each figure column sorts the technicians, highest first",Passed,,,Test site,2026-12-29 20:04 UTC
-787101,10008606,Columns and sorting,A technician's lines sort by each figure and a dash stays last,Passed,,,Test site,2026-12-29 18:49 UTC
-787102,10008607,Columns and sorting,"WO Line, Location and Billed Labor Rate sort lines inside each technician",Passed,,,Test site,2026-12-29 17:53 UTC
+787101,10008606,Columns and sorting,A technician's lines sort by each figure and a dash stays last,Passed,,,Test site,2026-12-30 03:55 UTC
+787102,10008607,Columns and sorting,"WO Line, Location and Billed Labor Rate sort lines inside each technician",Passed,,,Test site,2026-12-30 03:52 UTC
 787103,10008608,Columns and sorting,"Lines finished on the same day sort by work order number, not by time",Passed,,,Test site,2026-12-29 18:17 UTC
 787104,10008609,Columns and sorting,Equal lines of one work order keep the newest first,Passed,,,Test site,2026-12-29 21:07 UTC
-787105,10008610,Columns and sorting,On Invoiced the Invoice column sorts by the number after the prefix,Passed,,,Test site,2026-12-29 18:17 UTC
-787149,10008650,Columns and sorting,"(No company) sorts as text, first from A to Z in Customer",Passed,,,Test site,2026-12-29 18:17 UTC
+787105,10008610,Columns and sorting,On Invoiced the Invoice column sorts by the number after the prefix,Passed,,,Test site,2026-12-30 03:51 UTC
+787149,10008650,Columns and sorting,"(No company) sorts as text, first from A to Z in Customer",Passed,,,Test site,2026-12-30 03:51 UTC
 587511,10006357,Exports,The three-dot menu offers four downloads,Passed,,,Test site,2026-12-29 19:46 UTC
-587512,10006358,Exports,The Summary PDF holds technician rows and Totals with the screen's figures,Passed,,,Test site,2026-12-29 19:51 UTC
-587513,10006359,Exports,The Expanded PDF holds every line under its technician,Passed,,,Test site,2026-12-29 18:17 UTC
-587514,10006360,Exports,The Expanded CSV on Invoiced shows the Invoice column,Passed,,,Test site,2026-12-29 19:51 UTC
-587515,10006361,Exports,"An export follows the screen's filters, sort and shown columns",Passed,,,Test site,2026-12-29 18:17 UTC
-587516,10006362,Exports,Location is in the Expanded export only when it covers several locations,Passed,,,Test site,2026-12-29 18:49 UTC
-587517,10006363,Exports,"Unassigned is the first row in an export, then Deleted technician",Passed,,,Test site,2026-12-29 18:17 UTC
-587518,10006364,Exports,"Export header lines name the range, tab, hours, lines and locations",Passed,,,Test site,2026-12-29 19:46 UTC
-587519,10006365,Exports,A narrowed Technician filter adds a Technicians line,Passed,,,Test site,2026-12-29 18:17 UTC
-587520,10006366,Exports,A narrowed Labor Rate filter adds a Labor Rates line,Passed,,,Test site,2026-12-29 18:17 UTC
-587521,10006367,Exports,All locations in an export means every location the user can open,Passed,,,Test site,2026-12-29 18:49 UTC
-587522,10006368,Exports,The CSV repeats the PDF's header lines word for word,Passed,,,Test site,2026-12-29 19:51 UTC
-587523,10006369,Exports,"The PDF shows bold rows, coloured Labor Delta and ELR per hour",Passed,,,Test site,2026-12-29 19:51 UTC
-587524,10006370,Exports,The CSV holds plain numbers with signed Labor Delta,Passed,,,Test site,2026-12-29 18:17 UTC
-587525,10006371,Exports,In the CSV a figure with no value is an empty cell,Passed,,,Test site,2026-12-29 19:46 UTC
-587526,10006372,Exports,Exports trim spaces around text values,Passed,,,Test site,2026-12-29 18:17 UTC
-587527,10006373,Exports,File names carry the preset or the custom dates,Passed,,,Test site,2026-12-29 19:51 UTC
-587528,10006374,Exports,The success toast fades after 5 seconds,Passed,,,Test site,2026-12-29 19:51 UTC
-587529,10006375,Exports,A running export shows a spinner and cannot be clicked again,Passed,,,Test site,2026-12-29 20:18 UTC
-587530,10006376,Exports,An export with no rows makes no file and warns,Passed,,,Test site,2026-12-29 19:46 UTC
-587531,10006377,Exports,"A PDF over 1,000 rows is refused",Passed,,,Test site,2026-12-29 18:50 UTC
-587532,10006379,Exports,"The Expanded CSV starts with Unassigned, then Deleted technician",Passed,,,Test site,2026-12-29 18:50 UTC
-771694,10008080,Exports,The Expanded CSV repeats the technician and gives each line a Clock Status,Passed,,,Test site,2026-12-29 19:46 UTC
-771695,10008081,Exports,The Expanded PDF prints Forgotten and Not clocked as plain text,Passed,,,Test site,2026-12-29 20:04 UTC
-771696,10008082,Exports,The Summary CSV has no Clock Status column,Passed,,,Test site,2026-12-29 19:46 UTC
-771697,10008083,Exports,A PDF with seven columns or fewer is portrait,Passed,,,Test site,2026-12-29 19:51 UTC
-771712,10008093,Exports,Exports show no Forgotten for a typed entry or a corrected one,Passed,,,Test site,2026-12-29 20:18 UTC
-771717,10008103,Exports,The Expanded CSV shows a number as saved when there is no Shop Id,Passed,,,Test site,2026-12-29 19:20 UTC
-771718,10008104,Exports,The Expanded PDF shows a number as saved when there is no Shop Id,Passed,,,Test site,2026-12-29 19:20 UTC
-786895,10008406,Exports,A download made after a change has the newer figures,Passed,,,Test site,2026-12-29 17:48 UTC
-787106,10008611,Exports,An export of clocked lines only says so and leaves the other lines out,Passed,,,Test site,2026-12-29 20:13 UTC
-787107,10008612,Exports,"The Technicians line starts with Unassigned, then Deleted technician",Passed,,,Test site,2026-12-29 18:10 UTC
-787108,10008613,Exports,The Summary leaves out Location and Billed Labor Rate shown on screen,Passed,,,Test site,2026-12-29 17:53 UTC
-787109,10008614,Exports,In the Expanded CSV lines have no Jobs and technicians no labor rate,Passed,,,Test site,2026-12-29 18:05 UTC
-787110,10008615,Exports,The Locations line names the two locations picked out of three,Passed,,,Test site,2026-12-29 18:49 UTC
+587512,10006358,Exports,The Summary PDF holds technician rows and Totals with the screen's figures,Passed,,,Test site,2026-12-30 03:51 UTC
+587513,10006359,Exports,The Expanded PDF holds every line under its technician,Passed,,,Test site,2026-12-30 03:51 UTC
+587514,10006360,Exports,The Expanded CSV on Invoiced shows the Invoice column,Passed,,,Test site,2026-12-30 03:51 UTC
+587515,10006361,Exports,"An export follows the screen's filters, sort and shown columns",Passed,,,Test site,2026-12-30 03:51 UTC
+587516,10006362,Exports,Location is in the Expanded export only when it covers several locations,Passed,,,Test site,2026-12-30 03:51 UTC
+587517,10006363,Exports,"Unassigned is the first row in an export, then Deleted technician",Passed,,,Test site,2026-12-30 03:51 UTC
+587518,10006364,Exports,"Export header lines name the range, tab, hours, lines and locations",Passed,,,Test site,2026-12-30 03:51 UTC
+587519,10006365,Exports,A narrowed Technician filter adds a Technicians line,Passed,,,Test site,2026-12-30 03:51 UTC
+587520,10006366,Exports,A narrowed Labor Rate filter adds a Labor Rates line,Passed,,,Test site,2026-12-30 03:51 UTC
+587521,10006367,Exports,All locations in an export means every location the user can open,Passed,,,Test site,2026-12-30 03:51 UTC
+587522,10006368,Exports,The CSV repeats the PDF's header lines word for word,Passed,,,Test site,2026-12-30 03:51 UTC
+587523,10006369,Exports,"The PDF shows bold rows, coloured Labor Delta and ELR per hour",Passed,,,Test site,2026-12-30 03:51 UTC
+587524,10006370,Exports,The CSV holds plain numbers with signed Labor Delta,Passed,,,Test site,2026-12-30 03:51 UTC
+587525,10006371,Exports,In the CSV a figure with no value is an empty cell,Passed,,,Test site,2026-12-30 03:51 UTC
+587526,10006372,Exports,Exports trim spaces around text values,Passed,,,Test site,2026-12-30 03:51 UTC
+587527,10006373,Exports,File names carry the preset or the custom dates,Passed,,,Test site,2026-12-30 03:51 UTC
+587528,10006374,Exports,The success toast fades after 5 seconds,Passed,,,Test site,2026-12-30 03:51 UTC
+587529,10006375,Exports,A running export shows a spinner and cannot be clicked again,Passed,,,Test site,2026-12-30 03:52 UTC
+587530,10006376,Exports,An export with no rows makes no file and warns,Passed,,,Test site,2026-12-30 03:51 UTC
+587531,10006377,Exports,"A PDF over 1,000 rows is refused",Passed,,,Test site,2026-12-30 03:52 UTC
+587532,10006379,Exports,"The Expanded CSV starts with Unassigned, then Deleted technician",Passed,,,Test site,2026-12-30 03:51 UTC
+771694,10008080,Exports,The Expanded CSV repeats the technician and gives each line a Clock Status,Passed,,,Test site,2026-12-30 03:51 UTC
+771695,10008081,Exports,The Expanded PDF prints Forgotten and Not clocked as plain text,Passed,,,Test site,2026-12-30 03:51 UTC
+771696,10008082,Exports,The Summary CSV has no Clock Status column,Passed,,,Test site,2026-12-30 03:51 UTC
+771697,10008083,Exports,A PDF with seven columns or fewer is portrait,Passed,,,Test site,2026-12-30 03:51 UTC
+771712,10008093,Exports,Exports show no Forgotten for a typed entry or a corrected one,Passed,,,Test site,2026-12-30 03:51 UTC
+771717,10008103,Exports,The Expanded CSV shows a number as saved when there is no Shop Id,Passed,,,Test site,2026-12-30 03:50 UTC
+771718,10008104,Exports,The Expanded PDF shows a number as saved when there is no Shop Id,Passed,,,Test site,2026-12-30 03:51 UTC
+786895,10008406,Exports,A download made after a change has the newer figures,Passed,,,Test site,2026-12-30 03:52 UTC
+787106,10008611,Exports,An export of clocked lines only says so and leaves the other lines out,Passed,,,Test site,2026-12-30 03:50 UTC
+787107,10008612,Exports,"The Technicians line starts with Unassigned, then Deleted technician",Passed,,,Test site,2026-12-30 03:51 UTC
+787108,10008613,Exports,The Summary leaves out Location and Billed Labor Rate shown on screen,Passed,,,Test site,2026-12-30 03:51 UTC
+787109,10008614,Exports,In the Expanded CSV lines have no Jobs and technicians no labor rate,Passed,,,Test site,2026-12-30 03:50 UTC
+787110,10008615,Exports,The Locations line names the two locations picked out of three,Passed,,,Test site,2026-12-30 03:51 UTC
 787111,10008616,Exports,With every technician unticked a download makes no file,Failed,Developer fix (SV-15294),SV-15294,Test site,2026-12-29 17:57 UTC
-787112,10008617,Exports,Negative parts keep their minus amount in the PDF and the CSV,Passed,,,Test site,2026-12-29 18:05 UTC
-787113,10008618,Exports,With Subtotal hidden the PDF shows Parts Earned in bold,Passed,,,Test site,2026-12-29 18:05 UTC
-787114,10008619,Exports,A download that fails says so and works again afterwards,Passed,,,Test site,2026-12-29 20:31 UTC
-787115,10008620,Exports,"Names that look like formulas get an apostrophe in the CSV, not in the PDF",Passed,,,Test site,2026-12-29 17:52 UTC
-787116,10008621,Exports,A download right after a tab change has the new tab's figures,"Run, being checked",,,Test site,
+787112,10008617,Exports,Negative parts keep their minus amount in the PDF and the CSV,Passed,,,Test site,2026-12-30 03:50 UTC
+787113,10008618,Exports,With Subtotal hidden the PDF shows Parts Earned in bold,Passed,,,Test site,2026-12-30 03:50 UTC
+787114,10008619,Exports,A download that fails says so and works again afterwards,Passed,,,Test site,2026-12-30 03:50 UTC
+787115,10008620,Exports,"Names that look like formulas get an apostrophe in the CSV, not in the PDF",Passed,,,Test site,2026-12-30 03:50 UTC
+787116,10008621,Exports,A download right after a tab change has the new tab's figures,Passed,,,Test site,2026-12-30 02:45 UTC
 587533,10006380,Edge and permission states,The empty state offers Clear all filters when a filter is narrowed,Passed,,,Test site,2026-12-29 19:51 UTC
 587534,10006381,Edge and permission states,Clear all filters does not show when only Date or Hours differs,Passed,,,Test site,2026-12-29 18:45 UTC
 587535,10006382,Edge and permission states,"Clear all filters resets Lines, Technician, Labor Rate and Location only",Passed,,,Test site,2026-12-29 18:49 UTC
-587536,10006383,Edge and permission states,Work at a location the user cannot access never shows,Passed,,,Test site,2026-12-29 18:54 UTC
+587536,10006383,Edge and permission states,Work at a location the user cannot access never shows,Passed,,,Test site,2026-12-30 03:51 UTC
 587537,10006384,Edge and permission states,Switching location in the top bar keeps the tab and every filter,Passed,,,Test site,2026-12-29 18:17 UTC
 587538,10006385,Edge and permission states,A deselected technician stays deselected after a location switch,Passed,,,Test site,2026-12-29 18:45 UTC
 587539,10006386,Edge and permission states,While the report loads the previous rows stay on screen,Passed,,,Test site,2026-12-29 20:18 UTC
@@ -308,7 +308,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 771713,10008094,My Timesheets summary,"My Timesheets counts a 26-hour entry typed in by hand, with no tag",Passed,,,Test site,2026-12-29 19:29 UTC
 771714,10008095,My Timesheets summary,My Timesheets counts a forgotten clock-out again once it is corrected,Passed,,,Test site,2026-12-29 19:16 UTC
 786648,10008161,My Timesheets summary,A clock still running past midnight stays one row until the clock-out,Passed,,,Test site,2026-12-29 21:23 UTC
-786897,10008407,My Timesheets summary,A new shop has no My Timesheets summary card until ShopView turns it on,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
+786897,10008407,My Timesheets summary,A new shop has no My Timesheets summary card until ShopView turns it on,Passed,,,Test site,2026-12-30 03:55 UTC
 787117,10008622,My Timesheets summary,The My Timesheets card counts only the location you are signed in to,Passed,,,Test site,2026-12-29 19:42 UTC
 787118,10008623,My Timesheets summary,"The card counts clocked, completed and invoiced work each on its own day",Passed,,,Test site,2026-12-29 20:17 UTC
 787119,10008624,My Timesheets summary,The card counts lines assigned to the technician that nobody clocked,Passed,,,Test site,2026-12-29 19:24 UTC
@@ -318,11 +318,11 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 787123,10008628,My Timesheets summary,The next user on the same computer sees only their own figures,Passed,,,Test site,2026-12-29 20:35 UTC
 787124,10008629,My Timesheets summary,A forgotten internal clock-in is left out of the Totals row,Passed,,,Test site,2026-12-29 17:42 UTC
 787150,10008649,My Timesheets summary,My Timesheets does not apply a date range over 366 days,Passed,,,Test site,2026-12-29 21:23 UTC
-587567,10006415,What must not change,"Opening and exporting the report changes no work order, timesheet or pay",Passed,,,Test site,2026-12-29 21:07 UTC
+587567,10006415,What must not change,"Opening and exporting the report changes no work order, timesheet or pay",Passed,,,Test site,2026-12-30 03:50 UTC
 587568,10006421,What must not change,Tech time with clocked lines only matches Technician Efficiency's hours,Passed,,,Test site,2026-12-29 20:13 UTC
 587569,10006422,What must not change,ELR matches Service Advisor Analysis for the same work,Passed,,,Test site,2026-12-29 19:29 UTC
 587570,10006423,What must not change,Sales takes off credits and supplies that this report leaves out,Passed,,,Test site,2026-12-29 18:23 UTC
-587571,10006424,What must not change,Technician Utilization dates clock time by the day it was clocked,Passed,,,Test site,2026-12-29 19:29 UTC
+587571,10006424,What must not change,Technician Utilization dates clock time by the day it was clocked,Passed,,,Test site,2026-12-30 03:51 UTC
 587572,10006425,What must not change,Estimated Hrs read the same line estimate as the other reports,Passed,,,Test site,2026-12-29 20:00 UTC
 787125,10008584,What must not change,Labor Delta matches Sales By Customer for the same work,Passed,,,Test site,2026-12-29 18:15 UTC
 587573,10006426,Design — how it looks,"Design: Technician Production sits third in Performance, highlighted when open",Passed,,,Test site,2026-12-29 20:22 UTC
@@ -349,11 +349,11 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 587594,10006447,Design — how it looks,Design: The sort arrow shows on the header the table is sorted by,Passed,,,Test site,2026-12-29 20:22 UTC
 587595,10006448,Design — how it looks,"Design: At 1,920 px Customer widens and no line hides behind Totals",Passed,,,Test site,2026-12-29 20:22 UTC
 587596,10006449,Design — how it looks,Design: The three-dot menu lists four downloads with no icons,Passed,,,Test site,2026-12-29 20:17 UTC
-587597,10006450,Design — how it looks,Design: The Summary PDF reads like the screen,Passed,,,Test site,2026-12-29 20:17 UTC
-587598,10006451,Design — how it looks,Design: The Expanded PDF shows each line in full under its technician,Passed,,,Test site,2026-12-29 20:17 UTC
-587599,10006452,Design — how it looks,Design: The CSV files are plain grids with the filter lines on top,Passed,,,Test site,2026-12-29 18:31 UTC
-587600,10006453,Design — how it looks,Design: The PDF-too-large message is a red toast with a warning icon,Passed,,,Test site,2026-12-29 20:27 UTC
-587601,10006454,Design — how it looks,Design: The Invoiced Summary PDF uses the Invoiced headers,Passed,,,Test site,2026-12-29 20:17 UTC
+587597,10006450,Design — how it looks,Design: The Summary PDF reads like the screen,Passed,,,Test site,2026-12-30 03:50 UTC
+587598,10006451,Design — how it looks,Design: The Expanded PDF shows each line in full under its technician,Passed,,,Test site,2026-12-30 03:50 UTC
+587599,10006452,Design — how it looks,Design: The CSV files are plain grids with the filter lines on top,Passed,,,Test site,2026-12-30 03:51 UTC
+587600,10006453,Design — how it looks,Design: The PDF-too-large message is a red toast with a warning icon,Passed,,,Test site,2026-12-30 03:52 UTC
+587601,10006454,Design — how it looks,Design: The Invoiced Summary PDF uses the Invoiced headers,Passed,,,Test site,2026-12-30 03:50 UTC
 587602,10006455,Design — how it looks,Design: Each chip shows its current value and grows with it,Passed,,,Test site,2026-12-29 18:54 UTC
 587603,10006456,Design — how it looks,Design: The empty state shows a magnifier and two lines of text,Passed,,,Test site,2026-12-29 18:50 UTC
 587604,10006457,Design — how it looks,"Design: With every technician cleared, Clear all filters is an outlined button",Passed,,,Test site,2026-12-29 20:04 UTC
@@ -367,14 +367,14 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 587612,10006465,Design — how it looks,Design: At phone width the card's sections stack with dividers,Passed,,,Test site,2026-12-29 20:04 UTC
 587613,10006466,Design — how it looks,Design: With Tech view the card shows one row per section,Passed,,,Test site,2026-12-29 20:26 UTC
 587614,10006467,Design — how it looks,"Design: At 1,440 and 1,536 px the table scrolls with Subtotal in view",Passed,,,Test site,2026-12-29 20:04 UTC
-587615,10006468,Design — how it looks,Design: Long and special names stay on one line on the report,"Run, being checked",,,Test site,
+587615,10006468,Design — how it looks,Design: Long and special names stay on one line on the report,Passed,,,Test site,2026-12-30 02:45 UTC
 587616,10006469,Design — how it looks,Design: Long names stay inside the filter panels,Passed,,,Test site,2026-12-29 20:26 UTC
-587617,10006470,Design — how it looks,Design: Long and special names show in full in the exports,Passed,,,Test site,2026-12-29 20:17 UTC
+587617,10006470,Design — how it looks,Design: Long and special names show in full in the exports,Passed,,,Test site,2026-12-30 03:51 UTC
 587618,10006471,Design — how it looks,Design: Opening and closing a technician keeps every column in place,Passed,,,Test site,2026-12-29 20:08 UTC
-587619,10006472,Design — how it looks,Design: Expand all and collapse all keep every column in place,Passed,,,Test site,2026-12-29 20:08 UTC
+587619,10006472,Design — how it looks,Design: Expand all and collapse all keep every column in place,Passed,,,Test site,2026-12-30 03:51 UTC
 587620,10006473,Design — how it looks,Design: Sorting keeps every column in place,Passed,,,Test site,2026-12-29 20:17 UTC
 587621,10006474,Design — how it looks,Design: Changing a filter keeps every column in place,Passed,,,Test site,2026-12-29 20:17 UTC
-587622,10006475,Design — how it looks,Design: The Expanded CSV has a Clock Status column after Technician,Passed,,,Test site,2026-12-29 20:08 UTC
+587622,10006475,Design — how it looks,Design: The Expanded CSV has a Clock Status column after Technician,Passed,,,Test site,2026-12-30 03:51 UTC
 587668,10006479,Design — how it looks,"Design: Filter panels have Select all, a grey count and Clear selection",Passed,,,Test site,2026-12-29 20:22 UTC
 587669,10006480,Design — how it looks,Design: Labor rates starting with a bracket come before an asterisk,Passed,,,Test site,2026-12-29 20:22 UTC
 587670,10006481,Design — how it looks,Design: With no records the Technician chip looks like other reports' chips,Passed,,,Test site,2026-12-29 20:04 UTC
@@ -404,7 +404,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 786651,10008166,To be Run On Staging,A line only a technician deleted before the release had stays with them,Waiting for Staging,Release to Staging: it uses records made on Staging before the release,,Staging,
 786653,10008167,To be Run On Staging,A finished shared line goes to the others when one was deleted before release,Waiting for Staging,Release to Staging: it is compared with pictures taken on Staging before the release,,Staging,
 786654,10008168,To be Run On Staging,A finished line only a technician deleted before release had stays with them,Waiting for Staging,Release to Staging: it is compared with pictures taken on Staging before the release,,Staging,
-786886,10008396,To be Run On Staging,"When Completed and Invoiced Hours cannot load, My Timesheets says so","Run, being checked",,,Test site,
+786886,10008396,To be Run On Staging,"When Completed and Invoiced Hours cannot load, My Timesheets says so",Passed,,,Test site,2026-12-30 02:45 UTC
 786896,10008403,To be Run On Staging,A line only a deleted technician had from the Schedule goes to Unassigned,Waiting for Staging,Release to Staging: it is compared with pictures taken on Staging before the release,,Staging,
 787128,10008587,To be Run On Staging,A part credited back on its own keeps its minus amount,Passed,,,Test site,2026-12-29 18:17 UTC
 787129,10008630,To be Run On Staging,Sales shows the same figures once the feature is on staging,Waiting for Staging,Release to Staging: it is compared with pictures taken on Staging before the release,,Staging,
@@ -433,47 +433,47 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 786610,10006378,Run at the end,"A CSV over 50,000 rows is refused",Passed,,,Test site,2026-12-29 17:32 UTC
 786611,10006320,Run at the end,Expand all on a year opens every technician within 1 second,Waiting for a colleague,"Nobody: this case cannot be made by hand, it is left out on purpose",,Test site,
 848787,10008848,Prepare the day before - needs a wait past midnight,Timesheet Activities also leaves a running clock out of Yesterday,Passed,,,Test site,2026-12-29 20:31 UTC
-848743,10008802,On hold - waiting for the developer,Turning the report on for a shop makes it appear at once,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848744,10008803,On hold - waiting for the developer,Turning the report off for a shop closes it for someone who has it open,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848745,10008804,On hold - waiting for the developer,"With only the report on, My Timesheets has no summary card",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848746,10008805,On hold - waiting for the developer,"With only the summary card on, My Timesheets has it but the report is absent",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848747,10008806,On hold - waiting for the developer,"With the summary card off, a forgotten clock-out has no mark on My Timesheets",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848748,10008807,On hold - waiting for the developer,"With the summary card off, Totals adds up only the rows loaded so far",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848749,10008808,On hold - waiting for the developer,Turning the summary card on changes nothing else on My Timesheets,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848750,10008809,On hold - waiting for the developer,Turning the report off and on again changes no figures,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848751,10008810,On hold - waiting for the developer,Turning the summary card off and on again changes no hours,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848752,10008811,On hold - waiting for the developer,A shop has no setting for the report or the summary card,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848753,10008812,On hold - waiting for the developer,"With the report off, the phone menu does not list it",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848754,10008815,On hold - waiting for the developer,"Over 4,000 work orders the report shows a message with Retry",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848755,10008816,On hold - waiting for the developer,"The report still loads at exactly 4,000 work orders and stops at 4,001",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848756,10008817,On hold - waiting for the developer,Picking a shorter date range loads the report again after the limit message,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848757,10008818,On hold - waiting for the developer,Unticking a location loads the report again after the limit message,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848758,10008819,On hold - waiting for the developer,"The 4,000 limit counts every work order, also with one technician selected",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848759,10008820,On hold - waiting for the developer,"The 4,000 limit counts every work order, also with Lines and Labor Rate narrowed",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848760,10008821,On hold - waiting for the developer,"With every technician unticked the empty state shows, not the limit message",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848761,10008822,On hold - waiting for the developer,"With every labor rate unticked the empty state shows, not the limit message",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848762,10008823,On hold - waiting for the developer,"The 4,000 limit counts only the work orders of the open tab",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848763,10008824,On hold - waiting for the developer,A quick change from a too long range to this month leaves no limit message,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848764,10008825,On hold - waiting for the developer,"A link to a range over 4,000 work orders opens with the limit message",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848765,10008826,On hold - waiting for the developer,"Over 4,000 work orders all four downloads are refused",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848766,10008827,On hold - waiting for the developer,"The 4,000 limit message comes before the 50,000 row message",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848767,10008828,On hold - waiting for the developer,"The 4,000 limit message comes before the Empty export message",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848768,10008829,On hold - waiting for the developer,A technician with a finished line cannot be deleted,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848769,10008830,On hold - waiting for the developer,A technician with a line on an invoiced work order cannot be deleted,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848770,10008831,On hold - waiting for the developer,A technician with a line on a paid work order cannot be deleted,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848771,10008832,On hold - waiting for the developer,A technician on a declined line of a Complete work order cannot be deleted,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848772,10008833,On hold - waiting for the developer,A technician on a declined line of an invoiced work order cannot be deleted,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848773,10008834,On hold - waiting for the developer,A technician with clocked time on an unfinished line cannot be deleted,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848774,10008835,On hold - waiting for the developer,A technician who is clocked in right now cannot be deleted,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848775,10008836,On hold - waiting for the developer,A technician with finished work at another location cannot be deleted,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848776,10008837,On hold - waiting for the developer,A deactivated technician with finished work still cannot be deleted,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848777,10008838,On hold - waiting for the developer,A shop with the report switched off also cannot delete a technician with work,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848778,10008839,On hold - waiting for the developer,A line finished while the staff window is open still stops the delete,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848779,10008840,On hold - waiting for the developer,A clock-in made while the staff window is open still stops the delete,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848780,10008841,On hold - waiting for the developer,"A technician taken off a finished line can be deleted, and the others get it",Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848781,10008842,On hold - waiting for the developer,A technician whose only finished line is reopened can be deleted,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848782,10008843,On hold - waiting for the developer,A technician whose reopened line is finished again cannot be deleted,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848783,10008844,On hold - waiting for the developer,A technician with no work can still be deleted,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848784,10008845,On hold - waiting for the developer,A technician put on a finished line from the Schedule cannot be deleted,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848785,10008846,On hold - waiting for the developer,Removing the shift lets a technician on a finished line be deleted,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
-848786,10008847,On hold - waiting for the developer,A technician with only an unfinished line from the Schedule can be deleted,Waiting for a colleague,"Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
+848743,10008802,On hold - waiting for the developer,Turning the report on for a shop makes it appear at once,Waiting for a colleague,Developer: he turns the on/off switches for our new shops (asked 30 Dec),,Test site,
+848744,10008803,On hold - waiting for the developer,Turning the report off for a shop closes it for someone who has it open,Waiting for a colleague,Developer: he turns the on/off switches for our new shops (asked 30 Dec),,Test site,
+848745,10008804,On hold - waiting for the developer,"With only the report on, My Timesheets has no summary card",Waiting for a colleague,Developer: he turns the on/off switches for our new shops (asked 30 Dec),,Test site,
+848746,10008805,On hold - waiting for the developer,"With only the summary card on, My Timesheets has it but the report is absent",Waiting for a colleague,Developer: he turns the on/off switches for our new shops (asked 30 Dec),,Test site,
+848747,10008806,On hold - waiting for the developer,"With the summary card off, a forgotten clock-out has no mark on My Timesheets",Waiting for a colleague,"Time: the clock-in has to be a day old, runs on 31 Dec",,Test site,
+848748,10008807,On hold - waiting for the developer,"With the summary card off, Totals adds up only the rows loaded so far",Passed,,,Test site,2026-12-30 03:52 UTC
+848749,10008808,On hold - waiting for the developer,Turning the summary card on changes nothing else on My Timesheets,Waiting for a colleague,Developer: he turns the on/off switches for our new shops (asked 30 Dec),,Test site,
+848750,10008809,On hold - waiting for the developer,Turning the report off and on again changes no figures,Waiting for a colleague,Developer: he turns the on/off switches for our new shops (asked 30 Dec),,Test site,
+848751,10008810,On hold - waiting for the developer,Turning the summary card off and on again changes no hours,Waiting for a colleague,Developer: he turns the on/off switches for our new shops (asked 30 Dec),,Test site,
+848752,10008811,On hold - waiting for the developer,A shop has no setting for the report or the summary card,Passed,,,Test site,2026-12-30 03:52 UTC
+848753,10008812,On hold - waiting for the developer,"With the report off, the phone menu does not list it",Passed,,,Test site,2026-12-30 03:52 UTC
+848754,10008815,On hold - waiting for the developer,"Over 4,000 work orders the report shows a message with Retry",Failed,Developer fix (SV-15337),SV-15337,Test site,2026-12-30 03:34 UTC
+848755,10008816,On hold - waiting for the developer,"The report still loads at exactly 4,000 work orders and stops at 4,001",Failed,Developer fix (SV-15337),SV-15337,Test site,2026-12-30 03:35 UTC
+848756,10008817,On hold - waiting for the developer,Picking a shorter date range loads the report again after the limit message,Failed,Developer fix (SV-15337),SV-15337,Test site,2026-12-30 03:35 UTC
+848757,10008818,On hold - waiting for the developer,Unticking a location loads the report again after the limit message,Failed,Developer fix (SV-15337),SV-15337,Test site,2026-12-30 03:35 UTC
+848758,10008819,On hold - waiting for the developer,"The 4,000 limit counts every work order, also with one technician selected",Failed,Developer fix (SV-15337),SV-15337,Test site,2026-12-30 03:35 UTC
+848759,10008820,On hold - waiting for the developer,"The 4,000 limit counts every work order, also with Lines and Labor Rate narrowed",Failed,Developer fix (SV-15339),SV-15339,Test site,2026-12-30 03:35 UTC
+848760,10008821,On hold - waiting for the developer,"With every technician unticked the empty state shows, not the limit message",Failed,Developer fix (SV-15340),SV-15340,Test site,2026-12-30 03:35 UTC
+848761,10008822,On hold - waiting for the developer,"With every labor rate unticked the empty state shows, not the limit message",Failed,Developer fix (SV-15340),SV-15340,Test site,2026-12-30 03:35 UTC
+848762,10008823,On hold - waiting for the developer,"The 4,000 limit counts only the work orders of the open tab",Failed,Developer fix (SV-15337),SV-15337,Test site,2026-12-30 03:35 UTC
+848763,10008824,On hold - waiting for the developer,A quick change from a too long range to this month leaves no limit message,Failed,Developer fix (SV-15337),SV-15337,Test site,2026-12-30 03:35 UTC
+848764,10008825,On hold - waiting for the developer,"A link to a range over 4,000 work orders opens with the limit message",Failed,Developer fix (SV-15337),SV-15337,Test site,2026-12-30 03:35 UTC
+848765,10008826,On hold - waiting for the developer,"Over 4,000 work orders all four downloads are refused",Failed,"Developer fix (SV-15337, SV-15338)","SV-15337, SV-15338",Test site,2026-12-30 03:35 UTC
+848766,10008827,On hold - waiting for the developer,"The 4,000 limit message comes before the 50,000 row message",Failed,"Developer fix (SV-15337, SV-15338)","SV-15337, SV-15338",Test site,2026-12-30 03:35 UTC
+848767,10008828,On hold - waiting for the developer,"The 4,000 limit message comes before the Empty export message",Failed,"Developer fix (SV-15338, SV-15339)","SV-15338, SV-15339",Test site,2026-12-30 03:35 UTC
+848768,10008829,On hold - waiting for the developer,A technician with a finished line cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
+848769,10008830,On hold - waiting for the developer,A technician with a line on an invoiced work order cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
+848770,10008831,On hold - waiting for the developer,A technician with a line on a paid work order cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
+848771,10008832,On hold - waiting for the developer,A technician on a declined line of a Complete work order cannot be deleted,Waiting for a colleague,QA lead: question about a declined line of a finished work order,,Test site,
+848772,10008833,On hold - waiting for the developer,A technician on a declined line of an invoiced work order cannot be deleted,Waiting for a colleague,QA lead: question about a declined line of a finished work order,,Test site,
+848773,10008834,On hold - waiting for the developer,A technician with clocked time on an unfinished line cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
+848774,10008835,On hold - waiting for the developer,A technician who is clocked in right now cannot be deleted,Passed,,,Test site,2026-12-30 03:22 UTC
+848775,10008836,On hold - waiting for the developer,A technician with finished work at another location cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
+848776,10008837,On hold - waiting for the developer,A deactivated technician with finished work still cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
+848777,10008838,On hold - waiting for the developer,A shop with the report switched off also cannot delete a technician with work,Passed,,,Test site,2026-12-30 03:22 UTC
+848778,10008839,On hold - waiting for the developer,A line finished while the staff window is open still stops the delete,Passed,,,Test site,2026-12-30 03:21 UTC
+848779,10008840,On hold - waiting for the developer,A clock-in made while the staff window is open still stops the delete,Failed,Developer fix (SV-15335),SV-15335,Test site,2026-12-30 03:23 UTC
+848780,10008841,On hold - waiting for the developer,"A technician taken off a finished line can be deleted, and the others get it",Passed,,,Test site,2026-12-30 03:22 UTC
+848781,10008842,On hold - waiting for the developer,A technician whose only finished line is reopened can be deleted,Passed,,,Test site,2026-12-30 03:22 UTC
+848782,10008843,On hold - waiting for the developer,A technician whose reopened line is finished again cannot be deleted,Passed,,,Test site,2026-12-30 03:22 UTC
+848783,10008844,On hold - waiting for the developer,A technician with no work can still be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
+848784,10008845,On hold - waiting for the developer,A technician put on a finished line from the Schedule cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
+848785,10008846,On hold - waiting for the developer,Removing the shift lets a technician on a finished line be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
+848786,10008847,On hold - waiting for the developer,A technician with only an unfinished line from the Schedule can be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
