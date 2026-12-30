@@ -1183,3 +1183,22 @@ Step 7:
  - Both saved addresses are listed, A to Z, and "Add Address" is the last row.
 Last checked against build v26.52.5-16c3ca9 (QA site sv15283) on 12/30/2026.
 AUTOMATION: READY
+
+### item 864124 · case 10008854 · SV-15355 - A long Ship To list is seen completely the first time it opens
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
+ - Have a customer with eight saved Ship To addresses.
+ - Have an Estimate work order for this customer whose Ship To is the last of them, A to Z.
+ - Use a browser window about 1000 pixels high (a usual large screen).
+STEPS:
+- Open the work order and press F5. If a "New Line" window opens by itself, close it with its X.
+ - Click the "Ship To" field.
+EXPECTED:
+Step 1:
+ - The work order opens.
+ - Ship To on the Customer card shows the last address.
+Step 2:
+ - The whole list is inside the window.
+ - The chosen address and "Add Address" can be seen without scrolling the page.
+Last checked against build v26.52.5-16c3ca9 (staging) on 12/30/2026.
+AUTOMATION: READY

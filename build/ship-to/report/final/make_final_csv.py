@@ -31,7 +31,7 @@ for r, l in zip(R, L):
     st = {'Passed': 'Passed', 'Failed': 'Failed', 'Blocked': 'Blocked'}.get(w, 'Not run yet'); why = ''
     if st == 'Not run yet' and r['case'] in RAN: st = 'Run, being checked'; why = HELD.get(r['case'], '')
     elif st == 'Not run yet' and r['case'] in WAIT: why = WAIT[r['case']]   # this page has no box "waiting": the test stands under Not run yet, with its reason
-    elif st == 'Failed': why = 'Dipesh - Developer: Fixes the defect'
+    elif st == 'Failed': why = 'Not assigned yet - Developer: Fixes the defect'
     elif st == 'Blocked': why = 'See the comment in the test run'
     rows.append(dict(test=r['run_test'], case=r['case'], area=r['section'].replace(' — how it looks', ''), title=title, state=st, waiting_on=why, ticket=ticket if st == 'Failed' else '', tested_at=(n or {}).get('created_at', '')[:16].replace('T', ' ')))
 with open('final/status.csv', 'w', newline='') as f: w = csv.DictWriter(f, rows[0].keys(), lineterminator='\n'); w.writeheader(); w.writerows(rows)

@@ -1,0 +1,24 @@
+{
+ "case": "10008854",
+ "status": 5,
+ "defects": "SV-15355",
+ "lines": [
+  "**Failed at step 2** - Staging (app.staging.shopview.com, Staging Heavy Duty - 9919), build v26.52.5-16c3ca9, 30 Dec 2026.",
+  "**Fails against:** Ship To PRD, version 43, S6-R1: \"The list shows the customer's name with \"This customer\" under it, the document's one-off address when it has one (S5-R6), then the saved addresses A to Z by name, then any new address still held until the customer or asset window is saved, then a divider and \"Add Address\" last.\"",
+  "- What to set up: a customer with eight saved Ship To addresses, and an Estimate work order whose Ship To is the last one (here Hill Yard, work order S2-84147). The browser window is 1000 pixels high.",
+  "- What to do: open the work order, press F5 and click the \"Ship To\" field.",
+  "- **Step 2: the list opens under the field and goes below the bottom of the window. Hill Yard and \"Add Address\" cannot be seen.** (Screenshot 1)",
+  "- Opened a second time, the same list opens above the field and is seen completely. Every address can be reached by scrolling.",
+  "- What to do next: nothing new to report. Run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-15355"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/long-1/step-2.png",
+   "title": "Step 2: the list goes below the bottom of the window",
+   "marks": [
+    "75,1468,650,525:bad:The list ends below the window. Hill Yard and Add Address are hidden"
+   ]
+  }
+ ]
+}

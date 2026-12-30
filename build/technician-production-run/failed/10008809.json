@@ -1,0 +1,38 @@
+{
+ "case": "10008809",
+ "status": 5,
+ "defects": "SV-15358",
+ "lines": [
+  "**Failed at steps 5 and 7** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026.",
+  "**Fails against:** Technician Production Report PRD, version 47, S0-R2: \"With the report's switch off, Technician Production is not in the Reports menu, the other reports keep their order from before this release, the report's link opens the app's error page, and its data and exports are refused.\"",
+  "- What to do: open Technician Production, ask the developers to turn it off for the shop and reload the page. Then ask them to turn it on again and open its address.",
+  "- **Step 5: after the first reload the page beside the list of reports is empty. The error page shows only after a second reload.** (Screenshot 1)",
+  "- **Step 7: the report was on again, but its address showed the app's error page (opened 9 minutes after the last look, the browser still remembered \"off\").** (Screenshot 2)",
+  "- Opened later, when the browser had forgotten the old setting, the report showed the same row, the same figures and the same Totals as before: 2.00, 1.50, +0.50, $133.33/hr, $200.00. So turning it off and on changed no figures. (Screenshot 3)",
+  "- What to do next: nothing new to report, both steps have the same cause. Run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-15358"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/tp/final/final1/out/sw-c-095516/sw-10008809/step-5.png",
+   "title": "Step 5 · After the first reload, report turned off",
+   "marks": [
+    "520,120,2840,1840:bad:Empty. The app's error page should show here"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/tp/final/final1/out/sw-c-095516/sw-10008809/step-7.png",
+   "title": "Step 7 · The address of the report, report turned on again",
+   "marks": [
+    "1180,980,1040,300:bad:The error page, although the report is on again"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/tp/sw/mem/s8-20-1.png",
+   "title": "The report opened later, same figures as before",
+   "marks": [
+    "560,440,2800,170:good:The same row and the same Totals as before it was turned off"
+   ]
+  }
+ ]
+}

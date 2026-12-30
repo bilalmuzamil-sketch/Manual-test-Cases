@@ -676,6 +676,8 @@
 ## L1036 — 2026-12-30 — Switch tests with the developer: an on/off switch turned off while the page is open gives an empty page once (SV-15358); how to read the cause in the site's code
 **Tags:** #technician-production #switch #feature-flag #empty-page #error-page #developer-flip
 - **What happens:** the browser remembers the shop's switches. The page asks "is it on?" from that memory and lets the user in, then the fresh list arrives, the report is taken away and nothing stands in its place. Second reload: error page. Seen in two shops and in two rehearsals before.
+- **The app remembers a shop's switches for 15 minutes** (browser storage organization_features and organization_features_timestamp), for every feature; each page load also asks the server in the background. Menus and cards follow at the first load; only an address that is checked before that answer (the report's own address) goes wrong: "off" remembered and really on = error page once, "on" remembered and really off = empty page once.
+- **Repeat it without the developer:** set only the browser's memory and its age, the shop's real switch stays: `technician-production-run/e2e/tests/137-sw-memory.spec.ts`, `138-sw-memory-menu.spec.ts`.
 - **Read the reason in a minute:** the start page names `/js/index.<hash>.js`; in it look for the route name and its `beforeEnter` function (`organizationHasFeature`).
 - **The message "This report is too large to export" also shows when the switch is off:** it is the app's general message for a refused download, not a fault of the switch.
 - **"The same as before" with numbers:** with the card off the Totals row leaves out a closing zero (3.5), with it on two decimals (3.50), as the requirement says. Compare numbers, not text, and let the test say so.
