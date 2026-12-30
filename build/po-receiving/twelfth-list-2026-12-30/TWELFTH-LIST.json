@@ -1,0 +1,971 @@
+{
+ "source": "Fast POs PRD Review, page questions 119 and 120 (keys q137, q138), Ammar Mughamis, 30 Dec 2026 21:17 UTC",
+ "cases": [
+  {
+   "key": "PR-N12-1-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "PO numbers and drafts (Story 3)",
+   "section_id": 10000237,
+   "title": "The second job's part of a phone order goes on that job's own PO",
+   "refs": "SV-6941, SV-13717 (S3-R17 S3-E4 S4-R13) PRD Validation Q137",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
+    "Run this test after 09:00 at the location's local time.",
+    "Have a vendor created for this test, \"PR-N12-1 Vendor\".",
+    "Have a work order created for this test for customer \"PR-N12-1 First\" with one approved line and no parts. It has no PO.",
+    "Have a work order created for this test for customer \"PR-N12-1 Second\" with one approved line and no parts. It has no PO. Note its number.",
+    "Have a PO made for this test with \"New PO\", saved as a Draft with no parts, vendor \"PR-N12-1 Vendor\", and then a phone order recorded on it with \"Order\", with \"Phoned in at\" set to 09:00 today. After that, \"PR-N12-1 Radiator\" (quantity 1) was added to it with \"Add Part\" for \"PR-N12-1 First\". The PO still shows \"Parts Missing\". Note its number, which starts with \"I\".",
+    "Start on the detail page of the phone-ordered PO."
+   ],
+   "steps": [
+    "Click \"Add Part\".",
+    "In the Destination box, choose the work order for \"PR-N12-1 Second\".",
+    "Type \"PR-N12-1 Hose\" in \"Part Number\".",
+    "Type \"PR-N12-1 Hose\" in \"Description\".",
+    "Type 2 in \"Quantity\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\".",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the number of the second work order in the list's search.",
+    "Open it.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"⋮\" on that PO's row.",
+    "Click \"History\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Add Part window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Destination box shows that work order."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Part Number\" reads \"PR-N12-1 Hose\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Description\" reads \"PR-N12-1 Hose\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Quantity\" reads 2."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The part moves into the parts list of the window."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A message reads \"Saved PO [number] as ordered with PR-N12-1 Vendor.\", with the number of the second work order.",
+      "The open PO still lists only \"PR-N12-1 Radiator\" and still shows \"Parts Missing\" and \"Order Details Complete\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The PO is listed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-N12-1 Hose\", quantity 2, is in an order from \"PR-N12-1 Vendor\" and shows \"Ordered\".",
+      "No \"Order\", \"Parts Missing\" or \"Order Details Complete\" shows.",
+      "\"PR-N12-1 Radiator\" is not on it."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The menu opens with \"History\"."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The history opens. The order with \"PR-N12-1 Hose\" shows the phoned-in time, 09:00."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/30/2026",
+   "why": "Answer 119: the hose goes on S2-1060's own PO, as Ordered, with the phone order's vendor and phoned-in time; with no PO yet it gets one. Until now only tested on a job's own PO, not on a reserved PO."
+  },
+  {
+   "key": "PR-N12-2-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "PO numbers and drafts (Story 3)",
+   "section_id": 10000237,
+   "title": "The second job's part of a phone order goes on that job's newest PO",
+   "refs": "SV-6941, SV-13717 (S3-R17 S3-E4 S4-R13) PRD Validation Q137",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
+    "Have a vendor created for this test, \"PR-N12-2 Vendor\".",
+    "Have a work order created for this test for customer \"PR-N12-2 First\" with one approved line and no parts. It has no PO.",
+    "Have a work order created for this test for customer \"PR-N12-2 Second\" with one approved line holding \"PR-N12-2 Belt\" (quantity 1, vendor \"PR-N12-2 Vendor\"), ordered and not received. Note its PO number: this is the older PO.",
+    "After that, have a newer PO made for the second work order: save a \"New PO\" with no parts as a Draft, choose \"PR-N12-2 Vendor\" as its vendor, record a phone order on it with \"Order\", use \"Add Part\" on it to add \"PR-N12-2 Filter\" (quantity 1) for the second work order, and click \"Order Details Complete\". Note its number: this is the newer PO.",
+    "Have a PO made for this test with \"New PO\", saved as a Draft with no parts, vendor \"PR-N12-2 Vendor\", and then a phone order recorded on it with \"Order\". After that, \"PR-N12-2 Radiator\" (quantity 1) was added to it with \"Add Part\" for \"PR-N12-2 First\". The PO still shows \"Parts Missing\".",
+    "Start on the detail page of the phone-ordered PO."
+   ],
+   "steps": [
+    "Click \"Add Part\".",
+    "In the Destination box, choose the work order for \"PR-N12-2 Second\".",
+    "Type \"PR-N12-2 Hose\" in \"Part Number\".",
+    "Type \"PR-N12-2 Hose\" in \"Description\".",
+    "Type 1 in \"Quantity\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\".",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the number of the newer PO in the list's search.",
+    "Open it.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the number of the older PO in the list's search.",
+    "Open it."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Add Part window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Destination box shows that work order."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Part Number\" reads \"PR-N12-2 Hose\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Description\" reads \"PR-N12-2 Hose\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Quantity\" reads 1."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The part moves into the parts list of the window."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A message reads \"Saved PO [number] as ordered with PR-N12-2 Vendor.\", with the number of the newer PO.",
+      "The open PO still lists only \"PR-N12-2 Radiator\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The PO is listed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-N12-2 Filter\" and \"PR-N12-2 Hose\" are on it.",
+      "\"PR-N12-2 Hose\", quantity 1, shows \"Ordered\". No \"Order\" shows."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The PO is listed."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "It still lists only \"PR-N12-2 Belt\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/30/2026",
+   "why": "Answer 119: \"If S2-1060 already has a PO, the hose goes on that one (its newest, if it has several).\""
+  },
+  {
+   "key": "PR-N12-3-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "PO numbers and drafts (Story 3)",
+   "section_id": 10000237,
+   "title": "Parts for two jobs saved at once: the top one decides whose PO it is",
+   "refs": "SV-6941, SV-13717 (S3-R17 S3-E4 S4-R13) PRD Validation Q137",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
+    "Have a vendor created for this test, \"PR-N12-3 Vendor\".",
+    "Have a work order created for this test for customer \"PR-N12-3 First\" with one approved line and no parts. It has no PO. Note its number.",
+    "Have a work order created for this test for customer \"PR-N12-3 Second\" with one approved line and no parts. It has no PO. Note its number.",
+    "Have a PO made for this test with \"New PO\", saved as a Draft with no parts, vendor \"PR-N12-3 Vendor\", and then a phone order recorded on it with \"Order\". It has no parts and shows \"Parts Missing\". Note its number, which starts with \"I\".",
+    "Start on the detail page of the phone-ordered PO."
+   ],
+   "steps": [
+    "Click \"Add Part\".",
+    "In the Destination box, choose the work order for \"PR-N12-3 First\".",
+    "Type \"PR-N12-3 Radiator\" in \"Part Number\".",
+    "Type \"PR-N12-3 Radiator\" in \"Description\".",
+    "Type 1 in \"Quantity\".",
+    "Click \"Add\".",
+    "In the Destination box, choose the work order for \"PR-N12-3 Second\".",
+    "Type \"PR-N12-3 Hose\" in \"Part Number\".",
+    "Type \"PR-N12-3 Hose\" in \"Description\".",
+    "Type 1 in \"Quantity\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\".",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the number of the work order whose part was not at the top in the list's search.",
+    "Open it."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Add Part window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Destination box shows that work order."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Part Number\" reads \"PR-N12-3 Radiator\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Description\" reads \"PR-N12-3 Radiator\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Quantity\" reads 1."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The part moves into the parts list of the window."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Destination box shows that work order."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"Part Number\" reads \"PR-N12-3 Hose\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"Description\" reads \"PR-N12-3 Hose\"."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"Quantity\" reads 1."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "Both parts are in the parts list of the window. Note which one is at the top of that list, and which work order it is for."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The window closes.",
+      "The open PO keeps its number. It lists only the part that was at the top, as \"Ordered\", and still shows \"Parts Missing\"."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The PO is listed."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "It lists only the other part, quantity 1, as \"Ordered\" from \"PR-N12-3 Vendor\".",
+      "No \"Order\", \"Parts Missing\" or \"Order Details Complete\" shows."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/30/2026",
+   "why": "Answer 119: \"If staff save several parts at once, the top one in the list counts as the first.\""
+  },
+  {
+   "key": "PR-N12-4-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "PO numbers and drafts (Story 3)",
+   "section_id": 10000237,
+   "title": "With stock added first, a job's part goes on the job's own PO",
+   "refs": "SV-6941, SV-13717 (S3-R17 S3-E4 S4-R13) PRD Validation Q137",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
+    "Run this test after 09:00 at the location's local time.",
+    "Have a vendor created for this test, \"PR-N12-4 Vendor\".",
+    "Have a work order created for this test for customer \"PR-N12-4 Customer\" with one approved line and no parts. It has no PO. Note its number.",
+    "Have a PO made for this test with \"New PO\", saved as a Draft with no parts, vendor \"PR-N12-4 Vendor\", and then a phone order recorded on it with \"Order\", with \"Phoned in at\" set to 09:00 today. After that, \"PR-N12-4 Filter\" (quantity 4) was added to it with \"Add Part\" and the Destination \"Inventory\". The PO still shows \"Parts Missing\". Note its number, which starts with \"I\".",
+    "Start on the detail page of the phone-ordered PO."
+   ],
+   "steps": [
+    "Click \"Add Part\".",
+    "In the Destination box, choose the work order for \"PR-N12-4 Customer\".",
+    "Type \"PR-N12-4 Hose\" in \"Part Number\".",
+    "Type \"PR-N12-4 Hose\" in \"Description\".",
+    "Type 1 in \"Quantity\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\".",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the number of the work order in the list's search.",
+    "Open it.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"⋮\" on that PO's row.",
+    "Click \"History\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Add Part window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Destination box shows that work order."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Part Number\" reads \"PR-N12-4 Hose\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Description\" reads \"PR-N12-4 Hose\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Quantity\" reads 1."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The part moves into the parts list of the window."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A message reads \"Saved PO [number] as ordered with PR-N12-4 Vendor.\", with the number of the work order.",
+      "The open PO still lists only \"PR-N12-4 Filter\" and still shows \"Parts Missing\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The PO is listed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-N12-4 Hose\", quantity 1, is in an order from \"PR-N12-4 Vendor\" and shows \"Ordered\".",
+      "No \"Order\", \"Parts Missing\" or \"Order Details Complete\" shows.",
+      "\"PR-N12-4 Filter\" is not on it."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The menu opens with \"History\"."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The history opens. The order with \"PR-N12-4 Hose\" shows the phoned-in time, 09:00."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/30/2026",
+   "why": "Answer 119, option A: \"If the first part is stock, I2-1050 stays an inventory PO, and each job's part goes on that job's own PO, as Ordered.\""
+  },
+  {
+   "key": "PR-N12-5-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "PO numbers and drafts (Story 3)",
+   "section_id": 10000237,
+   "title": "A phone order's PO keeps taking parts for the first job",
+   "refs": "SV-6941, SV-13717 (S3-R17 S3-E4 S4-R13) PRD Validation Q137",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
+    "Have a vendor created for this test, \"PR-N12-5 Vendor\".",
+    "Have a work order created for this test for customer \"PR-N12-5 First\" with one approved line and no parts. It has no PO.",
+    "Have a work order created for this test for customer \"PR-N12-5 Second\" with one approved line and no parts. It has no PO.",
+    "Have a PO made for this test with \"New PO\", saved as a Draft with no parts, vendor \"PR-N12-5 Vendor\", and then a phone order recorded on it with \"Order\". After that, \"PR-N12-5 Radiator\" (quantity 1) was added to it with \"Add Part\" for \"PR-N12-5 First\", and then \"PR-N12-5 Hose\" (quantity 1) for \"PR-N12-5 Second\", which went on the second work order's own PO. The phone-ordered PO still shows \"Parts Missing\". Note its number, which starts with \"I\".",
+    "Start on the detail page of the phone-ordered PO."
+   ],
+   "steps": [
+    "Click \"Add Part\".",
+    "In the Destination box, choose the work order for \"PR-N12-5 First\".",
+    "Type \"PR-N12-5 Clamp\" in \"Part Number\".",
+    "Type \"PR-N12-5 Clamp\" in \"Description\".",
+    "Type 3 in \"Quantity\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\".",
+    "Open the work order for \"PR-N12-5 First\" from \"Work Orders\" in the top menu.",
+    "Click the \"Parts\" tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Add Part window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Destination box shows that work order."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Part Number\" reads \"PR-N12-5 Clamp\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Description\" reads \"PR-N12-5 Clamp\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Quantity\" reads 3."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The part moves into the parts list of the window."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The open PO lists \"PR-N12-5 Radiator\" and \"PR-N12-5 Clamp\", quantity 3, both \"Ordered\". \"PR-N12-5 Hose\" is not on it.",
+      "\"Parts Missing\" still shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"PR-N12-5 Radiator\" and \"PR-N12-5 Clamp\" both show the number of the phone-ordered PO."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/30/2026",
+   "why": "Answer 119, option A: only the first job's parts stay on the reserved PO."
+  },
+  {
+   "key": "PR-N12-6-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "PO numbers and drafts (Story 3)",
+   "section_id": 10000237,
+   "title": "After Order Details Complete a second job's part is a Draft on its own PO",
+   "refs": "SV-6941, SV-13717 (S3-R17 S4-R14) PRD Validation Q137",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
+    "Have a vendor created for this test, \"PR-N12-6 Vendor\".",
+    "Have a work order created for this test for customer \"PR-N12-6 First\" with one approved line and no parts. It has no PO.",
+    "Have a work order created for this test for customer \"PR-N12-6 Second\" with one approved line and no parts. It has no PO. Note its number.",
+    "Have a PO made for this test with \"New PO\", saved as a Draft with no parts, vendor \"PR-N12-6 Vendor\", and then a phone order recorded on it with \"Order\". After that, \"PR-N12-6 Radiator\" (quantity 1) was added to it with \"Add Part\" for \"PR-N12-6 First\", and \"Order Details Complete\" was clicked. \"Parts Missing\" no longer shows.",
+    "Start on the detail page of the phone-ordered PO."
+   ],
+   "steps": [
+    "Click \"Add Part\".",
+    "In the Destination box, choose the work order for \"PR-N12-6 Second\".",
+    "Type \"PR-N12-6 Hose\" in \"Part Number\".",
+    "Type \"PR-N12-6 Hose\" in \"Description\".",
+    "Type 1 in \"Quantity\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\".",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the number of the second work order in the list's search.",
+    "Open it."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Add Part window opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Destination box shows that work order."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Part Number\" reads \"PR-N12-6 Hose\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Description\" reads \"PR-N12-6 Hose\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Quantity\" reads 1."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The part moves into the parts list of the window."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Add Part window closes. The open PO still lists only \"PR-N12-6 Radiator\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The PO is listed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-N12-6 Hose\" shows \"Draft\".",
+      "\"Order\" shows beside the vendor order's name."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/30/2026",
+   "why": "Answer 119: \"A part for another job added after it is Draft until staff order it, as in question 99.\""
+  },
+  {
+   "key": "PR-N12-7-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "Phone orders (Story 4)",
+   "section_id": 10000238,
+   "title": "Add Part stays on a phone order after its first part has arrived",
+   "refs": "SV-13717, SV-13718 (S4-R13 S4-R14 S5-R12) PRD Validation Q138",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+    "Have a vendor created for this test, \"PR-N12-7 Vendor\", with no default tax.",
+    "Have a PO made for this test with \"New PO\", saved as a Draft with no parts, vendor \"PR-N12-7 Vendor\", and then a phone order recorded on it with \"Order\". After that, \"PR-N12-7 Radiator\" (quantity 1, cost $50.00) was added to it with \"Add Part\" and the Destination \"Inventory\", and received on vendor invoice \"PR-N12-7-INV\". Nobody clicked \"Order Details Complete\". Note the PO number."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Drafts\" button.",
+    "Click \"Close\".",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the noted PO number in the list's search.",
+    "Open it.",
+    "Click \"Add Part\".",
+    "Choose \"Inventory\" in the Destination box.",
+    "Type \"PR-N12-7 Hose\" in \"Part Number\".",
+    "Type \"PR-N12-7 Hose\" in \"Description\".",
+    "Type 2 in \"Quantity\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Drafts window lists the noted PO with \"Parts Missing\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Drafts window closes."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The PO is listed."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"PR-N12-7 Radiator\" is received. \"Parts Missing\" and \"Order Details Complete\" show.",
+      "The status does not read \"Fulfilled\".",
+      "\"Add Part\" shows and can be clicked."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Add Part window opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Destination box shows \"Inventory\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"Part Number\" reads \"PR-N12-7 Hose\"."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"Description\" reads \"PR-N12-7 Hose\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "\"Quantity\" reads 2."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The part moves into the parts list of the window."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "\"PR-N12-7 Hose\", quantity 2, is on this PO and shows \"Ordered\". No \"Order\" shows.",
+      "\"Parts Missing\" still shows."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/30/2026",
+   "why": "Answer 120: on a phone order Add Part shows until Order Details Complete, even when every part entered so far has arrived; the PO stays listed with Parts Missing and does not show Fulfilled."
+  },
+  {
+   "key": "PR-N12-8-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "Phone orders (Story 4)",
+   "section_id": 10000238,
+   "title": "Add Part stays on a phone order after its last open part is cancelled",
+   "refs": "SV-13717, SV-13718 (S4-R14 S5-R12) PRD Validation Q138",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+    "Have a vendor created for this test, \"PR-N12-8 Vendor\", with no default tax.",
+    "Have a work order created for this test for customer \"PR-N12-8 Customer\" with one approved line and no parts. It has no PO.",
+    "Have a PO made for this test with \"New PO\", saved as a Draft with no parts, vendor \"PR-N12-8 Vendor\", and then a phone order recorded on it with \"Order\". After that, \"PR-N12-8 Hose\" (quantity 2, cost $20.00) was added to it with \"Add Part\" for that work order, and 1 of the 2 was received on vendor invoice \"PR-N12-8-INV\". Nobody clicked \"Order Details Complete\". Note the PO number.",
+    "Start on the detail page of the phone-ordered PO."
+   ],
+   "steps": [
+    "Click \"Cancel\" on the \"PR-N12-8 Hose\" line.",
+    "Clear the tick box \"The job still needs this 1\".",
+    "Click \"Cancel\" in the confirmation.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the noted PO number in the list's search.",
+    "Open it."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A confirmation titled \"Cancel the 1 PR-N12-8 Hose not yet received?\" opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The tick box is cleared."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The hose line shows Ordered 2, Received 1, Cancelled 1 and Outstanding 0.",
+      "The status does not read \"Fulfilled\". \"Parts Missing\" still shows.",
+      "\"Add Part\" still shows and can be clicked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The PO is listed."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The same PO opens, still with \"Parts Missing\" and \"Add Part\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/30/2026",
+   "why": "Answer 120: \"... even when every part entered so far has arrived or was cancelled.\""
+  },
+  {
+   "key": "PR-N12-9-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "Phone orders (Story 4)",
+   "section_id": 10000238,
+   "title": "Order Details Complete makes a fully received phone order Fulfilled",
+   "refs": "SV-13717, SV-13718 (S4-R14 S5-R12) PRD Validation Q138",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+    "Have a vendor created for this test, \"PR-N12-9 Vendor\", with no default tax.",
+    "Have a PO made for this test with \"New PO\", saved as a Draft with no parts, vendor \"PR-N12-9 Vendor\", and then a phone order recorded on it with \"Order\". After that, \"PR-N12-9 Radiator\" (quantity 1, cost $50.00) was added to it with \"Add Part\" and the Destination \"Inventory\", and received on vendor invoice \"PR-N12-9-INV\". Nobody clicked \"Order Details Complete\". Note the PO number.",
+    "Have a second PO made for this test with \"New PO\", saved as a Draft with no parts and vendor \"PR-N12-9 Vendor\". Note its number.",
+    "Start on the detail page of the phone-ordered PO."
+   ],
+   "steps": [
+    "Click \"Order Details Complete\".",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Drafts\" button."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"Parts Missing\" no longer shows and the status reads \"Fulfilled\".",
+      "The page has no \"Add Part\" and no \"Receive\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Drafts window lists the second PO. It does not list the phone-ordered PO."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/30/2026",
+   "why": "Answer 120: \"After Order Details Complete, and on all other POs, question 102 applies\": no Add Part on a PO whose parts have all arrived."
+  },
+  {
+   "key": "PR-N12-10-01",
+   "tms_id": null,
+   "action": "create",
+   "folder": "Phone orders (Story 4)",
+   "section_id": 10000238,
+   "title": "On an invoiced job's phone order, Add Part is greyed out",
+   "refs": "SV-13716, SV-13717 (S2-R29 S4-R14) PRD Validation Q138",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+    "Have a vendor created for this test, \"PR-N12-10 Vendor\", with no default tax.",
+    "Have a work order created for this test for customer \"PR-N12-10 Customer\" with one approved line and no parts. It has no PO.",
+    "Have a PO made for this test with \"New PO\", saved as a Draft with no parts, vendor \"PR-N12-10 Vendor\", and then a phone order recorded on it with \"Order\". After that, \"PR-N12-10 Hose\" (quantity 1, cost $20.00) was added to it with \"Add Part\" for that work order, and received on vendor invoice \"PR-N12-10-INV\". Nobody clicked \"Order Details Complete\". Note the PO number.",
+    "After that, have the work order completed and invoiced."
+   ],
+   "steps": [
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the noted PO number in the list's search.",
+    "Open it.",
+    "Hover over \"Add Part\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The PO is listed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Parts Missing\" shows. The status does not read \"Fulfilled\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Add Part\" is greyed out.",
+      "A tooltip reads \"Parts can’t be added to an invoiced or paid work order or part sale.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/30/2026",
+   "why": "Answer 120: \"Add Part is still disabled when the PO's job is invoiced or paid.\""
+  }
+ ]
+}
