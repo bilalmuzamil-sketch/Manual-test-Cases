@@ -84,3 +84,9 @@ Sources: ticket read at start (10:35 UTC) and end (11:04 UTC): TESTING QA, newes
 ## Left in place
 QA site and Production: customer "ZZAUTOTEST SV-8736", vendors "ZZ 8736 Vendor A/B/C", work orders and orders above. Orders S8736-19851, 19852, 19870, 19871 are not received so they can be opened. Steps in the comments were clicked through on both sites. No settings or roles changed.
 Scripts are in scripts/ (sign-ins read from /tmp, none stored); raw readings in readings/.
+
+## Posted (30 Dec 2026, 11:13 UTC)
+- Checked again by me before posting, on screen: QA site 19851 (2,288.65 in all three places), 19852 (15.32, total 16.09), 19870 (list 14.77, receive 14.78, window 14.78), 19871 (1.47 / 1.48 / 1.48); Production 2326 (list 2,288.65, receive 2,288.64), 2345 (list 14.77, receive 14.77, window 14.78). All as in the matrix.
+- Comments 85303 (what passed) and 85304 (still to be fixed, tags Sinisa Nogic). Ticket moved to Rejected from Testing; no label.
+- Pre-post gate: QA build unchanged, ticket TESTING QA with 84846 as newest comment, all five pictures viewed, both comments read back.
+- Open question for the QA lead: raise the order PDF total (item-order-pdf-ASK-FIRST.txt) or not.
