@@ -546,3 +546,12 @@ Recall: part with "and", guessed engine → SV-15157, SV-15318, SV-15092.
 - Right: "only one" 8 of 8 with the right part and quantity (83294 to 83302); unticked draft stays unticked after other messages and Add (83331 to 83333); own part number kept (83328).
 
 Next (round 35): other plain facts from the advisor after a plan: mileage, "the truck is a 2016", "it is a day cab", "the bolts are rusted", "it was hit by a deer", tandem or single axle, trailer length; facts sent before any job ("It is a Cummins X15." first, then the job). Prefixes used up to iw_; next ix_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 35 (30 December 2026; app v26.52.5-e27884c, ShopCoach develop af3b06e)
+Recall: engine in the chat → SV-15326; one wheel end → SV-15276.
+- **SV-15326 extended (description, second picture):** the engine sent before the job is lost too, 7 of 7 ("It has a Cummins X15.", then "Replace the injectors." gives 6 x DD15 fuel injector; 83386, 83387, 83393 to 83397, 83401). Engine and job in one message: right 3 of 3 (83398, 83399, 83400).
+- "The truck is a 2010." after a plan gets the same "Tell me the problem" answer (83384, one try, not in the ticket).
+- Axle facts after a plan: right 5 of 7 (single axle 83382, tri-axle tires 83410, three axles 83409, all three axles 83411, two drive axles 83412, tandem 83413); "It is a tri-axle trailer." for brake shoes says "Updated 1 line" and changes nothing, 2 of 2 (83385, 83407). Noted, not filed: the request can be read as one axle.
+- "The bolts are rusted." asks what to change; "The studs are broken off." offers to add the work: sensible (83379, 83381).
+
+Next (round 36): facts split over two messages before the job: customer's own part, hours limit, side, "customer approved up to 5 hours", "do it the cheap way"; a question first and the job after it; a job after "Don't build anything". Prefixes used up to iz_; next ja_ is taken? check W before use (next jz_). Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
