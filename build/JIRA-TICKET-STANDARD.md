@@ -143,6 +143,8 @@ Tested on <environment>, <date>.
    at the right size; numbering continues; table rows; links; priority; no account codes or jargon; no AI
    fingerprint. The write response only echoes what you sent — the read-back is the proof (Rule 81).
 
+**6. Then comment on the ticket it came from** (Standing Rule 135, 30 Dec 2026): link to the new ticket + one plain line on what it is about. Read it back. Example: SV-8736 comment 85317.
+
 ## 7. AFTER filing — the learning check (Rule 95, part B)
 
 Before the turn ends, ask: **did anything on this ticket go wrong, get corrected, or work in a new way?**

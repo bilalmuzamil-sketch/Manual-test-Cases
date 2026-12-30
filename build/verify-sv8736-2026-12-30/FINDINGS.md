@@ -97,3 +97,10 @@ Scripts are in scripts/ (sign-ins read from /tmp, none stored); raw readings in 
 - Steps walked on Production v26.53.0-ca1966b. PDFs read: S2-2326 2,288.64 against 2,288.65; S2-2332 30.02 / 30.03; S2-2333 30.01 / 30.00; S2-2337 120.05 / 120.00 (12 parts left). QA site: picture 05.
 - Pictures: 3 marks, 3 crops viewed, clean. Read back: headings, 6 steps, 2 pictures, table, link, QA assignee. Not checked: the emailed PDF.
 - Learning check: path to the order PDF added to the playbook (§CJ).
+
+## Sinisa's comment 85316 and follow-up SV-15362 (30 Dec 2026, 12:31 to 12:33 UTC)
+- He is right: read again on Production (v26.53.0-ca1966b): S2-2345 list 14.77, order page 14.77, window 14.78; S2-2346 list 1.47, window 1.48. PR 5340 changes only the receive screen. In main (3227785b), Order.php multiplies as floating point before making the exact amount, in add (L188, L202), remove (L217, L379), change and receive (L505, L782), so his "how it is calculated and saved" is right too.
+- No ticket covered the list (searched half cent, Purchase Orders + total, PO + total, 4.925). SV-15359 is only the PDF. SV-8747 (Done) fixed the same kind of mistake elsewhere.
+- **Filed SV-15362**: Bug, Medium, Parts, Relates SV-8736 and SV-8747, QA assignee Mudassir Qamar (same as SV-8736), no developer. Pictures: 3 marks, 3 crops viewed, clean. Read back OK.
+- **Comment 85317 on SV-8736**: names both follow-ups and asks Milos about releasing as is. Status left at Rejected from Testing.
+- Learning check: Standing Rule 135 added.

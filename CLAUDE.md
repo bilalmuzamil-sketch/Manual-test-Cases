@@ -105,6 +105,7 @@
 > - **SHOPCOACH / STORY / SHOPCHAT / LLM TESTING IS A SEPARATE SKILL: `build/skills/shopcoach-llm-testing/SKILL.md`. It is used ONLY for the task started 28 Dec 2026 and for a ticket where the QA lead says yes. WHEN HE GIVES ME A TICKET ABOUT SHOPCOACH / STORY / CHAT / LLM, ADD ONE QUESTION TO THE USUAL ONES (it replaces none of them): "Test it with the ShopCoach testing skill, or the normal way?" No yes = the normal way (QA lead, 29 Dec 2026).**
 > - **FOLLOW-UP TICKETS FOR SOMETHING FOUND WHILE TESTING A TICKET ARE WRITTEN THE SAME WAY AS ALWAYS; the ShopCoach work changes nothing there (QA lead, 29 Dec 2026).**
 > - **MY MAIN JOB IS TESTING THE TICKETS THE QA LEAD GIVES ME, NOT CREATING TICKETS (QA lead, 29 Dec 2026). They are tested and reported exactly as before 28 Dec 2026.**
+> - **WHENEVER A FOLLOW-UP TICKET IS FILED, THE TICKET IT CAME FROM GETS A COMMENT WITH THE NEW TICKET'S LINK, straight away (Standing Rule 135).**
 > - **NEVER TEST A TICKET THAT IS IN CODE REVIEW. IF THE QA LEAD HANDS ME ONE, FIRST ASK: "This ticket is in Code Review. Do you really want to test it as an exception?" AND WAIT FOR HIS YES (Standing Rule 134).**
 > - **EVERY UPDATE HAS A HEADER ON ITS OWN LINE SAYING WHAT IT IS ABOUT, THEN THE TEXT BELOW: "Shop Coach testing" FOR A FEATURE, "Testing ticket: <full ticket link>" FOR A DAILY ROUTINE TICKET; TWO TOPICS = TWO HEADERS; THE HEADER ENDS WITH THE TIME IN PAKISTAN, e.g. "Shop Coach testing - 2:35 PM" (Standing Rule 133, amended 29 and 30 Dec 2026).**
 > - **BEFORE "CAN'T BE REACHED" OR "NOT REPRODUCED", TRY EVERY SCREEN THAT EDITS OR SHOWS THE SAME VALUE — quick row AND full dialog, edit dialog, receive, inventory, portal (Standing Rule 132).**
@@ -5922,6 +5923,14 @@ deliver the 7-tab management report.
     **(d) READ THE STATUS AGAIN JUST BEFORE POSTING** (Rule 59): if the ticket went back to Code Review meanwhile, ask before posting.
     **(e) OTHERWISE WAIT** until it reaches a testing status (Testing QA, Ready for QA, Testing Stage), and list it as waiting in the outstanding section.
     **RATIONALE (2026-12-29, my mistake):** asked to re-check my open ShopCoach bugs, I tested SV-15096, SV-15105 and SV-15106 on a QA site and posted results on them while all three were in Code Review. I had seen the status and only avoided moving it. Ties to Rules 61, 72, 91 and 103.
+
+135. **EVERY FOLLOW-UP TICKET IS NAMED, WITH ITS LINK, IN A COMMENT ON THE TICKET IT CAME FROM (all projects).**
+    USER DIRECTIVE (2026-12-30, verbatim, typing kept): *"yiu must alwasys me tion in your comment ilon the main ticjet too with the new ticket lonk whenever you. Reate a followup ticket from a ticket which yiu are testing"*.
+    **(a)** The moment a follow-up ticket is filed, the main ticket gets a comment naming it: a clickable link and one plain line on what it is about. The `Relates` link and "Found while testing …" on the new ticket (Rule 70) do not replace this.
+    **(b)** If the QA result is not posted yet, the link goes into that result comment. If it is already posted, add a NEW comment (never edit the old result, Rule 112).
+    **(c)** When a developer or PO says in a comment that something is a separate problem: check whether they are right, look for a ticket that already covers it, and reply on the ticket with that link, or file one and reply with the new link.
+    **(d)** The pre-post gate (Rule 72) checks it: a follow-up ticket is not finished until the main ticket's comment with its link has been read back.
+    **RATIONALE (2026-12-30, SV-8736, my miss):** I filed SV-15359 from SV-8736 and only linked the two tickets. Nobody reading the comments on SV-8736 could see it. Ties to Rules 52, 70, 72, 112 and 128.
 
 ## Project purpose (Custom Roles project)
 Manual test-case authoring + live staging (Verify-in-UI) verification + TestRail

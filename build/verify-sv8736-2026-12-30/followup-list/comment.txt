@@ -1,0 +1,16 @@
+Hi [~accountid:712020:0055d551-1252-4348-8256-690f3adfacb7] and [~accountid:712020:1f21c3b6-c183-4d46-9561-7b79f0e197ab],
+
+Sinisa is right in comment 85316. I checked it again on production:
+* The Purchase Orders list already shows $14.77 there for 3 parts at $4.925. So this problem was there before this change.
+* This change doesn't touch the list. It only corrects the receive screen.
+* The example from this ticket is fixed: all three places show $2,288.65.
+
+h3. New tickets from testing this one
+
+||Ticket||What it is about||
+|[SV-15362|https://shopview.atlassian.net/browse/SV-15362]|The Purchase Orders list can be 1 cent too low when a part's total lands on exactly half a cent (the case in comment 85304)|
+|[SV-15359|https://shopview.atlassian.net/browse/SV-15359]|The PDF of a purchase order prints an Order Total that is a few cents off the parts listed above it|
+
+Both also happen on production.
+
+Milos, are you OK with releasing SV-8736 as it is and fixing the list in SV-15362? Until that one is fixed, the receive screen and the list can differ by 1 cent in the half-cent case.

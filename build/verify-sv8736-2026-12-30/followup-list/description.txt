@@ -1,0 +1,51 @@
+Found while testing [SV-8736|https://shopview.atlassian.net/browse/SV-8736]
+
+h3. Summary
+
+When a part's total lands on exactly half a cent, the Purchase Orders list can show 1 cent too little. For example, 3 parts at $4.925 come to $14.775. The list shows $14.77, but the Receive parts window on the work order shows $14.78 for the same order.
+
+*Where it happens:* Reproducible on production, and also on the QA environment it was found on: [https://sv8736.qa.shopview.com|https://sv8736.qa.shopview.com/].
+
+h3. Steps to reproduce
+
+Open production: [https://app.shopview.com|https://app.shopview.com/] (Admin, location Trucks Hill 2).
+
+# In the top menu, click *Parts*.
+# In the menu on the left, click *Purchase Orders*.
+# Above the list, click *Search* and type 2345.
+# Look at *Total Cost* in the row *S2-2345*. It says $14.77:
+!01-list-1-cent-too-low-hd.png|width=1000,height=158!
+# Open [work order S2-2345|https://app.shopview.com/workorders/793f9643-ee3f-4f90-80a3-000218c32fcd/lines] and click the *Parts (1)* tab.
+# At the right end of the part's row, click *Receive*. A window opens.
+# In the window, click *Select All*.
+# Look at *Subtotal* and *Total*. Both say $14.78:
+!02-work-order-window-right-amount-hd.png|width=900,height=490!
+# Close the window with the X at the top right. Don't receive the part, so the next person can see it too.
+
+To make a new one, add a part to an approved work order with quantity 3, cost 4.925 and any vendor, then click *Order* on that part.
+
+h3. Expected behaviour
+
+The list shows $14.78, the same as the Receive parts window.
+
+*Where this comes from:*
+
+* [SV-8736|https://shopview.atlassian.net/browse/SV-8736], Expected: _"One consistent rounding method should be used for the PO aggregate across all surfaces."_
+* Sinisa Nogic in the same ticket, 30 December 2026: _"The list shows $14.77, but it should show $14.78."_
+* [SV-8747|https://shopview.atlassian.net/browse/SV-8747] (Done) describes the same kind of mistake on invoices: _"Half-cent products currently drift down by a cent"_.
+
+h3. Current behaviour
+
+Both orders I tried on production were 1 cent too low in the list:
+
+||Order||Part||Exact amount||Purchase Orders list||Receive parts window||
+|S2-2345|3 x $4.925|$14.775|$14.77|$14.78|
+|S2-2346|2.5 x $0.59|$1.475|$1.47|$1.48|
+
+* The order's own page also shows $14.77 for S2-2345.
+* The receive screen of the purchase order shows $14.77 on production today. With the fix for SV-8736 it shows $14.78, so then only the list and the order's page are too low.
+* It doesn't happen with every half cent. 3 x $1.005 shows the same total in all three places.
+
+*In the code:* the cost is multiplied by the quantity before it becomes an exact amount, so $14.775 turns into a little less and is rounded down ([here|https://github.com/ShopView/shopview/blob/3227785b7176895b17464858694ec5eb51d96960/api/src/Inventory/Orders/Domain/Order.php#L186-L203]). The same is done where parts are changed, removed or received. The fix for SV-8736 (PR 5340) doesn't change this file.
+
+Production v26.53.0-ca1966b, Chrome on a desktop, 30 December 2026.
