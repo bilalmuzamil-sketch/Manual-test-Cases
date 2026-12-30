@@ -1,0 +1,8 @@
+**Failed at step 23** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026.
+**Fails against:** Technician Production Report PRD, version 47, S9-N4: "The count is every work order with a counted line on the open tab for the chosen dates and locations, before the Lines, Technician and Labor Rate filters."
+- What to do: open Technician Production, tab Completed, tick South Dallas Service Center and Fort Worth Fleet Center, and pick May 9, 2025 to May 9, 2026. Then choose one labor rate and Lines "Clocked lines only".
+- **Step 23: the report of the whole year loads, with rows and Totals. The message about more than 4,000 work orders does not show.** (Screenshot 1)
+- With one labor rate and "All lines" the report is refused, which is right. So "Clocked lines only" is the cause.
+- It was the same each time it was tried again.
+- What to do next: nothing new to report. Run this test again when the ticket is fixed.
+Follow the status here https://shopview.atlassian.net/browse/SV-15339

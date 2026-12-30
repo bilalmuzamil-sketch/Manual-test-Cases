@@ -1,0 +1,24 @@
+{
+ "case": "10008824",
+ "status": 5,
+ "defects": "SV-15337",
+ "lines": [
+  "**Failed at step 13** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026.",
+  "**Fails against:** Technician Production Report PRD, version 47, S9, error handling: \"If the report is refused under S9-N4, that message shows above the table with the \"Retry\" button.\"",
+  "- What to do: open Technician Production, tick both locations, pick May 9, 2025 to May 9, 2026, and pick this month at once, before the first answer comes.",
+  "- **Step 13: the red message about more than 4,000 work orders still shows at the bottom right, over the report of this month.** (Screenshot 1)",
+  "- It goes away by itself after about 5 seconds. The PRD asks for the message above the table only, so this red message should not be there.",
+  "- It was the same each time it was tried again.",
+  "- What to do next: nothing new to report. Run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-15337"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/tp/final/final1/out/limG-031321/100-final-run-10008824-A-q-d78ff-nth-leaves-no-limit-message/late-message.png",
+   "title": "Step 13 · What the screen shows",
+   "marks": [
+    "2390,1788,820,206:bad:This red message belongs to the dates picked before"
+   ]
+  }
+ ]
+}

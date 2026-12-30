@@ -1,0 +1,33 @@
+{
+ "case": "10008826",
+ "status": 5,
+ "defects": "SV-15338, SV-15337",
+ "lines": [
+  "**Failed at steps 11, 13, 15, 17 and 19** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026.",
+  "**Fails against:** Technician Production Report PRD, version 47, Story 8, error handling: \"If the export covers more than 4,000 work orders (S9-N4), an error toast shows \"This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations.\" … This message wins over \"Empty export\" (S8-N1)\" and S9, error handling: \"If the report is refused under S9-N4, that message shows above the table with the \"Retry\" button.\"",
+  "- What to do: open Technician Production, tab Completed, tick South Dallas Service Center and Fort Worth Fleet Center, and pick May 9, 2025 to May 9, 2026. Then click each of the four downloads.",
+  "- **Step 11: The message is inside the empty table, under the column headings, and there is no \"Retry\" button. It should stand above the table with \"Retry\".** (Screenshot 1)",
+  "- **Steps 13, 15, 17 and 19: each of the four downloads says \"Empty export\" instead of the message about more than 4,000 work orders.** (Screenshot 2)",
+  "- The same text also comes as a red message at the bottom right for about 5 seconds.",
+  "- It was the same each time it was tried again.",
+  "- What to do next: nothing new to report. Run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-15338 and https://shopview.atlassian.net/browse/SV-15337"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/tp/final/final1/out/limF-025706/100-final-run-10008826-Ove-1f1be--four-downloads-are-refused/step-11.png",
+   "title": "Step 11 · What the screen shows",
+   "marks": [
+    "1590,745,720,310:bad:This belongs above the table, with Retry",
+    "2390,1788,820,206:bad:The same text a second time"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/tp/final/final1/out/limF-025706/100-final-run-10008826-Ove-1f1be--four-downloads-are-refused/step-13.png",
+   "title": "Step 13 · What the screen shows",
+   "marks": [
+    "2390,1862,820,122:bad:The message about more than 4,000 work orders should show here"
+   ]
+  }
+ ]
+}

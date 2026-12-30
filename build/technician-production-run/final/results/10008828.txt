@@ -1,0 +1,8 @@
+**Failed at steps 23 and 25** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026.
+**Fails against:** Technician Production Report PRD, version 47, S9-N4: "The count is every work order with a counted line on the open tab for the chosen dates and locations, before the Lines, Technician and Labor Rate filters." and Story 8, error handling: "If the export covers more than 4,000 work orders (S9-N4), an error toast shows "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." … This message wins over "Empty export" (S8-N1)"
+- What to do: open Technician Production, tab Completed, tick South Dallas Service Center and Fort Worth Fleet Center, and pick May 9, 2025 to May 9, 2026. Then choose the filters of the test and Lines "Clocked lines only", and click the download.
+- **Step 23: no message shows. The table says "No record matches these filters", because "Clocked lines only" is taken off before the work orders are counted. The Technician filter reads "No technicians", because Unassigned has no clocked lines.** (Screenshot 1)
+- **Step 25: the download says "Empty export" instead of the message about more than 4,000 work orders.** (Screenshot 2)
+- It was the same each time it was tried again.
+- What to do next: nothing new to report. Run this test again when the ticket is fixed.
+Follow the status here https://shopview.atlassian.net/browse/SV-15339 and https://shopview.atlassian.net/browse/SV-15338

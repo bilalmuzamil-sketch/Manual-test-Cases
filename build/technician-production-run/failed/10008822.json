@@ -1,0 +1,24 @@
+{
+ "case": "10008822",
+ "status": 5,
+ "defects": "SV-15340",
+ "lines": [
+  "**Failed at step 19** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026.",
+  "**Fails against:** Technician Production Report PRD, version 47, S9-N4: \"When every technician or every labor rate is deselected, the empty state shows instead (S5-N5).\"",
+  "- What to do: open Technician Production, tab Completed, tick South Dallas Service Center and Fort Worth Fleet Center, and pick May 9, 2025 to May 9, 2026. No labor rate is ticked.",
+  "- **Step 19: the message about more than 4,000 work orders shows in place of \"No record matches these filters\".** (Screenshot 1)",
+  "- With January to March 2026 the same click shows \"No record matches these filters\", which is right.",
+  "- It was the same each time it was tried again.",
+  "- What to do next: nothing new to report. Run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-15340"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/tp/final/final1/out/limG-031321/100-final-run-10008822-Wit-74fda-shows-not-the-limit-message/step-19.png",
+   "title": "Step 19 · What the screen shows",
+   "marks": [
+    "1590,745,720,310:bad:No record matches these filters should show here"
+   ]
+  }
+ ]
+}
