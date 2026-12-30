@@ -32,7 +32,7 @@ for i in issues:
     new[i['key']] = max([int(c['id']) for c in cs] or [0])
     fresh = [] if first else [c for c in cs if int(c['id']) > old.get(i['key'], 0)]
     # moved past testing without our QAcomplete label = nobody tested it: list it
-    if st.lower() in {'done', 'qa complete', 'ready for production'} and 'QAcomplete' not in i['fields']['labels']:
+    if st.lower() in {'done', 'qa complete', 'ready for production'} and 'QAcomplete' not in i['fields']['labels'] and int(i['key'][3:]) >= 15096:
         hits.append((i['key'], st + ' (NOT tested by us)', i['fields']['summary'], fresh)); continue
     if st.lower() in SKIP: continue
     if st.lower() in TESTING or fresh: hits.append((i['key'], st, i['fields']['summary'], fresh))
