@@ -687,6 +687,8 @@
 - The page's own check document: `passed` = good, `failed` = its `page` list says what, `not_shown` = his browser tab is hidden (no fault, it says `passed` when he looks at the page), `still_loading` / `checking` = read again.
 - Hover words and "Testing Status": also `page_tiles.py`; proof `status-page-hover-check.cjs`. The page already had a class `tip` with `pointer-events:none`: search the page for a class name before using it.
 - Mistake of mine: the sentence said "437 of the 438 tests have run" although 10 of them wait for a person; run = Passed + Failed + Blocked only.
+- Hover box beside a line: a box under a table cell is cut by the table's own scroll area, so it stands in its own `data-draw="hov"` layer; 300 ms before another line takes over (the mouse crosses it on its way to a link), 400 ms before it closes; a box under a long line stands at the right so the next lines stay free.
+- Which time zone on a status page: Canada time, written "Canada time (Eastern)". Times: `toLocaleString(…, {timeZone: 'America/Toronto'})`; a date in the texts is converted too (03:46 UTC on 30 Dec is still 29 Dec there).
 - Numbers of a list are written as text: the dashboard page draws `<ol>` without numbers (seen on his screen, not in my own drawing). No link inside a `<summary>`.
 - Where: `build/technician-production-run/final/docs/index.json`. Rule 167.
 

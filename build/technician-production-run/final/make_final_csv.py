@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """final/make_final_csv.py — the two files of the NEW status page (final round): status.csv (test,case,area,title,state,waiting_on,ticket,site,tested_at; every test of run 90 except retired ones) and tickets.csv (ticket,summary,status,link, as on the hourly page).
-A result counts only when it was written after the START of this round (final/START, UTC, written by start.sh; no such file = nothing counts). States: Passed · Failed · Blocked · Run, being checked (a full run is saved here, nothing posted yet) · Waiting for a colleague (waiting.json: case -> "Name: what is needed") · Waiting for Staging · Not run yet.
+A result counts only when it was written after the START of this round (final/START, UTC, written by start.sh; no such file = nothing counts). States: Passed · Failed · Blocked · Run, being checked (a full run is saved here, nothing posted yet) · Waiting for a setting or an answer (waiting.json: case -> "Name: what is needed") · Waiting for Staging · Not run yet.
 Usage: python3 make_final_csv.py   (reads the run and Jira, writes nothing outside this folder; a new ticket: add its row to tickets.csv, key and link are enough)"""
 import collections, csv, glob, json, os, re, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(H)); from fetch_run90 import g, ST; os.chdir(H)
@@ -23,7 +23,7 @@ for i in items:
     elif s == 'Failed': st, w = 'Failed', f'Nikola - Developer: Fixes the defect {tk}'
     elif s in ('Blocked', 'Retest'): st, w = 'Blocked', W.get(c, 'See the comment in the test run')
     elif c in W and W[c].startswith('PLANNED: '): st, w = 'Not run yet', W[c][9:]   # runs by itself on a later day; it stays in the people table with a name (QA lead 30 Dec 2026: "do not hide it I want everything to be trasparent")
-    elif c in W: st, w = 'Waiting for a colleague', W[c]
+    elif c in W: st, w = 'Waiting for a setting or an answer', W[c]
     elif hold: st, w = 'Not run yet', CASE[c]['why_staging'].split(': ', 1)[-1]   # no person known: say what it waits for, not in the people table (put the person into waiting.json)
     elif stg: st, w = 'Waiting for Staging', 'Nikola - Developer: Puts the report on Staging. Ticket: SV-12778. Promised in: [Slack message of 29 Dec, he tells us at least a day before](https://shopview.slack.com/archives/C0D0689QH8F/p1798542803829039?thread_ts=1798525569.920859&cid=C0D0689QH8F). Document: [Technician Production Report PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552). ' + ((lambda q: {'it is compared with pictures taken on Staging before the release': 'These tests compare it with pictures taken on Staging before the release', 'its words ask for Staging after the release': 'These tests say that they run on Staging', 'it uses records made on Staging before the release': 'These tests use records made on Staging before the release'}.get(q, q[:1].upper() + q[1:]))((CASE.get(c, {}).get('why_staging') or '').partition(': ')[2]) or 'These tests run there')
     elif c in ran: st = 'Run, being checked'
