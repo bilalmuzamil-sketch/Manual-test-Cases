@@ -1,9 +1,17 @@
-**Failed at step 11** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-472a6b0, 29 Dec 2026, 21:15 UTC.
-**Fails against:** Technician Production Report PRD, version 47, S9-E1: "The report shows current data; opened again within 30 seconds, it may still show the figures it had before."
-- What to set up: a technician is clocked into a line. The report was opened once and the technician's line was looked at.
-- What to do: clock the technician out, wait 30 seconds, open Timesheet Activities and then Technician Production again, without reloading the page.
-- Timesheet Activities shows 0.30 hours for the line. (Screenshot 1)
-- **Step 11: the line still reads 0.00 in Clocked Hrs**, although the technician's own row above it already reads 0.30. This was more than two minutes after the clock-out. (Screenshot 2)
-- The line shows the new hours only after the page is reloaded. The test passed on 27 Dec because its older words told the tester to reload the page.
-- What to do next: nothing new to report. Run this test again when the ticket is fixed.
-Follow the status here https://shopview.atlassian.net/browse/SV-15321
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026, 07:57 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: A clock still running counts 0.00 hours until clock-out. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 2)
+- Step 3: "TP-S4-23fj Line 1" reads Clocked Hrs 0.00, Estimated Hrs 1.00 and Labor Earned $100.00 under TP-S4-23fj Ana. Seen: "TP-S4-23fj Line 1" Clocked Hrs 0.00; "TP-S4-23fj Line 1" Estimated Hrs 1.00; "TP-S4-23fj Line 1" Labor Earned $100.00. → Verified (Screenshot 3)
+- Step 3: It has no "Not clocked" tag. Seen: Technician cell of the line: "". → Verified (Screenshot 3)
+- Step 3: There is no TP-S4-23fj Ben row: the line goes to the technician who clocked it. Seen: no row "TP-S4-23fj Ben". → Verified (Screenshot 3)
+- Step 4: Clock Out shows. If the work order opens instead, click the running time once more. Seen: the window with Clock Out is open. → Verified (Screenshot 4)
+- Step 5: TP-S4-23fj Ana is clocked out. Seen: the top bar reads Clock In. → Verified (Screenshot 5)
+- Step 6: 30 seconds have passed. Seen: waited. → Verified (Screenshot 6)
+- Step 7: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 7)
+- Step 8: The record of TP-S4-23fj Ana on "TP-S4-23fj Line 1" is listed. Note its Total Hours. Seen: Total Hours 0.22. → Verified (Screenshot 8)
+- Step 9: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 9)
+- Step 10: The report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 10)
+- Step 11: "TP-S4-23fj Line 1" now reads the hours you noted in Clocked Hrs. Seen: Clocked Hrs 0.22; the clock record runs 0.22 hours. → Verified (Screenshot 11)
+- The records of this run carry the letter "fj" after the number in their names (every run makes its own records). They are at the location "TP Location-A", work order S13755-21607.
+- Step 11: Checked once more with another line: half an hour was added on Timesheet Activities while this report was left. Opened again from the menu, without a reload of the page, the technician's row and the line under it both read 0.72 at once. → Verified (Screenshot 12)

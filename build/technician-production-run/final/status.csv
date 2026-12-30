@@ -7,7 +7,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 587361,10006202,Find the report,The browser tab reads Technician Production - Report | ShopView,Passed,,,Test site,2026-12-29 19:33 UTC
 587362,10006203,Find the report,Hovering the info icon beside the title explains the report,Passed,,,Test site,2026-12-29 19:33 UTC
 587363,10006204,Find the report,Without Reports page access the report cannot be reached,Passed,,,Test site,2026-12-29 18:45 UTC
-587364,10006205,Find the report,A new shop does not have the report until ShopView turns it on,Passed,,,Test site,2026-12-30 03:55 UTC
+587364,10006205,Find the report,A new shop does not have the report until ShopView turns it on,Passed,,,Test site,2026-12-30 08:08 UTC
 587365,10006206,Report at a glance,The report opens on Completed with its default filters the first time,Passed,,,Test site,2026-12-29 18:49 UTC
 587366,10006207,Report at a glance,Each credited technician gets one row with a bold name,Passed,,,Test site,2026-12-29 19:33 UTC
 587367,10006208,Report at a glance,A technician with no counted line has no row,Passed,,,Test site,2026-12-29 19:33 UTC
@@ -71,7 +71,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 587418,10006262,How a line is credited,Invoiced totals match Sales By Customer for the same day,Passed,,,Test site,2026-12-29 18:50 UTC
 587419,10006264,How a line is credited,A no-charge line counts no hours but keeps its clocked time,Passed,,,Test site,2026-12-29 18:23 UTC
 587420,10006265,How a line is credited,Internal shop time is not counted,Passed,,,Test site,2026-12-29 19:07 UTC
-587421,10006266,How a line is credited,A clock still running counts 0.00 hours until clock-out,Failed,Nikola - Developer: Fixes the defect SV-15321,SV-15321,Test site,2026-12-29 21:26 UTC
+587421,10006266,How a line is credited,A clock still running counts 0.00 hours until clock-out,Passed,,,Test site,2026-12-30 08:08 UTC
 587422,10006267,How a line is credited,A forgotten clock-out counts in full and shows the Forgotten tag,Passed,,,Test site,2026-12-29 19:16 UTC
 587423,10006268,How a line is credited,A line clocked by one technician but assigned to another goes by the clock,Passed,,,Test site,2026-12-29 19:42 UTC
 587424,10006269,How a line is credited,A deleted technician's share of a clocked line goes to Deleted technician,Passed,,,Test site,2026-12-30 03:52 UTC
@@ -84,8 +84,8 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 786640,10008155,How a line is credited,A technician deleted before the line is finished leaves it to the others,Passed,,,Test site,2026-12-29 18:32 UTC
 786641,10008156,How a line is credited,"When the first technician on an unfinished line is deleted, the others get it",Passed,,,Test site,2026-12-29 19:55 UTC
 786642,10008157,How a line is credited,"When the only technician on an unfinished line is deleted, it goes to Unassigned",Passed,,,Test site,2026-12-29 19:55 UTC
-786884,10008394,How a line is credited,Editing an unfinished line does not bring back a deleted technician,Passed,,,Test site,2026-12-29 17:57 UTC
-786885,10008395,How a line is credited,A new lead technician keeps an edited line of a deleted technician,Passed,,,Test site,2026-12-29 18:23 UTC
+786884,10008394,How a line is credited,Editing an unfinished line does not bring back a deleted technician,Passed,,,Test site,2026-12-30 08:08 UTC
+786885,10008395,How a line is credited,A new lead technician keeps an edited line of a deleted technician,Passed,,,Test site,2026-12-30 07:59 UTC
 787083,10008588,How a line is credited,Negative parts split between technicians keep their minus amounts,Passed,,,Test site,2026-12-29 18:16 UTC
 787084,10008589,How a line is credited,A technician deleted after invoicing keeps the line on both tabs,Passed,,,Test site,2026-12-30 03:51 UTC
 787085,10008590,How a line is credited,"A technician who clocks a line twice gets both times, on both tabs",Passed,,,Test site,2026-12-29 18:15 UTC
@@ -254,13 +254,13 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 771712,10008093,Exports,Exports show no Forgotten for a typed entry or a corrected one,Passed,,,Test site,2026-12-30 03:51 UTC
 771717,10008103,Exports,The Expanded CSV shows a number as saved when there is no Shop Id,Passed,,,Test site,2026-12-30 03:50 UTC
 771718,10008104,Exports,The Expanded PDF shows a number as saved when there is no Shop Id,Passed,,,Test site,2026-12-30 03:51 UTC
-786895,10008406,Exports,A download made after a change has the newer figures,Passed,,,Test site,2026-12-30 03:52 UTC
+786895,10008406,Exports,A download made after a change has the newer figures,Passed,,,Test site,2026-12-30 08:11 UTC
 787106,10008611,Exports,An export of clocked lines only says so and leaves the other lines out,Passed,,,Test site,2026-12-30 03:50 UTC
 787107,10008612,Exports,"The Technicians line starts with Unassigned, then Deleted technician",Passed,,,Test site,2026-12-30 03:51 UTC
 787108,10008613,Exports,The Summary leaves out Location and Billed Labor Rate shown on screen,Passed,,,Test site,2026-12-30 03:51 UTC
 787109,10008614,Exports,In the Expanded CSV lines have no Jobs and technicians no labor rate,Passed,,,Test site,2026-12-30 03:50 UTC
 787110,10008615,Exports,The Locations line names the two locations picked out of three,Passed,,,Test site,2026-12-30 03:51 UTC
-787111,10008616,Exports,With every technician unticked a download makes no file,Failed,Nikola - Developer: Fixes the defect SV-15294,SV-15294,Test site,2026-12-29 17:57 UTC
+787111,10008616,Exports,With every technician unticked a download makes no file,Passed,,,Test site,2026-12-30 08:08 UTC
 787112,10008617,Exports,Negative parts keep their minus amount in the PDF and the CSV,Passed,,,Test site,2026-12-30 03:50 UTC
 787113,10008618,Exports,With Subtotal hidden the PDF shows Parts Earned in bold,Passed,,,Test site,2026-12-30 03:50 UTC
 787114,10008619,Exports,A download that fails says so and works again afterwards,Passed,,,Test site,2026-12-30 03:50 UTC
@@ -308,7 +308,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 771713,10008094,My Timesheets summary,"My Timesheets counts a 26-hour entry typed in by hand, with no tag",Passed,,,Test site,2026-12-29 19:29 UTC
 771714,10008095,My Timesheets summary,My Timesheets counts a forgotten clock-out again once it is corrected,Passed,,,Test site,2026-12-29 19:16 UTC
 786648,10008161,My Timesheets summary,A clock still running past midnight stays one row until the clock-out,Passed,,,Test site,2026-12-29 21:23 UTC
-786897,10008407,My Timesheets summary,A new shop has no My Timesheets summary card until ShopView turns it on,Passed,,,Test site,2026-12-30 03:55 UTC
+786897,10008407,My Timesheets summary,A new shop has no My Timesheets summary card until ShopView turns it on,Passed,,,Test site,2026-12-30 08:08 UTC
 787117,10008622,My Timesheets summary,The My Timesheets card counts only the location you are signed in to,Passed,,,Test site,2026-12-29 19:42 UTC
 787118,10008623,My Timesheets summary,"The card counts clocked, completed and invoiced work each on its own day",Passed,,,Test site,2026-12-29 20:17 UTC
 787119,10008624,My Timesheets summary,The card counts lines assigned to the technician that nobody clocked,Passed,,,Test site,2026-12-29 19:24 UTC

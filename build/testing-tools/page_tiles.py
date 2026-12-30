@@ -9,12 +9,20 @@ if 'data-where="state=Run, being checked"' in b: TILES['k-portal'] = 't-check'
 for k, n in TILES.items(): b = re.sub(r'<div class="kpi ' + k + r'(?: (?:tip|more)" tabindex="0)?">(.*?<div class="l">[^<]*</div>)<div class="s"[^>]*>.*?</div>(</div>)', lambda m: f'<div class="kpi {k} more" tabindex="0">{m[1]}<div class="s" data-draw="{n}" data-source="tests"></div>{m[2]}', b, count=1)
 HINT = ' Point the mouse at a number to see its details.'
 if HINT not in b: b = b.replace('</p>', HINT + '</p>', 1)
-s = s[:i] + b + s[j:]; s = '\n'.join(l for l in s.split('\n') if not re.match(r"\s*dash\.draw\('sub-(fail|portal|stg)'|\s*dash\.draw\('now'", l))
+s = s[:i] + b + s[j:]; # the two defect blocks: the same hover, each ticket named (30 Dec 2026, about "1 Still to be fixed": "I am not sure what it is about")
+for sec, src, pre in (('defects', 'tickets', 'd'), ('alldefects', 'alldefects', 'a')):
+    i = s.index(f'id="{sec}"'); j = s.index('<details>' if sec == 'alldefects' else '</section>', i); b = s[i:j]
+    for k, n in (('k-todo', 'all'), ('k-pass', 'fixed'), ('k-fail', 'left')): b = re.sub(r'<div class="kpi ' + k + r'(?: more" tabindex="0)?">(.*?<div class="l">[^<]*</div>)<div class="s"[^>]*>.*?</div>(</div>)', lambda m: f'<div class="kpi {k} more" tabindex="0">{m[1]}<div class="s" data-draw="t-{pre}-{n}" data-source="{src}"></div>{m[2]}', b, count=1)
+    if 'data-draw="jiraread"' not in b: b = re.sub(r'(<p class="sub">.*?</p>)', lambda m: m[1] + '\n    <p class="sub" data-draw="jiraread" data-source="alldefects"></p>', b, count=1, flags=re.S)
+    if HINT not in b: b = re.sub(r'(<p class="sub">.*?)</p>', lambda m: m[1] + HINT + '</p>', b, count=1, flags=re.S)
+    s = s[:i] + b + s[j:]
+s = '\n'.join(l for l in s.split('\n') if not re.match(r"\s*dash\.draw\('sub-(fail|portal|stg)'|\s*dash\.draw\('(all)?def-split'|\s*dash\.draw\('now'", l))
 s = re.sub(r', and <b data-draw="todo"[^>]*>—</b> are still to be run\. ?</p>', '.</p>', s)
 s = re.sub(r'<p class="now" data-draw="now" data-source="tests"></p>', '<section class="now" id="status"><h2>Testing Status: <span data-draw="tstatus" data-source="tests"></span></h2><p data-draw="now" data-source="tests"></p></section>', s)
 s = re.sub(r'  /\* tiles:start \*/.*?/\* tiles:end \*/\n', '', s, flags=re.S)
 JS = r"""  /* tiles:start */
-  { const link = (href, t) => { const x = document.createElement('a'); x.href = href; x.textContent = t; x.target = '_blank'; x.rel = 'noopener'; return x; };
+  { const CA = (t) => new Date(t.replace(' UTC', '').replace(' ', 'T') + 'Z').toLocaleString('en-GB', {timeZone: 'America/Toronto', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true}).replace(/ ([ap]m)$/, (m) => m.toUpperCase()) + ', Canada time (Eastern)';
+    const link = (href, t) => { const x = document.createElement('a'); x.href = href; x.textContent = t; x.target = '_blank'; x.rel = 'noopener'; return x; };
     const tk = (t) => [...new Set(String(t || '').match(/\bSV-\d+\b/g) || [])]; const tks = (L) => { const w = document.createElement('span'); L.forEach((k, i) => { if (i) w.append(', '); const x = link('https://shopview.atlassian.net/browse/' + k, k); x.style.whiteSpace = 'nowrap'; w.append(x); }); return w; };
     const plain = (t) => String(t || '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1'); const split = (t) => { const w = plain(t).replace(/^PLANNED: /, ''); const i = w.indexOf(': '); return i > 0 ? [w.slice(0, i), w.slice(i + 2)] : ['', w]; };
     const cnt = (n) => n + (n === 1 ? ' test' : ' tests'); const test = (t) => link('https://tms.shopview.com/cases/' + encodeURIComponent(t.case), '“' + t.title + '”');
@@ -24,7 +32,7 @@ JS = r"""  /* tiles:start */
     /* Running = something is still to come; Complete = every test has a result (Passed, Failed or Blocked) */
     const state = (T) => { const c = (x) => T.filter((t) => t.state === x).length; const o = {all: T.length, pass: c('Passed'), fail: c('Failed'), block: c('Blocked'), check: c('Run, being checked'), todo: c('Not run yet'), wait: c('Waiting for a setting or an answer'), stg: c('Waiting for Staging')}; o.done = o.pass + o.fail + o.block; o.word = o.done === o.all ? 'Complete' : o.done + o.check ? 'Running' : 'Not started'; return o; };
     dash.draw('tstatus', (el) => { const d = dash.data('tests'); if (d.status !== 'ok') return; const w = state(d.data).word; const p = document.createElement('span'); p.className = 'pill ' + ({Complete: 's-pass', Running: 's-todo'}[w] || 's-block'); p.textContent = w; el.replaceChildren(p); });
-    dash.draw('now', (el) => { const d = dash.data('tests'); if (d.status !== 'ok') return; const o = state(d.data), here = o.all - o.stg; const last = d.data.map((t) => t.tested_at).filter(Boolean).sort().pop(); const when = last ? new Date(last.replace(' UTC', '').replace(' ', 'T') + 'Z').toLocaleString('en-GB', {timeZone: 'America/Toronto', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true}).replace(/ ([ap]m)$/, (m) => m.toUpperCase()) + ', Canada time (Eastern)' : ''; const S = [];
+    dash.draw('now', (el) => { const d = dash.data('tests'); if (d.status !== 'ok') return; const o = state(d.data), here = o.all - o.stg; const last = d.data.map((t) => t.tested_at).filter(Boolean).sort().pop(); const when = last ? CA(last) : ''; const S = [];
       if (o.word === 'Not started') S.push('The tests are prepared and wait for the start.'); else { S.push(o.done === here ? 'All ' + here + ' tests that run on SITE have a result.' : o.done + ' of the ' + here + ' tests that run on SITE have a result.');
         const L = []; if (o.wait) L.push(o.wait + ' wait for a setting or an answer'); if (o.todo) L.push(o.todo + (o.todo === 1 ? ' runs' : ' run') + ' later in this run'); if (o.check) L.push(o.check + ' ran and are being checked'); if (L.length) S.push('Still to come: ' + L.join(', ') + '.'); if (o.stg) S.push(o.stg + ' more tests run once FEATURE is on Staging.'); if (when) S.push('Newest result: ' + when + '.'); } el.textContent = S.join(' '); });
     const each = (L) => L.map((t) => { const k = tk(t.ticket + ' ' + t.waiting_on), w = why(t); return row(test(t), w ? ': ' + w : '', ...(k.length ? [' Ticket: ', tks(k)] : [])); });
@@ -36,6 +44,15 @@ JS = r"""  /* tiles:start */
     tile('t-portal', 'Waiting for a setting or an answer', 'Nobody has to do anything for us.', (L) => by(L, (t) => t.waiting_on).map(([w, x]) => { const [p] = split(w), k = tk(w), y = why(x[0]).split(/(?<=[?])\s|\. /)[0].replace(/[.]$/, ''); return row(p + ' (' + cnt(x.length) + '): ' + y + (/[?]$/.test(y) ? '' : '.'), ...(k.length ? [' Ticket: ', tks(k)] : [])); }));
     tile('t-check', 'Run, being checked', 'Nothing is waiting: the pictures of every test that ran are checked.', (L) => [row('Ran on SITE; we look at the pictures before the result goes into the test run. Most of them are in: ' + areas(L) + '.')]);
     tile('t-wait', 'Waiting for Staging', 'No test waits for Staging.', (L) => by(L, (t) => split(t.waiting_on)[0]).map(([p, x]) => { const k = [...new Set(x.flatMap((t) => tk(t.waiting_on)))]; return row((p || 'A developer') + ' has to put FEATURE on Staging first; then we run these ' + cnt(x.length) + ' there.', ...(k.length ? [' Ticket: ', tks(k)] : [])); }));
+    dash.draw('jiraread', (el) => { const d = dash.data('alldefects'); if (d.status !== 'ok') return; const at = d.data.map((k) => k.read_at).filter(Boolean).sort().pop(); el.textContent = at ? 'The statuses are as they stood in Jira on ' + CA(at) + '. A later change in Jira shows here after the next refresh.' : ''; });
+    const fixed = (k) => /qa complete|testing stage|done|closed|released|ready for production/i.test(k.status || ''), retest = (k) => /^(ready for qa|testing qa)$/i.test(String(k.status || '').trim());
+    const step = (k) => fixed(k) ? 'fixed, our retest passed' : /\(fix seen on /.test(k.summary || '') ? 'with ' + (k.who || 'a developer') + ' in Jira' : retest(k) ? 'the fix is ready, our retest is next (Bilal - QA Lead)' : 'with ' + (k.who || 'a developer') + ': ' + ({'code review': 'the fix is written, another developer checks it now', 'in progress': 'being fixed now', 'ready to fix': 'next in line to be fixed'}[String(k.status || '').toLowerCase()] || 'not started yet');
+    const live = (L) => L.filter((k) => !/obsolete|duplicate/i.test(k.status || '')); const name = (k) => String(k.summary || '').replace(/^FEATURE\s*[-–]\s*/, '');
+    const dt = (key, src, pick, none, head) => dash.draw(key, (el) => { const d = dash.data(src); if (d.status !== 'ok') return; const L = live(d.data).filter(pick); if (!L.length) { el.replaceChildren(row(none)); return; } el.replaceChildren(row(head), ...(L.length <= 9 ? L.map((k) => row(tks([k.ticket]), ' ' + name(k) + ' (' + step(k) + ')')) : [row(tks(L.map((k) => k.ticket)))])); });
+    for (const [p, src, where] of [['d', 'tickets', 'in the current run'], ['a', 'alldefects', 'since testing began, in every run']]) {
+      dt('t-' + p + '-all', src, () => true, 'No FEATURE defect was reported ' + where + '.', 'FEATURE defects we reported ' + where + ':');
+      dt('t-' + p + '-fixed', src, fixed, 'No fix has been retested yet.', 'Fixed, and our retest passed:');
+      dt('t-' + p + '-left', src, (k) => !fixed(k), 'Nothing is left to fix.', 'Not finished yet:'); }
   }
   /* tiles:end */
 """

@@ -41,5 +41,11 @@ import sys as _s; _s.path.insert(0, '../../testing-tools'); import jira_comment_
 for k, t in json.load(open('defects.json')).get('filed', {}).items():
     if any(a['ticket'] == k for a in A): continue
     s_, j_ = _J.call('GET', f'/issue/{k}?fields=status,assignee'); T.append({'ticket': k, 'summary': t + ' (found on the way, not caused by this report)', 'status': j_['fields']['status']['name'] if s_ == 200 else 'not read', 'link': f'https://shopview.atlassian.net/browse/{k}', 'who': __import__('people').label((j_['fields'].get('assignee') or {}).get('displayName')) if s_ == 200 else ''})
+# 30 Dec 2026: a fix we have seen work while the ticket still says Open (defects.json "fix_seen"): said behind the summary in both lists as long as the ticket is not in QA or finished; the status stays what Jira says
+FS = json.load(open('defects.json')).get('fix_seen', {}); early = lambda s: re.match(r'(?i)(open|to do|in progress|code review|reopened)', s or '')
+for L in (T, A):
+    for x in L:
+        if x['ticket'] in FS and early(x['status']): x['summary'] += f" ({FS[x['ticket']]})"
+with open('all-defects.csv', 'w', newline='') as f: w = csv.DictWriter(f, A[0].keys(), lineterminator='\n'); w.writeheader(); w.writerows(A)
 with open('tickets.csv', 'w', newline='') as f: w = csv.DictWriter(f, ['ticket', 'summary', 'status', 'link', 'who'], lineterminator='\n'); w.writeheader(); w.writerows(T)
 print('defects of this run', len(T), '| all so far:', r.stdout.strip().split('\n')[-1])
