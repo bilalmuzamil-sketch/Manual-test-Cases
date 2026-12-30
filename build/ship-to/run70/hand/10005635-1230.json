@@ -1,0 +1,46 @@
+{
+ "case": "10005635",
+ "status": 1,
+ "lines": [
+  "Passed - Staging (app.staging.shopview.com, Staging Heavy Duty - 9919), build v26.52.5-16c3ca9, 30 Dec 2026. This time the saving was made to fail the way it can happen in real life.",
+  "- What the test checks holds: when the Ship To cannot be saved, a red message shows and the field keeps its previous value. → Passed",
+  "- Step 1, expected \"The app's standard error toast shows.\": the connection to the server was cut for this one save when River Yard was picked on work order S2-84048. The red message \"Network Error\" showed. → Verified (Screenshot 1)",
+  "- Step 1, expected \"The field keeps its previous value.\": Ship To still read Lake Yard, and Lake Yard was still the saved address. → Verified (Screenshot 1)",
+  "- Step 1, the same on part sale P2-3638: \"Network Error\", and Ship To still read Lake Yard. → Verified (Screenshot 2)",
+  "- Step 1, when the picked address had just been deleted by somebody else: the red message \"'Ship To address' was not found.\" showed, and Ship To kept its previous value, River Yard. → Verified (Screenshot 3)",
+  "- Step 1, picked again after the server could be reached: River Yard was saved at once. → Verified (Screenshot 4)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/fails-st/wo-1-unreachable.png",
+   "title": "Work order, the server cannot be reached: red message, Ship To keeps Lake Yard",
+   "marks": [
+    "70,1372,520,125:good:Ship To still reads Lake Yard",
+    "2195,1893,810,105:good:The red message: Network Error"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/fails-st/ps-1-unreachable.png",
+   "title": "Part sale, the server cannot be reached: red message, Ship To keeps Lake Yard",
+   "marks": [
+    "70,1008,520,125:good:Ship To still reads Lake Yard",
+    "2195,1893,810,105:good:The red message: Network Error"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/fails-st/wo-3-deleted.png",
+   "title": "Work order, the picked address was just deleted by somebody else",
+   "marks": [
+    "70,1372,520,125:good:Ship To keeps River Yard, its previous value",
+    "2195,1893,810,105:good:The red message: 'Ship To address' was not found."
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/fails-st/wo-2-again.png",
+   "title": "Picked again after the server could be reached (the red message is still the one of the first try)",
+   "marks": [
+    "70,1372,520,125:good:Ship To now reads River Yard"
+   ]
+  }
+ ]
+}

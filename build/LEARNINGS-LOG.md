@@ -673,6 +673,14 @@
 - **New-shop tests** (10006205, 10008407, 10006198) run in the shops TP-S0-1, -6 and -3 with `tests/132-sw-run.spec.ts`; no further shop is needed.
 - In search words: Unknown location, location missing from the list, more than 100 locations, Fort Worth not in the list, run hangs after sign in, lines still loading.
 
+## L1034 — 2026-12-30 — SV-15043: address suggestions on a test site without a Google key; "a tester cannot make a save fail" was wrong
+**Tags:** #retest #google #address-suggestions #website #qa-site #ship-to #save-fails
+- **Why Google's suggestions never open on a test site:** the page carries a placeholder text instead of a key (Google answers InvalidKeyMapError; `ship-to/e2e/tests/189-google-why.spec.ts`). Using Staging's key there was refused to me: do not try it again.
+- **Way without any key:** `190-google-record.spec.ts` notes on Staging what Google answers for a few addresses and names; `gstand.ts` gives the page of the test site the same answers; `191-sv15043.spec.ts` (STAND=1) asks everything for customer, vendor, location. Proof that the stand-in is good: the same spec on Staging with the real Google and without the fix gives the same lines as the stand-in on a site without the fix. Say in the ticket comment that the answers were recorded, and look once with the real Google when the fix is on Staging.
+- **Saves that fail for real:** (1) no internet: the field turns grey with a circle and saves by itself when the internet is back, no message; (2) the connection is cut for one save (`route.abort`): red "Network Error", old value stays; run it on Staging, a test site jumps to "QA env is sleeping"; (3) by hand, no tool: open the list once, delete the address in a second tab (Delete, confirm, then Save in Edit Customer: only Save deletes it), pick it in the first tab: red "'Ship To address' was not found." and the old value stays. Specs 192, 193.
+- `qa_pass_ticket.py` stops before the move when an OLD comment of somebody has a picture that does not open: look at the line of the own comment (6 of 6), then move by hand.
+- In search words: address suggestions do not open on test site, Google key, InvalidKeyMapError, website deleted, make a save fail by hand, Network Error toast, address was not found.
+
 ## L1033 — 2026-12-30 — SV-15283 retested in an hour: a test site can show the main code's version number and still have the fix; a comparison needs the case where the fault shows; the morning's sign-in opens every site
 **Tags:** #retest #ship-to #qa-site #version #sign-in #control
 - **The version number of a ticket's site can be the one of the main code** (`v26.52.5-16c3ca9`, the same as Staging) although the site has the fix. Proof: load the page's program files (`curl -K` from the names in `js/index.*.js`; names with dots, `ShipToSelect.CO2TtCLG.js`, second round of names from the first files) and look for the new code in the changed component; the same file on Staging without it.
