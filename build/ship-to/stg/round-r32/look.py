@@ -23,5 +23,5 @@ for i in W:
     for l in (B if '-v' in sys.argv else N):
         k = f"{l['step']}.{l.get('k')}"
         if k in J['r32'].get(i, {}): continue
-        out.append(f"{i} {k} {l['st']}{' NEW' if l in N else ''} {os.path.dirname(f)}/step-{l['step']}.png\n   EXPECTED {(l.get('was') or l['exp'])[:300]}\n   SEEN     {str(l.get('seen'))[:300]}\n   LAST     {(J['r30'].get(i, {}).get(k) or J['staging'].get(i, {}).get(k) or '')[:300]}")
+        out.append(f"{i} {k} {l['st']}{' NEW' if l in N else ''} {os.path.dirname(f)}/step-{l['step']}.png\n   EXPECTED {(l.get('was') or l['exp'])[:300]}\n   SEEN     {str(l.get('seen'))[:300]}\n   LAST     {(next((v[i][k] for n, v in J.items() if n != 'staging' and k in v.get(i, {})), '') or J['staging'].get(i, {}).get(k) or '')[:300]}")
 print(len(W), 'tests ·', len(new), 'with a result ·', dict(st), '· versions', dict(ver)); print('\n'.join(out))

@@ -1,5 +1,12 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
+
+## 30 Dec 2026, 02:05 UTC: REPEAT ON STAGING'S NEWEST VERSION DONE (rounds r32 + r33), nothing open
+- Staging was e27884c from about 22:45 UTC and 16c3ca9 from 00:45 UTC (30 Dec), page and server (L1027). r32: the 277 tests of `stg/round-r30..r32/lists.json` again; r33: the tests that 16c3ca9 touches (credits, closed work orders, log, public interface) again on 16c3ca9.
+- All 549 tests of run 70 Passed; snapshot compare: no test and no older result lost. No new defect. Open: only SV-15283.
+- Quirks: `10005780` took a small answer of another request (now `/api/v1/` only); QuickBooks tax code names appear late (10005762 pictured again); `qb_read_all.sh` skipped a credit whose number stood by chance in an old file (now also the file's time).
+- **The YES for the release holds for v26.52.5-16c3ca9.** If Staging gets another version before the release: compare the two versions, `next_round.py 33 34 <version>`, run only what it touches.
+
 ## 29 Dec 2026, 15:54 UTC: FINAL RUN r30 FINISHED (green signal 12:03 UTC)
 - **549 of 549 Passed today on Staging** (4 more items are retired), nothing failed, every item has a new result, none lost (`run70_snapshot.py --compare`). 70 tests have two results of today: repeated after a new Staging version, or posted again with a better picture.
 - Versions: v26.52.5-c02580c until 13:42 UTC, -5537b2e (SV-15114) from 13:43, -c960de8 (accounting command-line tools, no Ship To) from about 15:14; each result names its own.

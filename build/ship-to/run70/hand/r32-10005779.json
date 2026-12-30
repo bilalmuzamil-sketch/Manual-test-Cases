@@ -1,0 +1,27 @@
+{
+ "case": "10005779",
+ "status": 1,
+ "lines": [
+  "Passed - Staging (app.staging.shopview.com) with its customer portal (staging.portal.shopview.com), build v26.52.5-16c3ca9, 30 Dec 2026, 01:15 UTC. The steps were followed on the screen and every expected result was checked.",
+  "- What the test checks holds: the invoice data the portal reads includes the Ship To. → Passed",
+  "- Step 1: the data the portal loads for invoice S2-54905 holds its Ship To: \"ST-S15-1x8905 Yard\", 1501 Ellis Street, Kelowna, British Columbia, V1Y 9J1, Canada. → Verified (Screenshot 1)",
+  "- Step 1: it is read-only. The invoice page shows the Ship To in the printed invoice and offers nothing to change it. → Verified (Screenshot 2)",
+  "- Invoice S2-54905 was made on Staging on 26 Dec 2026, after the release of Ship To there."
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/portal/data.png",
+   "title": "Step 1 · The Ship To in the data the portal loads",
+   "marks": [
+    "60,185,1000,580:good:The invoice's Ship To, complete"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/portal/run-1-2.png",
+   "title": "Step 1 · The same invoice in the portal",
+   "marks": [
+    "1395,1230,590,245:good:Ship To in the printed invoice; nothing to change it"
+   ]
+  }
+ ]
+}
