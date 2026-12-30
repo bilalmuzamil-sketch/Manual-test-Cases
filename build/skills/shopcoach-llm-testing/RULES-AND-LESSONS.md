@@ -52,3 +52,4 @@
 | 2026-12-30 | The first run of a compare script said 45 names were wrong; it was reading the work order's line number instead of the draft number | Before calling a compare result a finding, open one mismatch by hand and check the script joined the right two things |
 | 2026-12-30 | 41 rounds on trucks missed the worst price fault ($74,975 for a 500 hour service); it showed on the first forklift | Test every kind of unit a shop serves (truck, trailer, reefer, forklift, excavator, generator, bus) with that trade's own words early, not last |
 - A click that seems lost: measure the button after the last change on screen (it moves), press for about 100 ms, and repeat with one browser at a time before calling it a bug (round 46).
+- Test every message that names a draft by number on a SECOND plan (after a first Add), where the draft number and the row differ. A first plan hides the mix-up (round 50, SV-15341).

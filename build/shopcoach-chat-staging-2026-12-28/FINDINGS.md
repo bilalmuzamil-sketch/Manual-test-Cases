@@ -672,3 +672,12 @@ Recall: "already on the work order yet" → nothing saved; Jira nearest SV-15109
 - "Make the alternator 3 hours and draft 2 half an hour." changes only the horn and doesn't mention the alternator (83804) = SV-15148.
 
 Next (round 50): naming drafts in other ways while the work order already HAS lines (does "Remove 2" hit the right thing or ask), by position ("the last one", "the first two"), by part ("the one with the battery"), and by a wrong number ("Remove 9" of 4). Prefixes used up to lf_; next lg_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 50 (30 December 2026; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
+Recall: drafts named by number → SV-15336 (round 49), SV-15102 (row position instead of draft number in the duplicate part warning).
+- **Filed SV-15341 (functional, Joe):** after a first Add the drafts start at Draft 3; a bare number is sometimes read as the row of the new plan and another draft is removed or kept: 4 of 13 ("Drop 3 and 4.", "Keep only 4.", "Take off 4.", "Take 4 off, the customer declined it."; 83844, 83846, 83839, 83847). Right twice (83842, 83845), asked once (83843), refused 6 times. Not seen on a first plan, because there row and number are the same. Annotation check: 5 marks, clean.
+- **SV-15336 extended:** the same refusal with 2 saved lines (83835 to 83838, 83840, 83841).
+- Right: "the last one", "the first two", "the one with the blades", "Keep only the starter", "everything except 1 and 3", "Remove draft 9" (says it can't find it), "the most expensive one" (says there are no prices) (83822, 83823, 83825 to 83829); on orders with lines: "Remove 2." means saved line 2 and is refused, "Remove draft 4.", "Make draft 3 two hours.", "Remove the last one." (83830 to 83834).
+- Lesson: test every "by number" message on a second plan, where number and row differ; a first plan hides this.
+
+Next (round 51): the same row-or-number question for other actions on a second plan: combine ("Combine 3 and 5"), split, tick and untick, parts ("add a belt to 4", "2 of them on 5"), approve; and after a draft in the middle was removed or split. Prefixes used up to li_; next lj_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
