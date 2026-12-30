@@ -1,0 +1,6 @@
+import {start} from '../q/ql.mjs'; import {shotWithRects} from '/home/user/Manual-test-Cases/build/testing-tools/mark_rects.mjs'; import fs from 'fs';
+const [,,k,out]=process.argv; const s=await start('st',{dpr:2,vp:{width:1280,height:1100},tag:'r54'+k}); const o=await s.tab(s.W[k].id); const p=o.p;
+await p.getByText('Details',{exact:true}).last().waitFor({timeout:30000}); await p.waitForTimeout(1200); await p.getByText('Details',{exact:true}).last().click(); await p.getByText('Ask about this line').last().waitFor(); await p.waitForTimeout(1500); await p.mouse.move(5,5);
+const n=await p.evaluate(()=>{ const w=document.createTreeWalker(document.querySelector('[data-test-id="shopcoach_chat_page"]'),4); let t,i=0; const L=[]; while(t=w.nextNode()){ const x=t.textContent.trim(); if(/^\d+(\.\d+)?\s*h/.test(x)&&t.parentElement.getBoundingClientRect().width){ t.parentElement.setAttribute('data-qa','h'+i++); L.push(x);} if(/^Estimated by AI from/.test(x)||/Estimated by AI from the steps/.test(x)) t.parentElement.setAttribute('data-qa','basis'); if(/^Add an auxiliary DEF tank/.test(x)) t.parentElement.setAttribute('data-qa','name'); } return L; });
+console.log(n); const M={name:{sel:'[data-qa="name"]'}}; for(let i=0;i<n.length;i++) M['h'+i]={sel:`[data-qa="h${i}"]`};
+console.log(JSON.stringify(await shotWithRects(p,out,M,2))); process.exit(0)

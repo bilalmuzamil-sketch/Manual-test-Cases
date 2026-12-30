@@ -709,3 +709,14 @@ Recall: draft number after Add → rounds 50, 52.
 - Right: after Add, a change to an added draft says it is on the work order (83861); numbering goes on after a removal (Draft 4) and "Remove Draft 4." takes the right one; "Undo the split." before Add works (83860), after Add the plan is read only (83862); combining by name on a second plan works (83862).
 
 Prefixes used up to lm_; next ln_. Next: 04:55 UTC, verify fixes on Staging (tickets I created that are in a testing status or have a "fixed" comment; never Code Review).
+
+## Round 54 (30 December 2026, 10:30 to 11:45 UTC; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
+Hunting resumed on the QA lead's word (30 Dec). Fixed-tickets check now every 6 hours; none fixed at 10:28 UTC. Recall: skip, diagnosis only → SV-15289; DPF delete → SV-15225.
+- **Filed SV-15353** (Functional, Joe, FYI Stefan): "Draft PM service." → "I couldn't find Draft PM in this chat." 9 of 9 with PM, DOT, AC, ABS, LOF after "draft" (84053, 84054, 84058, 84060, 84063, 84064, 84070, 84078, 84081); right: "Draft a PM service." (84062). Cause (kept here only): DraftReferences::mentioned still accepts the old lettered drafts.
+- **Filed SV-15354** (Functional, Joe, linked SV-15289): "left X instead of the right" drops another job with the same part word, 6 of 6 (84055, 84056, 84061, 84065, 84066, 84075); right without "instead of" (84071, 84079, 84082) and when the other draft's name doesn't hold the word (84069, 84077). 84076 is not a case: the weld is in the step job. Cause: FreshWorkScope::resolve, sides, `continue 2`.
+- **Filed SV-15356** (Functional, Joe): a job named "Add ... tank / reservoir" is held to 0.5 h as a fluid top-up, its steps add up to 1.1 to 4.3 h: 6 of 6 (84086, 84087, 84090, 84091, 84094, 84097); "Install" gets 6, 1.75 and 1.25 h (84092, 84095, 84093); right with words after the tank (84088, 84096) and when the draft is just "DEF tank" (84099). Typed hours win (84101). Cause: LineBuilderV2Assistant::timeBox.
+- Known: "Cancel button on the cruise control doesn't work." is dropped (84057, 84067, 84068) = comment on SV-15289.
+- Annotation check: 3 pictures, 12 marks, 12 crops viewed, clean.
+- Lesson: "Recall" by file name in FINDINGS hides rules nobody tried: list every fixed word rule, grep its name in the notes, and run the untouched ones here first (`round54/w.php`, `r.php` run the service's own rules on a list of sentences).
+
+Next (round 55): the other rules no round has named: parts of other jobs, shared-hours credit, answers to the grouping question, part removal words, hours words after "take / off / extra". Prefixes used up to lw_; next lx_.
