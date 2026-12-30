@@ -673,6 +673,14 @@
 - **New-shop tests** (10006205, 10008407, 10006198) run in the shops TP-S0-1, -6 and -3 with `tests/132-sw-run.spec.ts`; no further shop is needed.
 - In search words: Unknown location, location missing from the list, more than 100 locations, Fort Worth not in the list, run hangs after sign in, lines still loading.
 
+## L1035 — 2026-12-30 — Before proposing new words for a test, look for a test that already does the same; a list that opens below the window only on its first opening
+**Tags:** #case-edit #duplicate #new-words #long-list #production-compare #ship-to
+- **Mistake of mine:** I proposed to rewrite 10005635 as a by-hand test (address deleted in a second tab) and he said yes. 10007808 has done exactly that since December. **Before showing him new words or a new test: search the whole library and run for the same action and the same message** (here: grep the case texts for "was not found", "second tab"), and name the nearest existing test in the question. When it comes out after his yes: do not write it, tell him the same hour.
+- **A list "opens below the window":** what counts is not only how long it is: 8 or 12 addresses with the LAST one chosen open below (183 of 450 pixels hidden) the FIRST time after the page is loaded, the second opening is right; with the first one chosen always right. Measure top/bottom of the list against the height of the window (`ship-to/e2e/tests/195`, `196`), 1600 x 1000.
+- **"Is it like this on Production too?" when Production has not got the feature:** check the neighbour lists of the same card there with the same amount of data AND the same choice far down (194, 196 with `./run.sh prod`). They open above the field: so the fault belongs to Ship To (SV-15355).
+- TMS: a new test goes in with `<code>` for a line to paste; folder tree = `GET /projects/1/sections/tree`, one folder = `GET /sections/<id>`. The folder "Not runnable by a manual tester" (10000189) exists for Ship To.
+- In search words: duplicate test, same test exists already, dropdown opens off screen, list cut off at the bottom of the window, folder for tests not run by hand.
+
 ## L1034 — 2026-12-30 — SV-15043: address suggestions on a test site without a Google key; "a tester cannot make a save fail" was wrong
 **Tags:** #retest #google #address-suggestions #website #qa-site #ship-to #save-fails
 - **Why Google's suggestions never open on a test site:** the page carries a placeholder text instead of a key (Google answers InvalidKeyMapError; `ship-to/e2e/tests/189-google-why.spec.ts`). Using Staging's key there was refused to me: do not try it again.

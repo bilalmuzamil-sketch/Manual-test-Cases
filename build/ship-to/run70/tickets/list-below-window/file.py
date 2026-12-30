@@ -1,0 +1,31 @@
+"""file.py — files the Design defect "Ship To list opens partly below the window" through the QA lead's own Jira key (his answer 30 Dec 2026: "4.B but see if this is also reproducible on Production"; it is not): issue, picture in the description, link to the story, FYI line, read back. Usage: python3 file.py [--go]"""
+import json, sys, os
+sys.path.insert(0, '/home/user/Manual-test-Cases/build/testing-tools'); import jira_comment_as_him as J
+B = lambda s: {'type': 'text', 'text': s, 'marks': [{'type': 'strong'}]}; I = lambda s: {'type': 'text', 'text': s, 'marks': [{'type': 'em'}]}; C = lambda s: {'type': 'text', 'text': s, 'marks': [{'type': 'code'}]}; A = lambda s, u: {'type': 'text', 'text': s, 'marks': [{'type': 'link', 'attrs': {'href': u}}]}
+T = lambda x: {'type': 'text', 'text': x} if isinstance(x, str) else x; P = lambda *x: {'type': 'paragraph', 'content': [T(y) for y in x]}; H = lambda s: {'type': 'heading', 'attrs': {'level': 2}, 'content': [T(s)]}
+LI = lambda *x: {'type': 'listItem', 'content': list(x)}; UL = lambda *x: {'type': 'bulletList', 'content': list(x)}; OL = lambda *x: {'type': 'orderedList', 'attrs': {'order': 1}, 'content': list(x)}
+CW = lambda: {'type': 'mention', 'attrs': {'id': CHRIS, 'text': '@Chris Ward'}}; CHRIS = '712020:aa00b8d6-a71f-4259-8919-82a304227c20'
+TITLE = 'Design - Ship To – Long Address List Opens Partly Below the Window When the Chosen Address Is Far Down the List'
+def doc(fig=None): return {'type': 'doc', 'version': 1, 'content': [
+ H('Description'), P(B('What the PRD requires:'), ' the Ship To list shows all the saved addresses, then a divider and ', B('Add Address'), ' last. The other lists of the same card (Contact, Authorizer, Bill To) open above their field when there is no room below it, so the whole list can be seen.'),
+ P(B('What happens instead:'), ' the first time the Ship To list is opened on a work order, it opens ', B('partly below the bottom of the window'), ' when the chosen address is far down a long list.'),
+ P('For example:'), UL(LI(P('A customer has eight saved addresses. The work order ships to the last one, ', I('Hill Yard'), '.')), LI(P('The list opens under the field and goes below the bottom of the window. ', I('Hill Yard'), ' and ', B('Add Address'), ' cannot be seen.')), LI(P('Opened a second time, the same list opens above the field and is seen completely.')), LI(P('With the first address of the list chosen, it opens in the right place the first time.'))),
+ P('Every address can still be reached: the list moves up as soon as one scrolls in it.'),
+ H('Steps to Reproduce'), OL(
+  LI(P('Create a customer with eight saved Ship To addresses, for example ', I('Ash Yard'), ', ', I('Bay Yard'), ', ', I('Cove Yard'), ', ', I('Dock Yard'), ', ', I('East Yard'), ', ', I('Fir Yard'), ', ', I('Gate Yard'), ' and ', I('Hill Yard'), '.')),
+  LI(P('Create a work order for this customer with ', I('Hill Yard'), ' in ', B('Ship To'), '.')),
+  LI(P('Open the work order in a browser window that is about 1000 pixels high (a usual large screen), and reload the page.')),
+  LI(P('Click the ', B('Ship To'), ' field on the Customer card.'), UL(LI(P('The list goes below the bottom of the window.')))),
+  LI(P('Press ', B('Escape'), ' and click the ', B('Ship To'), ' field again.'), UL(LI(P('The list now opens above the field and is seen completely.'))))),
+ P(B('Actual Result:'), ' the first time, the end of the list is below the bottom of the window. The chosen address and Add Address are hidden.'), P(B('Expected Result:'), ' the list opens where all of it can be seen, the first time too, like the other lists of the card.'),
+ H('Screenshots')] + ([fig] if fig else []) + [
+ H('Environment'), P('Staging: ', A('https://app.staging.shopview.com', 'https://app.staging.shopview.com'), ' (build v26.52.5-16c3ca9), location Staging Heavy Duty - 9919, work order S2-84083, window 1600 x 1000, seen 30 Dec 2026. On a part sale the list opened in the right place.'), P('Production (', A('https://app.shopview.com', 'https://app.shopview.com'), ', build v26.52.5-725af6b) has no Ship To yet. Its Contact, Authorizer and Bill To lists were checked the same day: they always opened completely inside the window.'),
+ H('Why it was not reported on the QA branch'), P('The customers in the tests have two or three saved addresses, so their lists are short. It needs a long list with an address far down chosen.'),
+ H('Sources'), UL(LI(P(B('Ship To PRD, v43, S6-R1'), ' (', A('Confluence page 1044676610', 'https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1044676610/Ship+To'), ', read 30 Dec 2026): ', I('"The list shows the customer\'s name with "This customer" under it, the document\'s one-off address when it has one (S5-R6), then the saved addresses A to Z by name, then any new address still held until the customer or asset window is saved, then a divider and "Add Address" last."')))),
+ H('Test case'), P(A('https://tms.shopview.com/cases/10005636', 'https://tms.shopview.com/cases/10005636')), P('FYI ', CW())]}
+if __name__ == '__main__':
+    if '--go' not in sys.argv: print(TITLE); print(json.dumps(doc())[:200]); sys.exit()
+    if os.path.exists('filed.json'): sys.exit('already filed: ' + open('filed.json').read())
+    s, j = J.call('POST', '/issue', {'fields': {'project': {'key': 'SV'}, 'issuetype': {'name': 'Story Defect'}, 'parent': {'key': 'SV-13632'}, 'priority': {'name': 'Medium'}, 'summary': TITLE, 'description': doc()}}); assert s == 201, (s, j); k = j['key']; json.dump({'key': k}, open('filed.json', 'w')); print(k)
+    mid = J.attach(k, 'list-below-window.png'); print('edit', J.call('PUT', f'/issue/{k}', {'fields': {'description': doc(J.figure(mid, 'list-below-window.png'))}})); print('link', J.call('POST', '/issueLink', {'type': {'name': 'Relates'}, 'inwardIssue': {'key': k}, 'outwardIssue': {'key': 'SV-13632'}}))
+    s, j = J.call('GET', f'/issue/{k}?expand=renderedFields'); f = j['fields']; print(f['summary'], f['issuetype']['name'], f['parent']['key'], f['priority']['name'], f['status']['name'], [(l['type']['name'], (l.get('inwardIssue') or l.get('outwardIssue'))['key']) for l in f['issuelinks']], [a['filename'] for a in f['attachment']], j['renderedFields']['description'].count('<img'))

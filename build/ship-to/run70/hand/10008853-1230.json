@@ -1,0 +1,52 @@
+{
+ "case": "10008853",
+ "status": 1,
+ "lines": [
+  "Passed - QA site of the fix (sv15283.qa.shopview.com), build v26.52.5-16c3ca9, 30 Dec 2026, 10:25 UTC. The fix (SV-15283) is on this site and not on Staging yet. The steps were followed on the screen from the text of the test and every expected result was checked.",
+  "- What the test checks holds: on a slow computer the Ship To list still shows every saved address. → Passed",
+  "- Step 1: work order S15283-19881 opened and Ship To reads \"Lake Yard\". → Verified (Screenshot 1)",
+  "- Step 2: the line was accepted without a red error. From then on the browser was slow. → Verified",
+  "- Step 3: the list shows the customer with \"This customer\" under it, then Lake Yard and River Yard, then \"Add Address\". → Verified (Screenshot 2)",
+  "- Step 4: the same rows show when the list is opened again. → Verified (Screenshot 3)",
+  "- Step 5: part sale P15283-443 opened and Ship To reads \"Lake Yard\". → Verified (Screenshot 4)",
+  "- Step 6: the line was accepted again without a red error. → Verified",
+  "- Step 7: Lake Yard and River Yard are listed, and \"Add Address\" is the last row. → Verified (Screenshot 5)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/slow-w2/step-1.png",
+   "title": "Step 1: the work order, Ship To reads Lake Yard",
+   "marks": [
+    "60,1350,520,170:good:Ship To shows the first address"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/slow-w2/step-3.png",
+   "title": "Step 3: work order on the slowed browser, the whole list shows",
+   "marks": [
+    "75,1465,650,445:good:the customer, Lake Yard, River Yard, Add Address"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/slow-w2/step-4.png",
+   "title": "Step 4: the list opened again, the same rows",
+   "marks": [
+    "75,1465,650,445:good:the same rows"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/slow-w2/step-5.png",
+   "title": "Step 5: the part sale, Ship To reads Lake Yard",
+   "marks": [
+    "60,980,520,170:good:Ship To shows the first address"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/slow-w2/step-7.png",
+   "title": "Step 7: part sale on the slowed browser, the whole list shows",
+   "marks": [
+    "75,1100,650,445:good:the customer, Lake Yard, River Yard, Add Address"
+   ]
+  }
+ ]
+}

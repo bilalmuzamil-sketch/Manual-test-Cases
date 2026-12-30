@@ -1,0 +1,21 @@
+{
+ "claim": "On a work order the Ship To list opens partly below the bottom of the window the first time, when the chosen address is far down a long list; the chosen address and Add Address are hidden.",
+ "title": "Design - Ship To – Long Address List Opens Partly Below the Window When the Chosen Address Is Far Down the List",
+ "C1_own_setup": {"state_made_through_screen": true, "settings_checked": [
+   {"setting": "size of the browser window", "value": "1600 x 1000; at 1600 x 800 the list opened above the field and was complete", "why_it_could_cause_this": "a small window leaves no room"},
+   {"setting": "which address is chosen", "value": "first of 12 or 14 chosen: opens right; last of 8, last of 12, a far one of 14 chosen: opens below", "why_it_could_cause_this": "this is the condition"}],
+  "what_would_make_this_my_fault": "the window resized by my script just before, or the measure taken before the list had settled", "how_ruled_out": "page loaded fresh in the final size, measured 2.2 seconds after the click, seen on the picture; the second opening of the same list in the same window is right",
+  "finding_gate": "n/a: positive control in every round, the same list opened a second time is complete"},
+ "C2_production": {"observed_on": "2026-12-30", "result": "not_on_production", "evidence": "", "not_on_production_reason": "Production is v26.52.5-725af6b without Ship To on 30 Dec 2026, so it has no Ship To list. The Authorizer, Contact and Bill To lists of the same card were opened there with a long list, Authorizer also with a choice far down: always completely inside the window (deep-prod/Authorizer-deep.png)."},
+ "C3_already_decided": {"source": {"document": "Ship To PRD (Confluence 1044676610)", "version": "43", "section": "S6-R1", "read_on": "2026-12-30", "quote": "The list shows the customer's name with \"This customer\" under it, the document's one-off address when it has one (S5-R6), then the saved addresses A to Z by name, then any new address still held until the customer or asset window is saved, then a divider and \"Add Address\" last."},
+  "whole_section_notes_and_comments_read": true, "slack_search": "put to the QA lead 30 Dec 2026, he chose the design ticket if Production is not like this", "jira_search": "project SV: summary Ship To and scroll / cut off / below the window / off screen (13 read), dropdown cut off / off screen (40 read): none about this; SV-13249 is the line menu, Done", "newest_po_statements": "none found on this", "decided_already": false},
+ "C4_app_standard": {"compared_screens": ["Authorizer, Contact and Bill To lists of the same Customer card on Production and Staging: open above the field when there is no room below", "the same Ship To list opened a second time"], "build_matches_app_standard": false, "only_styling_differs": false},
+ "C5_reproduced": {"times": 5, "build": "v26.52.5-16c3ca9", "last_reproduced_at": "2026-12-30T10:47:00+00:00", "evidence": "work orders S2-84052 (twice), S2-84083, S2-84085 on Staging, and 30 Dec morning on sv15283; list-below-window.png"},
+ "C6_duplicate": {"jql": "project=SV AND summary ~ \"Ship To\" AND (text ~ \"scroll\" OR text ~ \"cut off\" OR text ~ \"below the window\" OR text ~ \"off screen\")", "results_read": 53, "duplicate_of": null},
+ "C7_ticket_shape": {"issuetype": "Story Defect", "parent": "SV-13632", "priority": "Medium"},
+ "C8_not_a_test_gap": {"is_product_fault": true, "explain": "the list is placed under the field although there is no room, only on its first opening"},
+ "C9_user_reachable": {"through_screen": true, "evidence": "open a work order and click the Ship To field"},
+ "C11_feature_in_build": {"in_build": true, "evidence": "seen on Staging v26.52.5-16c3ca9"},
+ "C10_tolerance": {"agreed_tolerance": "none found", "inside_it": false},
+ "C12_passed_on_qa_before": {"passed_before": true, "which_result": "10005636, Passed on the QA branch and on Staging", "why_not_caught": "its customer has two addresses, so the list is short; no test has a long list with the last address chosen", "checked_again_how": "fresh records on Staging, condition found, control: second opening, first address chosen, and Production's lists", "reported_to_him": "chat 30 Dec 2026, question 4", "his_yes": "4.B but see 8f this is also reproducible on Production"}
+}
