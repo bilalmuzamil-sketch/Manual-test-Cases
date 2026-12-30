@@ -2,6 +2,8 @@
 
 **Used only when the QA lead says yes for that ticket, or for the ShopCoach task he started on 28 December 2026.** Never for any other ticket. (QA lead, 29 December 2026: *"only if I say yes then you would adapt to test the ticket this way otherwise you will never use this way for testing any ticket"*.)
 
+**30 December 2026, 10:57 UTC: the free bug hunt is STOPPED** (QA lead, after Stefan: "stop reporting ShopCoach tickets for now, we have more than enough"). File no new ShopCoach tickets and post nothing in that thread. Only the fixes of our own tickets are tested.
+
 ## The question to ask first
 When he gives a ticket about ShopCoach, Story, chat or an LLM feature, add this to the usual questions before testing. It does not replace any of them (ticket status and labels, API or conventional, recording, technical section):
 

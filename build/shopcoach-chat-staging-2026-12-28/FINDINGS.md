@@ -729,3 +729,7 @@ Recall: "Name one draft at a time" → SV-15352, 15109, 15146 (two drafts named,
 - Lesson: read the clock (`TZ=Asia/Karachi date`) right before every message; I had guessed the header times and they ran up to an hour ahead.
 
 Next (round 56): the lists behind "same thing on the other side" (isJobReference), shared parts between jobs on different axles, plans of 2 people while one uses "Ask about this line". Prefixes used up to me_; next mf_.
+
+## Round 56 (30 December 2026, 10:53 to 10:57 UTC; stopped)
+- No new bug. Right: "same thing on the other side" and "do the right one too" with two jobs ask which one (84136, 84138); "take the shocks off axle 3" (84137); "driver" as a person is not read as the left side (84140 to 84143). Seen once, not filed: "Rear ones are fine, leave them." keeps the rear seals on the plan and says so (84139).
+- **HUNTING STOPPED on the QA lead's word at 10:57 UTC**, after Stefan Mitrovic in the thread: "stop reporting ShopCoach tickets for now, we have more than enough, we'll take it from here". No new ShopCoach tickets and no posts in that thread. **Still on:** testing the fixes of our own tickets (check every 6 hours). Don't start a round 57 without his word.
