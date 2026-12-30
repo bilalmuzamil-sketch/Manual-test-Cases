@@ -41,4 +41,5 @@ No yes = the normal way. A yes is for that ticket only.
 2. The "Known problems - please don't file these as new bugs" list in the SV-13804 hand-over comment.
 3. The newest comments by Chris, Joe and Milos on the story tickets (SV-12805, SV-12813, SV-13883) and on our own ticket. When a PO answers, put the answer into Expected the same day.
 4. ShopCoach's own code or instructions are not a requirement: say so, or find the V1 rule.
-
+5. Before closing a ticket, read its history: a developer may have moved it on purpose (Joe moved SV-15104 to the v1.1 epic; I had proposed to close it).
+6. No code file names or line numbers in the ticket AND none in our comments. A note like "PR #65, now in review" is out of date within hours: leave it out.
