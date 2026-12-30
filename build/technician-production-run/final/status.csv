@@ -93,13 +93,13 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 787089,10008594,How a line is credited,Parts Earned follows a part price changed before invoicing,Passed,,,Test site,2026-12-30 03:50 UTC
 787090,10008595,How a line is credited,Changing the technician on a finished line moves its credit,Passed,,,Test site,2026-12-29 17:53 UTC
 787146,10008647,How a line is credited,A line whose Tech time was never filled in counts 0.00 Tech Hrs,Passed,,,Test site,2026-12-29 19:42 UTC
-864125,10008855,How a line is credited,A technician only on a declined line of a paid work order can be deleted,Not run yet,,,Test site,
-864126,10008856,How a line is credited,A declined line approved after the delete goes to Unassigned,Not run yet,,,Test site,
-864127,10008857,How a line is credited,A declined line approved after the delete goes to the technician left on it,Not run yet,,,Test site,
-864128,10008858,How a line is credited,A technician with clocked time on a declined line cannot be deleted,Not run yet,,,Test site,
-864129,10008859,How a line is credited,A technician still clocked into a declined line cannot be deleted,Not run yet,,,Test site,
-864130,10008860,How a line is credited,An office user with only shop time cannot be deleted,Not run yet,,,Test site,
-864131,10008861,How a line is credited,A technician whose shop time is still running cannot be deleted,Not run yet,,,Test site,
+864125,10008855,How a line is credited,A technician only on a declined line of a paid work order can be deleted,Passed,,,Test site,2026-12-30 16:54 UTC
+864126,10008856,How a line is credited,A declined line approved after the delete goes to Unassigned,Passed,,,Test site,2026-12-30 16:55 UTC
+864127,10008857,How a line is credited,A declined line approved after the delete goes to the technician left on it,Passed,,,Test site,2026-12-30 16:55 UTC
+864128,10008858,How a line is credited,A technician with clocked time on a declined line cannot be deleted,Passed,,,Test site,2026-12-30 16:55 UTC
+864129,10008859,How a line is credited,A technician still clocked into a declined line cannot be deleted,Passed,,,Test site,2026-12-30 16:55 UTC
+864130,10008860,How a line is credited,An office user with only shop time cannot be deleted,Passed,,,Test site,2026-12-30 16:54 UTC
+864131,10008861,How a line is credited,A technician whose shop time is still running cannot be deleted,Passed,,,Test site,2026-12-30 16:54 UTC
 587427,10006272,Filters,The filter chips sit in a fixed order to the right of the tabs,Passed,,,Test site,2026-12-29 18:40 UTC
 587428,10006273,Filters,"Date offers ten ready ranges and a calendar, and starts on This month",Passed,,,Test site,2026-12-29 18:49 UTC
 587429,10006274,Filters,"Each line counts on the day at its own location, whoever runs the report",Passed,,,Test site,2026-12-29 19:51 UTC
@@ -325,9 +325,9 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 787123,10008628,My Timesheets summary,The next user on the same computer sees only their own figures,Passed,,,Test site,2026-12-29 20:35 UTC
 787124,10008629,My Timesheets summary,A forgotten internal clock-in is left out of the Totals row,Passed,,,Test site,2026-12-29 17:42 UTC
 787150,10008649,My Timesheets summary,My Timesheets does not apply a date range over 366 days,Passed,,,Test site,2026-12-29 21:23 UTC
-864132,10008862,My Timesheets summary,Yesterday does not list a clock still open after 24 hours,Not run yet,,,Test site,
-864133,10008863,My Timesheets summary,A date range in the future leaves out a running clock,Not run yet,,,Test site,
-864134,10008864,My Timesheets summary,A date range in the future leaves out a clock open more than 24 hours,Not run yet,,,Test site,
+864132,10008862,My Timesheets summary,Yesterday does not list a clock still open after 24 hours,Passed,,,Test site,2026-12-30 16:54 UTC
+864133,10008863,My Timesheets summary,A date range in the future leaves out a running clock,Waiting for a setting or an answer,"Nikola - Developer: Puts his fix on the test site. With a date range in the future, My Timesheets still lists a running clock and counts hours below zero. He fixed it in his code on 30 Dec. Story: SV-14146. Document: [Technician Production Report PRD, rules S11-E1 and S11-E1b](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552)",,Test site,
+864134,10008864,My Timesheets summary,A date range in the future leaves out a clock open more than 24 hours,Waiting for a setting or an answer,"Nikola - Developer: Puts his fix on the test site. With a date range in the future, My Timesheets still lists a running clock and counts hours below zero. He fixed it in his code on 30 Dec. Story: SV-14146. Document: [Technician Production Report PRD, rules S11-E1 and S11-E1b](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552)",,Test site,
 587567,10006415,What must not change,"Opening and exporting the report changes no work order, timesheet or pay",Passed,,,Test site,2026-12-30 03:50 UTC
 587568,10006421,What must not change,Tech time with clocked lines only matches Technician Efficiency's hours,Passed,,,Test site,2026-12-29 20:13 UTC
 587569,10006422,What must not change,ELR matches Service Advisor Analysis for the same work,Passed,,,Test site,2026-12-29 19:29 UTC
@@ -471,8 +471,8 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 848768,10008829,How a line is credited,A technician with a finished line cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
 848769,10008830,How a line is credited,A technician with a line on an invoiced work order cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
 848770,10008831,How a line is credited,A technician with a line on a paid work order cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
-848771,10008832,How a line is credited,A technician only on a declined line of a Complete work order can be deleted,Waiting for a setting or an answer,"Bilal - QA Lead: Says yes or no to new words. Chris decided on 30 Dec that such a technician can be deleted, the test still says the opposite. The report already does what Chris decided. Story: SV-13757. Document: [Technician Production Report PRD, rule S4-E5](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552). Asked on 30 Dec",,Test site,
-848772,10008833,How a line is credited,A technician only on a declined line of an invoiced work order can be deleted,Waiting for a setting or an answer,"Bilal - QA Lead: Says yes or no to new words. Chris decided on 30 Dec that such a technician can be deleted, the test still says the opposite. The report already does what Chris decided. Story: SV-13757. Document: [Technician Production Report PRD, rule S4-E5](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552). Asked on 30 Dec",,Test site,
+848771,10008832,How a line is credited,A technician only on a declined line of a Complete work order can be deleted,Passed,,,Test site,2026-12-30 16:55 UTC
+848772,10008833,How a line is credited,A technician only on a declined line of an invoiced work order can be deleted,Passed,,,Test site,2026-12-30 16:55 UTC
 848773,10008834,How a line is credited,A technician with clocked time on an unfinished line cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC
 848774,10008835,How a line is credited,A technician who is clocked in right now cannot be deleted,Passed,,,Test site,2026-12-30 03:22 UTC
 848775,10008836,How a line is credited,A technician with finished work at another location cannot be deleted,Passed,,,Test site,2026-12-30 03:21 UTC

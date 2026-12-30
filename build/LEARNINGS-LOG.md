@@ -776,3 +776,12 @@
 - **The tests 10008829 to 10008847 have their own set-up code (`onhold-delete.ts`)**: a changed set-up sentence is NOT followed there. A variant "clocked on the declined line" gave "Delete is not greyed out" because the hour was never made. Read the record back (`made/<id>.json`, Timesheet Activities) before believing a difference.
 - **New general wording must be tried with OTHER values than the example** (`ST_OWN=1` in the Ship To engine): five of 93 proposals were wrong (a nine-digit code, a wrong-shape code, addresses Google must know). Look for tests whose point is the value itself before proposing.
 - In search words: new PRD version found in commits, declined line delete technician, delete staff member with only shop time, set-up sentence ignored by script, false fault missing clock record, example value general wording proof.
+
+## L1041 — 2026-12-30 — A fault the developer has already fixed in code is no ticket; and the twelve tests of requirements version 49
+- **Before filing a fault on a test site, read the newest commits of the developer's branch.** My Timesheets with a range in the future listed a running clock and showed WO Hours -15.69; Nikola's commit 4c821f5f of the same hour fixes exactly that, only the site did not have it yet. The tests wait for the site's next version (`final/waiting.json`), no ticket. Still wrong there → ticket.
+- **An own admin of a lane (`TP_AS`) can open only its first new location:** tests that need a "fresh" location (10008856, 10008857) run one per lane; the other delete tests are tied to TP Main (`loc:` in `onhold-delete.ts`). The set-up on the screen first goes to the test's own location (`hop`).
+- **A delete test uses its people up:** move `made/<id>.json` away before the next try, else "Ben is listed" fails.
+- Timesheet Activities draws 15 rows and more while scrolling: scroll before saying "nothing for this person".
+- **Shop time running:** `/api/technician-tasks/create` with a department and end_date null; check-in takes only a line.
+- **Posting results of a rewording round (Ship To):** `ST_SITE=staging ST_ROUND=r34 post_run70.py <section> --only …`, start time in /tmp/claude-0/shipto/r34.start, design lines in judged-r34.json, snapshots before and after.
+- In search words: fault already fixed in developer branch no ticket, negative hours my timesheets future date range, lane user cannot open location, staff member listed fails second run.
