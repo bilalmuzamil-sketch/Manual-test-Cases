@@ -673,6 +673,11 @@
 - **New-shop tests** (10006205, 10008407, 10006198) run in the shops TP-S0-1, -6 and -3 with `tests/132-sw-run.spec.ts`; no further shop is needed.
 - In search words: Unknown location, location missing from the list, more than 100 locations, Fort Worth not in the list, run hangs after sign in, lines still loading.
 
+## L1030 — 2026-12-30 — Status page: one row per person with a number tablet and a pop-up that only its x closes; ticket and document links inside the texts
+- In the data (`final/waiting.json`, `closed.csv`, `make_final_csv.py`) write `SV-nnnnn` and `[Document name](https://…)`; the page's `rich()` makes them links. The page may write only inside `data-draw` elements, so the pop-up is its own element `data-draw="pop"` and its state is `window.btPop`; that is why it survives a redraw.
+- Prove it before saving: `build/testing-tools/status-page-draw-check.cjs` (tablet click, outside click, Esc, redraw, x). After saving read the page's own check document.
+- Where: `build/technician-production-run/final/docs/index.json`. Rule 167.
+
 ## L1029 — 2026-12-30 — Checking "is it like this on Production too?" when Production has no such data: make it in an own company there; a question for Chris in three minutes; the speed test again
 - **Own company on Production:** never fill the shared test company. `technician-production-run/prod_locations.py make 102` signs in with /tmp/shopview/prod-neworg.json and made 102 locations in under a minute; `/tmp/claude-0/tp/prodloc.sh <spec>` runs a browser script there (specs 155 to 158).
 - **The "Change Location" list** cannot be read to its end by scrolling in a script (it stops at 45 names). Say what the server gives instead: `/api/staff/my-workplaces`.
