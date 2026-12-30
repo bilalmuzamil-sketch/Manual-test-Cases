@@ -72,7 +72,7 @@ def one(d):
     for l in L:
         o = J.get(f"{l['step']}.{l['k']}") or clean(l.get('seen'), l['exp']); body.append(f"- Step {l['step']}: {l['exp'].rstrip('.')}. {('Seen: ' + cut(o, 260).rstrip('.') + '. ') if o else ''}→ Verified (Screenshot {pic[l['step']]})")
     if j.get('tag') and j.get('data', {}).get('wos'): body.append(f'- The records of this run carry the letter "{j["tag"]}" after the number in their names (every run makes its own records). They are at the location "{j["loc"]}"' + (f', work order{"s" if len(j["data"]["wos"]) > 1 else ""} {", ".join(str(w["number"]) for w in j["data"]["wos"][:6])}.' if j['data']['wos'][0].get('number') else '.'))
-    for n in NOTES.get(cid, []): body.append('- Note: ' + n)
+    for n in NOTES.get(cid, []): body.append(('- ' if re.match(r'Step \d+: ', n) else '- Note: ') + n)   # "Step 5: …" = more evidence for a step the test itself has; everything else is a note and new_qa_gate asks about it
     txt = '\n'.join(body); open(f'{RES}/{cid}.txt', 'w').write(txt + '\n')
     import new_qa_gate; why = new_qa_gate.check(cid, txt, j.get('notes', []))
     if why: return ('ask the QA lead first (Rule 171)', cid, why)

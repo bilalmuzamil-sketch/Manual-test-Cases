@@ -1,0 +1,11 @@
+{
+ "id": 10008396,
+ "version_no": 5,
+ "title": "When Completed and Invoiced Hours cannot load, My Timesheets says so",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Page Access \u2192 Reports&#039; and &#039;Work orders \u2192 View mode \u2192 Full View&#039;, and whose staff record has Time Clock on.</li><li>Switch to the location &#34;South Dallas Service Center&#34; (your name at the top right \u2192 the button under &#34;Change Location:&#34;).</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).</li><li>Have a customer named &#34;TP-S11-29 Customer&#34; and a work order for it at South Dallas Service Center with one approved line, &#34;TP-S11-29 Line 1&#34;. You clocked into that line for 0.50 hours today and clocked out.</li><li>Open My Timesheets once, click the Date Range chip, click &#34;Today&#34; and leave the page. If the page opens on other dates in step 1, that is fine as long as they include today.</li></ul>",
+ "steps": "<ol><li>Open My Timesheets.</li><li>Press F12 and click Network.</li><li>Reload the page.</li><li>Type &#34;individual-production-hours&#34; in the Filter box.</li><li>Right-click the line that shows and choose &#34;Block request URL&#34;.</li><li>Reload the page and look at the card at once.</li><li>Unblock it and reload the page.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>The card shows Clocked Hours with WO Hours 0.50 or more.</li></ul><p><strong>Step 6:</strong></p><ul><li>The card shows &#34;Something went wrong loading this report. Please try again.&#34;</li><li>Completed Hours and Invoiced Hours are not on the card.</li><li>Clocked Hours still shows, with the same WO Hours.</li></ul><p></p><p>Last checked against build v26.52.3-6efa9de (QA site sv13755) on 12/29/2026.</p><p>AUTOMATION: READY</p>",
+ "refs": "SV-14146, S11-R2, S11-R13",
+ "automation_status": 1,
+ "priority": 2
+}

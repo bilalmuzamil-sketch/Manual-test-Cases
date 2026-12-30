@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §I. UI automation (Quasar) · playbook HEADLESS-AUTOMATION TECHNIQUES · playbook §L. Git practice with parallel workers · build/testing-tools/probe_lib.mjs, probe_guard.mjs, run_queue.sh · Rules 104, 105, 115
 
-## Facts (46)
+## Facts (47)
 
+- Following a test in Chrome's own F12 panel with a script; "Block request URL"; status pages name the run · Status pages: every block says "Current run: …" (named, link, start) or "All runs together: …"; the current run counts only its own defects (Rule 167). (L1031 · 2026-12-30)
 - Adding new tests to a finished Playwright hand-over set without touching the old ones; leaving a page while a close is still running · Never leave the page of a work order while "Close" has no answer yet, even when the server already says closed: later requests of that sign-in stayed without an answer (taxes list never loaded, pages opened up to five times). (L1015 · 2026-12-28)
 - A test that passes ten times can fail on the eleventh night: records of earlier runs fill a short list; and Google's address list opens late over the next field · General check before a hand-over: which lists show only the first few (suggestions 5, search results, hours of the Schedule, one page of a table), and what will stand there after a hundred nights? (L1010 · 2026-12-28)
 - Making a sentence-driven suite stand-alone for another engineer (Ship To hand-over package) · Never edit the output; never rebuild while a proof run uses it. (L1004 · 2026-12-28)

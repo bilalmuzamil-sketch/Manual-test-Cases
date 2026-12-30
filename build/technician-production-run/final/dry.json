@@ -198,12 +198,7 @@
   "own": true,
   "setup": [],
   "steps": [],
-  "look": [
-   [
-    4,
-    "Within 5 seconds the table shows last year's technician rows and Totals row."
-   ]
-  ]
+  "look": []
  },
  "10006223": {
   "title": "With nothing counted there are no rows and no Totals row",
@@ -534,7 +529,7 @@
   "look": []
  },
  "10006266": {
-  "title": "A clock still running counts 0.00 hours until clock-out",
+  "title": "SV-15321 - A clock still running counts 0.00 hours until clock-out",
   "area": "Story 4: How a line is credited",
   "own": false,
   "setup": [],
@@ -2641,7 +2636,7 @@
   "look": [
    [
     2,
-    "Each long technician name stays on one line, is cut with three dots where it does not fit in the Technician column, and covers no other text."
+    "Each long technician name stays on one line and covers no other text. It may use the empty cells beside it, and is cut with three dots where there is no more room."
    ],
    [
     3,
@@ -3394,7 +3389,7 @@
   "look": []
  },
  "10008394": {
-  "title": "SV-15130 - Editing an unfinished line does not bring back a deleted technician",
+  "title": "Editing an unfinished line does not bring back a deleted technician",
   "area": "Story 4: How a line is credited",
   "own": true,
   "setup": [],
@@ -3402,7 +3397,7 @@
   "look": []
  },
  "10008395": {
-  "title": "SV-15130 - A new lead technician keeps an edited line of a deleted technician",
+  "title": "A new lead technician keeps an edited line of a deleted technician",
   "area": "Story 4: How a line is credited",
   "own": true,
   "setup": [],
@@ -3754,7 +3749,7 @@
   "look": []
  },
  "10008616": {
-  "title": "With every technician unticked a download makes no file",
+  "title": "SV-15294 - With every technician unticked a download makes no file",
   "area": "Story 8: Exports",
   "own": false,
   "setup": [],
@@ -3829,42 +3824,11 @@
   "title": "Yesterday leaves out a running clock until the technician clocks out",
   "area": "Story 11: My Timesheets summary",
   "own": true,
-  "setup": [],
+  "setup": [
+   "ERROR Error: this check needs less than 24 hours since yesterday 6 PM at the location: run it earlier in the day"
+  ],
   "steps": [],
-  "look": [
-   [
-    2,
-    "My Timesheets shows."
-   ],
-   [
-    6,
-    "Only the finished clock-in of 2.00 hours is listed. The clock-in that is still running is not listed."
-   ],
-   [
-    7,
-    "The Clock Out window opens. If the work order opens instead, click the running time once more."
-   ],
-   [
-    8,
-    "TP-S11-34fa Ana is clocked out."
-   ],
-   [
-    10,
-    "My Timesheets shows."
-   ],
-   [
-    12,
-    "The clock-in from about 6:00 PM is now listed too, with about 6.00 hours (6:00 PM to midnight)."
-   ],
-   [
-    14,
-    "The clock-in is listed from 12:00 AM to the time you clocked out."
-   ],
-   [
-    14,
-    "WO Hours on the card and in the Totals row read the hours from midnight to the clock-out."
-   ]
-  ]
+  "look": []
  },
  "10008626": {
   "title": "The day changes at the location's midnight, not the computer's",
@@ -3901,7 +3865,7 @@
  "10008647": {
   "title": "A line whose Tech time was never filled in counts 0.00 Tech Hrs",
   "area": "Story 4: How a line is credited",
-  "own": true,
+  "own": false,
   "setup": [],
   "steps": [],
   "look": []
@@ -3951,29 +3915,10 @@
   "title": "Timesheet Activities also leaves a running clock out of Yesterday",
   "area": "Prepare the day before - needs a wait past midnight",
   "own": true,
-  "setup": [],
+  "setup": [
+   "ERROR Error: this check needs less than 24 hours since yesterday 6 PM at the location: run it earlier in the day"
+  ],
   "steps": [],
-  "look": [
-   [
-    4,
-    "The table shows yesterday."
-   ],
-   [
-    6,
-    "The table lists only TP-S11-40fa Ana's finished clock-in of 2.00 hours. The clock-in that is still running is not listed."
-   ],
-   [
-    6,
-    "WO Hours in the Totals row reads 2.00. This page may leave out a closing zero: 2 is the same as 2.00."
-   ],
-   [
-    8,
-    "My Timesheets shows."
-   ],
-   [
-    10,
-    "WO Hours in the Totals row reads 2.00, the same as on Timesheet Activities."
-   ]
-  ]
+  "look": []
  }
 }

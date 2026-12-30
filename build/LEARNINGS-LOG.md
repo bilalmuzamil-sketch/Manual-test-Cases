@@ -673,6 +673,12 @@
 - **New-shop tests** (10006205, 10008407, 10006198) run in the shops TP-S0-1, -6 and -3 with `tests/132-sw-run.spec.ts`; no further shop is needed.
 - In search words: Unknown location, location missing from the list, more than 100 locations, Fort Worth not in the list, run hangs after sign in, lines still loading.
 
+## L1031 — 2026-12-30 — Following a test in Chrome's own F12 panel with a script; "Block request URL"; status pages name the run
+- `technician-production-run/e2e/tests/126-devtools.spec.ts` drives the real panel (second tab on `127.0.0.1:9555/devtools/inspector.html`). When the panel page says "agent-proxy relay … only accepts HTTPS CONNECT", the browser sends the local address through the proxy: run with `PLAYWRIGHT_DISABLE_FORCED_CHROMIUM_PROXIED_LOOPBACK=1 NO_PROXY=127.0.0.1,localhost xvfb-run -a final/lane.sh dt tests/126-devtools.spec.ts`, UID2 = the user id from `made/<id>.json`.
+- In Chrome 158 "Block request URL" stands under "Block requests"; closing the panel ends the blocking.
+- `post_run90.py`: extra evidence for a step the test has goes into `extra_notes.json` as "Step 5: … → Verified (Screenshot 3)"; a real note is still stopped by new_qa_gate.
+- Status pages: every block says "Current run: …" (named, link, start) or "All runs together: …"; the current run counts only its own defects (Rule 167).
+
 ## L1030 — 2026-12-30 — Status page: one row per person with a number tablet and a pop-up that only its x closes; ticket and document links inside the texts
 - In the data (`final/waiting.json`, `closed.csv`, `make_final_csv.py`) write `SV-nnnnn` and `[Document name](https://…)`; the page's `rich()` makes them links. The page may write only inside `data-draw` elements, so the pop-up is its own element `data-draw="pop"` and its state is `window.btPop`; that is why it survives a redraw.
 - Prove it before saving: `build/testing-tools/status-page-popup-check.cjs` (in a frame as tall as the page: the pop-up is on the screen beside the number, stays on outside click, Esc and redraw, closes by x).
