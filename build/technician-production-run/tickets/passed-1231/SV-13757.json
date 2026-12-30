@@ -1,0 +1,18 @@
+{
+ "key": "SV-13757",
+ "site": "https://sv13755.qa.shopview.com",
+ "build": "v26.52.5-42a1b5e (site files of 30 Dec 2026, 21:27 UTC)",
+ "date": "30 Dec 2026",
+ "intro": "All 68 tests of this story that can run on the test site were run again on this version, and all passed. They are in https://tms.shopview.com/runs/90, section \"Story 4: How a line is credited\". Still to come on Staging: five tests about technicians who were deleted before this release (10008165, 10008166, 10008167, 10008168, 10008403); such records exist only there. No test covers S4-R9, S4-E7, S4-E8 and S4-E11: they are about records that we do not know a way to make on screen.",
+ "checks": [
+  "A line that two technicians clocked is shared by their clocked time: hours, labor and parts. (Picture 1)",
+  "A line that nobody clocked is shared evenly by the technicians on it and shows \"Not clocked\". (Picture 1)",
+  "A line that nobody clocked and nobody is on stands under Unassigned. (Picture 1)",
+  "A discount on a part stays on the line of that part. (Picture 2)",
+  "The invoiced labor and parts are the same as on Sales By Customer for the same day and location. (Picture 2)",
+  "A returned part keeps its minus amount and is shared by the same rule. (Picture 2)",
+  "A technician with finished work cannot be deleted: Delete is greyed out with the required text. (Picture 3)",
+  "A technician who is taken off a line can be deleted, and the technician who is left gets the whole line. (Picture 3)"
+ ],
+ "pictures": ["13757-1.png", "13757-2.png", "13757-3.png"]
+}

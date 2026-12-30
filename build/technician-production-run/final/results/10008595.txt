@@ -1,15 +1,15 @@
-Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-1bc8dfc, 29 Dec 2026, 17:48 UTC. The steps were followed on the screen and every expected result was checked.
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-42a1b5e, 30 Dec 2026, 21:47 UTC. The steps were followed on the screen and every expected result was checked.
 - What the test checks holds: Changing the technician on a finished line moves its credit. → Passed
-- Step 1: The work order opens with its two lines. Seen: 2 line(s): 1 TP-S4-61fa Line 1 0.00 / 2.00 Complete Closed Dec 29, 2026 $0 100% $200 · 2 TP-S4-61fa Line 2 0.00 / 1.00 0% Approved Complete $0 100% $100. → Verified (Screenshot 1)
+- Step 1: The work order opens with its two lines. Seen: 2 line(s): 1 TP-S4-61fa Line 1 0.00 / 2.00 Complete Closed Dec 30, 2026 $0 100% $200 · 2 TP-S4-61fa Line 2 0.00 / 1.00 0% Approved Complete $0 100% $100. → Verified (Screenshot 1)
 - Step 2: The Edit Line window opens. Seen: Edit Line close Title Description Status Complete arrow_drop; Technicians: TP-S4-61fa Ana (with X). → Verified (Screenshot 2)
-- Step 3: Status reads "Authorized". Seen: Status Authorized . → Verified (Screenshot 3)
+- Step 3: Status reads "Authorized". Seen: Status Authorized. → Verified (Screenshot 3)
 - Step 4: TP-S4-61fa Ana is no longer listed. Seen: Technicians: nobody listed. → Verified (Screenshot 4)
 - Step 5: TP-S4-61fa Ben is listed. Seen: Technicians: TP-S4-61fa Ben (with X). → Verified (Screenshot 5)
-- Step 6: The window closes and "TP-S4-61fa Line 1" reads Approved. Seen: no window open; the line reads: expand_less 1 more_vert TP-S4-61fa Line 1 0.00 / 2.00 0% Approved Complete $0 100% $200. → Verified (Screenshot 6)
-- Step 7: No window opens, because the line already has its tech story. The line reads Complete. Seen: no window; the line reads: expand_less 1 more_vert TP-S4-61fa Line 1 0.00 / 2.00 Complete Closed Dec 29, 2026 $0 100% $200. → Verified (Screenshot 7)
+- Step 6: The window closes and "TP-S4-61fa Line 1" reads Approved. Seen: no window open; the line reads: 1 TP-S4-61fa Line 1 0.00 / 2.00 0% Approved Complete $0 100% $200. → Verified (Screenshot 6)
+- Step 7: No window opens, because the line already has its tech story. The line reads Complete. Seen: no window; the line reads: 1 TP-S4-61fa Line 1 0.00 / 2.00 Complete Closed Dec 30, 2026 $0 100% $200. → Verified (Screenshot 7)
 - Step 8: 30 seconds have passed. Seen: waited. → Verified (Screenshot 8)
 - Step 9: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 9)
 - Step 10: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 10)
 - Step 11: "TP-S4-61fa Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag. Seen: "TP-S4-61fa Line 1" Estimated Hrs 2.00; tag "Not clocked"; "TP-S4-61fa Line 1" Labor Earned $200.00. → Verified (Screenshot 11)
 - Step 11: There is no TP-S4-61fa Ana row. Seen: no row "TP-S4-61fa Ana". → Verified (Screenshot 11)
-- The records of this run carry the letter "fa" after the number in their names (every run makes its own records). They are at the location "TP D8", work order S13755-21014.
+- The records of this run carry the letter "fa" after the number in their names (every run makes its own records). They are at the location "TP D8", work order S13755-21656.
