@@ -6972,5 +6972,5 @@ Never copy the private code into this public repository.
 - Delete: Staff → `page_search_toggle` → pencil `staff_edit_button` → `button_delete_staff` + confirm. A technician with clocked or finished work can't be deleted.
 - The Lines tab writes "Deleted user" only when the line has more than one labor row; alone it says "Unassigned". Scripts: build/verify-fixes-2026-12-30/follow-ups/.
 
-## §CI. The purchase order PDF (SV-8736 / SV-15359, 30 Dec 2026)
+## §CJ. The purchase order PDF (SV-8736 / SV-15359, 30 Dec 2026)
 Parts → Purchase Orders → click the order's row → next to the vendor name three small blue icons: **download** (`data-test-id="button_download_purchase_order_pdf"`), email, print. The PDF downloads as `Order___<shop>.pdf`; read it with `pdftotext -layout`. A half-received order's PDF lists only the parts still to receive.
