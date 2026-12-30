@@ -602,3 +602,10 @@ Recall: Spanish, French, typos → line 467 (typed hours lost in the first messa
 - **Automatic check over everything saved so far** (`tools/inv.py`, `tools/inv2.py`): 389 of 389 added drafts have the same name, estimated hours, tech hours and number of parts on the work order; 2 more belong to my split/delete tests (do_k, do_s). 3,422 planned jobs: no zero or negative part quantity, no broken text except the known "[amount removed]" (SV-15226); a "race set" twice on wheel ends 5 times (SV-15157 kind).
 
 Next (round 42): a customer without tax and a no-charge line beside ShopCoach lines; the portal copy; trailers and equipment (reefer, liftgate, forklift) in longer chats. Prefixes used up to kk_; next kl_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 42 (30 December 2026; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
+Recall: hour service, 500 hour, meter hours → nothing saved, nothing in Jira.
+- **Filed SV-15330 (functional, Joe):** "Forklift 500 hour service." is planned as 500 h of labor, $74,975 on the work order. 11 of 11 with a word before the number and under 1,000 hours, or "250 hours since the last one" (83640, 83650, 83651, 83655, 83659 to 83664, 83667). Right without a word before it and from 1,000 hours on. Meter reading taken as labor 1 of 9 (83674). Cause for the developer, not in the ticket: laborTimes() in LineBuilderV2Assistant accepts it as a typed time, limit 999. Annotation check: 4 marks, clean.
+- Trailer, bus, liftgate and forklift chats: right (83639, 83641, 83642); "Only the front axle." asks which job (83643). One part name was cut at the comma into a second ticked part, "8 x Load rating to match existing fitment" (83643) = SV-15157 kind, noted.
+
+Next (round 43): other numbers with a unit that aren't labor: miles ("60,000 mile service", "5 year coolant"), days ("30 day inspection", "90 day PM"), minutes ("30 minute regen"), voltages, tons, "2 stage", "4 hour minimum"; customer without tax and no-charge line; portal copy. Prefixes used up to kq_; next kr_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
