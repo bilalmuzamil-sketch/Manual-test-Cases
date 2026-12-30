@@ -680,6 +680,8 @@
 - `TP_AS_NAME` must be a NEW name each time; an existing user keeps the locations of the first time.
 - Status page: every defect box names its tickets on hover, and the page says when Jira was read (`read_at` in `all-defects.csv`). A fix we saw while Jira still says Open: `final/defects.json` "fix_seen", shown behind the summary; the status stays what Jira says.
 - Mistake of mine: under "10 tests" the page listed three stories, and "still to be fixed" counted fixes we had already seen work, because it followed the Jira status only. A list under a number must count the same thing as the number; check by adding up. The CSVs now carry `state` for each defect.
+- **Proof he accepts that a fix is on the branch:** the commit (its text names the ticket or the change), `git merge-base --is-ancestor <commit> <branch head>`, the pull request (`/pulls?state=all&head=ShopView:<branch>`), and that the site's version ends with the head of that branch. Say also where it is NOT yet (develop, Staging). A later commit can take a fix out again: read the later ones too (87d5c865a4 took part of the SV-15130 work out and says which part stays).
+- `testing-tools/status_pages_refresh.py read|stamp tp|sh`: the refresh of a status page in three steps.
 - In search words: ticket fixed but still open, fix on the branch, code for ticket, old results posted, help option posted results, 1 still to be fixed, page shows open jira says code review.
 
 ## L1031 — 2026-12-30 — Following a test in Chrome's own F12 panel with a script; "Block request URL"; status pages name the run
