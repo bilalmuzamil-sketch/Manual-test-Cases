@@ -681,3 +681,13 @@ Recall: drafts named by number → SV-15336 (round 49), SV-15102 (row position i
 - Lesson: test every "by number" message on a second plan, where number and row differ; a first plan hides this.
 
 Next (round 51): the same row-or-number question for other actions on a second plan: combine ("Combine 3 and 5"), split, tick and untick, parts ("add a belt to 4", "2 of them on 5"), approve; and after a draft in the middle was removed or split. Prefixes used up to li_; next lj_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 51 (30 December 2026, 03:48 to 04:01 UTC; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
+Recall: failed drafts → round 28 line 487 ("Try the horn ... again" worked once, 83045).
+- **ShopCoach on Staging partly down from about 03:50 UTC:** replies fail after 4 to 20 s ("ShopCoach failed to answer that. Try again") and drafts end as "Not built", about half of all requests, also single small ones. The cause isn't known; my own eight chats at a time over many hours may have used up a limit. From now on one or two at a time.
+- The number questions planned for this round (combine, split, untick, parts on a second plan) are NOT answered: all 8 chats hit the outage (83848 to 83855).
+- **Open, not filed yet: a draft that says "Not built" can't be built again.** No reason, no instruction and no button on screen (hover and click tried, 83853); the hidden message text says "Ask ShopCoach to try this line again". Answered attempts: "Try the horn and the wiper blades again." → "already in the plan ... No change to the plan" (83852); "Try Draft 3 again." → "Draft 3 is no longer available to edit." (83852); "Try the left mirror again." → "already in the plan" (83853); "Build the left mirror again." → a second draft named "Build left mirror", the dead one stays (83853). Requirement: "Unknown or failed draft ... Read the reason. Recover or re-request the missing work." Jira: no ticket. Needs at least 6 more answered attempts on 83852 to 83854 when the service is healthy, a try to remove the dead draft, and Add beside it.
+- Handled well: failed drafts are unticked and not counted in Add; Try again sends the message once.
+- Lesson: scripts that exec qs.py must not use the names A, W, S, K for their own data.
+
+Next (round 52): first one small request to see if the service is healthy. Then the "Not built" attempts above (one at a time, tools/slow.py), then the round 51 number questions, two chats at a time. Prefixes used up to lk_; next ll_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
