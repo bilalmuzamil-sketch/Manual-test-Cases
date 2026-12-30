@@ -1,0 +1,83 @@
+{
+ "claim": "With every technician or every labor rate unticked, a period over 4,000 work orders shows the limit message instead of \"No record matches these filters\".",
+ "title": "Technician Production - Limit Message Shows When No Technician or No Labor Rate Is Ticked",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "period",
+    "value": "January to March 2026 as control",
+    "why_it_could_cause_this": "under the limit the right text shows"
+   },
+   {
+    "setting": "user",
+    "value": "a user with Reports and both locations, made for this check",
+    "why_it_could_cause_this": "a user with fewer locations would stay under the limit"
+   }
+  ],
+  "what_would_make_this_my_fault": "the period is not over the limit, or the picture was taken before the answer came",
+  "how_ruled_out": "exactly 4,000 work orders load and one more is refused (test 10008816); the pictures are taken after the server answered; every step was done with clicks",
+  "finding_gate": "n/a: it stands on the screen, with a control run"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-30",
+  "result": "not_on_production",
+  "evidence": "the limit of 4,000 work orders (PRD version 47, 29 Dec 2026) is only on the test site",
+  "not_on_production_reason": "the limit and the report are new in Technician Production and not released"
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Technician Production Report PRD, Confluence page 1042710552",
+   "version": "47",
+   "section": "Story 9, S9-N4 and Story 5, S5-N5",
+   "read_on": "2026-12-30",
+   "quote": "A report covers at most 4,000 work orders. The count is every work order with a counted line on the open tab for the chosen dates and locations, before the Lines, Technician and Labor Rate filters. When every technician or every labor rate is deselected, the empty state shows instead (S5-N5). Over 4,000, the report and its exports are refused with \"This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations.\" The My Timesheets card does not have this limit."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "\"4,000 work orders\", \"4000\" and the thread with the developer of 29 and 30 Dec (30 Dec): the developer says the limit is on the test site; nothing decided about this difference",
+  "jira_search": "text ~ \"4,000 work orders\", text ~ \"Empty export\", children of SV-13757, SV-13761 and SV-13762: none about it",
+  "newest_po_statements": "PRD version 47 of 29 Dec 2026, read 30 Dec, holds the sentence; no comments on the page",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "no technician ticked in January to March 2026: \"No record matches these filters\"",
+   "no labor rate ticked in January to March 2026: \"No record matches these filters\""
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 2,
+  "build": "v26.52.5-6d91f64",
+  "last_reproduced_at": "2026-12-30T03:20:00+00:00",
+  "evidence": "tests 10008821 and 10008822 in groups limF and limG, with the control January to March 2026 (extra-2)"
+ },
+ "C6_duplicate": {
+  "jql": "project=SV AND text ~ \"4,000 work orders\"; project=SV AND text ~ \"Empty export\"; parent in (SV-13757,SV-13761,SV-13762)",
+  "results_read": 13,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13762",
+  "priority": "Medium",
+  "other_type_reason": ""
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the requirement says it word for word; the screen does something else"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "Reports, Technician Production, only the filters and the menu of the page"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "the limit itself works: exactly 4,000 loads, 4,001 is refused"
+ },
+ "C12_passed_on_qa_before": {
+  "passed_before": false,
+  "which_result": "the limit tests never ran before; they waited for this change"
+ }
+}
