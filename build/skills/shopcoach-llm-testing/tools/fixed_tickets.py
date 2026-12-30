@@ -21,7 +21,7 @@ def text(n):
 jql = f'project = SV AND reporter = "{ME}" AND summary ~ "Coach" ORDER BY key ASC'
 issues, tok = [], None
 while True:
-    p = dict(jql=jql, fields='summary,status,comment', maxResults=100)
+    p = dict(jql=jql, fields='summary,status,comment,labels', maxResults=100)
     if tok: p['nextPageToken'] = tok
     d = get('/rest/api/3/search/jql', **p); issues += d['issues']; tok = d.get('nextPageToken')
     if not tok: break
@@ -31,6 +31,9 @@ for i in issues:
     st = i['fields']['status']['name']; cs = [c for c in i['fields']['comment']['comments'] if c['author'].get('accountId') != ME]
     new[i['key']] = max([int(c['id']) for c in cs] or [0])
     fresh = [] if first else [c for c in cs if int(c['id']) > old.get(i['key'], 0)]
+    # moved past testing without our QAcomplete label = nobody tested it: list it
+    if st.lower() in {'done', 'qa complete', 'ready for production'} and 'QAcomplete' not in i['fields']['labels']:
+        hits.append((i['key'], st + ' (NOT tested by us)', i['fields']['summary'], fresh)); continue
     if st.lower() in SKIP: continue
     if st.lower() in TESTING or fresh: hits.append((i['key'], st, i['fields']['summary'], fresh))
 json.dump(new, open(STATE, 'w'), indent=0, sort_keys=True)
