@@ -30,3 +30,15 @@ No yes = the normal way. A yes is for that ticket only.
 - `CLASSIFICATION.md`: the three classes
 - `tools/`: `ta.py` (chats by steps), `hq.py` + `fin2.py` (past jobs), `prog.py` and `prg.mjs` (edits while drafts are being built), `loc.py` (other shops), `cap20/21.mjs` + `draw.py` (pictures), `pull.py`, `dup.sh`, `show.py` (duplicates). They run from `/tmp/coach` and read sign-ins from /tmp only.
 - How-to: playbook §BY, §CA, §CD, §CF. Results: `build/shopcoach-chat-staging-2026-12-28/FINDINGS.md`
+
+## A fixed ticket comes first (QA lead, 30 Dec 2026)
+"Make sure that every shop coach ticket which you create if it gets fixed you pause your testing and start testing it."
+- Only Shop Coach tickets that WE created. `tools/fixed_tickets.py` lists them; a scheduled check runs it every 2 hours.
+- Fixed = a testing status, or a comment that says the fix is in place. Code Review = wait, even if the code is merged.
+
+## Before filing: check the expected result against ALL of these (30 Dec 2026)
+1. The V1 PRD (Confluence 1098055683). The older planning PRD (978354179, "S1-R1" style numbers) is **superseded for V1**: never quote it.
+2. The "Known problems - please don't file these as new bugs" list in the SV-13804 hand-over comment.
+3. The newest comments by Chris, Joe and Milos on the story tickets (SV-12805, SV-12813, SV-13883) and on our own ticket. When a PO answers, put the answer into Expected the same day.
+4. ShopCoach's own code or instructions are not a requirement: say so, or find the V1 rule.
+
