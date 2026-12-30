@@ -584,6 +584,14 @@ Next (round 39): portal copy of an estimate with ShopCoach lines (approve or dec
 Recall: measured parts, hose → SV-15149 (known, my comment there has hose and cable); add cans → line 109.
 - No new bug. A 10 % labor fee on the order follows the lines ShopCoach adds: 29.99 became 52.48 after 1.5 h more; shop charges and tax too (83554).
 - Hose, tubing and cable with typed feet stay unticked, 4 of 4 (83556, 83557, 83561, 83563) = SV-15149. Not filed again.
-- "Add 2 cans of brake cleaner to it." and "Also use 1 tube of dielectric grease." go on the starter line; "Add a roll of electrical tape." or "Add 2 bottles of threadlocker." make their own 0 h line with the part (83559, 83569, 83574); with two drafts ShopCoach asks or does nothing (83570). A 0 h line for parts only is the known way (SV-15269).
+- "Add 2 cans of brake cleaner to it." and "Also use 1 tube of dielectric grease." go on the starter line; "Add a roll of electrical tape." or "Add 2 bottles of threadlocker." make their own 0 h line with the part (83559, 83569, 83574); with two drafts it was refused (83570, see round 40). A 0 h line for parts only is the known way (SV-15269).
 
 Next (round 40): longer real shop conversations (5 to 7 messages) on units with a VIN and engine filled in, mixed changes, then Add and compare the saved lines with the last plan. Prefixes used up to kg_; next kh_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 40 (30 December 2026; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
+Recall: "can't help with that here yet" → SV-15262; diagnosis after the cause is known → line 444, SV-15116.
+- **SV-15262, comment with picture:** a part for an open plan with two jobs is refused, 2 of 8 (83570, 83589); the others ask which job or make a line.
+- Four long shop conversations (5 to 6 messages): the final plans are right and the saved lines match them (83596, 83597, 83598, 83600). "The four lines [amount removed] estimated hours" = SV-15226.
+- **Checked, not a bug:** after a diagnosis plan, "It's the starter, replace it." adds the repair and keeps the diagnosis, 7 of 8 (83609 to 83614, 83616); "We already checked it, it's the relay" removes it (83617). The service's own instructions count a confirmed diagnosis as work that stays.
+
+Next (round 41): the same long style in Spanish and with typing mistakes; a customer without tax and a no-charge line beside ShopCoach lines; the portal copy. Prefixes used up to kj_; next kk_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
