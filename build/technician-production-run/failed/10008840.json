@@ -1,0 +1,32 @@
+{
+ "case": "10008840",
+ "status": 5,
+ "defects": "SV-15335",
+ "lines": [
+  "**Failed at step 11** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026, 03:12 UTC.",
+  "**Fails against:** Technician Production Report PRD, version 47, S4-E5: \"If either becomes true after the window was opened, the delete is refused with the same text in an error toast.\" The text is \"This person can't be deleted because they have work history. Deactivate the account instead.\"",
+  "- What to set up: a technician who never clocked in, and a work order with one approved line that is not complete.",
+  "- What to do: open the technician in Staff. In a second browser tab add one hour for the technician on that line. Go back and click Delete twice.",
+  "- Timesheet Activities lists the new record. (Screenshot 1)",
+  "- **Step 11: the message reads \"Staff is being used elsewhere. Please try to resolve this.\"** The technician is not deleted, which is right. (Screenshot 2)",
+  "- It was the same on two technicians. When a line is marked Complete meanwhile, the right message shows.",
+  "- What to do next: nothing new to report. Run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-15335"
+ ],
+ "pics": [
+  {
+   "src": "failed/8840-1.png",
+   "title": "Step 8 · The new time record in the second browser tab",
+   "marks": [
+    "565,385,1420,65:good:The new record of 1.00 hour"
+   ]
+  },
+  {
+   "src": "failed/8840-2.png",
+   "title": "Step 11 · The message after the second Delete",
+   "marks": [
+    "2392,1866,816,126:bad:The message should read: This person can't be deleted because they have work history. Deactivate the account instead."
+   ]
+  }
+ ]
+}

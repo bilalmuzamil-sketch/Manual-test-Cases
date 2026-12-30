@@ -1,0 +1,83 @@
+{
+ "claim": "When a time entry is added for a technician while the staff window is open, deleting them is refused with \"Staff is being used elsewhere.\" instead of the message about work history.",
+ "title": "Technician Production - Wrong Message Shows When a Technician Who Just Got Clock Time Is Deleted",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "time entry",
+    "value": "added with New on Timesheet Activities while the staff window was open",
+    "why_it_could_cause_this": "an entry added before opening the window greys Delete out at once"
+   },
+   {
+    "setting": "line",
+    "value": "approved, not complete, assigned to nobody",
+    "why_it_could_cause_this": "a finished line would give the right message"
+   }
+  ],
+  "what_would_make_this_my_fault": "the record was not saved, or the message of another rule was read",
+  "how_ruled_out": "the record is listed on Timesheet Activities before Delete is clicked; the technician is not deleted; with a line finished meanwhile the right message shows in the same window (test 10008839)",
+  "finding_gate": "n/a: the message stands on the screen, with a control run"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-30",
+  "result": "not_on_production",
+  "evidence": "the new message and the rule S4-E5 (PRD version 45 and later) are only on the test site",
+  "not_on_production_reason": "the delete rule with this message is new in Technician Production and is not released"
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Technician Production Report PRD, Confluence page 1042710552",
+   "version": "47",
+   "section": "Story 4, S4-E5",
+   "read_on": "2026-12-30",
+   "quote": "A technician with any clock record on a line, even one still running, cannot be deleted either, as today. In both cases Delete is greyed out in the staff window, with the tooltip \"This person can't be deleted because they have work history. Deactivate the account instead.\" It replaces today's tooltip. The \"Deactivate account\" button stays beside it, as today. If either becomes true after the window was opened, the delete is refused with the same text in an error toast."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "technician delete declined / deactivate since 20 Dec (25 messages read, 30 Dec): Chris 29 Dec PRD 45 and 46, Nikola 29 Dec 18:57 and 21:54; nothing about this message",
+  "jira_search": "text ~ \"being used elsewhere\", text ~ \"work history\" and delete, children of SV-13757: none about it",
+  "newest_po_statements": "PRD version 47 of 29 Dec 2026, read 30 Dec, keeps the sentence; no comments on the page",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "the same window when a line was finished meanwhile: the right message, the confirmation closes and Delete turns grey",
+   "the greyed-out Delete with the right tooltip when the clock time was there before (test 10008834)"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 2,
+  "build": "v26.52.5-6d91f64",
+  "last_reproduced_at": "2026-12-30T03:15:00+00:00",
+  "evidence": "test 10008840 on S/O of two fresh technicians: SFMT2S-21561 and SF66B8-21576"
+ },
+ "C6_duplicate": {
+  "jql": "project=SV AND text ~ \"being used elsewhere\"; project=SV AND text ~ \"work history\" AND text ~ delete; parent=SV-13757",
+  "results_read": 25,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13757",
+  "priority": "Medium",
+  "other_type_reason": ""
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the requirement names the message word for word; another one shows"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "Settings, Staff, Edit Staff Member, Delete, with Timesheet Activities in a second browser tab"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "the right message shows when a line is finished meanwhile"
+ },
+ "C12_passed_on_qa_before": {
+  "passed_before": false,
+  "which_result": "test 10008840 never ran before; it waited for this change"
+ }
+}

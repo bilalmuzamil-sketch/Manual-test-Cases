@@ -1,0 +1,19 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026, 03:01 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: A technician whose only finished line is reopened can be deleted. → Passed
+- Step 1: The profile menu opens. Seen: the menu is open. → Verified (Screenshot 1)
+- Step 2: The Settings pages open. Seen: Settings is open at /administration/locations. → Verified (Screenshot 2)
+- Step 3: The Staff page opens on the Active tab. Seen: the Staff page; the open tab: Active(681). → Verified (Screenshot 3)
+- Step 4: You can type in Search. Seen: the cursor stands in the Search field. → Verified (Screenshot 4)
+- Step 5: TP-S4-76fa Ben is listed. Seen: TP-S4-76fa Ben is on the page. → Verified (Screenshot 5)
+- Step 6: The "Edit Staff Member" window opens. Seen: Edit Staff Member is open for TP-S4-76fa Ben. → Verified (Screenshot 6)
+- Step 7: Delete is not greyed out and has no tooltip. Seen: Delete is not greyed out; text beside it: none. → Verified (Screenshot 7)
+- Step 8: A confirmation asks "Are you sure you want to delete this staff member?". Seen: the confirmation: Confirmation close Are you sure you want to delete this staff member? Cancel Delete. → Verified (Screenshot 8)
+- Step 9: The window closes and TP-S4-76fa Ben is no longer on the Staff page. Seen: the window is closed; Search still says "TP-S4-76fa Ben" and lists nobody (step 5 listed TP-S4-76fa Ben with the same search); messages: none. → Verified (Screenshot 9)
+- Step 10: Work order 1 shows. Seen: the work order. → Verified (Screenshot 10)
+- Step 11: The line reads Complete. If the "Tech stories" window opens, click "Complete Line" in it. Seen: the line: 1 TP-S4-76fa Line 1 0.00 / 2.00 Complete Closed Dec 29, 2026 $0 100% $200. → Verified (Screenshot 11)
+- Step 12: 30 seconds have passed. Seen: waited. → Verified (Screenshot 12)
+- Step 13: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 13)
+- Step 14: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 14)
+- Step 15: "TP-S4-76fa Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag. Seen: "TP-S4-76fa Line 1" Estimated Hrs 2.00; tag "Not clocked"; "TP-S4-76fa Line 1" Labor Earned $200.00. → Verified (Screenshot 15)
+- Step 16: "TP-S4-76fa Line 1" is not listed under it. Seen: there is no "Deleted technician" row; the rows are: Unassigned. → Verified (Screenshot 16)
+- The records of this run carry the letter "fa" after the number in their names (every run makes its own records). They are at the location "TP F8842fa", work order SFPLE5-21563.
