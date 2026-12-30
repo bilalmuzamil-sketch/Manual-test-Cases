@@ -1,0 +1,55 @@
+{panel:bgColor=#fffae6}
+*OVERALL QA STATUS: PARTIALLY PASSED*
+{panel}
+
+Everything that passed has been posted separately in the previous comment. What is still to be fixed is below:
+
+[~accountid:712020:0055d551-1252-4348-8256-690f3adfacb7]
+
+h3. When a part's total lands on exactly half a cent, the Purchase Orders list can still be 1 cent lower
+
+Example: 3 parts at $4.925 = $14.775.
+* The receive screen shows *$14.78*.
+* The Purchase Orders list shows *$14.77*.
+* The Receive parts window on the work order shows *$14.78*.
+
+!03-half-a-cent-qa.png|width=900,height=1008!
+_One order on the QA site. 1 and 2 = receive screen, 3 = Purchase Orders list, 4 and 5 = work order window._
+
+h3. Steps to reproduce
+
+# Open https://sv8736.qa.shopview.com and sign in.
+# In the top menu, click {{Parts}}.
+# On the left, click {{Purchase Orders}}.
+# Find order {{S8736-19870}}. The {{Total Cost}} column shows $14.77.
+# On the same row, click {{Receive}}.
+# Look at {{Subtotal}} and {{Total}}. Both show $14.78.
+
+To make a new one:
+# Open any approved work order.
+# Under a line, click {{Add Part}}.
+# On the row that opens, click {{More options}}.
+# Enter quantity 3, cost 4.925 and any vendor.
+# Save the part.
+# Click {{Order}} on that part.
+
+It happens every time with these numbers: 3 of 3 orders with this cost and quantity on the QA site. It also happens with a normal cost and half a unit: 2.5 x $0.59 shows $1.48 on the receive screen and $1.47 in the list (order {{S8736-19871}}). It does not happen with every half cent: 3 x $1.005 shows the same total in all three places.
+
+h3. What it should be
+
+The list should show $14.78, the same as the other two places. After receiving, the vendor invoice also uses the higher amount.
+
+Milos wrote in comment 84846:
+{quote}Round each extended line total to cents before summing.{quote}
+
+The ticket says:
+{quote}The two screens should show the same PO aggregate total.{quote}
+
+h3. On Production
+
+The list also shows $14.77 there, and the Receive parts window on the work order shows $14.78. The receive screen on Production shows $14.77. So the list was already 1 cent low. With this change the receive screen moved to the right amount and the list did not.
+
+!04-half-a-cent-production.png|width=900,height=1008!
+_The same part on Production, order S2-2345._
+
+QA site build v26.52.3-805b7af and Production build v26.53.0-ca1966b, 30 December 2026. Chrome on a desktop.

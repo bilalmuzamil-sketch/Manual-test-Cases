@@ -1,0 +1,12 @@
+import {sess,S,read,n} from './lib.mjs'; const e=process.argv[2]; const s=await sess(e); const D=S(e),p=s.page; const ks=process.argv[3].split(',');
+await s.go('/parts/orders'); await p.waitForTimeout(1500);
+for(const k of ks){const c=p.locator(`[data-test-id="checkbox_select_order_${D.wo[k].po[0][0]}"]`); await c.scrollIntoViewIfNeeded(); await c.click();}
+await p.waitForTimeout(500); console.log(await p.evaluate(()=>[...document.querySelectorAll('button,a')].filter(x=>/receive/i.test(x.innerText)&&x.getBoundingClientRect().width).slice(0,5).map(x=>x.tagName+x.dataset.testId+x.innerText+x.getAttribute('href')))); await p.locator('button').filter({hasText:/^Receive/}).first().click(); await p.waitForTimeout(5000); console.log(p.url().replace(s.host.app,''));
+const dump=async(l)=>{const t=await p.evaluate(()=>[...document.querySelectorAll('[data-test-id^="input_cost_"],[data-test-id^="input_qty_"],[data-test-id^="input_tax_"],[data-test-id="text_cost_total"],[data-test-id="text_parts_selected"],[data-test-id="text_pos_selected"],[data-test-id^="text_po_summary"]')].filter(x=>x.getBoundingClientRect().width).map(x=>x.dataset.testId.replace(/_[0-9a-f-]{36}.*/,'')+'='+(x.tagName==='INPUT'?x.value:(x.querySelector('input')?.value??x.innerText)).trim().replace(/\s+/g,' ')));console.log(l,t.join(' ; '));};
+await p.screenshot({path:`/tmp/sv8736/bulk-${e}.png`,fullPage:true}); await dump('opened');
+
+let n0=0; p.on('response',async r=>{if(/receive-requested-parts|orders\/accept/.test(r.url())&&r.request().method()==='POST'){const q=JSON.parse(r.request().postData());console.log('  POST',r.status(),q.invoice_number,'total',q.total,'tax',q.tax);}});
+for(const b of await p.locator('[data-test-id^="button_toggle_expand_"]').all()) await b.click(); 
+for(const k of ks) await p.locator(`[data-test-id="checkbox_po_${D.wo[k].po[0][0]}"]`).click(); await p.waitForTimeout(800); await dump('all selected');
+if(process.argv[4]){ for(const k of ks){const id=D.wo[k].po[0][0]; const l=p.locator(`[data-test-id="input_invoice_${id}"]`).first(); const i=(await l.evaluate(x=>x.tagName))==='INPUT'?l:l.locator('input'); await i.fill('ZB'+k+String(Date.now()).slice(-6));} await p.keyboard.press('Tab'); await p.waitForTimeout(500); await p.screenshot({path:`/tmp/sv8736/bulk-${e}.png`,fullPage:true}); await p.locator('[data-test-id="button_receive_all"]').click(); await p.waitForTimeout(6000); console.log(p.url().replace(s.host.app,''));}
+await s.close();

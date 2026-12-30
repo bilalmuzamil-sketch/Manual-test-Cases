@@ -1,0 +1,16 @@
+h3. The PDF of the purchase order still prints $2,288.64
+
+The parts on the PDF add up to $2,288.65, but {{Order Total}} at the bottom says $2,288.64. It is the same on Production.
+
+!05-order-pdf-total.png|width=696,height=1057!
+_Top: Production, order S2-2326. Bottom: the QA site, order S8736-19851._
+
+Steps:
+# Open https://app.shopview.com and sign in.
+# In the top menu, click {{Parts}}.
+# On the left, click {{Purchase Orders}}.
+# Click the row of order {{S2-2326}} to open it.
+# To the right of the vendor name {{ZZ 8736 Vendor A}}, above the parts, click the first small blue icon (an arrow pointing down).
+# Open the PDF and look at {{Order Total}} at the bottom.
+
+What it should be: $2,288.65, the same as the Purchase Orders list. The ticket asks for "One consistent rounding method ... for the PO aggregate across all surfaces".

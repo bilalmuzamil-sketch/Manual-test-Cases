@@ -1,0 +1,5 @@
+import {sess,S,read} from './lib.mjs'; const e=process.argv[2]; const s=await sess(e); const D=S(e),p=s.page; const d=D.wo.A;
+await s.go(`/workorders/${d.o}/lines`); await p.locator(`[data-test-id="button_action_complete_line_${d.l}"]`).click(); await p.waitForTimeout(3000);
+await p.locator('.q-dialog textarea, .q-dialog [contenteditable=true]').first().click(); await p.keyboard.type('Replaced parts'); await p.waitForTimeout(500); await p.locator('[data-test-id="button_tech_stories_next"]').click(); await p.waitForTimeout(3500);
+console.log((await p.evaluate(()=>[...document.querySelectorAll('.q-dialog')].map(x=>x.innerText.replace(/\s+/g,' ').slice(0,900)+' || '+[...x.querySelectorAll('button')].map(b=>b.dataset.testId).join(',')))));
+const a=p.locator('.q-dialog [data-test-id^="button_receive_select_all_"]'); if(await a.count()&&/select all/i.test(await a.first().innerText())&&!/deselect/i.test(await a.first().innerText())) await a.first().click(); await p.waitForTimeout(800); console.log(await read(p,'subtotal|total_|card_')); await p.screenshot({path:`/tmp/sv8736/wiz-${e}.png`}); await s.close();

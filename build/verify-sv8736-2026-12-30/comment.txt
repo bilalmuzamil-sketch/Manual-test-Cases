@@ -1,0 +1,42 @@
+{panel:bgColor=#e3fcef}
+*WHAT PASSED: everything that passed is listed in this comment. What is still to be fixed is in the next comment below.*
+{panel}
+
+The 1 cent difference from this ticket is fixed:
+* The receive screen of the purchase order now shows *$2,288.65*. Before, it showed $2,288.64.
+* The Purchase Orders list and the Receive parts window on the work order show *$2,288.65* too.
+
+h3. Before and after
+
+!01-before-after.png|width=900,height=1558!
+_Same six costs. 1 and 2 = receive screen, 3 = Purchase Orders list. Production is 1 cent apart. The QA site is not._
+
+h3. The three places now agree
+
+!02-three-places-agree-qa.png|width=900,height=1585!
+_One order on the QA site: receive screen (1, 2), Purchase Orders list (3), Receive parts window on the work order (4, 5)._
+
+h3. What I checked
+
+||#||Check||Result||
+|1|The six costs from this ticket, 1 of each: receive screen, Purchase Orders list and work order window all show $2,288.65|PASSED|
+|2|Each cost keeps all its decimals (124.96545 stays 124.96545)|PASSED|
+|3|The example from SV-8721 (0.240 x 40, 0.027 x 80, 0.089 x 40): $15.32, with tax $16.09|PASSED|
+|4|More than 1 of a part, quantities that are not whole numbers (1.5, 2.25), normal 2-decimal costs, a $0 cost, a single part|PASSED|
+|5|20 parts at $10.00444: $200.00 everywhere. Production shows $200.09 on the receive screen|PASSED|
+|6|Tax: Subtotal + Tax = Total, also when I type the tax myself|PASSED|
+|7|Changing a cost or a quantity, unticking and ticking a part: the total follows at once|PASSED|
+|8|Receiving 8 of 20 parts, then the other 12: $80.00, then $120.00|PASSED|
+|9|After receiving: the vendor invoice and the vendor's unpaid balance match the receive screen|PASSED|
+|10|Other ways in: from the list, from the order, part sale, stock order, part with a core charge, order with two vendors, receiving two orders at once|PASSED|
+
+h3. How to see it yourself
+
+# Open https://sv8736.qa.shopview.com and sign in.
+# In the top menu, click {{Parts}}.
+# On the left, click {{Purchase Orders}}.
+# Find order {{S8736-19851}}. The {{Total Cost}} column shows $2,288.65.
+# On the same row, click {{Receive}}.
+# Look at {{Subtotal}} and {{Total}} under the parts. Both show $2,288.65.
+
+QA site build v26.52.3-805b7af and Production build v26.53.0-ca1966b, 30 December 2026.

@@ -1,0 +1,15 @@
+import {sess,S,read,n} from './lib.mjs'; const e=process.argv[2]; const s=await sess(e); const d=S(e).wo.V,id=d.po[0][0],p=s.page;
+const st=async(l)=>{await p.waitForTimeout(500);const r=await read(p,'^(currency_text_(line_total|subtotal|total)_|input_(cost|qty|tax)_)');const L=r.filter(x=>/line_total/.test(x[0])).map(x=>n(x[1]));const g=t=>r.find(x=>x[0]===t)?.[1];const sub=n(g('currency_text_subtotal')),tax=n(g('input_tax')),tot=n(g('currency_text_total'));
+ console.log(l,'| costs',r.filter(x=>/_cost$/.test(x[0])).map(x=>x[1]).join(' '),'| qty',r.filter(x=>/_qty$/.test(x[0])).map(x=>x[1]).join(' '),'| lines',L.join(' '),'| sub',sub,'tax',tax,'total',tot,Math.abs(L.reduce((a,b)=>a+b,0)-sub)<.005?'SUM-OK':'SUM-DIFFERS '+L.reduce((a,b)=>a+b,0).toFixed(2),Math.abs(sub+tax-tot)<.005?'TOTAL-OK':'TOTAL-DIFFERS');};
+await s.go(`/order/${id}?receive=1&workOrderId=${d.o}&returnTo=Orders`); await p.waitForSelector(`[data-test-id="currency_text_subtotal_${id}"]`); await st('start');
+const ids=await p.evaluate(()=>[...document.querySelectorAll('[data-test-id^="input_cost_"]')].map(x=>x.dataset.testId.slice(11)));
+const set=async(t,v)=>{const l=p.locator(`[data-test-id="${t}"]`); const i=(await l.evaluate(x=>x.tagName))==='INPUT'?l:l.locator('input'); await i.fill(String(v)); };
+await set('input_qty_'+ids[0],3); await st('qty 1st = 3');
+await set('input_qty_'+ids[1],0.5); await st('qty 2nd = 0.5');
+await set('input_cost_'+ids[2],10.00555); await st('cost 3rd = 10.00555');
+await set('input_cost_'+ids[3],0); await st('cost 4th = 0');
+await p.locator(`[data-test-id="checkbox_item_${ids[4]}"]`).click(); await st('5th unticked');
+await set('input_tax_'+id,'7.77'); await p.keyboard.press('Tab'); await st('tax typed 7.77');
+await p.locator(`[data-test-id="checkbox_item_${ids[4]}"]`).click(); await st('5th ticked again');
+for(const i of ids) await p.locator(`[data-test-id="checkbox_item_${i}"]`).click(); await st('all unticked');
+await s.close();

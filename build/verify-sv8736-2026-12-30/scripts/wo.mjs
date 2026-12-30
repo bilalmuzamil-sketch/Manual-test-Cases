@@ -1,0 +1,3 @@
+import {sess,S} from './lib.mjs'; const e=process.argv[2]; const s=await sess(e); const D=S(e),p=s.page;
+for(const k of process.argv[3].split(',')){const o=D.wo[k].o; for(const t of ['stats','lines','part-requests','history']){ await s.go(`/workorders/${o}/${t}`); await p.waitForTimeout(1500); if(t==='lines'||t==='part-requests'){} const x=await p.evaluate(()=>[...document.querySelectorAll('.q-page')].map(q=>q.innerText+' '+[...q.querySelectorAll('input')].map(i=>i.value).filter(Boolean).join(' ')).join(' ').replace(/\s+/g,' ')); console.log(k,t,p.url().split('/').pop(),':',x.slice(x.indexOf('Finance')>0?x.indexOf('Finance'):0).slice(0,1000)); await p.screenshot({path:`/tmp/sv8736/wo-${k}-${t}-${e}.png`});}}
+await s.close();

@@ -1,0 +1,7 @@
+ACCEPT-DELIVERY /accept-delivery/176102df-2068-4059-828c-e496711db46b umber Description Cost Quantity Ordered Quantity Received Total ZA-1 Part 1 at 124.96545 $124.96545 1 $124.97 ZA-2 Part 2 at 122.99656 $122.99656 1 $123.00 ZA-3 Part 3 at 40.99885 $40.99885 1 $41.00 ZA-4 Part 4 at 0.123456 $0.12346 1 $0.12 ZA-5 Part 5 at 999.00001 $999.00001 1 $999.00 ZA-6 Part 6 at 1000.55555 $1,000.55555 1 $1,000.56 Subtotal: $2,288.65 Tax: $ Tax Total: $2,288.65 Delivery note Delivery Note Receive
+PRINT asks for [ 'GET /api/orders/ID/pdf' ]
+FROM ORDER PAGE 8c-e496711db46b?receive=1&returnTo=Order currency_text_subtotal,$2,288.64 | currency_text_total,$2,288.64
+LINES TAB WINDOW currency_text_card_total,$2,288.65 | currency_text_card_subtotal,$2,288.65 | currency_text_card_footer_total,$2,288.65
+WIZARD [
+  'Tech stories close S2-2326 · ZZ Parts Tech stories (1) chevron_right Receive parts (6) Case A Tech Story 0 Cancel Next || button_close_dialog,button_cancel_completion,button_tech_stories_next'
+]
