@@ -679,6 +679,7 @@
 - 10006205 and 10008407 run only in the ready shops with `132-sw-run`; `100-final` stops at once on them (L1028). A second run of a test that finishes its own line needs `made/<id>.json` moved away.
 - `TP_AS_NAME` must be a NEW name each time; an existing user keeps the locations of the first time.
 - Status page: every defect box names its tickets on hover, and the page says when Jira was read (`read_at` in `all-defects.csv`). A fix we saw while Jira still says Open: `final/defects.json` "fix_seen", shown behind the summary; the status stays what Jira says.
+- Mistake of mine: under "10 tests" the page listed three stories, and "still to be fixed" counted fixes we had already seen work, because it followed the Jira status only. A list under a number must count the same thing as the number; check by adding up. The CSVs now carry `state` for each defect.
 - In search words: ticket fixed but still open, fix on the branch, code for ticket, old results posted, help option posted results, 1 still to be fixed, page shows open jira says code review.
 
 ## L1031 — 2026-12-30 — Following a test in Chrome's own F12 panel with a script; "Block request URL"; status pages name the run

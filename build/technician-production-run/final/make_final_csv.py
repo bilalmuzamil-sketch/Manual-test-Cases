@@ -25,7 +25,7 @@ for i in items:
     elif c in W and W[c].startswith('PLANNED: '): st, w = 'Not run yet', W[c][9:]   # runs by itself on a later day; it stays in the people table with a name (QA lead 30 Dec 2026: "do not hide it I want everything to be trasparent")
     elif c in W: st, w = 'Waiting for a setting or an answer', W[c]
     elif hold: st, w = 'Not run yet', CASE[c]['why_staging'].split(': ', 1)[-1]   # no person known: say what it waits for, not in the people table (put the person into waiting.json)
-    elif stg: st, w = 'Waiting for Staging', 'Nikola - Developer: Puts the report on Staging. Ticket: SV-12778. Promised in: [Slack message of 29 Dec, he tells us at least a day before](https://shopview.slack.com/archives/C0D0689QH8F/p1798542803829039?thread_ts=1798525569.920859&cid=C0D0689QH8F). Document: [Technician Production Report PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552). ' + ((lambda q: {'it is compared with pictures taken on Staging before the release': 'These tests compare it with pictures taken on Staging before the release', 'its words ask for Staging after the release': 'These tests say that they run on Staging', 'it uses records made on Staging before the release': 'These tests use records made on Staging before the release'}.get(q, q[:1].upper() + q[1:]))((CASE.get(c, {}).get('why_staging') or '').partition(': ')[2]) or 'These tests run there')
+    elif stg: st, w = 'Waiting for Staging', 'Nikola - Developer: Puts the report on Staging. Epic: SV-12778. Promised in: [Slack message of 29 Dec, he tells us at least a day before](https://shopview.slack.com/archives/C0D0689QH8F/p1798542803829039?thread_ts=1798525569.920859&cid=C0D0689QH8F). Document: [Technician Production Report PRD](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552). ' + ((lambda q: {'it is compared with pictures taken on Staging before the release': 'These tests compare it with pictures taken on Staging before the release', 'its words ask for Staging after the release': 'These tests say that they run on Staging', 'it uses records made on Staging before the release': 'These tests use records made on Staging before the release'}.get(q, q[:1].upper() + q[1:]))((CASE.get(c, {}).get('why_staging') or '').partition(': ')[2]) or 'These tests run there')
     elif c in ran: st = 'Run, being checked'
     else: st = 'Not run yet'
     if not new: tk = tk if st == 'Failed' else ''
@@ -41,11 +41,17 @@ import sys as _s; _s.path.insert(0, '../../testing-tools'); import jira_comment_
 for k, t in json.load(open('defects.json')).get('filed', {}).items():
     if any(a['ticket'] == k for a in A): continue
     s_, j_ = _J.call('GET', f'/issue/{k}?fields=status,assignee'); T.append({'ticket': k, 'summary': t + ' (found on the way, not caused by this report)', 'status': j_['fields']['status']['name'] if s_ == 200 else 'not read', 'link': f'https://shopview.atlassian.net/browse/{k}', 'who': __import__('people').label((j_['fields'].get('assignee') or {}).get('displayName')) if s_ == 200 else ''})
-# 30 Dec 2026: a fix we have seen work while the ticket still says Open (defects.json "fix_seen"): said behind the summary in both lists as long as the ticket is not in QA or finished; the status stays what Jira says
-FS = json.load(open('defects.json')).get('fix_seen', {}); early = lambda s: re.match(r'(?i)(open|to do|in progress|code review|reopened)', s or '')
-for L in (T, A):
-    for x in L:
-        if x['ticket'] in FS and early(x['status']): x['summary'] += f" ({FS[x['ticket']]})"
-with open('all-defects.csv', 'w', newline='') as f: w = csv.DictWriter(f, A[0].keys(), lineterminator='\n'); w.writeheader(); w.writerows(A)
-with open('tickets.csv', 'w', newline='') as f: w = csv.DictWriter(f, ['ticket', 'summary', 'status', 'link', 'who'], lineterminator='\n'); w.writeheader(); w.writerows(T)
-print('defects of this run', len(T), '| all so far:', r.stdout.strip().split('\n')[-1])
+# 30 Dec 2026 (QA lead: "still to be fixed need to be made logical"): what counts is whether the fix WORKS on the site, not where the ticket stands in Jira. defects.json "fix_seen" = tested by us and works while Jira still says Open / In Progress: state Fixed; the status column stays what Jira says and the page says who has to move the ticket.
+# The defects found on the way are in the list of all runs too, so "all runs" is never smaller than the current run.
+FX = json.load(open('defects.json')); FS = FX.get('fix_seen', []); early = lambda s: re.match(r'(?i)(open|to do|in progress|code review|reopened|ready to fix)', s or '')
+for t in T:
+    if any(a['ticket'] == t['ticket'] for a in A): continue
+    s_, j_ = _J.call('GET', f"/issue/{t['ticket']}?fields=created"); st = t['status'].lower()
+    A.append({**{k: '' for k in A[0]}, **t, 'state': 'Fixed' if re.search('qa complete|testing stage|ready for production|done|closed|released', st) else 'Waiting for our retest' if st in ('ready for qa', 'testing qa') else 'With the developer', 'reported': j_['fields']['created'][:10], 'read_at': A[0]['read_at']})
+for x in A:
+    if x['ticket'] in FS and early(x['status']): x['state'] = 'Fixed'
+A.sort(key=lambda x: -int(x['ticket'][3:])); ST_ = {x['ticket']: x['state'] for x in A}
+for t in T: t['state'] = ST_[t['ticket']]
+for n, L, F in (('all-defects.csv', A, list(A[0])), ('tickets.csv', T, ['ticket', 'summary', 'status', 'state', 'link', 'who'])):
+    with open(n, 'w', newline='') as f: w = csv.DictWriter(f, F, lineterminator='\n'); w.writeheader(); w.writerows(L)
+print('this run and all runs:', *[{s: sum(x['state'] == s for x in L) for s in ('Fixed', 'Waiting for our retest', 'With the developer')} for L in (T, A)])
