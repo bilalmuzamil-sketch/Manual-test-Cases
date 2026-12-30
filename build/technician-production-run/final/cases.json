@@ -3317,7 +3317,7 @@
 {
 "id": "10006266",
 "item": "587421",
-"title": "A clock still running counts 0.00 hours until clock-out",
+"title": "SV-15321 - A clock still running counts 0.00 hours until clock-out",
 "section": "04",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E1, T-RUNNING",
@@ -4083,7 +4083,7 @@
 {
 "id": "10008394",
 "item": "786884",
-"title": "SV-15130 - Editing an unfinished line does not bring back a deleted technician",
+"title": "Editing an unfinished line does not bring back a deleted technician",
 "section": "04",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, SV-15130, S4-E5a, S4-R3",
@@ -4157,7 +4157,7 @@
 {
 "id": "10008395",
 "item": "786885",
-"title": "SV-15130 - A new lead technician keeps an edited line of a deleted technician",
+"title": "A new lead technician keeps an edited line of a deleted technician",
 "section": "04",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, SV-15130, S4-E5a, S4-R2",
@@ -14099,7 +14099,7 @@
 {
 "id": "10008616",
 "item": "787111",
-"title": "With every technician unticked a download makes no file",
+"title": "SV-15294 - With every technician unticked a download makes no file",
 "section": "08",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-N1, S5-N5",
@@ -14422,7 +14422,7 @@
 "Press Escape to close the panel.",
 "Click the Invoiced tab.",
 "Click the three dots at the top right of the report.",
-"Click \"Download Summary (CSV)\".",
+"Click \"Download Summary (CSV)\". If it is grey, wait until it can be clicked, then click it at once.",
 "Wait until the Invoiced figures show.",
 "Open the downloaded file in a plain text editor (for example Notepad or TextEdit)."
 ],
@@ -19466,7 +19466,7 @@
 "The Reports menu opens."
 ],
 "2": [
-"Each long technician name stays on one line, is cut with three dots where it does not fit in the Technician column, and covers no other text."
+"Each long technician name stays on one line and covers no other text. It may use the empty cells beside it, and is cut with three dots where there is no more room."
 ],
 "3": [
 "The long customer name and the long WO Line with no spaces stay on one line, cut with three dots; every column is still visible and keeps its width."
@@ -21404,77 +21404,26 @@
 "Switch to the location \"South Dallas Service Center\" (your name at the top right → the button under \"Change Location:\").",
 "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
 "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
-"This location and \"Fort Worth Fleet Center\" have two full years of finished work, so a download of both takes about 8 seconds.",
 "Have a customer named \"TP-S11-29 Customer\" and a work order for it at South Dallas Service Center with one approved line, \"TP-S11-29 Line 1\". You clocked into that line for 0.50 hours today and clocked out.",
-"Open My Timesheets once, click the Date Range chip, click \"Today\" and leave the page. If the page opens on other dates in step 13, that is fine as long as they include today.",
-"Be ready to turn off your computer's internet connection quickly (for example the Wi-Fi switch).",
-"The hours on My Timesheets wait until a running download of the report is finished. Steps 12 to 14 use that time, so do them quickly. If Completed Hours already shows figures in step 13, start again from step 1."
+"Open My Timesheets once, click the Date Range chip, click \"Today\" and leave the page. If the page opens on other dates in step 1, that is fine as long as they include today."
 ],
 "steps": [
-"Click Reports in the top menu.",
-"Click Technician Production in the Performance group.",
-"Click the Date chip.",
-"Click \"Last year\".",
-"Press Escape to close the panel.",
-"Click the Location chip.",
-"Tick Fort Worth Fleet Center.",
-"Press Escape to close the panel.",
+"Open My Timesheets.",
+"Press F12 and click Network.",
 "Reload the page.",
-"Click the three dots at the top right of the report.",
-"Click \"Download Expanded View (CSV)\".",
-"Right away, click your name at the top right.",
-"Click My Timesheets.",
-"Turn off your internet connection.",
-"Turn the internet connection on again."
+"Type \"individual-production-hours\" in the Filter box.",
+"Right-click the line that shows and choose \"Block request URL\".",
+"Reload the page and look at the card at once.",
+"Unblock it and reload the page."
 ],
 "exp": {
 "1": [
-"The Reports menu opens."
-],
-"2": [
-"The \"Technician Production\" report opens on the Completed tab."
-],
-"3": [
-"The Date panel opens."
-],
-"4": [
-"\"Last year\" is picked and the report starts to load last year."
-],
-"5": [
-"The panel closes. The table shows last year."
+"The card shows Clocked Hours with WO Hours 0.50 or more."
 ],
 "6": [
-"The Location panel opens."
-],
-"7": [
-"Both locations are ticked."
-],
-"8": [
-"The panel closes. The table shows last year for both locations."
-],
-"9": [
-"The report shows last year again."
-],
-"10": [
-"The menu opens."
-],
-"11": [
-"The download starts."
-],
-"12": [
-"The menu opens."
-],
-"13": [
-"The card shows Clocked Hours with WO Hours 0.50 or more.",
-"Completed Hours and Invoiced Hours are still loading: no figures yet."
-],
-"14": [
 "The card shows \"Something went wrong loading this report. Please try again.\"",
 "Completed Hours and Invoiced Hours are not on the card.",
 "Clocked Hours still shows, with the same WO Hours."
-],
-"15": [
-"The connection is back."
 ]
 },
 "pics": [],

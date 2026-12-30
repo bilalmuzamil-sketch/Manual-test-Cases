@@ -1,0 +1,17 @@
+# Brief for the workers of the 44 tests "On hold - waiting for the developer" (run 90, 30 Dec 2026)
+
+Nikola posted that the three changes are on https://sv13755.qa.shopview.com (switches, 4,000 work order limit, delete block). The coordinator runs the 44 tests now; each worker has one part. Test site only, never Staging or production.
+
+**Read first:** `../final/README.md` (how a round runs), `../final/JUDGE-BRIEF.md`, `../../PLAYWRIGHT-PLAYBOOK.md` (search it, do not read it whole), `python3 build/testing-tools/recall.py "<words>"` before every new kind of thing and after every failure. The words of your tests: `final/cases.json` (id, pre, steps, exp per step, pics).
+
+**How to run one test:** scripts live in `e2e/` (`data.ts` makes the set-up from its sentences, `steps.ts` follows the steps, `engine.ts` + `rules*.ts` check each expected line, `special*.ts` = tests with their own set-up). `export TP_ROUND=final1; . /tmp/claude-0/tp/final/final1/env; TP_IDS=<ids> final/lane.sh <name> tests/100-final.spec.ts` (read lane.sh). Results: `/tmp/claude-0/tp/final/final1/out/<group>/<test>/` with result.json and a picture of every step. First `tests/90-dry` says which sentences are not understood yet.
+
+**Your job per test:** make the script understand the test's own words (put new code in your own new files `e2e/onhold-<part>.ts` and `e2e/rules-<part>.ts`, and add only the import line to the shared file; other workers edit the same folder at the same time, so read a shared file again right before you change it and keep that change to one line), make its set-up exactly as the test says, follow every step on the screen, check every expected line. Look at every picture yourself (Read tool) before you call a line right. A check that something is absent needs a positive control. Something odd: do it a second time on fresh records and look whether the script is at fault before you call it a fault of the product.
+
+**Must not be touched:** the ready-made records named in 10006211, 6212, 6270, 6282, 6283, 6345, 6363, 6379, 6458, 8405, 8589, 8603, 8612, 6378 (SITE-FACTS.md, entry of 29 Dec); at "South Dallas Service Center" and "Fort Worth Fleet Center" never finish, reopen, invoice or date a work order between 9 May 2025 and 9 May 2026 (the 4,000 limit tests count them: 4,001 finished, 3,987 invoiced). Make records only at our own "TP …" locations unless the test names another one. Delete only what you made.
+
+**Limits:** at most the number of browsers in your task at one time (4 CPUs, others work beside you). Run independent parts at the same time inside that limit; checks of your own about a minute. Run long commands in the background with output to a file. Sign-in for the site: `/tmp/qa-cookies/sv13755-*`, valid until about 07:45 UTC; never print it.
+
+**You do NOT:** write to the test system (TMS), Jira or Slack, edit a test's words, commit or push, change CLAUDE.md or rules. The coordinator does that.
+
+**Hand back** in `onhold/result-<part>.json`: `{"<test>": {"verdict": "match|differs|not run", "group": "<folder under out/>", "version": "<site version of the run>", "judged": {"<step>.<line>": "what was seen, plain words, only for lines the script could not prove"}, "note": "<what differs or why not run>", "words": "<a sentence of the test that a new tester could not follow, with your proposal, or empty>"}}` and a short report: which tests match, which differ (step, expected, seen, picture path, repeated or not), which are not run and why.
