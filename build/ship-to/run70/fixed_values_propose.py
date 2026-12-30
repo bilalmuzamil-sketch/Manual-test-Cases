@@ -31,6 +31,8 @@ for r in R:
         v = n.format(s if k not in ('reason', 'note') else re.sub(r'^(ST-\S+|ZZAUTOTEST) ', '', s)); ch.append({'part': 'step', 'no': i, 'old': l, 'new': v, 'kind': k, 'value': s})
     C = {c['value']: c['kind'] for c in ch}; st = [c['value'] for c in ch if c['kind'] == 'street']; ci = [c['value'] for c in ch if c['kind'] == 'city']
     for x in [c for c in ch if c['kind'] in ('street', 'code') and sum(c['value'] in q for q in r['steps']) > 1]: kept.append({'no': x['no'], 'line': x['old'], 'why': 'the same value is typed again on purpose'}); ch.remove(x)
+    HOLD = {10005574: 'nobody can run this test, its set-up says so', 10005579: 'the test is about how a nine-digit code is written', 10005590: 'the address must be a real one that Google suggests', 10008132: 'the address must be a real one that Google suggests', 10008134: 'the address must be a real one in Quebec that Google suggests'}   # found while running the new words, 30 Dec 2026
+    for x in [c for c in ch if r['id'] in HOLD or (r['id'] == 10005576 and c['kind'] == 'code')]: kept.append({'no': x['no'], 'line': x['old'], 'why': HOLD.get(r['id'], 'the step corrects a code of the wrong shape')}); ch.remove(x)
     if any(re.search('Address 1|ZIP', k['line']) for k in kept):   # an address that is compared stays whole
         for x in [c for c in ch if c['kind'] in ('city', 'second line')]: kept.append({'no': x['no'], 'line': x['old'], 'why': 'it belongs to an address that must match the set-up'}); ch.remove(x)
     C = {c['value']: c['kind'] for c in ch}; st = [c['value'] for c in ch if c['kind'] == 'street']; ci = [c['value'] for c in ch if c['kind'] == 'city']; N = collections.Counter(C.values())

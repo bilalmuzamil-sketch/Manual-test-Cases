@@ -1,8 +1,25 @@
-**Failed at steps 23 and 25** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026.
-**Fails against:** Technician Production Report PRD, version 47, S9-N4: "The count is every work order with a counted line on the open tab for the chosen dates and locations, before the Lines, Technician and Labor Rate filters." and Story 8, error handling: "If the export covers more than 4,000 work orders (S9-N4), an error toast shows "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." … This message wins over "Empty export" (S8-N1)"
-- What to do: open Technician Production, tab Completed, tick South Dallas Service Center and Fort Worth Fleet Center, and pick May 9, 2025 to May 9, 2026. Then choose the filters of the test and Lines "Clocked lines only", and click the download.
-- **Step 23: no message shows. The table says "No record matches these filters", because "Clocked lines only" is taken off before the work orders are counted. The Technician filter reads "No technicians", because Unassigned has no clocked lines.** (Screenshot 1)
-- **Step 25: the download says "Empty export" instead of the message about more than 4,000 work orders.** (Screenshot 2)
-- It was the same each time it was tried again.
-- What to do next: nothing new to report. Run this test again when the ticket is fixed.
-Follow the status here https://shopview.atlassian.net/browse/SV-15339 and https://shopview.atlassian.net/browse/SV-15338
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-dba937e, 30 Dec 2026, 15:49 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: SV-15338, SV-15339 - The 4,000 limit message comes before the Empty export message. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 2)
+- Step 3: The Location panel opens. Seen: the panel is open. → Verified (Screenshot 3)
+- Step 4: Both locations are ticked. Seen: ticked: South Dallas Service Center, Fort Worth Fleet Center (3 listed). → Verified (Screenshot 4)
+- Step 5: The panel closes. The report shows both locations. Seen: the panel is closed; the chip reads "Location: 2 locations"; the report asked for 2 locations; 51 technician rows drawn. → Verified (Screenshot 5)
+- Step 6: The Date panel opens. Seen: the panel is open. → Verified (Screenshot 6)
+- Step 7: The calendar shows March 2026. Seen: March 2026. → Verified (Screenshot 7)
+- Step 8: The start date is set. Seen: the picked day is blue in the calendar; Mar 1, 2026. → Verified (Screenshot 8)
+- Step 9: The end date is set. Seen: the panel reads "Range: 31 days". → Verified (Screenshot 9)
+- Step 10: The report shows March 2026. Seen: no message; 20 technician rows drawn (Unassigned, Andrew Burns, Andrew Clark …); Totals: Estimated Hrs 2547.46, Labor Earned $368,626.28, Subtotal $711,101.74; the report's answer for March 1 to 31, 2026 has Subtotal $711,101.74; Date: Mar 1 – 31, 2026 · …. → Verified (Screenshot 10)
+- Step 11: The Labor Rate panel opens. Seen: the panel is open. → Verified (Screenshot 11)
+- Step 12: No labor rate is selected. Seen: nothing ticked among the 87 listed, "Select all" is not ticked. → Verified (Screenshot 12)
+- Step 13: Only Bear Tracks is selected. Seen: 87 in the list, ticked: Bear Tracks. → Verified (Screenshot 13)
+- Step 14: The table shows "No record matches these filters" and "Try changing filters to widen your results.". Seen: both sentences show; technician rows: 0; Date: Mar 1 – 31, 2026 · Hours: Estimated time · Lines: All lines · Technician: All technicians · Labor Rate: Bear Tracks · Location: 2 locations. → Verified (Screenshot 14)
+- Step 15: The Date panel opens. Seen: the panel is open. → Verified (Screenshot 15)
+- Step 16: The calendar shows May 2025. Seen: May 2025. → Verified (Screenshot 16)
+- Step 17: The start date is set. Seen: the picked day is blue in the calendar; May 9, 2025. → Verified (Screenshot 17)
+- Step 18: The calendar shows May 2026. Seen: May 2026. → Verified (Screenshot 18)
+- Step 19: The end date is set. Seen: the panel reads "Range: 366 days". → Verified (Screenshot 19)
+- Step 20: Above the table, "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." shows with a "Retry" button. Seen: Completed tab: "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." above the table, with a "Retry" button; Date: May 9, 2025 – May 9, 2026. → Verified (Screenshot 20)
+- Step 21: The menu opens. Seen: Download Summary (PDF) Download Expanded View (PDF) Download Summary (CSV) Download Expanded View (CSV). → Verified (Screenshot 21)
+- Step 22: No file downloads. An error toast shows "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." and fades after about 5 seconds. Seen: toast "warning This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations. Close", on screen for 7.2 seconds; file: none in 20 seconds. → Verified (Screenshot 22)
+- Step 22: It does not say "Empty export". Seen: the toast says "warning This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations. Close". → Verified (Screenshot 22)

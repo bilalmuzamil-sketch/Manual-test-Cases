@@ -402,22 +402,7 @@
   "id": 10005574,
   "title": "For a country without a list State/Province is optional free text",
   "auto": 1,
-  "changes": [
-   {
-    "part": "step",
-    "no": 3,
-    "old": "Type \"10 Main Street\" in Address 1.",
-    "new": "Type a street address in Address 1 (for example \"10 Main Street\").",
-    "kind": "street",
-    "value": "10 Main Street"
-   },
-   {
-    "part": "result",
-    "no": 6,
-    "old": "Address 1 shows \"10 Main Street\".",
-    "new": "Address 1 shows the street address you typed."
-   }
-  ],
+  "changes": [],
   "kept": [
    {
     "no": 5,
@@ -425,9 +410,14 @@
     "why": "the test is about how this code is written"
    },
    {
+    "no": 3,
+    "line": "Type \"10 Main Street\" in Address 1.",
+    "why": "nobody can run this test, its set-up says so"
+   },
+   {
     "no": 4,
     "line": "Type \"Springfield\" in City.",
-    "why": "it belongs to an address that must match the set-up"
+    "why": "nobody can run this test, its set-up says so"
    }
   ],
   "rest": []
@@ -536,14 +526,6 @@
     "value": "312 Bernard Avenue"
    },
    {
-    "part": "step",
-    "no": 11,
-    "old": "Change ZIP/Postal Code to \"V1Y 4R2\".",
-    "new": "Change ZIP/Postal Code to another postal code (for example \"V1Y 4R2\").",
-    "kind": "code",
-    "value": "V1Y 4R2"
-   },
-   {
     "part": "result",
     "no": 12,
     "old": "Address 1 shows \"312 Bernard Avenue\".",
@@ -555,6 +537,11 @@
     "no": 9,
     "line": "Type \"V1Y 4R\" in ZIP/Postal Code.",
     "why": "the same value is typed again on purpose"
+   },
+   {
+    "no": 11,
+    "line": "Change ZIP/Postal Code to \"V1Y 4R2\".",
+    "why": "the step corrects a code of the wrong shape"
    },
    {
     "no": 7,
@@ -621,23 +608,14 @@
   "id": 10005579,
   "title": "A nine-digit US ZIP gets a hyphen on leaving the field",
   "auto": 1,
-  "changes": [
+  "changes": [],
+  "kept": [
    {
-    "part": "step",
     "no": 6,
-    "old": "Type \"992011234\" in ZIP/Postal Code.",
-    "new": "Type a postal code in ZIP/Postal Code (for example \"992011234\").",
-    "kind": "code",
-    "value": "992011234"
-   },
-   {
-    "part": "result",
-    "no": 12,
-    "old": "ZIP/Postal Code reads \"992011234\".",
-    "new": "ZIP/Postal Code reads the code you typed."
+    "line": "Type \"992011234\" in ZIP/Postal Code.",
+    "why": "the test is about how a nine-digit code is written"
    }
   ],
-  "kept": [],
   "rest": []
  },
  {
@@ -791,17 +769,14 @@
   "id": 10005590,
   "title": "Staging - An Address 1 suggestion keeps a Name that was already typed",
   "auto": 1,
-  "changes": [
+  "changes": [],
+  "kept": [
    {
-    "part": "step",
     "no": 6,
-    "old": "Type \"1960 Spall Road\" in Address 1.",
-    "new": "Type a street address in Address 1 (for example \"1960 Spall Road\").",
-    "kind": "street",
-    "value": "1960 Spall Road"
+    "line": "Type \"1960 Spall Road\" in Address 1.",
+    "why": "the address must be a real one that Google suggests"
    }
   ],
-  "kept": [],
   "rest": []
  },
  {
@@ -1436,34 +1411,28 @@
   "id": 10008132,
   "title": "Staging - Save clicked right after picking a Google address saves all of it",
   "auto": 1,
-  "changes": [
+  "changes": [],
+  "kept": [
    {
-    "part": "step",
     "no": 6,
-    "old": "Type \"100 Queen Street West, Toronto\" in Address 1.",
-    "new": "Type a street address in Address 1 (for example \"100 Queen Street West, Toronto\").",
-    "kind": "street",
-    "value": "100 Queen Street West, Toronto"
+    "line": "Type \"100 Queen Street West, Toronto\" in Address 1.",
+    "why": "the address must be a real one that Google suggests"
    }
   ],
-  "kept": [],
   "rest": []
  },
  {
   "id": 10008134,
   "title": "Staging - A Quebec address picked from Google is saved with its province",
   "auto": 1,
-  "changes": [
+  "changes": [],
+  "kept": [
    {
-    "part": "step",
     "no": 6,
-    "old": "Type \"1 Place Ville Marie, Montreal\" in Address 1.",
-    "new": "Type a street address in Address 1 (for example \"1 Place Ville Marie, Montreal\").",
-    "kind": "street",
-    "value": "1 Place Ville Marie, Montreal"
+    "line": "Type \"1 Place Ville Marie, Montreal\" in Address 1.",
+    "why": "the address must be a real one in Quebec that Google suggests"
    }
   ],
-  "kept": [],
   "rest": []
  },
  {

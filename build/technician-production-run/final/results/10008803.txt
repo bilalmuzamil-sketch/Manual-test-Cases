@@ -1,9 +1,11 @@
-**Failed at step 6** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-6d91f64, 30 Dec 2026.
-**Fails against:** Technician Production Report PRD, version 47, S0-R2: "With the report's switch off, Technician Production is not in the Reports menu, the other reports keep their order from before this release, the report's link opens the app's error page, and its data and exports are refused."
-- What to set up: a shop with Technician Production turned on (here TP-S0-2 Organization). Open the report and leave it open.
-- What to do: ShopView turns the report off for the shop. Then reload the page.
-- **Step 6: the page beside the list of reports is empty. There is no report, no message and no button. It was still empty after 30 seconds.** (Screenshot 1)
-- **Step 6, reloaded a second time: now the app's error page shows. It should show the first time.** (Screenshot 2)
-- It was the same in a second shop (TP-S0-8 Organization, test 10008809).
-- What to do next: nothing new to report. Run this test again when the ticket is fixed.
-Follow the status here https://shopview.atlassian.net/browse/SV-15358
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-dba937e, 30 Dec 2026, 15:52 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Turning the report off for a shop closes it for someone who has it open. → Passed
+- Step 1: The Reports menu opens. Seen: the menu lists: Timesheet Activities, PERFORMANCE, Sales, Technician Efficiency, Technician Production, Technician Utilization, Advisor Analysis, Shop Efficiency, Work In Progress, Sales By Customer, Sales By Representative, PARTS, Sales By Tier, Sales By …. → Verified (Screenshot 1)
+- Step 2: The "Technician Production" report opens on the Completed tab. Seen: the report is open, tab Completed. → Verified (Screenshot 2)
+- Step 3: They confirm that it is off. Seen: Nikola turned the report off while it stayed open; the switch "Technician Production" reads off for the test shop used, "TP-S0-8 Organization". → Verified (Screenshot 3)
+- Step 4: The menu opens. Seen: the menu lists: Download Summary (PDF) Download Expanded View (PDF) Download Summary (CSV) Download Expanded View (CSV). → Verified (Screenshot 4)
+- Step 5: No file downloads. Seen: no file in 12 seconds; message on the screen: warning This report is too large to export. Narrow the date range or filters, then try again. Close. → Verified (Screenshot 5)
+- Step 6: The app's error page shows. The report does not open. Seen: the page reads: TP-S0-8 Location 1.50 Hrs Today ZS Error: Page not found. Have you tried turning it off and on again? 🤷 home Back To Work Orders. → Verified (Screenshot 6)
+- Step 7: The Dashboard opens. Seen: address /dashboard. → Verified (Screenshot 7)
+- Step 8: The Reports menu opens. Seen: the menu lists: Timesheet Activities, PERFORMANCE, Sales, Technician Efficiency, Advisor Analysis, Shop Efficiency, Work In Progress, Technician Utilization, Sales By Customer, Sales By Representative, PARTS, Sales By Tier, Sales By Category, Parts Velocity, …. → Verified (Screenshot 8)
+- Step 8: Technician Production is not in it. Seen: Technician Production is not among: Timesheet Activities, PERFORMANCE, Sales, Technician Efficiency, Advisor Analysis, Shop Efficiency, Work In Progress, Technician Utilization, Sales By Customer, Sales By Representative, PARTS, Sales By Tier, Sales By …. → Verified (Screenshot 8)
