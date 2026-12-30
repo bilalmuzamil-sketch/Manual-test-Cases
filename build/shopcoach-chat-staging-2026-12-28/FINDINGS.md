@@ -691,3 +691,14 @@ Recall: failed drafts → round 28 line 487 ("Try the horn ... again" worked onc
 - Lesson: scripts that exec qs.py must not use the names A, W, S, K for their own data.
 
 Next (round 52): first one small request to see if the service is healthy. Then the "Not built" attempts above (one at a time, tools/slow.py), then the round 51 number questions, two chats at a time. Prefixes used up to lk_; next ll_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 52 (30 December 2026, 04:11 to 04:23 UTC; app v26.52.5-16c3ca9)
+Recall: "not built", draft number → rounds 28, 49, 50, 51.
+- ShopCoach answers normally again since 04:11 UTC (one or two chats at a time).
+- **Filed SV-15344** (Functional, Joe Lynch, FYI Stefan, link in the thread): a draft marked "Not built" gives no reason and usually can't be built again. 14 answered tries on 83852, 83853, 83848, 83045: by number refused 4 of 4; by name refused 4, second draft 4, wrong job "Try the horn" 1, helped 1 (hours without parts). No X, and "Remove Draft 6." is refused. Annotation check: 3 marks, 3 review crops viewed, clean.
+- **SV-15336 extended** (description and title): not only removing. 11 of 13 other changes by bare number were refused as "already on the work order" (combine, untick, add a part, quantity, split, move, rename, warranty, remove a part), on orders with only lines 1 and 2 (83849, 83851, 83853, 83854). Asked back once ("Make 4 one hour."). "Approve 3 and 4." → press Add.
+- Right: with the word "Draft" all of these work; draft numbers stay right after a removal (83859) and after a split (83860); "Combine 1 and 2." works on a first plan with no saved lines (83858).
+- Not filed: "Combine Draft 1 and Draft 2." → "Name one draft at a time." (written that way on purpose); approving by message is refused 3 of 3 with "I can't approve Draft 4 through the plan-change tools." The refusal is right (FR-17: approval is a personal tick in the plan), only the wording is clumsy.
+- Lessons: run the ticket's own steps on the example order before filing. My earlier tries had left a second draft there, so "already in the plan" looked right and the steps no longer showed the bug. Search the findings for a case that WORKED before writing "can't": 83045 changed the title. A pale badge needs `ink: False` in draw.py marks.
+
+Next (round 53, only if started before 04:30 UTC): long pause and return to a chat with a failed answer; two failed answers in a row then Undo. Prefixes used up to ll_; next lm_. From 04:55 UTC: verify fixes on Staging.
