@@ -80,6 +80,6 @@ S3-R5 covers lines never marked Complete on an invoiced job. The app refuses to 
 
 ## 29 Dec 2026, final round: notes from the run
 - **20:06 UTC, once:** opening the report at TP D1 (a few rows) showed "Something went wrong loading this report. Please try again." with Retry, and the red message "The server took too long to respond". Six browsers of ours were at work; two record-making calls of other tests also ran into 60 seconds today (18:45, 19:05). Seen 1 time in more than a thousand openings of the report; the page behaved as the requirement says for a failed load. Not filed; test 10006442 repeated.
-- **"Deleted user" on an unassigned line** after a time entry was added in Timesheet Activities: SV-15300 (Staging has it too).
+- **"Deleted user" on an unassigned line** after a time entry was added in Timesheet Activities: SV-15300 (Staging has it too). FIXED, QA Complete 30 Dec 20:20 UTC on sv15300; the sentence about the name listed twice was my script-made line, corrected in the comment.
 - **Seen, no requirement about it:** after a forgotten clock-out the top bar's "Hrs Today" still counts the hours that My Timesheets marks "Not counted" (10008627: top bar 10.45, page total for today 1.00). The requirements name the card, the Totals rows and the reports, not the top bar.
 - **How long a message stands (measured in the page, 21:23 UTC):** fully there after 0.9 s, starts to fade after 6.1 s, gone after 7.0 s: it stands about 5 seconds, as required; a stopwatch from the first sight reads 7.

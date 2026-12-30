@@ -1,0 +1,14 @@
+{
+ "key": "SV-15300",
+ "site": "https://sv15300.qa.shopview.com",
+ "build": "v26.53.0-42a1b5e",
+ "date": "30 Dec 2026",
+ "intro": "Nobody shows as \"Deleted user\" any more. Tested on screen with new technicians and new work orders: the line was made with New Line, the entry with Reports > Timesheet Activities > New. The same steps on Staging, which does not have the fix yet, still show it. Correction to the description: it says that a technician who is already on the line is listed a second time. That came from a line I had made with a script. With a line made on screen the name is listed once, with and without the fix.",
+ "checks": [
+  "Nobody was on the line, one technician gets an entry: Labor lists only that technician. (Picture 1)",
+  "Nobody was on the line, two technicians each get an entry: Labor lists the two and no \"Deleted user\". (Picture 2)",
+  "One technician was on the line, another one gets an entry: Labor lists the two and no \"Deleted user\". (Picture 2)",
+  "The technician was already on the line and gets an entry: Labor lists the name once. (Picture 3)"
+ ],
+ "pictures": ["15300-1.png", "15300-2.png", "15300-3.png"]
+}

@@ -50,6 +50,9 @@ Each line: the fact · since when · where it is written up. Keep a line short; 
 - **"Collect In Portal" needs an active location IN THE BROWSER** (localStorage `location`, written by the normal sign-in / the profile menu's location picker). A cookie-only quick sign-in leaves it empty → the button is greyed out with "No active location…" (L0859; e2e boot.ts writes it).
 - **Portal admin = the shop's admin side** (Profile → Customer Portal: Deposits, Contacts, Settings, Payments); customer contacts have no admin role.
 
+## Test site of SV-15300 — https://sv15300.qa.shopview.com (30 Dec 2026, L1042)
+- v26.53.0-42a1b5e (label of the main code; fix = pull request 5489, not merged on 30 Dec). Only two locations: South Dallas Service Center, Fort Worth Fleet Center; demo data. The Staging sign-in opens it (saved as `/tmp/qa-cookies/sv15300-sso.txt`).
+
 ## Test site of SV-15020 — https://sv15020.qa.shopview.com (26 Dec 2026, L0984)
 - Staging's sign-in works there; locations South Dallas, Fort Worth and my "ZZAUTOTEST Remit Elsewhere"; newer layout on; slow: two test windows at once at most. Disappears when the ticket is closed.
 

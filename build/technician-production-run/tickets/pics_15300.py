@@ -1,0 +1,6 @@
+"""pics_15300.py — pictures of the Passed comment of SV-15300 (31 Dec 2026, his time): the line after the entry with and without the fix, two technicians, a technician who was already there. Run with /usr/bin/python3 in this folder."""
+from PIL import Image, ImageDraw
+exec(open('pics.py').read().split("\nG='")[0]); R='/tmp/claude-0/tp/sv15300/'; q=R+'sv15300-none,same/'; r=R+'sv15300-other,two/'; g=R+'staging-none,same/'; T='Time entry added in Timesheet Activities'; C=(0,150,3400,740); B=[(660,535,1000,125,GREEN)]
+stack([panel(g+'none-3-after.png',C,'Without the fix (Staging, today): Labor lists a Deleted user under the technician.',RED,[(660,535,1000,125,RED)]),panel(q+'none-3-after.png',C,'With the fix: the same steps, Labor lists only the technician.',GREEN,B)],T+': nobody on the line before','passed-1230/15300-1.png')
+stack([panel(r+'two-3-after.png',C,'Two technicians got an entry on a line with nobody on it: Labor lists the two, no Deleted user.',GREEN,B),panel(r+'other-3-after.png',C,'The line had one technician (Ben), another one (Ana) got an entry: Labor lists the two, no Deleted user.',GREEN,B)],T+': two technicians','passed-1230/15300-2.png')
+stack([panel(q+'same-3-after.png',C,'The technician was already on the line: Labor lists the name once.',GREEN,B)],T+': already on the line','passed-1230/15300-3.png')
