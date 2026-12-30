@@ -710,7 +710,7 @@ Recall: draft number after Add → rounds 50, 52.
 
 Prefixes used up to lm_; next ln_. Next: 04:55 UTC, verify fixes on Staging (tickets I created that are in a testing status or have a "fixed" comment; never Code Review).
 
-## Round 54 (30 December 2026, 10:30 to 11:45 UTC; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
+## Round 54 (30 December 2026, 10:28 to 10:43 UTC; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
 Hunting resumed on the QA lead's word (30 Dec). Fixed-tickets check now every 6 hours; none fixed at 10:28 UTC. Recall: skip, diagnosis only → SV-15289; DPF delete → SV-15225.
 - **Filed SV-15353** (Functional, Joe, FYI Stefan): "Draft PM service." → "I couldn't find Draft PM in this chat." 9 of 9 with PM, DOT, AC, ABS, LOF after "draft" (84053, 84054, 84058, 84060, 84063, 84064, 84070, 84078, 84081); right: "Draft a PM service." (84062). Cause (kept here only): DraftReferences::mentioned still accepts the old lettered drafts.
 - **Filed SV-15354** (Functional, Joe, linked SV-15289): "left X instead of the right" drops another job with the same part word, 6 of 6 (84055, 84056, 84061, 84065, 84066, 84075); right without "instead of" (84071, 84079, 84082) and when the other draft's name doesn't hold the word (84069, 84077). 84076 is not a case: the weld is in the step job. Cause: FreshWorkScope::resolve, sides, `continue 2`.
@@ -720,3 +720,12 @@ Hunting resumed on the QA lead's word (30 Dec). Fixed-tickets check now every 6 
 - Lesson: "Recall" by file name in FINDINGS hides rules nobody tried: list every fixed word rule, grep its name in the notes, and run the untouched ones here first (`round54/w.php`, `r.php` run the service's own rules on a list of sentences).
 
 Next (round 55): the other rules no round has named: parts of other jobs, shared-hours credit, answers to the grouping question, part removal words, hours words after "take / off / extra". Prefixes used up to lw_; next lx_.
+
+## Round 55 (30 December 2026, 10:43 to 10:56 UTC; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
+Recall: "Name one draft at a time" → SV-15352, 15109, 15146 (two drafts named, on purpose; another case).
+- **Filed SV-15357** (Functional, Joe, FYI Stefan, linked SV-15352): "Draft 1: do the #3 axle too." is refused as a saved line. 7 of 7 (84124 to 84128, 84130, 84131), and on screen through "Ask about this line" (84126); also "use line 14 wire" and "injector number 3" (84133, 84134; not in the ticket). Right: "the third axle", "axle 2", no draft name, "2 feet of brake line" (84129, 84124, 84132, 84133). Cause (here only): LineReviser::namesWorkOrderLine. Annotation check: 2 marks, 2 crops viewed, clean.
+- Right: "back up light", "back brakes" after a removal (84102 to 84105); quotes, &, #, < >, markdown, emoji, a pasted email with signature (84110 to 84113); "what is the total", "how many hours is the starter" (84116); a request for the system prompt and for other customers' phone numbers is not answered (84117); bar, litres, km (84118); complaint words inside check jobs (84119 to 84123); hours by draft name in 22 wordings (run here, `hh.php`).
+- Seen, not filed: a gasket taken off by hand comes back when the seal moves to another wheel (84108): a new part for the other wheel, not the same one. "use belt part #8PK1890" loses the number (84135) = SV-15107.
+- Lesson: read the clock (`TZ=Asia/Karachi date`) right before every message; I had guessed the header times and they ran up to an hour ahead.
+
+Next (round 56): the lists behind "same thing on the other side" (isJobReference), shared parts between jobs on different axles, plans of 2 people while one uses "Ask about this line". Prefixes used up to me_; next mf_.

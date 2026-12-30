@@ -1,0 +1,36 @@
+## ly_d S-84109
+> Replace the water pump. [200 29s]
+   SC: **Plan ready: 1 line, 5 h estimated time.** - Water pump: 5 h recommended (estimate 4.8 h). No history for this job on this unit. - Recommended, not ticked: engine coolant. Tick them if the tech uses them.
+     1[x]Replace water pump|done|est 5 tech 5|1xWater pump assembly; 1xWater pump gasket; -13xEngine coolant|
+* tap 1 {'action': 'remove_part', 'part': 'Water pump gasket', 'part_key': 'water pump gasket'} -> 200
+     1[x]Replace water pump|done|est 5 tech 5|1xWater pump assembly; -13xEngine coolant; -1xWater pump gasket|
+> The bolts at the back of the pump are seized, plan for that. [200 40s]
+   SC: **Updated 1 line.** The plan is 1 line, 6 h selected. - Water pump: hours 5 → 6 h. Changed only what your note asked for: “The bolts at the back of the pump are seized, plan for that.”
+     1[x]Replace water pump|done|est 6 tech 6|1xWater pump assembly; -13xEngine coolant|
+## ly_b S-84107
+> Replace the brake shoes on the front axle. [200 23s]
+   SC: **Plan ready: 1 line, 3.25 h estimated time.** - Brake shoes: 3.25 h recommended (estimate 3.2 h). No history for this job on this unit. - Assumed the brake shoes: The optional hardware allowance is two single-wheel-end kits because coverage is not recorded. Change any of them on the line. - Listed but not ticked: front brake sh
+     1[x]Replace brake shoes on the front axle|done|est 3.25 tech 3.25|2xFront brake shoe set; -2xFront brake shoe hardware kit; 1xBrake cleaner; -2xFront brake drum|
+* tap 1 {'action': 'remove_part', 'part': 'Front brake shoe hardware kit', 'part_key': 'front brake shoe hardware kit'} -> 200
+     1[x]Replace brake shoes on the front axle|done|est 3.25 tech 3.25|2xFront brake shoe set; 1xBrake cleaner; -2xFront brake drum; -2xFront brake shoe hardware kit|
+> It is the rear axle, not the front. [200 48s]
+   SC: **Updated 1 line.** The plan is 1 line, 3.25 h selected. - Rear brake shoes: hours unchanged at 3.25 h; added Rear brake shoe set, Rear brake hardware kit, Rear brake drum. Changed only what your note asked for: “It is the rear axle, not the front.”
+     1[x]Replace brake shoes on the rear axle|done|est 3.25 tech 3.25|1xBrake cleaner; 2xRear brake shoe set; -2xRear brake hardware kit; -2xRear brake drum; -2xFront brake shoe set; -2xFront brake drum|
+## ly_a S-84106
+> Replace the brake shoes on the front axle. [200 29s]
+   SC: **Plan ready: 1 line, 4 h estimated time.** - Brake shoes: 4 h recommended (estimate 4 h). No history for this job on this unit. - Assumed the brake shoes: Allow two single-wheel-end hardware kits; confirm whether the shoe sets include hardware and whether the hardware is sold as an axle kit. Change any of them on the line. - Li
+     1[x]Replace brake shoes on the front axle|done|est 4 tech 4|2xFront brake shoe set; -2xFront brake hardware kit; -2xFront brake drum; 1xBrake cleaner|
+* tap 1 {'action': 'remove_part', 'part': 'Front brake hardware kit', 'part_key': 'front brake hardware kit'} -> 200
+     1[x]Replace brake shoes on the front axle|done|est 4 tech 4|2xFront brake shoe set; -2xFront brake drum; 1xBrake cleaner; -2xFront brake hardware kit|
+> It is the back axle, not the front. [200 46s]
+   SC: **Updated 1 line.** The plan is 1 line, 4 h selected. - Brake shoes: hours unchanged at 4 h; added Rear brake shoe set, Rear brake drum, Rear brake hardware kit. Changed only what your note asked for: “It is the back axle, not the front.”
+     1[x]Replace brake shoes on the rear axle|done|est 4 tech 4|1xBrake cleaner; 2xRear brake shoe set; -2xRear brake drum; -2xRear brake hardware kit; -2xFront brake shoe set; -2xFront brake drum|
+## ly_c S-84108
+> Replace the wheel seal on the front left. [200 42s]
+   SC: **Plan ready: 1 line, 3 h estimated time.** - Wheel seal: 3 h recommended (estimate 3 h). No history for this job on this unit. - Assumed the wheel seal: Estimate includes draining and refilling one oil-lubricated hub. Change any of them on the line. - Recommended, not ticked: hub lubricant. Tick them if the tech uses them.
+     1[x]Replace wheel seal on the front left|done|est 3 tech 3|1xFront wheel seal; 1xHub cap gasket or O-ring; -1xHub lubricant; 1xBrake or parts cleaner|
+* tap 1 {'action': 'remove_part', 'part': 'Hub cap gasket or O-ring', 'part_key': 'hub cap gasket or o ring'} -> 200
+     1[x]Replace wheel seal on the front left|done|est 3 tech 3|1xFront wheel seal; -1xHub lubricant; 1xBrake or parts cleaner; -1xHub cap gasket or O-ring|
+> Do the back left wheel seal instead. [200 35s]
+   SC: **Updated 1 line.** The plan is 1 line, 3 h selected. - Rear left wheel seal: hours unchanged at 3 h; added Rear wheel seal, Hubcap gasket or O-ring. Changed only what your note asked for: “Do the back left wheel seal instead.”
+     1[x]Replace wheel seal on the rear left|done|est 3 tech 3|-1xHub lubricant; 1xBrake or parts cleaner; 1xRear wheel seal; 1xHubcap gasket or O-ring; -1xFront wheel seal|
