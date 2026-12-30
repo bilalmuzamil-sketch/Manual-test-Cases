@@ -6090,3 +6090,6 @@ Both were written on 25 December 2026 and removed the same day on his word: *"re
 3. **His own words quoted first (Rule 161), the word list (151) and "Still waiting on you" (166)** stand under the heading they belong to.
 4. **A message about no feature** (a rule, a tool, a sign-in) has a heading that says what it is about.
 5. **Enforced:** `waiting_on_you.py --check-draft` refuses a draft whose first line is no heading.
+
+**RULE 185, AMENDMENT 30 Dec 2026, the header carries the time (QA lead, word for word):** "Make sure that when you update me for Ship To OR Technician Production. Your every Update should have a header like this. {{Feature Name}}- {{Time in Pakistan Time Zone}} {{Body of he Update}}"
+Every update, long or short, also one sent while the work goes on, starts with `# <Feature> - <30 December 2026, 2:45 PM> (Pakistan time)`; two features in one message = two such headers, each with its own body. The time is read from the clock (`TZ=Asia/Karachi date`), never guessed. `waiting_on_you.py --check-draft` refuses a draft without it.

@@ -25,7 +25,10 @@ def open_rows(text, project=None):
 def check(draft, reg_text, ladder=None):
     o = open_rows(reg_text); low = draft.lower(); bad = []
     first = next((l for l in draft.splitlines() if l.strip()), '')
-    if not re.match(r'#{1,3} \S', first): bad.append('the first line is no heading with the name of the feature (Rule 185), e.g. "# Ship To"')
+    H = r'#{1,3} (Ship To|Technician Production|[A-Z][^-\n]*?) - \d{1,2} \w+ \d{4}, \d{1,2}:\d\d [AP]M \(Pakistan time\)\s*$'   # 30 Dec 2026: "{{Feature Name}}- {{Time in Pakistan Time Zone}}"
+    if not re.match(H, first): bad.append('the first line is not "# <Feature> - <30 December 2026, 2:45 PM> (Pakistan time)" (Rule 185, his format of 30 Dec 2026); now: ' + __import__('subprocess').run(['date', '+%-d %B %Y, %-I:%M %p'], env={'TZ': 'Asia/Karachi', 'LC_ALL': 'C'}, capture_output=True, text=True).stdout.strip())
+    for l in draft.splitlines():
+        if re.match(r'#{1,3} (Ship To|Technician Production)\b', l) and not re.match(H, l): bad.append('heading without the Pakistan time: ' + l)
     if 'still waiting on you' not in low: bad.append('no "Still waiting on you" section (Rule 166)')
     if not o and 'not waiting on you' not in low and 'nothing' not in low: bad.append('no OPEN rows: say "Nothing — I am not waiting on you for anything."')
     mine = [l for l in draft.splitlines() if not l.lstrip().startswith('>')]   # a quote of his own words is exempt
@@ -52,12 +55,12 @@ def selftest():
          ('accept his own words quoting a number', '> "What is W1?"\nStill waiting on you:\n1. A new Staging sign-in …', True)]
     ok = True
     for n, d, want in t:
-        got = not check('# Ship To\n' + d, reg); print(('PASS ' if got == want else 'FAIL ') + n); ok &= got == want
+        got = not check('# Ship To - 30 December 2026, 2:45 PM (Pakistan time)\n' + d, reg); print(('PASS ' if got == want else 'FAIL ') + n); ok &= got == want
     e = '| C1 | 2026-12-11 | Bill To | QA lead | CLOSED | old | chat | done |'
-    g = not check('# Ship To\nStill waiting on you: Nothing — I am not waiting on you for anything.', e); print(('PASS ' if g else 'FAIL ') + 'accept nothing-open'); ok &= g
+    g = not check('# Ship To - 30 December 2026, 2:45 PM (Pakistan time)\nStill waiting on you: Nothing — I am not waiting on you for anything.', e); print(('PASS ' if g else 'FAIL ') + 'accept nothing-open'); ok &= g
     N = 'Still waiting on you: Nothing — I am not waiting on you for anything.\n**Waiting for colleagues**\n- Dipesh: '
     for n, d, want in [('refuse a test waiting for a colleague with nothing tried (Rule 157)', N + '[one](https://tms.shopview.com/cases/1)', False), ('accept a test waiting for the fix of a ticket', N + 'https://x/browse/SV-1 for [one](https://tms.shopview.com/cases/1)', True)]:
-        got = not check('# Ship To\n' + d, e, {}); print(('PASS ' if got == want else 'FAIL ') + n); ok &= got == want
+        got = not check('# Ship To - 30 December 2026, 2:45 PM (Pakistan time)\n' + d, e, {}); print(('PASS ' if got == want else 'FAIL ') + n); ok &= got == want
     g = bool(check('Still waiting on you: Nothing — I am not waiting on you for anything.', e)); print(('PASS ' if g else 'FAIL ') + 'refuse a message without a feature heading (Rule 185)'); ok &= g
     return 0 if ok else 1
 
