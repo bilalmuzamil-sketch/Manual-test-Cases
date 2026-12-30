@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/skills/06-DEFECT-PREP.md · playbook "Filing a defect ticket — the organisation's required format" · playbook "§Z — jira.sh OUTPUT CARRIES A STATUS SUFFIX" · build/ATLASSIAN-JIRA-ACCESS-METHOD.md · Rules 62, 112, 113, 120, 140, 143, 152, 154, 155, 162
 
-## Facts (55)
+## Facts (56)
 
+- A release is seen first in the ticket statuses; how to compare it with what I tested; and fixed values out of a whole suite by script · For another suite change only the run number and the patterns. (L1039 · 2026-12-30)
 - "Is my ticket fixed already?": look into the code, then run the test; a posting script must refuse unknown options; page names every defect · Read the head of a script with sed, never "try" an option on something that writes. (L1032 · 2026-12-30)
 - Status page: one row per person with a number tablet and a pop-up that only its x closes; ticket and document links inside the texts · The page's own check document: passed = good, failed = its page list says what, not_shown = his browser tab is hidden (no fault, it says passed when he looks at the page), still_loading / checking = read again. (L1030 · 2026-12-30)
 - I went round a slow save by deleting my test taxes and did not report it; Milan and Dipesh did the same day (SV-15078) · The clean-up also makes a fix look good that is not there yet: when SV-15078 comes to testing, first make several hundred taxes again (ST-…x1234 names), then measure. (L1006 · 2026-12-28)

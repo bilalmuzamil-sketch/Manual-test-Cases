@@ -1,0 +1,40 @@
+<title>Ship To fixed values</title>
+<meta name="claude:search" content="List of proposed wording changes for Ship To tests: fixed streets, cities, postal codes and reasons become general words with one example. Shows the words now and the new words for every test, with a search box, and the tests that keep their values with the reason. Also known as before and after list, wording review.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1512);--ink:light-dark(#131a17,#e9f0ec);--soft:light-dark(#55625c,#9fb0a8);--line:light-dark(#d7dfdb,#2b3832);--head:light-dark(#0b6b4b,#0d3b2b);--old:light-dark(#fbe9e7,#3a1d1a);--new:light-dark(#e2f4ea,#12382a);--link:light-dark(#0b6b4b,#6fd3a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:28px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1080px;margin:auto}
+header{background:var(--head);color:#fff}h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 12px;font-weight:800}header p{max-width:64ch;margin:0 0 18px}
+.fig{display:flex;flex-wrap:wrap;gap:20px 40px}.fig b{display:block;font-size:34px;line-height:1;font-weight:800}
+h2{font-size:24px;line-height:1.15;margin:0 0 10px}a{color:var(--link)}.s{color:var(--soft)}
+.p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0 0 10px}.p div{padding:10px 12px;border-radius:6px;overflow-wrap:anywhere}.o{background:var(--old)}.n{background:var(--new)}
+.w{font-size:13px;color:var(--soft);grid-column:1/-1;padding:0!important}
+input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);margin:8px 0 16px}input:focus-visible,summary:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+details{border-top:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;min-height:44px}details>div{padding-bottom:14px}ul{margin:6px 0 16px;padding-left:20px}
+@media(max-width:600px){.p{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band"><div class="in"><h1>Fixed values in the Ship To tests</h1><p>Your order of 26 December: sort these after the release and show you the new words. Nothing is changed yet. The tests are waiting for your yes.</p>
+<div class="fig"><div><b>@TESTS@</b>tests get new words</div><div><b>@STEPS@</b>steps</div><div><b>@RESULTS@</b>expected results</div><div><b>@KEEP@</b>tests keep their values, with a reason</div></div></div></header>
+<section class="band"><div class="in"><h2>The change is always the same</h2><p>A step says what is needed and gives one example. The expected result names what was typed.</p>
+<div class="p"><div class="w">Step</div><div class="o">Type "107 Orchard Road" in Address 1.</div><div class="n">Type a street address in Address 1 (for example "107 Orchard Road").</div></div>
+<div class="p"><div class="w">Expected result</div><div class="o">Address 1 shows "107 Orchard Road".</div><div class="n">Address 1 shows the street address you typed.</div></div>
+<p>Names of the test's own records, such as "ST-S1-7 Yard", stay. Later steps look for them by that name. Search words and phone numbers stay too, because those tests check exactly them.</p></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Every test, words now and new words</h2><label for="q" class="s">Search by number or word</label><input id="q" type="search" placeholder="10005532 or postal"><div id="list"></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Tests that keep their fixed values</h2><div id="kept"></div><h2 style="margin-top:36px">@AUTO@ tests marked as automated</h2><p>They have the same kind of fixed values. I leave them out, because a script is tied to their words. They change only if you say so.</p><ul id="auto"></ul></div></section>
+<script>{
+const D=@DATA@,K=@KEPT@,U=@AUTOLIST@;
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=(i,t)=>`<a href="https://tms.shopview.com/cases/${i}">${i}</a> ${e(t)}`;
+const list=document.getElementById('list'),q=document.getElementById('q');
+const draw=()=>{const s=q.value.trim().toLowerCase();const R=D.filter(d=>!s||(d.i+' '+d.t+' '+d.c.map(c=>c[2]+c[3]).join(' ')).toLowerCase().includes(s));
+list.innerHTML=R.length?R.map(d=>`<details${s&&R.length<4?' open':''}><summary><b>${d.i}</b> ${e(d.t)} <span class="s">(${d.c.length} lines)</span></summary><div><p><a href="https://tms.shopview.com/cases/${d.i}">Open test ${d.i}</a></p><div>${d.c.map(c=>`<div class="p"><div class="w">${c[0]=='step'?'Step '+c[1]:'Expected result'}</div><div class="o">${e(c[2])}</div><div class="n">${e(c[3])}</div></div>`).join('')}</div></div></details>`).join(''):'<p>No test matches.</p>'};
+q.addEventListener('input',draw);draw();
+const H=s=>s[0].toUpperCase()+s.slice(1);
+document.getElementById('kept').innerHTML=Object.entries(K).map(([w,l])=>`<details><summary><b>${e(H(w))}</b> <span class="s">(${l.length} tests)</span></summary><div><ul>${l.map(x=>`<li>${L(...x)}</li>`).join('')}</ul></div></details>`).join('');
+document.getElementById('auto').innerHTML=U.map(x=>`<li>${L(...x)}</li>`).join('');
+}</script>
