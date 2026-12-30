@@ -1,0 +1,18 @@
+typed "1,5" | in box "1,5" | now "8.5
+h" | no request | Enter decimal hours, for example 1.5. / Enter decimal hours, for example 1.5. / Enter decimal hours, for example 1.5. | box stayed open
+typed " 3 " | in box " 3 " | now "3.0
+h" | 200 {"action":"set_hours","value":3,}  | 
+typed "1:30" | in box "1:30" | now "3.0
+h" | no request | Enter decimal hours, for example 1.5. / Enter decimal hours, for example 1.5. / Enter decimal hours, for example 1.5. | box stayed open
+typed "2h" | in box "2h" | now "3.0
+h" | no request | Enter decimal hours, for example 1.5. / Enter decimal hours, for example 1.5. / Enter decimal hours, for example 1.5. | box stayed open
+typed "EMPTY" | in box "" | now "3.0
+h" | no request | Enter hours from 0 to 999. / Enter hours from 0 to 999. / Enter hours from 0 to 999. | box stayed open
+typed "1e2" | in box "1e2" | now "3.0
+h" | no request | Enter decimal hours, for example 1.5. / Enter decimal hours, for example 1.5. / Enter decimal hours, for example 1.5. | box stayed open
+typed ".5" | in box ".5" | now "0.5
+h" | 200 {"action":"set_hours","value":0.5,}  | 
+typed "2." | in box "2." | now "2.0
+h" | 200 {"action":"set_hours","value":2,}  | 
+typed "1/2" | in box "1/2" | now "2.0
+h" | no request | Enter decimal hours, for example 1.5. / Enter decimal hours, for example 1.5. / Enter decimal hours, for example 1.5. | box stayed open

@@ -636,3 +636,14 @@ Recall: two times in one message → SV-15221; warranty, sublet, recall, comebac
 - "Warranty job … no charge to the customer" is billed (83748) = SV-15190. "Sublet flywheel resurfacing" gets 1.25 h of own labor plus a "Sublet" part (83747): one try, noted.
 
 Next (round 46): sublet and outside work in other wordings (does the shop bill own hours for it); body, paint and welding jobs; taps on the draft boxes with odd values (quantity 0.5, 0, empty, text pasted with spaces or a comma) followed by Add. Prefixes used up to ky_; next kz_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 46 (30 December 2026; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
+Recall: outside work → SV-15198 (my comment there); hour and quantity limits → round 25; Add right after a change → line 182.
+- No new bug.
+- Outside work in five more wordings is planned as our own hours (83772 recore 8.5 h, 83773 alignment 2 h, 83774 flywheel 0.75 h, 83778, 83779) = SV-15198. Not commented again.
+- Welding 1.5 h, dent repair and paint 8 h: right (83776, 83777). "Tow the truck in from the highway." is refused (83775), noted.
+- **Odd values typed in the draft boxes** (`tools/bx2.mjs`): hours take 3, .5 and 2. ; refuse "1,5", "1:30", "2h", "1/2", "1e2" and empty with a clear message and keep the old value. Quantity takes 1 to 999 whole; refuses 1,000, 0.5, -4, letters and empty (83772, 83774).
+- **New hours typed, then Add without Enter** (`tools/bx4.mjs`): the new hours are saved with the line, 8 of 8 orders (83776, 83756, 83764, 83767, 83769 to 83771, 83748); with a wrong value Add is held and the message shown (83778).
+- Checked, not a bug: Add seemed lost 4 times. My script had measured the button before the box opened (it moves up to 28 px), and six browsers at once made saving slow. Lesson: measure the button after typing, and repeat a suspected lost click one browser at a time.
+
+Next (round 47): the reading side of what ShopCoach adds: the order's Notes tab (it wrote a note on add), Parts tab, Stats and the estimate PDF for lines added with changed hours, changed quantity and a renamed part; add two plans one after the other on the same order. Prefixes used up to kz_; next la_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
