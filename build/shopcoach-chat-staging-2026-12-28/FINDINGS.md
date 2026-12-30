@@ -579,3 +579,11 @@ Recall: printed estimate, part number → SV-15107 (known), round 20 (stock part
 - Useful: booking by request: `POST /api/schedule/shifts` with `coverage: "whole_work_order"`, `departmentId: null` when `staffId` is set; board needs from/to as UTC times.
 
 Next (round 39): portal copy of an estimate with ShopCoach lines (approve or decline there, then ask again in the chat); a customer with their own fees and tax exemption; an internal / no-charge work order; canned line with the same name as a planned job. Prefixes used up to kd_; next ke_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 39 (30 December 2026; app v26.52.5-16c3ca9 since about 01:10 UTC, only a spreadsheet library update; ShopCoach develop af3b06e)
+Recall: measured parts, hose → SV-15149 (known, my comment there has hose and cable); add cans → line 109.
+- No new bug. A 10 % labor fee on the order follows the lines ShopCoach adds: 29.99 became 52.48 after 1.5 h more; shop charges and tax too (83554).
+- Hose, tubing and cable with typed feet stay unticked, 4 of 4 (83556, 83557, 83561, 83563) = SV-15149. Not filed again.
+- "Add 2 cans of brake cleaner to it." and "Also use 1 tube of dielectric grease." go on the starter line; "Add a roll of electrical tape." or "Add 2 bottles of threadlocker." make their own 0 h line with the part (83559, 83569, 83574); with two drafts ShopCoach asks or does nothing (83570). A 0 h line for parts only is the known way (SV-15269).
+
+Next (round 40): longer real shop conversations (5 to 7 messages) on units with a VIN and engine filled in, mixed changes, then Add and compare the saved lines with the last plan. Prefixes used up to kg_; next kh_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
