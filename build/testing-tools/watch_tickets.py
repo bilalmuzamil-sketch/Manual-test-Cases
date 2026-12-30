@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """watch_tickets.py — waits quietly until a named Jira ticket changes its status, a Slack thread gets a new message from somebody else, or a test site gets a new version; then prints what changed and ends (exit 0). Nothing is written anywhere. For "update me when <developer> moves the tickets" (QA lead 30 Dec 2026): start it in the background, it wakes the session by ending.
-Usage: watch_tickets.py --tickets SV-1,SV-2 [--thread <channel>:<ts> --me <his Slack id>] [--site https://…] [--ignore "In Progress,Code Review" = statuses that wake nobody] [--every 600] [--hours 1.9]"""
+Usage: watch_tickets.py --tickets SV-1,SV-2 [--thread <channel>:<ts> --me <his Slack id>] [--site https://…] [--ignore "In Progress,Code Review" = statuses that wake nobody] [--every 600] [--hours 1.7: more is stopped by the 2-hour limit]"""
 import argparse, json, re, subprocess, sys, time
-a = argparse.ArgumentParser(); [a.add_argument('--' + n, default=d) for n, d in (('tickets', ''), ('thread', ''), ('me', ''), ('site', ''), ('ignore', ''), ('every', '600'), ('hours', '1.9'))]; a = a.parse_args(); H = __file__.rsplit('/', 1)[0]
+a = argparse.ArgumentParser(); [a.add_argument('--' + n, default=d) for n, d in (('tickets', ''), ('thread', ''), ('me', ''), ('site', ''), ('ignore', ''), ('every', '600'), ('hours', '1.7'))]; a = a.parse_args(); H = __file__.rsplit('/', 1)[0]
 def sh(*c): return subprocess.run(c, capture_output=True, text=True, timeout=90).stdout
 def look():
     o = {}
