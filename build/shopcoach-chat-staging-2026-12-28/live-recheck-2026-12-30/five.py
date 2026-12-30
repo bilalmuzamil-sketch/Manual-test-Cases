@@ -1,0 +1,2 @@
+import sys; sys.argv=['qs.py','st','[]']; exec(open('/tmp/coach/q/qs.py').read().replace("if __name__=='__main__':","if False:").replace('time.time()-T<150','time.time()-T<240'))
+k='rv_15247_0'; mk([k],{'make':'Freightliner','model':'Cascadia','year':'2019'}); r=run([k,'Replace the horn, front brake shoes and rear brake shoes','Remove the horn','Put the brake jobs on one line','Actually keep them separate']); open('/tmp/coach/rr/five.txt','w').write('\n'.join(x[:200] for x in r.split('\n'))+'\nDONE')

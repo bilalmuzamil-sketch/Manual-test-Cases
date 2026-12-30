@@ -1,0 +1,4 @@
+import {start} from './ql.mjs'; const s=await start('st',{tag:'S'}); const w=JSON.parse((await import('fs')).readFileSync('/tmp/coach/q/st/s.json')).wo;
+for(const k of ['rr_15137b_0','rr_15137a_0']){ const o=await s.tab(w[k].id); await o.p.waitForTimeout(1500); const t=await o.txt(); console.log(k,w[k].n,/The request says|approved 2 hours”|over the/.test(t)?'SENTENCE SHOWN':'no word about the limit','|',t.slice(t.indexOf('ShopCoach:'),t.indexOf('ShopCoach:')+260)); await o.p.close(); }
+{ const o=await s.tab(w['rr_15326_0'].id); await o.p.waitForTimeout(1500); await o.p.locator('[data-test-id="shopcoach_plan"]').last().getByText('Details',{exact:true}).first().click(); await o.p.waitForTimeout(2000); const t=await o.txt(); console.log('DETAILS 2024 truck |',t.slice(Math.max(0,t.indexOf('Hours')-40),t.indexOf('Hours')+900)); await o.p.screenshot({path:'/tmp/coach/rr/det.png'}); await o.p.close(); }
+process.exit(0);

@@ -1,0 +1,2 @@
+import {start} from './ql.mjs'; import fs from 'fs'; const s=await start('st',{tag:'S'}); const w=JSON.parse(fs.readFileSync('/tmp/coach/q/st/s.json')).wo;
+await Promise.all(['rr_15148_0','rr_15148_1'].map(async k=>{ const o=await s.tab(w[k].id); await o.p.waitForTimeout(4500); const t=await o.txt(); console.log(k,w[k].n,'|',t.slice(t.lastIndexOf('ShopCoach:'),t.lastIndexOf('ShopCoach:')+420)); })); process.exit(0);

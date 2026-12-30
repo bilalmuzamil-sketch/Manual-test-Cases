@@ -1,0 +1,4 @@
+import {start} from './ql.mjs'; import fs from 'fs'; const s=await start('st',{tag:'S'}); const w=JSON.parse(fs.readFileSync('/tmp/coach/q/st/s.json')).wo;
+{ const o=await s.tab(w['rr_15323_0'].id); await o.p.waitForTimeout(1200); await o.p.locator('[data-test-id="shopcoach_plan"]').last().getByText('Details',{exact:true}).first().click(); await o.p.waitForTimeout(1500); const t=await o.txt(); console.log('15124',w['rr_15323_0'].n,t.slice(Math.max(0,t.indexOf('Hours')-10),t.indexOf('Hours')+420)); await o.p.close(); }
+{ const id=w['rr_15133_0'].id; const o=await s.tab(id,false); const p=o.p; await p.waitForTimeout(1500); const card=p.getByText('Unit #').first(); await card.hover(); await p.waitForTimeout(700); console.log((await p.locator('[data-test-id]').evaluateAll(e=>e.filter(x=>x.offsetParent&&/asset|unit|vehicle/i.test(x.dataset.testId)).map(x=>x.dataset.testId))).slice(0,14)); await p.screenshot({path:'/tmp/coach/rr/as0.png'}); }
+process.exit(0);
