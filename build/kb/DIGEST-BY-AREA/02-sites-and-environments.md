@@ -7,8 +7,12 @@ tables in that script, never this file.
 
 **See also:** build/SITE-FACTS.md (read before any probe, Rule 156) · playbook §B. Environment / location · playbook §K. PRODUCTION access · playbook "CREATING A SECOND ORGANISATION ON A QA BRANCH" · playbook "HOW SHOPVIEW WORKS ON v26.50.x" · build/PROD-VS-STAGING-COMPARE-METHOD.md
 
-## Facts (54)
+## Facts (58)
 
+- Sign-ins for Staging and the QA sites come only from the QA lead, never from a colleague · So: never ask Nikola or another colleague for a sign-in or cookie. (L1037 · 2026-12-30)
+- Switch tests with the developer: an on/off switch turned off while the page is open gives an empty page once (SV-15358); how to read the cause in the site's code · Menus and cards follow at the first load; only an address that is checked before that answer (the report's own address) goes wrong: "off" remembered and really on = error page once, "on" remembered and really off = empty page once. (L1036 · 2026-12-30)
+- SV-15043: address suggestions on a test site without a Google key; "a tester cannot make a save fail" was wrong · Why Google's suggestions never open on a test site: the page carries a placeholder text instead of a key (Google answers InvalidKeyMapError; ship-to/e2e/tests/189-google-why.spec.ts). (L1034 · 2026-12-30)
+- SV-15283 retested in an hour: a test site can show the main code's version number and still have the fix; a comparison needs the case where the fault shows; the morning's sign-in opens every site · Always run the new check on a site without the fix the same day. (L1033 · 2026-12-30)
 - Checking "is it like this on Production too?" when Production has no such data: make it in an own company there; a question for Chris in three minutes; the speed test again · The "Change Location" list cannot be read to its end by scrolling in a script (it stops at 45 names). (L1029 · 2026-12-30)
 - Quick proof that the SERVER runs the new version: ask for an address that only the new code has; and a repeat of only the tests the new version touches · In search words: which version does the server run, staging deployed during run, version changed mid run, api route exists check. (L1027 · 2026-12-30)
 - Staging's page showed the new version while its server still ran older code; how to prove which one runs · post.sh auto-loop keeps its lock while it sleeps: judge scripts are run directly, and to post something else first stop the loop AND its sleeping child. (L1026 · 2026-12-29)

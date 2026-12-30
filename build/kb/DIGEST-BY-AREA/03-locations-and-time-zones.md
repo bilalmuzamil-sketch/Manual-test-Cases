@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** Rule 125 (set the location zone to the browser zone and prove it) · playbook §B. Environment / location · build/testing-tools/tz-match-check.mjs (if present: recall.py "tz-match-check")
 
-## Facts (32)
+## Facts (33)
 
+- Retest after a developer's round: icon words in a button's text, "Unassigned" with "Clocked lines only", and a test that stays Failed although its defect is closed · My check said "no Retry button" about a page that had one; look at the picture before believing a "still not fixed". (L1038 · 2026-12-30)
 - Technician Production final round prepared offline: 400 of 400 set-ups and steps understood; what an offline proof can and cannot show · Offline proof: the real set-up code ran against a small stand-in for the site; it found real script mistakes, yet the first contact with the real site still needs repairs in the first hour: never call offline-proved scripts "proved". (L1020 · 2026-12-29)
 - Looking up saved learnings happens by itself now (recall_reminder.py), and three script traps of the Ship To proof runs · Take the appointment off again at the end: GET /api/schedule/board?from=…&to=… gives the shifts with their work order, DELETE /api/schedule/shifts/<id>?scope=shift. (L1009 · 2026-12-28)
 - A location without a tax cannot be created or made in ShopView (L0940 · 2026-12-24)
