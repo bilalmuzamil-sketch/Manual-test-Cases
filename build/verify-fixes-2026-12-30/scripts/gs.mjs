@@ -1,0 +1,9 @@
+import fs from 'fs'; import {open} from '/home/user/Manual-test-Cases/build/testing-tools/qa-session.mjs';
+const [env,...qs]=process.argv.slice(2); const C=JSON.parse(fs.readFileSync('/tmp/cln/cookies-2026-12-29.json')).sv_sso_session; const L=fs.existsSync('/tmp/prod/creds')?fs.readFileSync('/tmp/prod/creds','utf8').split('\n'):[];
+const s=await open({env,dir:'/tmp/qaV'+env,vp:{width:1440,height:1100},dpr:2,...(env==='prod'?{user:L[0].trim(),pw:L[1].trim()}:{cookies:{sv_sso_session:C}})}); const p=s.page;
+if(env==='staging'){const w=(await s.api('/api/staff/my-workplaces')).json.data.collection.find(x=>/Heavy Duty/.test(x.name)); await s.api('/api/iam/change-location',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({workplace_id:w.id,workplace_timezone:w.timezone})});}
+await s.go('/workorders'); console.log(env,JSON.stringify(await s.marker()),p.url());
+let n=0; for(const q of qs){ n++; await p.keyboard.press('Control+k'); await p.waitForTimeout(900); const i=p.locator('.q-dialog input:visible, [role=dialog] input:visible').first(); if(!await i.count()){console.log('no palette'); break;} await i.fill(q); await p.waitForTimeout(3500);
+ const rows=await p.evaluate(()=>{const d=[...document.querySelectorAll('.q-dialog,[role=dialog]')].at(-1); return [...d.querySelectorAll('[role=option]')].filter(e=>e.getBoundingClientRect().width).map(e=>({t:e.innerText.replace(/\s+/g,' ').trim(),m:[...e.querySelectorAll('mark')].map(x=>x.innerText)}))});
+ console.log('\n##',q,rows.length); for(const r of rows) if(/part|match|≈/i.test(r.t)||rows.length<14) console.log('  ',r.t.slice(0,170),'| marked:',r.m.join(' / ')); await p.screenshot({path:`/tmp/coach/v/gs_${env}_${n}.png`}); await p.keyboard.press('Escape'); await p.waitForTimeout(500); }
+await s.close();

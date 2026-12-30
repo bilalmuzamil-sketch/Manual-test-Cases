@@ -1,0 +1,23 @@
+{panel:borderColor=#14783c|bgColor=#e3fcef}*OVERALL QA STATUS: PASSED*{panel}
+[~accountid:712020:aa00b8d6-a71f-4259-8919-82a304227c20] I retested this on Staging (version v26.52.5-16c3ca9) on 30 December 2026, and it looks right. The match is now labeled *Part description*, the whole description is shown, and only the matching part is highlighted.
+
+h3. Before and after
+
+!sv10548-before-after.png|width=620,height=732!
+_The same work order (S2-33368), before and now._
+
+h3. How to see it
+
+# On Staging, location {{Staging Heavy Duty - 9919}}, click the search box in the top menu.
+# Type {{9898}}.
+# Look at the work order {{S2-33368 Aberdeen Truck Repair}}. The second line says {{Part description: SP-NEW-9898}}.
+
+h3. What I checked
+
+||#||Check||Result||
+|1|The label says "Part description", not "Part name"|PASSED|
+|2|The whole description is shown and only the typed part is highlighted ({{9898}} and {{NEW-98}})|PASSED|
+|3|When the part number matches, the label says "Part number"|PASSED|
+|4|A long description: the highlighted words stay visible, and the text around them is shortened to fit the row|PASSED|
+|5|A result that is only similar to what was typed is marked with the "≈" sign and nothing is highlighted|PASSED|
+|6|Production shows the "Part description" label too|PASSED|

@@ -1,0 +1,1 @@
+import {begin,S} from './base.mjs'; const s=await begin({tag:'h'}); const p=s.page; await s.staff('ZZ15130'); await p.locator('tr').filter({hasText:'Third 0516'}).first().locator('[data-test-id=staff_edit_button]').click(); await p.waitForTimeout(1500); await s.confirm('button_delete_staff'); await p.waitForTimeout(1500); console.log(s.writes.at(-1)); await s.close();

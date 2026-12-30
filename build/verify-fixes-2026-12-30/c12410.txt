@@ -1,0 +1,29 @@
+{panel:borderColor=#14783c|bgColor=#e3fcef}*OVERALL QA STATUS: PASSED*{panel}
+A search in *Add Part* now reaches every matching part. I tested it on the [QA site|https://sv12410.qa.shopview.com] (version v26.52.5-60c5775) on 30 December 2026, with 210 stocked parts like the ones in the ticket.
+
+h3. Before and after
+
+!sv12410-before-after.png|width=508,height=628!
+_Production still stops at Seal Ring 200. On the QA site the same search goes on to Seal Ring 210._
+
+h3. How to see it
+
+# On the QA site, choose the location {{South Dallas Service Center}} and open [S12410-19850|https://sv12410.qa.shopview.com/workorders/d29708ed-7251-48a8-970d-dbf5dadf8016/lines].
+# Under line 1, next to {{Parts}}, click {{+ Add Part}}.
+# Click {{Part number}} and type {{ZZ12410}}.
+# Scroll the list to the end. More parts load, and the last one is *ZZ12410 Seal Ring 210*.
+
+h3. What I checked
+
+||#||Check||Result||
+|1|All 210 stocked parts are listed, including 201 to 210|PASSED|
+|2|Seal Ring 210 can be picked without changing the search, saved, and is still on the line after a reload|PASSED|
+|3|Parts with several tags: 30 of the 210 have 4 tags. Each part is listed once as stocked and once from the Part Library|PASSED|
+|4|Parts that are only in the Part Library, counted separately: 215 of 215 listed|PASSED|
+|5|While more parts match, a line under the list says so: "More parts match. Scroll to load more, or keep typing to narrow the search."|PASSED|
+|6|Typing more after scrolling to the end shows the new results from the top|PASSED|
+|7|Opening the list again after picking a part: the later parts are still there|PASSED|
+|8|A search with few matches, one match or none looks as before, without the extra line|PASSED|
+|9|Changing the search while more parts are loading: no parts from the old search are left in the list|PASSED|
+|10|If loading fails, the list says "Couldn't load more parts" and loads them after scrolling up and down again. (I made it fail on purpose to see this.)|PASSED|
+|11|The same search in the *New Part Request* window, in *New PO*, as a technician, and at phone size (Chrome's iPhone 12 Pro preset)|PASSED|

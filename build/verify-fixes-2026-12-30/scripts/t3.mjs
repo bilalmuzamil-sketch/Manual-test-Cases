@@ -1,0 +1,5 @@
+import {begin} from './ap.mjs'; const s=await begin('c'); const p=s.page; const L=async t=>{const l=await s.list(); console.log(t,l?JSON.stringify({n:l.n,first:l.first?.slice(0,60),last:l.last?.slice(0,60),more:l.more,top:l.top,h:l.h}):'closed');return l};
+await s.wo(); await s.add(); await s.type('ZZLIBO'); await L('library-only search:'); let all=await s.walk(110); let S=new Set(all.map(x=>x.match(/Clip (\d+)/)?.[1]).filter(Boolean)); console.log('library rows',all.length,'distinct',S.size,'of 215 | any stocked:',all.some(x=>/Inventory Qty/.test(x))); await L('end:');
+await s.type('ZZ12410-05'); await L('few matches (ZZ12410-05):'); await s.type('ZZLIBO-215'); await L('one match:'); await s.type('ZZNOSUCHPART'); await L('none:'); await p.screenshot({path:'/tmp/coach/v/t3none.png'});
+await s.type('Seal Ring'); await L('by name (Seal Ring):'); await s.end(); await s.end(); await L('  end:');
+console.log(s.reqs.slice(2).map(x=>x.replace(/.*search=/,'search=')).join('\n')); console.log('errors',s.err); await s.close();

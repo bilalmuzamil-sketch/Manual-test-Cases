@@ -1,0 +1,26 @@
+{panel:borderColor=#14783c|bgColor=#e3fcef}*OVERALL QA STATUS: PASSED*{panel}
+[~accountid:712020:b18c1f84-d454-4a9d-9eff-1ffbe21550f6] Both cases are fixed. A deleted technician no longer comes back when a line is edited, and a new lead technician keeps the line. I tested on the [QA site|https://sv13755.qa.shopview.com] (version v26.52.5-6d91f64) on 30 December 2026, at South Dallas Service Center.
+
+h3. Before and after
+
+!sv15130-edit-line.png|width=590,height=1073!
+_Edit Line after changing only the title and saving._
+
+!sv15130-report.png|width=1329,height=219!
+_The report puts the case 2 line under the new lead._
+
+h3. How to see it
+
+# Case 1: open [S13755-21594|https://sv13755.qa.shopview.com/workorders/27426075-baeb-4167-9e0d-5df494c149b3/lines] and click the line's title. In *Edit Line*, no technician is listed.
+# Case 2: open [S13755-21595|https://sv13755.qa.shopview.com/workorders/2101993e-622d-4774-986c-25045c052af1/lines] and click the line's title. In *Edit Line*, only the new lead (ZZ15130 Lead 0516) is listed.
+# Open [Technician Production|https://sv13755.qa.shopview.com/reports/technician-production], *Completed* tab. S13755-21594 is under Unassigned and S13755-21595 is under ZZ15130 Lead 0516.
+
+h3. What I checked
+
+||#||Check||Result||
+|1|Case 1: after the delete and a title change, nobody is on the line. When completed, its hours are under Unassigned ([S13755-21594|https://sv13755.qa.shopview.com/workorders/27426075-baeb-4167-9e0d-5df494c149b3/lines], [S13755-21599|https://sv13755.qa.shopview.com/workorders/a54a4528-d2be-4a9c-b6e1-048a755344cf/lines])|PASSED|
+|2|Case 2: a new lead set after the delete stays on the line after a title change, and gets the hours ([S13755-21595|https://sv13755.qa.shopview.com/workorders/2101993e-622d-4774-986c-25045c052af1/lines], [S13755-21600|https://sv13755.qa.shopview.com/workorders/52230ff8-cc45-4194-a7e6-80de6d6a3e03/lines])|PASSED|
+|3|A line with two technicians: after one is deleted, the other gets all the hours, with an edit ([S13755-21596|https://sv13755.qa.shopview.com/workorders/084a4dc3-7945-41bc-8543-b24c9edf6a00/lines]) and without one ([S13755-21602|https://sv13755.qa.shopview.com/workorders/e954ef7d-bf21-406e-a197-0bf43530ed82/lines])|PASSED|
+|4|A line that isn't edited after the delete goes to Unassigned ([S13755-21597|https://sv13755.qa.shopview.com/workorders/75bc2caf-db6c-496b-a420-6abf926b1cee/lines])|PASSED|
+|5|A technician with finished work can't be deleted. Delete is greyed out and says "This person can't be deleted because they have work history. Deactivate the account instead."|PASSED|
+|6|A finished line that is reopened: the technician can then be deleted, and is taken off the line ([S13755-21601|https://sv13755.qa.shopview.com/workorders/5ed2f546-3e78-4378-87a2-777fb1347dd3/lines])|PASSED|

@@ -6953,3 +6953,14 @@ Never copy the private code into this public repository.
 
 ### §CG. Create a truck by API with everything filled in (29 Dec 2026)
 `POST /api/vehicles/create {company_id, customer_id, unit, year, maker_name, model_name, engine, mileage, vin}`. Unknown fields such as `make` and `model` are ignored without an error. Read back `GET /api/work-orders/view/<id>` → `work_order.vehicle` (`maker_name`, `model_name`, `engine`).
+
+## §CH Verifying fixes: stocked parts, technicians, search box, Jira fields (proven 30 Dec 2026)
+- **Create a stocked part by API:** `POST /api/inventory/parts/create {part_number, description, category_id, quantity, cost, sell_price, tags:["ZZTAGA"], bins:[{id,quantity,isDefault}]}` (the old add-catalogue-part route is gone). Library-only at one location = stock it at another location. More than 6 at once can answer 401: list what exists and fill the gaps.
+- **List parts by page with curl:** write `pagination%5BrowsPerPage%5D=100&pagination%5Bpage%5D=2`; plain square brackets make curl return nothing.
+- **Work order line by API:** `POST /api/work-orders/lines/create {work_order_id, lineName, is_diagnosis, is_authorized_to_repair, is_parts_required_are_authorized, status, labour_type_id, time_estimate, tech_time (minutes), assigned_techs, tech_assigned_id}`. With technicians, send `tech_assigned_id` (the first one) too, as the New Line window does.
+- **Complete a line on screen:** Complete, tech story, Next, Mileage, "Complete All Lines".
+- **Staff:** Administration > Staff, `page_search_toggle`, `staff_edit_button`, `toggle_time_clock` then `toggle_technician`, `button_save_staff`, `button_delete_staff` (second confirm `button_confirm_dialog`).
+- **Add Part list:** `button_add_part`, `select_inline_part_number`, list `.part-select__popup`, rows `select_option_workorder_part_*`, line under the list `text_part_select_more_results`.
+- **Top search box:** Ctrl+K, results are `.q-dialog [role=option]`, highlighted text is `mark`.
+- **Jira:** QA Assignee (`customfield_10385`) is a LIST: `[{"accountId": "..."}]`; one wrong field makes the whole update fail, the label too. From Open: Ready to Fix > In Progress > Code Review > Ready for QA > TESTING QA > QA Complete > Ready for Production > Done.
+- **Boxing a pale badge or chip:** pass `{'ink':False}` for that mark and crop inside the list or window, not across the lines behind it.

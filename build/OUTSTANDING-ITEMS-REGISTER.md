@@ -1682,3 +1682,11 @@ Board 2 TESTING QA (Bug/Story Defect, no accounting/QAcomplete): SV-12405 (ours,
 - **29 Dec 2026, ShopCoach round 9:** SV-15262, 15267, 15268, 15269, 15270, 15272, 15274, 15276 filed for Stefan. Milos/Chris to say whether part sales without labor belong in ShopCoach (SV-15269). Testing continues without being asked. Round 10: no new ticket needed, SV-15203 widened (10 ply tire = 10 tires).
 
 - **29 Dec 2026, ShopCoach tickets sorted:** 14 open are now "Shop Coach [LLM]", 26 open are functional, 9 closed as Obsolete. Waiting on: Joe's way of grouping LLM findings; Milos and Chris hold their answers on SV-15190, 15195, 15225 and 15269 until then.
+
+## Verify-fixes pass, 30 Dec 2026 (raised 05:55 UTC)
+| Missing | Who owes it | What it blocks | Since |
+|---|---|---|---|
+| Yes/no: file a ticket for the squeezed search row (long part description hides unit and vehicle; Staging and Production) | QA lead | Not reported to a developer | 30 Dec 2026 |
+| Yes/no: file or add to SV-15300: the Lines tab keeps "Deleted user" on a shared line until it is edited (QA site sv13755; other sites not checked) | QA lead | Not reported to a developer | 30 Dec 2026 |
+| SV-15130 status: passed, left at In Progress because pull request #5336 is in Code Review | Nikola Mitrovic | Moving it to QA Complete | 30 Dec 2026 |
+| SV-15096, 15105, 15106, 15043 leave Code Review | Joe Lynch, Snezana Nikolic | Re-tests | 30 Dec 2026 |
