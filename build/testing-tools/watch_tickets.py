@@ -16,6 +16,8 @@ def look():
     if a.site:
         m = re.search(r'v\d+\.\d+\.\d+-[0-9a-f]+', sh('curl', '-s', '-m', '30', a.site))
         if m: o['site'] = m[0]
+        d = re.search(r'(?im)^last-modified: *(.+?)\r?$', sh('curl', '-sI', '-m', '30', a.site))   # 30 Dec 2026: sv13755 got a new version while its version label stayed the same
+        if m and d: o['site'] += ' put there ' + d[1]
     return o
 first = look(); print('START', json.dumps(first)[:900], flush=True); end = time.time() + float(a.hours) * 3600
 while time.time() < end:
