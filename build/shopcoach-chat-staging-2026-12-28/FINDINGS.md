@@ -655,3 +655,12 @@ Recall: notes tab → line 96 (a note with only a line tag is as the guide says)
 - Outside ShopCoach: the Stats tab writes $299.9 too, on Production as well. Added to SV-15332.
 
 Next (round 48): the same order used by two people at once with ShopCoach (one adds by hand while the other adds a plan), an order whose customer or unit is changed after the plan is ready, and an order that becomes Complete or Declined while the plan is open. Check first what rounds 1 to 47 already did on this. Prefixes used up to la_; next lb_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 48 (30 December 2026; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
+Recall: two people, order completed or declined, customer or truck changed while a plan is open → all done before (lines 46, 50, 72, 311, 352, 487; SV-15104, SV-15133). Not repeated.
+- No new bug. (83784 to 83787 were made for the truck change and not used further.)
+- Units no round had tried, all sensible: fire truck pump test and primer pump, garbage packer, mixer drum rollers, motorhome AC / slide-out / winterize, electric truck (oil change is questioned), motorcycle chain, crane inspection and 200 ft of hoist cable (listed unticked = SV-15149), tanker VK test and vent gaskets (83788 to 83795).
+- Hours that aren't labor, 8 of 8 right: dies after 2 hours, back within 24 hours, after 1 hour, sat for 72 hours, out of hours in 3 hours, 600 hours on it, a gallon every 8 hours, part in 4 hours (83796 to 83803). So SV-15330 is about "N hour service" wording only.
+- Lesson: search the notes with several words for the same thing ("unit" and "truck") before planning a round. Print script output to a file; a time limit throws away piped output. `tools/rp.py` reads the plans of finished chats.
+
+Next (round 49): the largest orders: one message with 12 to 20 jobs, then changes to a few of them by number and by name, Add, and a second long message with some of the same jobs; check nothing is lost, doubled or put on the wrong line. Prefixes used up to ld_; next le_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
