@@ -664,3 +664,11 @@ Recall: two people, order completed or declined, customer or truck changed while
 - Lesson: search the notes with several words for the same thing ("unit" and "truck") before planning a round. Print script output to a file; a time limit throws away piped output. `tools/rp.py` reads the plans of finished chats.
 
 Next (round 49): the largest orders: one message with 12 to 20 jobs, then changes to a few of them by number and by name, Add, and a second long message with some of the same jobs; check nothing is lost, doubled or put on the wrong line. Prefixes used up to ld_; next le_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 49 (30 December 2026; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
+Recall: "already on the work order yet" → nothing saved; Jira nearest SV-15109 (two really saved lines, reply names one).
+- **Filed SV-15336 (functional, Joe):** a draft named only by its number is refused as a saved line on an order with no lines, 10 of 16 (83805, 83807, 83808, 83814 to 83816, 83818 to 83821); 4 times it asks (83806, 83810 to 83812); 2 right (83809, 83817). Names work (83813). Cause for the developer, not in the ticket: the router picks change-existing-line for a bare number; the service's own test (test_line_two_is_the_second_draft_when_the_work_order_has_no_line_two) covers only messages with the word "line". Annotation check: 4 marks, clean.
+- Long orders: 14 and 16 jobs in one message, nothing lost, doubled or renamed (83804, 83805); a second message with 8 jobs, 2 of them already saved, marks those as already on the work order (83804).
+- "Make the alternator 3 hours and draft 2 half an hour." changes only the horn and doesn't mention the alternator (83804) = SV-15148.
+
+Next (round 50): naming drafts in other ways while the work order already HAS lines (does "Remove 2" hit the right thing or ask), by position ("the last one", "the first two"), by part ("the one with the battery"), and by a wrong number ("Remove 9" of 4). Prefixes used up to lf_; next lg_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
