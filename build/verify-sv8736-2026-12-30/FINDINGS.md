@@ -104,3 +104,8 @@ Scripts are in scripts/ (sign-ins read from /tmp, none stored); raw readings in 
 - **Filed SV-15362**: Bug, Medium, Parts, Relates SV-8736 and SV-8747, QA assignee Mudassir Qamar (same as SV-8736), no developer. Pictures: 3 marks, 3 crops viewed, clean. Read back OK.
 - **Comment 85317 on SV-8736**: names both follow-ups and asks Milos about releasing as is. Status left at Rejected from Testing.
 - Learning check: Standing Rule 135 added.
+
+## Final: PASSED (30 Dec 2026, 12:39 UTC, on the QA lead's yes)
+- Milos agreed (comment 85318) to release SV-8736 as it is; the half-cent list case is SV-15362. Re-read before posting: 2,288.65 in all three places, build and PR unchanged.
+- Comment 85321 (PASSED), label QAcomplete, status QA Complete (it had to pass through In Progress, Code Review and Testing QA). QA assignee left as Mudassir.
+- SV-15362 and SV-15359 assigned to Ammar Mughamis, each with a comment linking Milos's comment (85319, 85320).

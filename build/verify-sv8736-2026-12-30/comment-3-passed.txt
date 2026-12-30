@@ -1,0 +1,24 @@
+{panel:bgColor=#e3fcef}
+*OVERALL QA STATUS: PASSED*
+{panel}
+
+The 1 cent difference from this ticket is fixed. The receive screen, the Purchase Orders list and the Receive parts window on the work order all show *$2,288.65* for the six costs in this ticket.
+
+The full list of checks, with before and after pictures, is in [comment 85303|https://shopview.atlassian.net/browse/SV-8736?focusedCommentId=85303].
+
+h3. Why this is passed now
+
+I sent it back earlier because of the half-cent case in comment 85304. That problem was in the Purchase Orders list before this change, so it is handled in its own ticket. Milos agreed in [comment 85318|https://shopview.atlassian.net/browse/SV-8736?focusedCommentId=85318]:
+{quote}am ok with this plan.{quote}
+
+h3. Follow-up tickets
+
+||Ticket||What it is about||
+|[SV-15362|https://shopview.atlassian.net/browse/SV-15362]|The Purchase Orders list can be 1 cent too low when a part's total lands on exactly half a cent|
+|[SV-15359|https://shopview.atlassian.net/browse/SV-15359]|The PDF of a purchase order prints an Order Total that is a few cents off the parts listed above it|
+
+Until SV-15362 is fixed, the receive screen and the list can still differ by 1 cent in the half-cent case.
+
+Not checked: the amount sent to QuickBooks. QuickBooks is not connected on this QA site.
+
+QA site build v26.52.3-805b7af, 30 December 2026.
