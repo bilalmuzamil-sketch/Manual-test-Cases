@@ -538,3 +538,11 @@ Recall: customer supplied, removed part comes back → SV-15278, 15277, 15293, 1
 - One-off: "Just one battery." made a second part named "Rating" (83276; "Battery, matching installed type and rating" cut in two). To repeat.
 
 Next (round 34): parts cut in two at "and" or a comma ("matching installed type and rating"), names of new parts after a change; hand-typed part number kept after a change; approve mark after a change by message; the optional part ticked by hand kept after a change. Prefixes used up to iq_; next ir_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 34 (30 December 2026; app v26.52.5-e27884c, ShopCoach develop af3b06e)
+Recall: part with "and", guessed engine → SV-15157, SV-15318, SV-15092.
+- **Filed SV-15326 (LLM, new kind):** the engine written in the chat is not taken as the answer to "Guessed: DD15": 10 of 10 ("It is a Cummins X15.", "It has a DD13." ...; 83328, 83332, 83336 to 83339, 83342, 83345 and iw_f, iw_h in ta133). Works with "No, it's a DD13." and "..., not a DD15." (83343, 83344), but the label keeps the old guess. Other guesses (horn, brakes, tires, transmission) are understood 5 of 5. Cause for the developer, not in the ticket: the step that sorts messages gets the open plan and the last answer, but not the open guesses.
+- **SV-15157 (Mudassir's), comment 85280:** ring and pinion cut in "Ring" and "Pinion gear set" 4 of 4, hub and bearing 3 of 3, yoke and shaft 1 of 1 (83306, 83311, 83312, 83317 to 83320, 83325). Fine: rack and pinion, piston and liner, strut and spring, fuel tank strap and bracket.
+- Right: "only one" 8 of 8 with the right part and quantity (83294 to 83302); unticked draft stays unticked after other messages and Add (83331 to 83333); own part number kept (83328).
+
+Next (round 35): other plain facts from the advisor after a plan: mileage, "the truck is a 2016", "it is a day cab", "the bolts are rusted", "it was hit by a deer", tandem or single axle, trailer length; facts sent before any job ("It is a Cummins X15." first, then the job). Prefixes used up to iw_; next ix_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.

@@ -48,3 +48,4 @@
 | 2026-12-29 | ShopCoach: I marked "axle 3 after axle 1 is refused" as known, but no ticket showed that plain case | When a finding belongs to an open ticket, check that the ticket shows the everyday case; if not, add it as a comment with a picture |
 | 2026-12-29 | ShopCoach: a "one-off" (glow plugs on the wrong engine) from an early round was a repeatable bug; I had only tried it on trucks where it usually asks | Before writing "one-off", repeat it on another kind of unit (gasoline, trailer, electric) |
 | 2026-12-29 | ShopCoach: in a long chat every reply read well, but the plan had quietly brought back the customer's own part | After a long chat compare the plan (parts, hours, ticks) with everything the advisor said, not only the replies |
+| 2026-12-30 | ShopCoach: "It is a Cummins X15." changed nothing for a whole round before I read the reply; the plan data alone looked fine | When a message changes nothing, always read the reply: a refusal hides there |
