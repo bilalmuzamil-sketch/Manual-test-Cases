@@ -563,3 +563,10 @@ Recall: condition before the job, customer's own part → SV-15326, SV-15325, SV
 - "Replace the starter, but wait, don't build it yet.", then "OK, go ahead." is refused (83467). One try, nothing wrong is planned, not filed.
 
 Next (round 37): screen flows not yet covered on this version: two browser tabs on the same work order (change in one, Add in the other), Add while a reply is still running, line deleted on the work order after Add and then asked again, work order moved to Complete or invoiced with an open plan, another user opening the same chat. Prefixes used up to kb_; next kc_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 37 (30 December 2026; app v26.52.5-e27884c, ShopCoach develop af3b06e)
+Recall: two tabs, lost Add, completed order → already passed on 28 December (line 46); repeated here on the new version.
+- No new bug. Right: Add in a tab that is behind ("The plan changed. Review the latest plan and try again.", 83503); Add after the other tab added ("Someone is adding this plan.", 2 lines only, 83504); hours typed on a line removed in the other tab ("Line 1 was removed from the plan.", 83505); message still running, Add not clickable (83506); answer to Add lost, one line only (83503); double click on Add, one request (83505); reload during a reply (83506); order completed with an open plan: "Lines can't be added to a complete work order." (83508), a completed order can't be reopened by status.
+- Noted, not filed: on a work order that is Complete with no lines at all, opening the chat by its link shows the New Line window on top of the chat (83508). Nobody completes an empty order.
+
+Next (round 38): Story and "AI Analyze" on lines that came from a plan (parts, hours, two lines) on this version; ShopCoach lines on the printed estimate, the invoice and the portal; canned line with the same name as a planned job; inspection findings as a source. Prefixes used up to kc_; next kd_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
