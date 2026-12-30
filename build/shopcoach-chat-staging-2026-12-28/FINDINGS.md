@@ -609,3 +609,12 @@ Recall: hour service, 500 hour, meter hours → nothing saved, nothing in Jira.
 - Trailer, bus, liftgate and forklift chats: right (83639, 83641, 83642); "Only the front axle." asks which job (83643). One part name was cut at the comma into a second ticked part, "8 x Load rating to match existing fitment" (83643) = SV-15157 kind, noted.
 
 Next (round 43): other numbers with a unit that aren't labor: miles ("60,000 mile service", "5 year coolant"), days ("30 day inspection", "90 day PM"), minutes ("30 minute regen"), voltages, tons, "2 stage", "4 hour minimum"; customer without tax and no-charge line; portal copy. Prefixes used up to kq_; next kr_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
+
+## Round 43 (30 December 2026; app v26.52.5-16c3ca9, ShopCoach develop af3b06e)
+Recall: numbers that aren't labor → SV-15203 (counts), SV-15330 (hours).
+- **SV-15330 extended:** also as a second message, "Also forklift 500 hour service." = 500 h (83700).
+- Right: 60,000 mile service, 90 day inspection, 5 year coolant, 2 stage, 25 ton, 24 volt, "30 minute regen" 0.5 h and "45 minute road test" 0.75 h (83684 to 83691); engine and model numbers 6.7 Powerstroke, C15, 7.3, Cat 3406, 13 speed, 3500 psi, ISX15 (83692 to 83699); forklift, excavator, reefer unit, generator, tractor words (83701 to 83704, 83706, 83707); "load bank test 2 hours" 2 h.
+- "3 point hitch arms" plans 3 arms (83705) = SV-15203 kind, noted.
+- A customer without tax, a no-charge line and the portal copy are not run separately: round 38 showed that a ShopCoach line is stored the same as a hand-made one in every field, and these screens read only that.
+
+Next (round 44): same trades, longer and rougher wording from a phone (voice typing: "five hundred hour service", "one and a half hours", "two fifty hour PM"), numbers written as words for hours, quantities and sides. Prefixes used up to kt_; next ku_. Stop hunting at 04:55 UTC 30 Dec, then verify fixes.
