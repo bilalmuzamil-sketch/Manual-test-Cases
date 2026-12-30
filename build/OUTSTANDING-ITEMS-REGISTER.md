@@ -1686,9 +1686,7 @@ Board 2 TESTING QA (Bug/Story Defect, no accounting/QAcomplete): SV-12405 (ours,
 ## Verify-fixes pass, 30 Dec 2026 (raised 05:55 UTC)
 | Missing | Who owes it | What it blocks | Since |
 |---|---|---|---|
-| Yes/no: file a ticket for the squeezed search row (long part description hides unit and vehicle; Staging and Production) | QA lead | Not reported to a developer | 30 Dec 2026 |
-| Yes/no: file or add to SV-15300: the Lines tab keeps "Deleted user" on a shared line until it is edited (QA site sv13755; other sites not checked) | QA lead | Not reported to a developer | 30 Dec 2026 |
 | SV-15130 status: passed, left at In Progress because pull request #5336 is in Code Review | Nikola Mitrovic | Moving it to QA Complete | 30 Dec 2026 |
 | SV-15096, 15105, 15106, 15043 leave Code Review | Joe Lynch, Snezana Nikolic | Re-tests | 30 Dec 2026 |
 | Does the price-hiding decision also cover job names such as "Charge 4 batteries" (SV-15226)? | Joe Lynch | Keeping or closing SV-15226 | 30 Dec 2026 |
-- **30 Dec 2026, ShopCoach live re-run:** CLEARED: sign-in given; all 52 open tickets tried again, all still happen, SV-15269 rewritten. Waiting on: Joe (SV-15226 comment 85289; SV-15096/15105/15106 out of Code Review), Milos/Chris (SV-15190, 15195, 15225, 15269), Snezana (SV-15043), Nikola (SV-15130 status), QA lead yes/no on two unfiled findings (search row with a long part description; "Deleted user" on a shared line).
+- **30 Dec 2026, ShopCoach live re-run:** CLEARED: sign-in given; all 52 open tickets tried again, all still happen, SV-15269 rewritten. Waiting on: Joe (SV-15226 comment 85289; SV-15096/15105/15106 out of Code Review), Milos/Chris (SV-15190, 15195, 15225, 15269), Snezana (SV-15043), Nikola (SV-15130 status). The two unfiled findings are now filed: SV-15346 and SV-15347.

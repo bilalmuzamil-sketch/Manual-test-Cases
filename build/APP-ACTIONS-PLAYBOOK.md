@@ -6964,3 +6964,10 @@ Never copy the private code into this public repository.
 - **Top search box:** Ctrl+K, results are `.q-dialog [role=option]`, highlighted text is `mark`.
 - **Jira:** QA Assignee (`customfield_10385`) is a LIST: `[{"accountId": "..."}]`; one wrong field makes the whole update fail, the label too. From Open: Ready to Fix > In Progress > Code Review > Ready for QA > TESTING QA > QA Complete > Ready for Production > Done.
 - **Boxing a pale badge or chip:** pass `{'ink':False}` for that mark and crop inside the list or window, not across the lines behind it.
+
+### §CI — Test technicians on a shared line, and deleting one (proven on Production 30 Dec 2026)
+- Customer by API: `POST /api/customers/create {name}` → `company_id` (`/api/companies/create` does not exist).
+- Technician: `POST /api/iam/create` (example.com address), then `POST /api/staff/{staff_id}/change` with `technician:true, clockable:true`. Compare the role with its template first.
+- Two technicians on a line on screen: New Line → `select_line_canned_line` type a title, Tab → `select_line_roster_add_technician` type the name, pick, repeat → `button_save_close`.
+- Delete: Staff → `page_search_toggle` → pencil `staff_edit_button` → `button_delete_staff` + confirm. A technician with clocked or finished work can't be deleted.
+- The Lines tab writes "Deleted user" only when the line has more than one labor row; alone it says "Unassigned". Scripts: build/verify-fixes-2026-12-30/follow-ups/.

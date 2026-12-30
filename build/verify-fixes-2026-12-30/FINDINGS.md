@@ -15,3 +15,9 @@ Orders S13755-21594..21603 (A to J). Case 1: A, F. Case 2: B, G. Shared: C edite
 E and H first showed under Unassigned: my set-up, not a bug. I had created them by API with only `assigned_techs`; the New Line window also sends the line's main technician. Repeated on screen (I, J): right.
 Annotation check: 4 marks, 4 crops viewed.
 **Side point, not filed, ask the QA lead:** after deleting one of two technicians, the Lines tab still shows "Deleted user" above the remaining one until the line is edited (3 of 3: C, E, I); Edit Line and the report are right. QA site only, not checked on Staging or Production. Same family as SV-15300 (Open).
+
+## Follow-up tickets filed (30 December 2026, after the QA lead's yes; scripts and pictures in follow-ups/)
+- **SV-15346** (Nikola Mitrovic, epic SV-12778): "Deleted user" stays on a shared line. Production v26.52.5-725af6b, Trucks Hill 2: S2-2322 lines 1 and 2, S2-2323 line 1 (added on screen, deleted on screen) = 3 of 3; line 3 with only the deleted technician = "Unassigned". Edit Line on Production also still lists "Deleted user" (that part is SV-15130, fixed on its QA site). Source: Technician Production PRD v47 S4-E5a. SV-3883 (2025) had accepted the label; said so in the ticket.
+- **SV-15347** (Nikola Milosevic, epic SV-9160, which is Done): a long part description hides unit and vehicle in the search row. Descriptions of 16, 43, 58 and 95 characters on S2-2323. Source: Global Search PRD v17 section 4.
+- Technician role on Production compared with its template first: Save stayed grey. Test staff ZZAUTOTEST Stay/Gone/Goner 80174 (example.com addresses); Gone and Goner deleted.
+- Annotation check: 5 marks, 5 crops made, 5 crops and both pictures viewed, all clean.
