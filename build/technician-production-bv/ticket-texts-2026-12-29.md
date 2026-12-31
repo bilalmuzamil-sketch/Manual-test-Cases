@@ -160,6 +160,8 @@ Seen on the QA site, version v26.52.5-472a6b0, and compared with the requirement
 **Source:** *"If the export covers more than 4,000 work orders (S9-N4), an error toast shows "This report covers more than 4,000 work orders. Pick a shorter date range or fewer locations." and fades after 5 seconds. This message wins over "Empty export" (S8-N1) and the row limits (S8-N2, S8-N3)."*
 **Tests:** C10008826, C10008827. In C10008828 the downloads are greyed out, so no message shows at all.
 
+> **WITHDRAWN 31 Dec 2026: do not file Text 9.** Requirements version 49 (S4-E5): a declined line is not finished work, so the delete is right. Texts 5 to 8 and 10: the tester session reports them fixed and passed on 30 Dec (SV-15335, SV-15337 to SV-15340).
+
 ## Text 9: a technician on a declined line of a finished work order can be deleted
 **Title:** Staff - Technician on a Declined Line of a Complete or Invoiced Work Order Can Be Deleted
 
