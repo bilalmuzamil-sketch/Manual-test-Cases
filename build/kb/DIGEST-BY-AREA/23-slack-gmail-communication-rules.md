@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** Rules 98, 99, 103, 134, 141, 151, 161 · build/testing-tools/plain_check.py · build/skills/07-PO-QUESTIONS.md
 
-## Facts (12)
+## Facts (13)
 
+- Chris answered five hours before I saw it: a direct chat is watched whole, not only the thread; four new tests of requirements version 50 · What went wrong: Chris wrote "All answered brother." at 13:44 UTC in the chat itself; watch_tickets.py looked only into the thread, and it also never counted a FIRST reply (a value that was not there at the start was ignored). (L1053 · 2026-12-31)
 - Chris Ward's question page for Technician Production, and how to add a question and tell him · Look at Production first (Rule 146), write the question with ArtifactData set, read it back, then the Slack message in his DM with slack_as_him.py send U0ATN28NV71, with the link and HOW MANY questions wait. (L0991 · 2026-12-27)
 - Stretching fixed pauses can hide a pop-up message; a window that opens by itself must be waited for, not checked once (L0923 · 2026-12-18)
 - Slack: give the exact message permalink (Rule 141 amendment); read the thread before saying a message is or is not there · Permalink of a reply = /archives/<C>/p<ts without dot>?thread_ts=<parent ts>&cid=<C>. (L0863 · 2026-12-15)

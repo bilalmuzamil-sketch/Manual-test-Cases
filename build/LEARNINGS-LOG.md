@@ -777,6 +777,15 @@
 - **New general wording must be tried with OTHER values than the example** (`ST_OWN=1` in the Ship To engine): five of 93 proposals were wrong (a nine-digit code, a wrong-shape code, addresses Google must know). Look for tests whose point is the value itself before proposing.
 - In search words: new PRD version found in commits, declined line delete technician, delete staff member with only shop time, set-up sentence ignored by script, false fault missing clock record, example value general wording proof.
 
+## L1053 — 2026-12-31 — Chris answered five hours before I saw it: a direct chat is watched whole, not only the thread; four new tests of requirements version 50
+**Tags:** #slack #watching #chris #run-90 #new-shop #date-panel
+- **What went wrong:** Chris wrote "All answered brother." at 13:44 UTC in the chat itself; `watch_tickets.py` looked only into the thread, and it also never counted a FIRST reply (a value that was not there at the start was ignored). Both mended: with a direct chat (channel starts with D) every message after the given time counts, and when somebody already wrote after it the tool says so at once. **Give the time of the newest message you know.**
+- **"All answered" can be anywhere:** the question sheet, the question page, a comment in the ticket and the requirement page itself. Look into all four: here the ticket comment (SV-15412: fix stays, comes with the second release) and version 50 of the requirements (version message names the changed rules).
+- **What changed between two versions of the requirements in one minute:** `getConfluenceContent` (detail full, markdown) saves itself as a file; take the text out of each saved file (`snapshotToken` = version) and `diff`. Versions 38, 47, 49, 50 are there.
+- **A test in a brand-new shop:** `SW=14 final/lane.sh … tests/130-sw-make.spec.ts` (two minutes: shop, location, department, Time Clock), `131-sw-data` for its records (14 = Clock In in the top bar, 15 = one record open for 25.5 hours), `132-sw-run` runs the test. Next free shop number: 16.
+- **One date and Apply** (S5-R2a, S11-N3): own steps `oneDay` / `oneDayLine` in `e2e/special3.ts`.
+- In search words: Chris answered in the chat not in the thread, watcher missed the reply, requirement version compare, one date picked Apply shows that day, future range open clock card off.
+
 ## L1052 — 2026-12-31 — Which tests did another session change since a moment? One tool, 12 seconds; the list calls of the test system
 **Tags:** #tms #changed-tests #baseline #run-90 #compare #quickbooks #sign-in
 - `technician-production-run/baseline_words.py save | compare`: copy of the words of every test of the run, then what changed (old and new line), what is only a "Last checked" line, what is new in the run, in the sections or anywhere. Proved with deliberate changes. For another feature: change the run number.

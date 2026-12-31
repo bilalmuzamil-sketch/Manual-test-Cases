@@ -1,0 +1,15 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.53.1-e1be285, 31 Dec 2026, 19:17 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: One date picked and applied on My Timesheets shows only that day. → Passed
+- Step 1: The profile menu opens. Seen: the menu is open. → Verified (Screenshot 1)
+- Step 2: My Timesheets opens. Seen: the page reads "Timesheets for TP-S11-44fb Ana Date Range: To". → Verified (Screenshot 2)
+- Step 3: The Date Range panel opens. Seen: the panel with calendar and ready ranges is open. → Verified (Screenshot 3)
+- Step 4: WO Hours on the card and in the Totals row read 0.75. Seen: Clocked Hours: WO Hours 0.75 · Completed Hours: Tech Time 2.00, Estimated Time 2.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 0.75, Internal 0.00, Total 0.75. → Verified (Screenshot 4)
+- Step 4: Estimated Time under Completed Hours on the card reads 2.00. Seen: Completed Hours: Estimated Time 2.00. → Verified (Screenshot 4)
+- Step 5: The Date Range panel opens. Seen: the panel with calendar and ready ranges is open. → Verified (Screenshot 5)
+- Step 6: Only yesterday is picked. Seen: blue in the calendar: 30; the panel reads "Dec 30, 2026 Dece" and "Range: 1 day ". → Verified (Screenshot 6)
+- Step 6: Nothing changes behind the panel yet: WO Hours on the card and in the Totals row still read 0.75. Seen: Date Range: Today; WO Hours on the card 0.75, in the Totals row 0.75. → Verified (Screenshot 6)
+- Step 7: The Date Range chip shows yesterday's date only, not a range of days. Seen: Date Range: Dec 30, 2026. → Verified (Screenshot 7)
+- Step 7: Only the clock-in of 1.50 hours is listed. Seen: Dec 30 2026TP-S11-44fb AnaS13755-22380TP-S11-44fb Line 112:01 AM01:31 AM1.501.500.00 N/AManual entry by TP Stand Admin. → Verified (Screenshot 7)
+- Step 7: WO Hours on the card and in the Totals row read 1.50. Seen: Clocked Hours: WO Hours 1.50 · Completed Hours: Tech Time 0.00, Estimated Time 0.00 · Invoiced Hours: Tech Time 0.00, Estimated Time 0.00 · Totals row: WO 1.50, Internal 0.00, Total 1.50. → Verified (Screenshot 7)
+- Step 7: Estimated Time under Completed Hours on the card reads 0.00: the line was completed today, not yesterday. Seen: Completed Hours: Estimated Time 0.00. → Verified (Screenshot 7)
+- The records of this run carry the letter "fb" after the number in their names (every run makes its own records). They are at the location "TP Main", work order S13755-22380.

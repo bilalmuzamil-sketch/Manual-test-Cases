@@ -1,9 +1,136 @@
 [
 {
+"id": "10008884",
+"item": "879498",
+"title": "With the summary card off, a future date range leaves out a running clock",
+"section": "01",
+"area": "Story 0: Turn the report and the card on or off for a shop",
+"refs": "SV-14146, S0-R3, S11-E1b",
+"pre": [
+"Sign in as the administrator of a second organization, made as below; its role Admin has 'Page Access → Reports' and 'Work orders → View mode → Full View'.",
+"Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name \"TP-S0-14 Organization\" and Work Order Start Number 1, then click Register.",
+"Log out of ShopView first (click your initials at the top right, then Logout); while you are signed in as Admin the invitation only opens the Work Orders page. Then open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.",
+"Make its first location: click New Location, fill Name \"TP-S0-14 Location\", Shop Id \"T1\", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.",
+"Make a department in it (Settings → Departments → New Department): a new organization has none.",
+"In Settings → Staff, on your own row, click \"0 Department\", pick that department in Select Department, click \"Enroll\" and close the window.",
+"On the same row click the pencil icon, choose \"TP-S0-14 Location\" in Location, turn Time Clock on and click \"Save & Close\". ShopView then signs you out: sign in again as the same administrator. My Timesheets is now in your profile menu.",
+"Nobody has turned on the My Timesheets summary card for this organization. A new organization starts with it off.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+"Have a customer named \"TP-S0-14 Customer\" and a work order for it with one approved line, \"TP-S0-14 Line 1\".",
+"You clocked into \"TP-S0-14 Line 1\" with Clock In in the top bar about 30 minutes ago and have not clocked out. You have no other clock records."
+],
+"steps": [
+"Click your initials at the top right.",
+"Click My Timesheets.",
+"Click the Date Range chip.",
+"Click \"Today\".",
+"Click the Date Range chip.",
+"In the calendar, click tomorrow's date. Use the arrow beside the month first if tomorrow is in the next month.",
+"Click the date one week after tomorrow. Use the arrow beside the month first if it is in the next month.",
+"Click \"Apply\"."
+],
+"exp": {
+"1": [
+"The profile menu opens."
+],
+"2": [
+"My Timesheets opens.",
+"There is no card with \"Clocked Hours\", \"Completed Hours\" and \"Invoiced Hours\" above the table."
+],
+"3": [
+"The Date Range panel opens."
+],
+"4": [
+"The clock-in on \"TP-S0-14 Line 1\" that is still running is listed."
+],
+"5": [
+"The Date Range panel opens."
+],
+"6": [
+"The start date is set."
+],
+"7": [
+"The end date is set."
+],
+"8": [
+"The clock-in that is still open is not listed.",
+"Its hours are not counted anywhere: WO Hours and Total Hours in the Totals row read 0 or 0.00 (no negative number), or there is no Totals row because the table is empty."
+]
+},
+"pics": [],
+"site": "hold",
+"why_staging": "Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December"
+},
+{
+"id": "10008885",
+"item": "879499",
+"title": "With the summary card off, a future range leaves out a clock open over 24 hours",
+"section": "01",
+"area": "Story 0: Turn the report and the card on or off for a shop",
+"refs": "SV-14146, S0-R3, S11-E1, S11-E1b",
+"pre": [
+"Sign in as the administrator of a second organization, made as below; its role Admin has 'Page Access → Reports' and 'Work orders → View mode → Full View'.",
+"Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name \"TP-S0-15 Organization\" and Work Order Start Number 1, then click Register.",
+"Log out of ShopView first (click your initials at the top right, then Logout); while you are signed in as Admin the invitation only opens the Work Orders page. Then open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.",
+"Make its first location: click New Location, fill Name \"TP-S0-15 Location\", Shop Id \"T1\", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.",
+"Make a department in it (Settings → Departments → New Department): a new organization has none.",
+"In Settings → Staff, on your own row, click \"0 Department\", pick that department in Select Department, click \"Enroll\" and close the window.",
+"On the same row click the pencil icon, choose \"TP-S0-15 Location\" in Location, turn Time Clock on and click \"Save & Close\". ShopView then signs you out: sign in again as the same administrator. My Timesheets is now in your profile menu.",
+"Nobody has turned on the My Timesheets summary card for this organization. A new organization starts with it off.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+"Have a customer named \"TP-S0-15 Customer\" and a work order for it with one approved line, \"TP-S0-15 Line 1\".",
+"You clocked into \"TP-S0-15 Line 1\" yesterday, more than 24 hours ago, and have not clocked out. You can add it in Reports → Timesheet Activities → New: Start more than 24 hours ago, End empty. You have no other clock records."
+],
+"steps": [
+"Click your initials at the top right.",
+"Click My Timesheets.",
+"Click the Date Range chip.",
+"Click \"Today\".",
+"Click the Date Range chip.",
+"In the calendar, click tomorrow's date. Use the arrow beside the month first if tomorrow is in the next month.",
+"Click the date one week after tomorrow. Use the arrow beside the month first if it is in the next month.",
+"Click \"Apply\"."
+],
+"exp": {
+"1": [
+"The profile menu opens."
+],
+"2": [
+"My Timesheets opens.",
+"There is no card with \"Clocked Hours\", \"Completed Hours\" and \"Invoiced Hours\" above the table."
+],
+"3": [
+"The Date Range panel opens."
+],
+"4": [
+"The clock-in on \"TP-S0-15 Line 1\" that is still open is listed.",
+"It has no \"Forgotten\" tag."
+],
+"5": [
+"The Date Range panel opens."
+],
+"6": [
+"The start date is set."
+],
+"7": [
+"The end date is set."
+],
+"8": [
+"The clock-in that is still open is not listed.",
+"Its hours are not counted anywhere: WO Hours and Total Hours in the Totals row read 0 or 0.00 (no negative number), or there is no Totals row because the table is empty."
+]
+},
+"pics": [],
+"site": "hold",
+"why_staging": "Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December"
+},
+{
 "id": "10006197",
 "item": "587356",
 "title": "Technician Production is third in the Performance group",
-"section": "01",
+"section": "02",
 "area": "Story 1: Find the report",
 "refs": "SV-13754, S1-R1, NO-OTHER",
 "pre": [
@@ -31,7 +158,7 @@
 "id": "10006198",
 "item": "587357",
 "title": "Performance keeps the same order without Internal Work Orders",
-"section": "01",
+"section": "02",
 "area": "Story 1: Find the report",
 "refs": "SV-13754, S1-R1",
 "pre": [
@@ -63,7 +190,7 @@
 "id": "10006199",
 "item": "587358",
 "title": "The phone menu lists the Performance reports in the same order",
-"section": "01",
+"section": "02",
 "area": "Story 1: Find the report",
 "refs": "SV-13754, S1-R1",
 "pre": [
@@ -95,7 +222,7 @@
 "id": "10006200",
 "item": "587359",
 "title": "Technician Production has its own briefcase-with-clock icon",
-"section": "01",
+"section": "02",
 "area": "Story 1: Find the report",
 "refs": "SV-13754, S1-R2",
 "pre": [
@@ -120,7 +247,7 @@
 "id": "10006201",
 "item": "587360",
 "title": "Selecting Technician Production opens the report with its title",
-"section": "01",
+"section": "02",
 "area": "Story 1: Find the report",
 "refs": "SV-13754, S1-R3",
 "pre": [
@@ -150,7 +277,7 @@
 "id": "10006202",
 "item": "587361",
 "title": "The browser tab reads Technician Production - Report | ShopView",
-"section": "01",
+"section": "02",
 "area": "Story 1: Find the report",
 "refs": "SV-13754, S1-R4",
 "pre": [
@@ -178,7 +305,7 @@
 "id": "10006203",
 "item": "587362",
 "title": "Hovering the info icon beside the title explains the report",
-"section": "01",
+"section": "02",
 "area": "Story 1: Find the report",
 "refs": "SV-13754, S1-R5",
 "pre": [
@@ -212,7 +339,7 @@
 "id": "10006204",
 "item": "587363",
 "title": "Without Reports page access the report cannot be reached",
-"section": "01",
+"section": "02",
 "area": "Story 1: Find the report",
 "refs": "SV-13754, S1-N1, KD-PERM",
 "pre": [
@@ -245,7 +372,7 @@
 "id": "10006205",
 "item": "587364",
 "title": "A new shop does not have the report until ShopView turns it on",
-"section": "01",
+"section": "02",
 "area": "Story 1: Find the report",
 "refs": "SV-13754, S0-R1, S0-R2",
 "pre": [
@@ -277,7 +404,7 @@
 "id": "10006206",
 "item": "587365",
 "title": "The report opens on Completed with its default filters the first time",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, SV-13756, S2-R1, S3-R1",
 "pre": [
@@ -310,7 +437,7 @@
 "id": "10006207",
 "item": "587366",
 "title": "Each credited technician gets one row with a bold name",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, S2-R2",
 "pre": [
@@ -346,7 +473,7 @@
 "id": "10006208",
 "item": "587367",
 "title": "A technician with no counted line has no row",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, S2-N1",
 "pre": [
@@ -381,7 +508,7 @@
 "id": "10006209",
 "item": "587368",
 "title": "A line nobody clocked or was assigned to goes on the Unassigned row",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, SV-13757, S2-R3, S2-R6, S4-R3, KD-UNASSIGNED",
 "pre": [
@@ -419,7 +546,7 @@
 "id": "10006210",
 "item": "587369",
 "title": "Unassigned stays first whatever the sort",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, SV-13760, S2-R3, S7-R15",
 "pre": [
@@ -472,7 +599,7 @@
 "id": "10006211",
 "item": "587370",
 "title": "Work of every deleted technician merges onto one Deleted technician row",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, S2-R4",
 "pre": [
@@ -527,7 +654,7 @@
 "id": "10006212",
 "item": "587371",
 "title": "Deleted technician sits right after Unassigned with a bold name",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, SV-13760, S2-R5, S2-R6, S7-R15",
 "pre": [
@@ -587,7 +714,7 @@
 "id": "10006213",
 "item": "587372",
 "title": "A deactivated technician keeps their own name on the report",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, S2-R7, KD-DEACT",
 "pre": [
@@ -622,7 +749,7 @@
 "id": "10006214",
 "item": "587373",
 "title": "A technician row shows hours, delta, ELR, jobs and money correctly",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, S2-R8, COL-HRS, COL-CLK, COL-LD, COL-ELR, COL-JOBS, COL-LAB, COL-PARTS, COL-SUB",
 "pre": [
@@ -669,7 +796,7 @@
 "id": "10006215",
 "item": "587374",
 "title": "Labor Delta is red below zero and plain at zero",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-12778, COL-LD",
 "pre": [
@@ -706,7 +833,7 @@
 "id": "10006216",
 "item": "587375",
 "title": "Hours show two decimals with no thousands separator",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-12778, COL-HRS, COL-LAB, COL-SUB",
 "pre": [
@@ -740,7 +867,7 @@
 "id": "10006217",
 "item": "587376",
 "title": "Negative labor and ELR show in brackets with a minus sign",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-12778, COL-LAB, COL-ELR, COL-SUB",
 "pre": [
@@ -775,7 +902,7 @@
 "id": "10006218",
 "item": "587377",
 "title": "The Totals row is bold and adds up the shown technicians",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, S2-R9, S2-R10, SC-1",
 "pre": [
@@ -835,7 +962,7 @@
 "id": "10006219",
 "item": "587378",
 "title": "Totals ELR divides total labor by total clocked hours",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, S2-R11",
 "pre": [
@@ -893,7 +1020,7 @@
 "id": "10006220",
 "item": "587379",
 "title": "Totals ELR shows a dash when nobody clocked any time",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, S2-R11, T-DASH",
 "pre": [
@@ -944,7 +1071,7 @@
 "id": "10006221",
 "item": "587380",
 "title": "Totals Jobs counts a work order shared by two technicians once",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, S2-R12, COL-JOBS",
 "pre": [
@@ -1010,7 +1137,7 @@
 "id": "10006223",
 "item": "587381",
 "title": "With nothing counted there are no rows and no Totals row",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, SV-13762, S2-N2, S9-R1",
 "pre": [
@@ -1061,7 +1188,7 @@
 "id": "10006224",
 "item": "587382",
 "title": "A technician with only unclocked lines shows a dash in ELR",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, S2-E1, T-DASH",
 "pre": [
@@ -1095,7 +1222,7 @@
 "id": "10008061",
 "item": "742100",
 "title": "Negative parts are taken off the Totals row",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, SV-13757, S4-R18, S2-R10, COL-ELR, S6-R11",
 "pre": [
@@ -1160,7 +1287,7 @@
 "id": "10006222",
 "item": "771768",
 "title": "A year of work at one location loads within 5 seconds",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, S2-R13",
 "pre": [
@@ -1198,7 +1325,7 @@
 "id": "10008579",
 "item": "787078",
 "title": "Jobs counts a work order once even when it has two lines",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, COL-JOBS",
 "pre": [
@@ -1245,7 +1372,7 @@
 "id": "10008580",
 "item": "787079",
 "title": "Labor, parts and rates show without See Financial Data",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, KD-PERM, COL-LAB, COL-PARTS, COL-ELR",
 "pre": [
@@ -1296,7 +1423,7 @@
 "id": "10008581",
 "item": "787080",
 "title": "Clocked Hrs of 1,000 or more show no thousands separator",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, COL-CLK",
 "pre": [
@@ -1334,7 +1461,7 @@
 "id": "10008582",
 "item": "787081",
 "title": "Opened again from the menu, every filter is back on its default",
-"section": "02",
+"section": "03",
 "area": "Story 2: Report at a glance",
 "refs": "SV-13755, SV-13760, S2-R1, S7-R22",
 "pre": [
@@ -1442,7 +1569,7 @@
 "id": "10006225",
 "item": "587383",
 "title": "The Invoiced and Completed tabs sit at the left of the filter row",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, SV-13758, S3-R1, S5-R1",
 "pre": [
@@ -1473,7 +1600,7 @@
 "id": "10006226",
 "item": "587384",
 "title": "The tab labels are not in capitals and the active one is blue, underlined",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-R2",
 "pre": [
@@ -1511,7 +1638,7 @@
 "id": "10006227",
 "item": "587385",
 "title": "Invoiced counts only Invoiced or Paid work orders",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-R3, S3-N4",
 "pre": [
@@ -1565,7 +1692,7 @@
 "id": "10006228",
 "item": "587386",
 "title": "Completed counts a Complete line on its completion date, invoiced or not",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-R4, S3-N4",
 "pre": [
@@ -1610,7 +1737,7 @@
 "id": "10006229",
 "item": "587387",
 "title": "Completed counts lines never marked Complete on the invoice date",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-R5",
 "pre": [
@@ -1669,7 +1796,7 @@
 "id": "10006230",
 "item": "587388",
 "title": "A Complete line invoiced later counts once, on its completion date",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-R3, S3-R6, S3-E1",
 "pre": [
@@ -1745,7 +1872,7 @@
 "id": "10006231",
 "item": "587389",
 "title": "Money headers read Invoiced or Earned while hours and Subtotal stay",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-R7, S3-R8, OOS-HRSNAME",
 "pre": [
@@ -1781,7 +1908,7 @@
 "id": "10006232",
 "item": "587390",
 "title": "A shared link opens on the tab it was copied from",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-R9",
 "pre": [
@@ -1825,7 +1952,7 @@
 "id": "10006233",
 "item": "587391",
 "title": "A tab in the link wins over the tab this browser remembers",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-R9, S3-R9a",
 "pre": [
@@ -1885,7 +2012,7 @@
 "id": "10006234",
 "item": "587392",
 "title": "A link with filters but no tab opens on Completed and is remembered",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-R9, S3-R9a, KD-TABREMEMBER",
 "pre": [
@@ -1945,7 +2072,7 @@
 "id": "10006235",
 "item": "587393",
 "title": "Switching tabs is remembered in this browser at once",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, SV-13760, S3-R9a, S7-R22",
 "pre": [
@@ -1989,7 +2116,7 @@
 "id": "10006236",
 "item": "587394",
 "title": "A credit memo does not change the report on either tab",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-R10",
 "pre": [
@@ -2029,7 +2156,7 @@
 "id": "10006238",
 "item": "587395",
 "title": "A work order whose only invoice was reversed is not on Invoiced",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-R12, S3-N3",
 "pre": [
@@ -2072,7 +2199,7 @@
 "id": "10006239",
 "item": "587396",
 "title": "A declined line never counts, even when it was clocked",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-N1",
 "pre": [
@@ -2115,7 +2242,7 @@
 "id": "10006240",
 "item": "587397",
 "title": "A part sale never counts on either tab",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-N2",
 "pre": [
@@ -2174,7 +2301,7 @@
 "id": "10006241",
 "item": "587398",
 "title": "An unfinished line on an open work order is not on Completed",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-N3",
 "pre": [
@@ -2207,7 +2334,7 @@
 "id": "10006242",
 "item": "587399",
 "title": "An internal work order never counts on either tab",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-N6",
 "pre": [
@@ -2242,7 +2369,7 @@
 "id": "10006243",
 "item": "587400",
 "title": "A no-charge work order never counts on either tab",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-N6",
 "pre": [
@@ -2277,7 +2404,7 @@
 "id": "10008583",
 "item": "787082",
 "title": "A work order reversed and invoiced again counts only the new invoice",
-"section": "03",
+"section": "04",
 "area": "Story 3: Invoiced and Completed tabs",
 "refs": "SV-13756, S3-R11, S3-R12, S3-R6",
 "pre": [
@@ -2321,7 +2448,7 @@
 "id": "10006244",
 "item": "587401",
 "title": "A shared line splits hours, labor and parts by clocked time",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R1, S4-R7, SC-1",
 "pre": [
@@ -2367,7 +2494,7 @@
 "id": "10006245",
 "item": "587402",
 "title": "A line nobody clocked splits evenly between its assigned technicians",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R2, SC-2, T-DASH",
 "pre": [
@@ -2410,7 +2537,7 @@
 "id": "10006246",
 "item": "587403",
 "title": "A line nobody clocked or was assigned to goes to Unassigned",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R3",
 "pre": [
@@ -2448,7 +2575,7 @@
 "id": "10006247",
 "item": "587404",
 "title": "A line clocked for under 36 seconds in all splits evenly, untagged",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R4, T-FLOOR",
 "pre": [
@@ -2490,7 +2617,7 @@
 "id": "10006248",
 "item": "587405",
 "title": "The Hours chip switches between Estimated time and Tech time",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R5, S4-R6",
 "pre": [
@@ -2540,7 +2667,7 @@
 "id": "10006249",
 "item": "587406",
 "title": "Estimated time is read from the line on both tabs",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R5",
 "pre": [
@@ -2578,7 +2705,7 @@
 "id": "10006250",
 "item": "587407",
 "title": "Tech Hrs shows the line's current Tech time after it is changed",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R6",
 "pre": [
@@ -2648,7 +2775,7 @@
 "id": "10006251",
 "item": "587408",
 "title": "A line counts at its work order's location, not where its clock was ended",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R8",
 "pre": [
@@ -2710,7 +2837,7 @@
 "id": "10006252",
 "item": "587409",
 "title": "A labor discount on one line comes off that line only",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R10, SC-3",
 "pre": [
@@ -2754,7 +2881,7 @@
 "id": "10006253",
 "item": "587410",
 "title": "A labor fee on one line is added to that line",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R10",
 "pre": [
@@ -2797,7 +2924,7 @@
 "id": "10006254",
 "item": "587411",
 "title": "A labor fee not tied to a line spreads by labor price",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R11",
 "pre": [
@@ -2858,7 +2985,7 @@
 "id": "10006255",
 "item": "587412",
 "title": "A labor fee spreads evenly when every line has $0.00 labor",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R12",
 "pre": [
@@ -2919,7 +3046,7 @@
 "id": "10006256",
 "item": "587413",
 "title": "A line not yet invoiced earns the labor it would bill now",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R13",
 "pre": [
@@ -2958,7 +3085,7 @@
 "id": "10006257",
 "item": "587414",
 "title": "Invoice fees, shop supplies and adjustments stay out of the report",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R14, OOS-SUPPLIES",
 "pre": [
@@ -2998,7 +3125,7 @@
 "id": "10006259",
 "item": "587415",
 "title": "Parts Earned does not change when the work order is invoiced",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R16, S4-R17",
 "pre": [
@@ -3075,7 +3202,7 @@
 "id": "10006260",
 "item": "587416",
 "title": "Negative parts keep their minus amount",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R18, SC-4",
 "pre": [
@@ -3117,7 +3244,7 @@
 "id": "10006261",
 "item": "587417",
 "title": "A three-way split rounds so the shares add back exactly",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R19",
 "pre": [
@@ -3166,7 +3293,7 @@
 "id": "10006262",
 "item": "587418",
 "title": "Invoiced totals match Sales By Customer for the same day",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R20, REL-SBC",
 "pre": [
@@ -3233,7 +3360,7 @@
 "id": "10006264",
 "item": "587419",
 "title": "A no-charge line counts no hours but keeps its clocked time",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R21, S4-R13",
 "pre": [
@@ -3284,7 +3411,7 @@
 "id": "10006265",
 "item": "587420",
 "title": "Internal shop time is not counted",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-N1, OOS-INTERNAL",
 "pre": [
@@ -3318,7 +3445,7 @@
 "id": "10006266",
 "item": "587421",
 "title": "A clock still running counts 0.00 hours until clock-out",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E1, T-RUNNING",
 "pre": [
@@ -3391,7 +3518,7 @@
 "id": "10006267",
 "item": "587422",
 "title": "A forgotten clock-out counts in full and shows the Forgotten tag",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, SV-13759, S4-E2, S6-R14a",
 "pre": [
@@ -3437,7 +3564,7 @@
 "id": "10006268",
 "item": "587423",
 "title": "A line clocked by one technician but assigned to another goes by the clock",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E3",
 "pre": [
@@ -3476,7 +3603,7 @@
 "id": "10006269",
 "item": "587424",
 "title": "A deleted technician's share of a clocked line goes to Deleted technician",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E4",
 "pre": [
@@ -3539,7 +3666,7 @@
 "id": "10006270",
 "item": "587425",
 "title": "An unclocked line assigned to a deleted technician goes to Deleted technician",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E5b",
 "pre": [
@@ -3600,7 +3727,7 @@
 "id": "10006258",
 "item": "587666",
 "title": "A part discount on one line stays on that line",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R15, S4-R17, S4-E9",
 "pre": [
@@ -3643,7 +3770,7 @@
 "id": "10008056",
 "item": "742101",
 "title": "A part fee on one line stays on that line once it is invoiced",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R15, S4-R17, S4-E9",
 "pre": [
@@ -3720,7 +3847,7 @@
 "id": "10008057",
 "item": "742102",
 "title": "Daily reports can add up to a few cents away from the report for both days",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E10, S4-R19",
 "pre": [
@@ -3823,7 +3950,7 @@
 "id": "10008090",
 "item": "771706",
 "title": "Correcting a forgotten clock-out removes its Forgotten tag",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, SV-13759, S4-E2, S6-R14a",
 "pre": [
@@ -3896,7 +4023,7 @@
 "id": "10008154",
 "item": "786632",
 "title": "A leftover cent stays with the same technician after a sort or filter",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, SV-13761, S4-R19, S8-R3",
 "pre": [
@@ -3958,7 +4085,7 @@
 "id": "10008155",
 "item": "786640",
 "title": "A technician deleted before the line is finished leaves it to the others",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E5a",
 "pre": [
@@ -4000,7 +4127,7 @@
 "id": "10008156",
 "item": "786641",
 "title": "When the first technician on an unfinished line is deleted, the others get it",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E5a",
 "pre": [
@@ -4042,7 +4169,7 @@
 "id": "10008157",
 "item": "786642",
 "title": "When the only technician on an unfinished line is deleted, it goes to Unassigned",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E5a, S4-R3",
 "pre": [
@@ -4084,7 +4211,7 @@
 "id": "10008394",
 "item": "786884",
 "title": "Editing an unfinished line does not bring back a deleted technician",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, SV-15130, S4-E5a, S4-R3",
 "pre": [
@@ -4158,7 +4285,7 @@
 "id": "10008395",
 "item": "786885",
 "title": "A new lead technician keeps an edited line of a deleted technician",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, SV-15130, S4-E5a, S4-R2",
 "pre": [
@@ -4245,7 +4372,7 @@
 "id": "10008588",
 "item": "787083",
 "title": "Negative parts split between technicians keep their minus amounts",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R18, S4-R1, S4-R19",
 "pre": [
@@ -4288,7 +4415,7 @@
 "id": "10008589",
 "item": "787084",
 "title": "A technician deleted after invoicing keeps the line on both tabs",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E5b, S2-R4",
 "pre": [
@@ -4356,7 +4483,7 @@
 "id": "10008590",
 "item": "787085",
 "title": "A technician who clocks a line twice gets both times, on both tabs",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R1, S4-R7, S4-R15",
 "pre": [
@@ -4399,7 +4526,7 @@
 "id": "10008591",
 "item": "787086",
 "title": "A line clocked for a few minutes splits by the clock, not evenly",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R1, S4-R4, T-FLOOR",
 "pre": [
@@ -4440,7 +4567,7 @@
 "id": "10008594",
 "item": "787089",
 "title": "Parts Earned follows a part price changed before invoicing",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R16, S9-E1",
 "pre": [
@@ -4510,7 +4637,7 @@
 "id": "10008595",
 "item": "787090",
 "title": "Changing the technician on a finished line moves its credit",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R2, S9-E1",
 "pre": [
@@ -4580,7 +4707,7 @@
 "id": "10008647",
 "item": "787146",
 "title": "A line whose Tech time was never filled in counts 0.00 Tech Hrs",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-R6",
 "pre": [
@@ -4626,7 +4753,7 @@
 "id": "10008855",
 "item": "864125",
 "title": "A technician only on a declined line of a paid work order can be deleted",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E5, S4-E5a",
 "pre": [
@@ -4690,7 +4817,7 @@
 "id": "10008856",
 "item": "864126",
 "title": "A declined line approved after the delete goes to Unassigned",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E5, S4-E5a, S4-R3",
 "pre": [
@@ -4784,7 +4911,7 @@
 "id": "10008857",
 "item": "864127",
 "title": "A declined line approved after the delete goes to the technician left on it",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E5a, S4-R2",
 "pre": [
@@ -4878,7 +5005,7 @@
 "id": "10008858",
 "item": "864128",
 "title": "A technician with clocked time on a declined line cannot be deleted",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -4933,7 +5060,7 @@
 "id": "10008859",
 "item": "864129",
 "title": "A technician still clocked into a declined line cannot be deleted",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -4987,7 +5114,7 @@
 "id": "10008860",
 "item": "864130",
 "title": "An office user with only shop time cannot be deleted",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -5042,7 +5169,7 @@
 "id": "10008861",
 "item": "864131",
 "title": "A technician whose shop time is still running cannot be deleted",
-"section": "04",
+"section": "05",
 "area": "Story 4: How a line is credited",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -5095,7 +5222,7 @@
 "id": "10006272",
 "item": "587427",
 "title": "The filter chips sit in a fixed order to the right of the tabs",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R1",
 "pre": [
@@ -5125,7 +5252,7 @@
 "id": "10006273",
 "item": "587428",
 "title": "Date offers ten ready ranges and a calendar, and starts on This month",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R2, S5-R2a",
 "pre": [
@@ -5174,7 +5301,7 @@
 "id": "10006274",
 "item": "587429",
 "title": "Each line counts on the day at its own location, whoever runs the report",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R3",
 "pre": [
@@ -5276,7 +5403,7 @@
 "id": "10006275",
 "item": "587430",
 "title": "A Custom range of 366 days is applied",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R4",
 "pre": [
@@ -5330,7 +5457,7 @@
 "id": "10006276",
 "item": "587431",
 "title": "A Custom range over 366 days is not applied",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-N4, S5-R4, MSG-6",
 "pre": [
@@ -5382,7 +5509,7 @@
 "id": "10006277",
 "item": "587432",
 "title": "Hours offers Estimated time and Tech time, Estimated time first",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R5",
 "pre": [
@@ -5416,7 +5543,7 @@
 "id": "10006278",
 "item": "587433",
 "title": "Without Full View, Hours offers only Estimated time",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-N1",
 "pre": [
@@ -5450,7 +5577,7 @@
 "id": "10006279",
 "item": "587434",
 "title": "A Tech time link opens on Estimated time for a user without Full View",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-N2",
 "pre": [
@@ -5501,7 +5628,7 @@
 "id": "10006280",
 "item": "587435",
 "title": "Lines offers All lines and Clocked lines only, All lines first",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R6",
 "pre": [
@@ -5535,7 +5662,7 @@
 "id": "10006281",
 "item": "587436",
 "title": "Clocked lines only drops every line nobody clocked",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R7",
 "pre": [
@@ -5597,7 +5724,7 @@
 "id": "10006282",
 "item": "587437",
 "title": "The Technician list puts Unassigned and Deleted technician first",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R8",
 "pre": [
@@ -5663,7 +5790,7 @@
 "id": "10006283",
 "item": "587438",
 "title": "Deleted technician is offered only when it has work in the range",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R9",
 "pre": [
@@ -5747,7 +5874,7 @@
 "id": "10006284",
 "item": "587439",
 "title": "The Technician list holds only technicians with work in the range",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R10",
 "pre": [
@@ -5809,7 +5936,7 @@
 "id": "10006285",
 "item": "587440",
 "title": "Deselecting a technician removes the row and its share of Totals only",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R11",
 "pre": [
@@ -5860,7 +5987,7 @@
 "id": "10006286",
 "item": "587441",
 "title": "Clearing every technician shows the empty state",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-N5, MSG-1",
 "pre": [
@@ -5907,7 +6034,7 @@
 "id": "10006287",
 "item": "587442",
 "title": "The Labor Rate list puts No labor rate first, then rates A to Z",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R12, S5-R14",
 "pre": [
@@ -5951,7 +6078,7 @@
 "id": "10006288",
 "item": "587443",
 "title": "Select all in the Labor Rate panel selects every labor rate",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R12",
 "pre": [
@@ -5991,7 +6118,7 @@
 "id": "10006289",
 "item": "587444",
 "title": "Labor rates sharing a name show as one option",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R13",
 "pre": [
@@ -6051,7 +6178,7 @@
 "id": "10006290",
 "item": "587445",
 "title": "A deleted labor rate keeps its old name while a counted line uses it",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R14",
 "pre": [
@@ -6136,7 +6263,7 @@
 "id": "10006291",
 "item": "587446",
 "title": "The Labor Rate filter keeps or drops whole lines",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R15",
 "pre": [
@@ -6186,7 +6313,7 @@
 "id": "10006292",
 "item": "587447",
 "title": "A technician with no line left under the Labor Rate filter has no row",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R16",
 "pre": [
@@ -6236,7 +6363,7 @@
 "id": "10006293",
 "item": "587448",
 "title": "Each labor rate alone adds back to the all-rates figures",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R17",
 "pre": [
@@ -6303,7 +6430,7 @@
 "id": "10006294",
 "item": "587449",
 "title": "Location lists only accessible locations and starts on the active one",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R18",
 "pre": [
@@ -6344,7 +6471,7 @@
 "id": "10006295",
 "item": "587450",
 "title": "Selecting two locations covers both",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R19",
 "pre": [
@@ -6387,7 +6514,7 @@
 "id": "10006296",
 "item": "587451",
 "title": "A list with more than 8 options gets a search box",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R20",
 "pre": [
@@ -6440,7 +6567,7 @@
 "id": "10006297",
 "item": "587452",
 "title": "A list with 8 options or fewer has no search box",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R20",
 "pre": [
@@ -6474,7 +6601,7 @@
 "id": "10006298",
 "item": "587453",
 "title": "A shared link opens with every filter the same",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R21",
 "pre": [
@@ -6590,7 +6717,7 @@
 "id": "10006299",
 "item": "587454",
 "title": "A user with one location sees no Location chip",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-N3",
 "pre": [
@@ -6618,7 +6745,7 @@
 "id": "10006300",
 "item": "587455",
 "title": "A technician who appears after a date change comes in unselected",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-E1",
 "pre": [
@@ -6679,7 +6806,7 @@
 "id": "10006301",
 "item": "587456",
 "title": "A labor rate made after a link was narrowed comes in selected",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-E2",
 "pre": [
@@ -6799,7 +6926,7 @@
 "id": "10006302",
 "item": "587457",
 "title": "Chips that do not fit move to their own line under the tabs",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-E3, KD-WRAP",
 "pre": [
@@ -6835,7 +6962,7 @@
 "id": "10006303",
 "item": "587458",
 "title": "Another location's labor rate is never called Deleted labor rate",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-E4, S5-E5",
 "pre": [
@@ -6910,7 +7037,7 @@
 "id": "10008052",
 "item": "742103",
 "title": "An invoice counts on the day at its own location",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R3",
 "pre": [
@@ -6984,7 +7111,7 @@
 "id": "10008054",
 "item": "742104",
 "title": "Clearing every location shows the empty state and No locations",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-N5, S9-R1, S9-R3",
 "pre": [
@@ -7035,7 +7162,7 @@
 "id": "10008055",
 "item": "742105",
 "title": "Clearing every labor rate shows the empty state",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, SV-13762, S5-N5, S9-R1, S9-R2",
 "pre": [
@@ -7083,7 +7210,7 @@
 "id": "10008073",
 "item": "771683",
 "title": "A shared link opens on the same location without touching Location",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R21",
 "pre": [
@@ -7129,7 +7256,7 @@
 "id": "10008074",
 "item": "771684",
 "title": "A link to a location the reader cannot open says so",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-N6",
 "pre": [
@@ -7177,7 +7304,7 @@
 "id": "10008075",
 "item": "771685",
 "title": "A link to two locations, one not available, opens on the reader's own location",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-N6",
 "pre": [
@@ -7236,7 +7363,7 @@
 "id": "10008076",
 "item": "771686",
 "title": "A reopened filter panel lists the ticked values first",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R8",
 "pre": [
@@ -7327,7 +7454,7 @@
 "id": "10008077",
 "item": "771687",
 "title": "A technician who appears after a tab change comes in unselected",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-E1",
 "pre": [
@@ -7384,7 +7511,7 @@
 "id": "10008078",
 "item": "771688",
 "title": "A technician who appears after a location change comes in unselected",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-E1",
 "pre": [
@@ -7448,7 +7575,7 @@
 "id": "10008079",
 "item": "771689",
 "title": "A technician who appears after a Lines change comes in unselected",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-E1",
 "pre": [
@@ -7524,7 +7651,7 @@
 "id": "10008162",
 "item": "786646",
 "title": "A technician left selected is still selected after leaving the list",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-E1",
 "pre": [
@@ -7604,7 +7731,7 @@
 "id": "10008163",
 "item": "786647",
 "title": "After opening a filtered link, a technician new to the list comes in unselected",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-E1a, S5-E1",
 "pre": [
@@ -7718,7 +7845,7 @@
 "id": "10008169",
 "item": "786652",
 "title": "The report loads with only one labor rate selected from a long list",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, SV-15044, S5-R15, S5-R21",
 "pre": [
@@ -7814,7 +7941,7 @@
 "id": "10008404",
 "item": "786893",
 "title": "Unassigned comes in unselected when it appears in a narrowed Technician filter",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-E1",
 "pre": [
@@ -7890,7 +8017,7 @@
 "id": "10008405",
 "item": "786894",
 "title": "Deleted technician comes in unselected when it appears in a narrowed filter",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-E1",
 "pre": [
@@ -7986,7 +8113,7 @@
 "id": "10008596",
 "item": "787091",
 "title": "Each labor rate alone keeps its part of a work order's labor fee",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R17, S4-R11",
 "pre": [
@@ -8064,7 +8191,7 @@
 "id": "10008597",
 "item": "787092",
 "title": "A link to another location opens for a user who has only one location",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-N6, S5-N3, S5-R21",
 "pre": [
@@ -8124,7 +8251,7 @@
 "id": "10008598",
 "item": "787093",
 "title": "A link with a Custom range opens on the same two dates",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R21, S5-R2a",
 "pre": [
@@ -8186,7 +8313,7 @@
 "id": "10008599",
 "item": "787094",
 "title": "SV-15412 - A link copied with nothing selected still opens on the empty state",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R21, S5-N5",
 "pre": [
@@ -8270,7 +8397,7 @@
 "id": "10008600",
 "item": "787095",
 "title": "Labor Rate, Lines and Technician filters together keep the right figures",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R7, S5-R11, S5-R15",
 "pre": [
@@ -8352,7 +8479,7 @@
 "id": "10008601",
 "item": "787096",
 "title": "With every technician selected, one new to the list comes in selected",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R8, S5-E1",
 "pre": [
@@ -8420,7 +8547,7 @@
 "id": "10008602",
 "item": "787097",
 "title": "A labor rate list gets its search box at nine options, not at eight",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R20",
 "pre": [
@@ -8494,7 +8621,7 @@
 "id": "10008603",
 "item": "787098",
 "title": "Deleted technician is offered only for a location that has such work",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R9",
 "pre": [
@@ -8569,7 +8696,7 @@
 "id": "10008604",
 "item": "787099",
 "title": "Week and quarter ranges cover the same dates as Sales By Customer",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R1, S5-R2, S4-R20",
 "pre": [
@@ -8678,7 +8805,7 @@
 "id": "10008648",
 "item": "787147",
 "title": "A link made with no location ticked opens with No locations",
-"section": "05",
+"section": "06",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R21, S5-N5, S9-R1",
 "pre": [
@@ -8734,10 +8861,75 @@
 "why_staging": ""
 },
 {
+"id": "10008882",
+"item": "879500",
+"title": "One date picked and applied on the report shows only that day",
+"section": "06",
+"area": "Story 5: Filters",
+"refs": "SV-13758, S5-R2a, S5-R21",
+"pre": [
+"Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+"Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+"Have a technician \"TP-S5-63 Ana\": active staff member at this location with Time Clock on.",
+"Have a customer named \"TP-S5-63 Customer\".",
+"Have work order 1 for \"TP-S5-63 Customer\" at this location with one approved line, \"TP-S5-63 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts. It is assigned to TP-S5-63 Ana, nobody clocked into it, and it is marked Complete today during the day, for example around midday, not close to midnight.",
+"TP-S5-63 Ana has no other completed work."
+],
+"steps": [
+"Click Reports in the top menu.",
+"Click Technician Production in the Performance group.",
+"Click the Date chip.",
+"In the calendar, click today's date once.",
+"Click \"Apply\".",
+"Reload the page.",
+"Click the Date chip.",
+"In the calendar, click yesterday's date once. Use the arrow beside the month first if yesterday is in last month.",
+"Click \"Apply\"."
+],
+"exp": {
+"1": [
+"The Reports menu opens."
+],
+"2": [
+"The \"Technician Production\" report opens on the Completed tab.",
+"The TP-S5-63 Ana row shows."
+],
+"3": [
+"The Date panel opens."
+],
+"4": [
+"Only today is picked."
+],
+"5": [
+"The Date chip shows today's date only, not a range of days.",
+"TP-S5-63 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00."
+],
+"6": [
+"The Date chip still shows today's date only.",
+"TP-S5-63 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00."
+],
+"7": [
+"The Date panel opens."
+],
+"8": [
+"Only yesterday is picked."
+],
+"9": [
+"The Date chip shows yesterday's date only, not a range of days.",
+"There is no TP-S5-63 Ana row: work completed today is not shown."
+]
+},
+"pics": [],
+"site": "hold",
+"why_staging": "Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December"
+},
+{
 "id": "10006304",
 "item": "587459",
 "title": "A technician's chevron shows and hides that technician's lines",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R1",
 "pre": [
@@ -8780,7 +8972,7 @@
 "id": "10006305",
 "item": "587460",
 "title": "The header chevron expands and collapses every technician",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R2",
 "pre": [
@@ -8826,7 +9018,7 @@
 "id": "10006306",
 "item": "587461",
 "title": "An expanded technician's row stays pinned while their lines scroll",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R3",
 "pre": [
@@ -8868,7 +9060,7 @@
 "id": "10006307",
 "item": "587462",
 "title": "The next technician's row pushes the pinned row off",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R4",
 "pre": [
@@ -8909,7 +9101,7 @@
 "id": "10006308",
 "item": "587463",
 "title": "The pinned row's chevron collapses that technician",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R5",
 "pre": [
@@ -8953,7 +9145,7 @@
 "id": "10006309",
 "item": "587464",
 "title": "Lines show newest first",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R6",
 "pre": [
@@ -8989,7 +9181,7 @@
 "id": "10006310",
 "item": "587465",
 "title": "A line on Completed shows Date, Work Order and every shown column",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R7, S6-R8, S6-R9a, S6-R10, S6-R11, S6-R12",
 "pre": [
@@ -9032,7 +9224,7 @@
 "id": "10006311",
 "item": "587466",
 "title": "A line on Invoiced shows the invoice number in the Invoice column",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R7, S6-R9",
 "pre": [
@@ -9076,7 +9268,7 @@
 "id": "10006312",
 "item": "587467",
 "title": "Completed shows the work order number on invoiced and open lines alike",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R9a",
 "pre": [
@@ -9119,7 +9311,7 @@
 "id": "10006313",
 "item": "587468",
 "title": "Labor Delta on a line nobody clocked equals its hours",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R10",
 "pre": [
@@ -9158,7 +9350,7 @@
 "id": "10006314",
 "item": "587469",
 "title": "Jobs is blank on lines and Billed Labor Rate is blank on technician rows",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R13",
 "pre": [
@@ -9200,7 +9392,7 @@
 "id": "10006315",
 "item": "587470",
 "title": "A line nobody clocked shows the Not clocked tag in its Technician cell",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R14",
 "pre": [
@@ -9239,7 +9431,7 @@
 "id": "10006316",
 "item": "587471",
 "title": "On Invoiced the invoice number opens the work order's Finance page",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R15",
 "pre": [
@@ -9287,7 +9479,7 @@
 "id": "10006317",
 "item": "587472",
 "title": "On Completed the work order number opens the work order's Lines page",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R15a",
 "pre": [
@@ -9330,7 +9522,7 @@
 "id": "10006318",
 "item": "587473",
 "title": "The customer name opens the customer",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R16",
 "pre": [
@@ -9371,7 +9563,7 @@
 "id": "10006319",
 "item": "587474",
 "title": "Long technician, customer, line and location names end in an ellipsis",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R17",
 "pre": [
@@ -9436,7 +9628,7 @@
 "id": "10006321",
 "item": "587475",
 "title": "Without See Financial Data the invoice number is plain text",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-N2",
 "pre": [
@@ -9478,7 +9670,7 @@
 "id": "10006322",
 "item": "587476",
 "title": "A line at another location shows its number as plain text",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-N3",
 "pre": [
@@ -9534,7 +9726,7 @@
 "id": "10006323",
 "item": "587477",
 "title": "Without Work Orders → View the work order number is plain text",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-N3a",
 "pre": [
@@ -9571,7 +9763,7 @@
 "id": "10006324",
 "item": "587478",
 "title": "Without Customers → View the customer name is plain text",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-N4",
 "pre": [
@@ -9608,7 +9800,7 @@
 "id": "10006325",
 "item": "587479",
 "title": "A line clocked for under 36 seconds shows a dash in ELR",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-N5",
 "pre": [
@@ -9649,7 +9841,7 @@
 "id": "10006326",
 "item": "587480",
 "title": "A work order with no customer shows (No company) as plain text",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-N6",
 "pre": [
@@ -9686,7 +9878,7 @@
 "id": "10006327",
 "item": "587481",
 "title": "Changing a filter collapses every technician but sorting does not",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-E1",
 "pre": [
@@ -9735,7 +9927,7 @@
 "id": "10006328",
 "item": "587482",
 "title": "Switching tab, Hours or Lines collapses every technician",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-E1",
 "pre": [
@@ -9801,7 +9993,7 @@
 "id": "10006329",
 "item": "587483",
 "title": "Changing Labor Rate or Location collapses every technician",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-E1",
 "pre": [
@@ -9867,7 +10059,7 @@
 "id": "10008053",
 "item": "742106",
 "title": "A line's Date shows the day at its own location",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R8, S5-R3",
 "pre": [
@@ -9940,7 +10132,7 @@
 "id": "10008069",
 "item": "771690",
 "title": "On a shared line only the technician who forgot gets the Forgotten tag",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R14a",
 "pre": [
@@ -9984,7 +10176,7 @@
 "id": "10008070",
 "item": "771691",
 "title": "A clock-in just under 24 hours shows no Forgotten tag",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13757, SV-13759, S4-E2, S6-R14a",
 "pre": [
@@ -10024,7 +10216,7 @@
 "id": "10008071",
 "item": "771692",
 "title": "Without Invoicing & Payments → View the invoice number is plain text",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-N2",
 "pre": [
@@ -10066,7 +10258,7 @@
 "id": "10008072",
 "item": "771693",
 "title": "Without Work Orders → View the invoice number is plain text",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-N2",
 "pre": [
@@ -10108,7 +10300,7 @@
 "id": "10008091",
 "item": "771708",
 "title": "A corrected entry still over 24 hours long shows no Forgotten tag",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13757, SV-13759, S4-E2, S6-R14a",
 "pre": [
@@ -10148,7 +10340,7 @@
 "id": "10008092",
 "item": "771709",
 "title": "A 26-hour entry typed in by hand counts in full with no Forgotten tag",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13757, SV-13759, S4-E2, S6-R14a",
 "pre": [
@@ -10187,7 +10379,7 @@
 "id": "10008101",
 "item": "771715",
 "title": "Work Order shows the number as saved at a location with no Shop Id",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R9a",
 "pre": [
@@ -10226,7 +10418,7 @@
 "id": "10008102",
 "item": "771716",
 "title": "Invoice shows the number as saved at a location with no Shop Id",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R9, S6-R9a",
 "pre": [
@@ -10270,7 +10462,7 @@
 "id": "10008146",
 "item": "786633",
 "title": "A technician with over 500 lines shows every line as you scroll",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R1, S6-R6, S8-R3",
 "pre": [
@@ -10345,7 +10537,7 @@
 "id": "10008147",
 "item": "786634",
 "title": "Sorting a technician with over 500 lines sorts all of their lines",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13760, SV-13759, S7-R13, S7-R18, S6-E1",
 "pre": [
@@ -10422,7 +10614,7 @@
 "id": "10008148",
 "item": "786635",
 "title": "Changing the date while lines are still loading leaves no old lines behind",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-E1, S6-R8",
 "pre": [
@@ -10488,7 +10680,7 @@
 "id": "10008159",
 "item": "786643",
 "title": "Expand all above 10,000 lines loads the technicians on screen first",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R2b, S6-R18",
 "pre": [
@@ -10544,7 +10736,7 @@
 "id": "10008651",
 "item": "787148",
 "title": "A fixed-price line shows a long dash in Billed Labor Rate, sorted last",
-"section": "06",
+"section": "07",
 "area": "Story 6: Technician lines",
 "refs": "SV-13759, S6-R12, S7-R21, S8-R4",
 "pre": [
@@ -10618,7 +10810,7 @@
 "id": "10006330",
 "item": "587484",
 "title": "The columns run in a fixed order from Technician to Subtotal",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R1, OOS-EFF, OOS-PAY",
 "pre": [
@@ -10668,7 +10860,7 @@
 "id": "10006331",
 "item": "587485",
 "title": "Column Selection names the number column by tab and the hours column by Hours",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R2, S7-R3, S7-R4",
 "pre": [
@@ -10731,7 +10923,7 @@
 "id": "10006332",
 "item": "587486",
 "title": "The Location column shows only when two or more locations are selected",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R3",
 "pre": [
@@ -10779,7 +10971,7 @@
 "id": "10006333",
 "item": "587487",
 "title": "Jobs and Billed Labor Rate start hidden and every other column shown",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R5",
 "pre": [
@@ -10813,7 +11005,7 @@
 "id": "10006334",
 "item": "587488",
 "title": "Turning a column off and on keeps the column order",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R6",
 "pre": [
@@ -10866,7 +11058,7 @@
 "id": "10006335",
 "item": "587489",
 "title": "Subtotal is pinned at the right and bold",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R7",
 "pre": [
@@ -10902,7 +11094,7 @@
 "id": "10006336",
 "item": "587490",
 "title": "The last money column is pinned when Subtotal is hidden",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R7",
 "pre": [
@@ -10959,7 +11151,7 @@
 "id": "10006337",
 "item": "587491",
 "title": "Columns scroll under the pinned Subtotal",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R8, S7-N1",
 "pre": [
@@ -10999,7 +11191,7 @@
 "id": "10006338",
 "item": "587492",
 "title": "With labor, parts and Subtotal hidden no column is pinned",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R9",
 "pre": [
@@ -11057,7 +11249,7 @@
 "id": "10006339",
 "item": "587493",
 "title": "No column header wraps onto a second line",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R10",
 "pre": [
@@ -11110,7 +11302,7 @@
 "id": "10006340",
 "item": "587494",
 "title": "Expanding, sorting and filtering never shift a column",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R11",
 "pre": [
@@ -11174,7 +11366,7 @@
 "id": "10006341",
 "item": "587495",
 "title": "The default columns fit a 1,640 px window without scrolling",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R12, S7-R24, S7-N1",
 "pre": [
@@ -11213,7 +11405,7 @@
 "id": "10006342",
 "item": "587496",
 "title": "An optional column or the Location column makes the table scroll",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-N1",
 "pre": [
@@ -11277,7 +11469,7 @@
 "id": "10006343",
 "item": "587497",
 "title": "Text and numbers sort ascending first, figures descending first",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R13, S7-R16",
 "pre": [
@@ -11328,7 +11520,7 @@
 "id": "10006344",
 "item": "587498",
 "title": "The report opens sorted by Technician A to Z",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R14",
 "pre": [
@@ -11366,7 +11558,7 @@
 "id": "10006345",
 "item": "587499",
 "title": "Unassigned and Deleted technician stay on top whatever the sort",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R15",
 "pre": [
@@ -11436,7 +11628,7 @@
 "id": "10006346",
 "item": "587500",
 "title": "A line column sorts lines inside each technician only",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R17",
 "pre": [
@@ -11491,7 +11683,7 @@
 "id": "10006347",
 "item": "587501",
 "title": "A figure column sorts lines inside each technician too",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R18",
 "pre": [
@@ -11539,7 +11731,7 @@
 "id": "10006348",
 "item": "587502",
 "title": "Names sort ignoring capitals and accents",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R19",
 "pre": [
@@ -11578,7 +11770,7 @@
 "id": "10006349",
 "item": "587503",
 "title": "Dates sort by the day shown",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R19",
 "pre": [
@@ -11619,7 +11811,7 @@
 "id": "10006350",
 "item": "587504",
 "title": "Numbers sort by the number after the location prefix",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R20",
 "pre": [
@@ -11676,7 +11868,7 @@
 "id": "10006351",
 "item": "587505",
 "title": "Shorter numbers sort before longer ones",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R20",
 "pre": [
@@ -11734,7 +11926,7 @@
 "id": "10006352",
 "item": "587506",
 "title": "Empty values sort last both ways",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R21",
 "pre": [
@@ -11778,7 +11970,7 @@
 "id": "10006353",
 "item": "587507",
 "title": "Ties fall back to the technician name",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R21",
 "pre": [
@@ -11821,7 +12013,7 @@
 "id": "10006354",
 "item": "587508",
 "title": "Column choice, sort and tab are remembered but other filters are not",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R22",
 "pre": [
@@ -11913,7 +12105,7 @@
 "id": "10006355",
 "item": "587509",
 "title": "Spare width goes to Customer first, up to about 28 characters",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R23, S7-R24",
 "pre": [
@@ -11953,7 +12145,7 @@
 "id": "10006356",
 "item": "587510",
 "title": "With WO Line hidden Customer does not grow",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R25",
 "pre": [
@@ -11999,7 +12191,7 @@
 "id": "10008096",
 "item": "771710",
 "title": "Customers that differ only in an accent are not mixed when sorted",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R19",
 "pre": [
@@ -12044,7 +12236,7 @@
 "id": "10008097",
 "item": "771711",
 "title": "Of two technicians that differ only in an accent, the plain name is first",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R19",
 "pre": [
@@ -12084,7 +12276,7 @@
 "id": "10008605",
 "item": "787100",
 "title": "Each figure column sorts the technicians, highest first",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R13, S7-R16, S7-R21",
 "pre": [
@@ -12151,7 +12343,7 @@
 "id": "10008606",
 "item": "787101",
 "title": "A technician's lines sort by each figure and a dash stays last",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R18, S7-R21",
 "pre": [
@@ -12208,7 +12400,7 @@
 "id": "10008607",
 "item": "787102",
 "title": "WO Line, Location and Billed Labor Rate sort lines inside each technician",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R13, S7-R17",
 "pre": [
@@ -12278,7 +12470,7 @@
 "id": "10008608",
 "item": "787103",
 "title": "Lines finished on the same day sort by work order number, not by time",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R19, S7-R21",
 "pre": [
@@ -12319,7 +12511,7 @@
 "id": "10008609",
 "item": "787104",
 "title": "Equal lines of one work order keep the newest first",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R21, S6-R6",
 "pre": [
@@ -12360,7 +12552,7 @@
 "id": "10008610",
 "item": "787105",
 "title": "On Invoiced the Invoice column sorts by the number after the prefix",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R17, S7-R20",
 "pre": [
@@ -12438,7 +12630,7 @@
 "id": "10008650",
 "item": "787149",
 "title": "(No company) sorts as text, first from A to Z in Customer",
-"section": "07",
+"section": "08",
 "area": "Story 7: Columns and sorting",
 "refs": "SV-13760, S7-R21, S6-N6",
 "pre": [
@@ -12482,7 +12674,7 @@
 "id": "10006357",
 "item": "587511",
 "title": "The three-dot menu offers four downloads",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R1",
 "pre": [
@@ -12516,7 +12708,7 @@
 "id": "10006358",
 "item": "587512",
 "title": "The Summary PDF holds technician rows and Totals with the screen's figures",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R2, S8-R3, S8-R5, S8-R8, S8-R14, S8-R19, MSG-2",
 "pre": [
@@ -12569,7 +12761,7 @@
 "id": "10006359",
 "item": "587513",
 "title": "The Expanded PDF holds every line under its technician",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R2, S8-R4",
 "pre": [
@@ -12622,7 +12814,7 @@
 "id": "10006360",
 "item": "587514",
 "title": "The Expanded CSV on Invoiced shows the Invoice column",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R4, S8-R3",
 "pre": [
@@ -12679,7 +12871,7 @@
 "id": "10006361",
 "item": "587515",
 "title": "An export follows the screen's filters, sort and shown columns",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R3, S8-R4, S8-R9",
 "pre": [
@@ -12753,7 +12945,7 @@
 "id": "10006362",
 "item": "587516",
 "title": "Location is in the Expanded export only when it covers several locations",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R6",
 "pre": [
@@ -12827,7 +13019,7 @@
 "id": "10006363",
 "item": "587517",
 "title": "Unassigned is the first row in an export, then Deleted technician",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R7",
 "pre": [
@@ -12894,7 +13086,7 @@
 "id": "10006364",
 "item": "587518",
 "title": "Export header lines name the range, tab, hours, lines and locations",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R9, S8-R12",
 "pre": [
@@ -12945,7 +13137,7 @@
 "id": "10006365",
 "item": "587519",
 "title": "A narrowed Technician filter adds a Technicians line",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R10, S8-R13",
 "pre": [
@@ -13010,7 +13202,7 @@
 "id": "10006366",
 "item": "587520",
 "title": "A narrowed Labor Rate filter adds a Labor Rates line",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R11",
 "pre": [
@@ -13072,7 +13264,7 @@
 "id": "10006367",
 "item": "587521",
 "title": "All locations in an export means every location the user can open",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R12",
 "pre": [
@@ -13133,7 +13325,7 @@
 "id": "10006368",
 "item": "587522",
 "title": "The CSV repeats the PDF's header lines word for word",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R13",
 "pre": [
@@ -13189,7 +13381,7 @@
 "id": "10006369",
 "item": "587523",
 "title": "The PDF shows bold rows, coloured Labor Delta and ELR per hour",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R14",
 "pre": [
@@ -13241,7 +13433,7 @@
 "id": "10006370",
 "item": "587524",
 "title": "The CSV holds plain numbers with signed Labor Delta",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R15",
 "pre": [
@@ -13296,7 +13488,7 @@
 "id": "10006371",
 "item": "587525",
 "title": "In the CSV a figure with no value is an empty cell",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R16",
 "pre": [
@@ -13343,7 +13535,7 @@
 "id": "10006372",
 "item": "587526",
 "title": "Exports trim spaces around text values",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R17",
 "pre": [
@@ -13388,7 +13580,7 @@
 "id": "10006373",
 "item": "587527",
 "title": "File names carry the preset or the custom dates",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R18",
 "pre": [
@@ -13457,7 +13649,7 @@
 "id": "10006374",
 "item": "587528",
 "title": "The success toast fades after 5 seconds",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R19, MSG-2",
 "pre": [
@@ -13501,7 +13693,7 @@
 "id": "10006375",
 "item": "587529",
 "title": "A running export shows a spinner and cannot be clicked again",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R20",
 "pre": [
@@ -13550,7 +13742,7 @@
 "id": "10006376",
 "item": "587530",
 "title": "An export with no rows makes no file and warns",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-N1, MSG-3",
 "pre": [
@@ -13609,7 +13801,7 @@
 "id": "10006377",
 "item": "587531",
 "title": "A PDF over 1,000 rows is refused",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-N2, MSG-4",
 "pre": [
@@ -13664,7 +13856,7 @@
 "id": "10006379",
 "item": "587532",
 "title": "The Expanded CSV starts with Unassigned, then Deleted technician",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R7, S8-R2, S8-R4a",
 "pre": [
@@ -13733,7 +13925,7 @@
 "id": "10008080",
 "item": "771694",
 "title": "The Expanded CSV repeats the technician and gives each line a Clock Status",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R4a",
 "pre": [
@@ -13787,7 +13979,7 @@
 "id": "10008081",
 "item": "771695",
 "title": "The Expanded PDF prints Forgotten and Not clocked as plain text",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R14",
 "pre": [
@@ -13840,7 +14032,7 @@
 "id": "10008082",
 "item": "771696",
 "title": "The Summary CSV has no Clock Status column",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R4a, S8-R2",
 "pre": [
@@ -13892,7 +14084,7 @@
 "id": "10008083",
 "item": "771697",
 "title": "A PDF with seven columns or fewer is portrait",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R14",
 "pre": [
@@ -13965,7 +14157,7 @@
 "id": "10008093",
 "item": "771712",
 "title": "Exports show no Forgotten for a typed entry or a corrected one",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13757, SV-13761, S4-E2, S8-R4a, S8-R14",
 "pre": [
@@ -14030,7 +14222,7 @@
 "id": "10008103",
 "item": "771717",
 "title": "The Expanded CSV shows a number as saved when there is no Shop Id",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13759, SV-13761, S6-R9a, S8-R4",
 "pre": [
@@ -14098,7 +14290,7 @@
 "id": "10008104",
 "item": "771718",
 "title": "The Expanded PDF shows a number as saved when there is no Shop Id",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13759, SV-13761, S6-R9a, S8-R4",
 "pre": [
@@ -14166,7 +14358,7 @@
 "id": "10008406",
 "item": "786895",
 "title": "A download made after a change has the newer figures",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R3, S9-E1",
 "pre": [
@@ -14239,7 +14431,7 @@
 "id": "10008611",
 "item": "787106",
 "title": "An export of clocked lines only says so and leaves the other lines out",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R3, S8-R9",
 "pre": [
@@ -14295,7 +14487,7 @@
 "id": "10008612",
 "item": "787107",
 "title": "The Technicians line starts with Unassigned, then Deleted technician",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R10",
 "pre": [
@@ -14371,7 +14563,7 @@
 "id": "10008613",
 "item": "787108",
 "title": "The Summary leaves out Location and Billed Labor Rate shown on screen",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R5",
 "pre": [
@@ -14445,7 +14637,7 @@
 "id": "10008614",
 "item": "787109",
 "title": "In the Expanded CSV lines have no Jobs and technicians no labor rate",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R4, S8-R15, S8-R16, S6-R13",
 "pre": [
@@ -14508,7 +14700,7 @@
 "id": "10008615",
 "item": "787110",
 "title": "The Locations line names the two locations picked out of three",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R12, S8-R3",
 "pre": [
@@ -14569,7 +14761,7 @@
 "id": "10008616",
 "item": "787111",
 "title": "With every technician unticked a download makes no file",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-N1, S5-N5",
 "pre": [
@@ -14630,7 +14822,7 @@
 "id": "10008617",
 "item": "787112",
 "title": "Negative parts keep their minus amount in the PDF and the CSV",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R14, S8-R15, S4-R18",
 "pre": [
@@ -14698,7 +14890,7 @@
 "id": "10008618",
 "item": "787113",
 "title": "With Subtotal hidden the PDF shows Parts Earned in bold",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R14, S7-R7",
 "pre": [
@@ -14757,7 +14949,7 @@
 "id": "10008619",
 "item": "787114",
 "title": "A download that fails says so and works again afterwards",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, EH-S8",
 "pre": [
@@ -14815,7 +15007,7 @@
 "id": "10008620",
 "item": "787115",
 "title": "Names that look like formulas get an apostrophe in the CSV, not in the PDF",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R4, Tech plan v11 section 9",
 "pre": [
@@ -14873,7 +15065,7 @@
 "id": "10008621",
 "item": "787116",
 "title": "A download right after a tab change has the new tab's figures",
-"section": "08",
+"section": "09",
 "area": "Story 8: Exports",
 "refs": "SV-13761, S8-R3, S9-R7",
 "pre": [
@@ -14936,7 +15128,7 @@
 "id": "10006380",
 "item": "587533",
 "title": "The empty state offers Clear all filters when a filter is narrowed",
-"section": "09",
+"section": "10",
 "area": "Story 9: Edge and permission states",
 "refs": "SV-13762, S9-R1, S9-R2, MSG-1",
 "pre": [
@@ -14984,7 +15176,7 @@
 "id": "10006381",
 "item": "587534",
 "title": "Clear all filters does not show when only Date or Hours differs",
-"section": "09",
+"section": "10",
 "area": "Story 9: Edge and permission states",
 "refs": "SV-13762, S9-R2",
 "pre": [
@@ -15051,7 +15243,7 @@
 "id": "10006382",
 "item": "587535",
 "title": "Clear all filters resets Lines, Technician, Labor Rate and Location only",
-"section": "09",
+"section": "10",
 "area": "Story 9: Edge and permission states",
 "refs": "SV-13762, S9-R3",
 "pre": [
@@ -15159,7 +15351,7 @@
 "id": "10006383",
 "item": "587536",
 "title": "Work at a location the user cannot access never shows",
-"section": "09",
+"section": "10",
 "area": "Story 9: Edge and permission states",
 "refs": "SV-13762, S9-R4",
 "pre": [
@@ -15202,7 +15394,7 @@
 "id": "10006384",
 "item": "587537",
 "title": "Switching location in the top bar keeps the tab and every filter",
-"section": "09",
+"section": "10",
 "area": "Story 9: Edge and permission states",
 "refs": "SV-13762, S9-R5",
 "pre": [
@@ -15328,7 +15520,7 @@
 "id": "10006385",
 "item": "587538",
 "title": "A deselected technician stays deselected after a location switch",
-"section": "09",
+"section": "10",
 "area": "Story 9: Edge and permission states",
 "refs": "SV-13762, S9-R6",
 "pre": [
@@ -15417,7 +15609,7 @@
 "id": "10006386",
 "item": "587539",
 "title": "While the report loads the previous rows stay on screen",
-"section": "09",
+"section": "10",
 "area": "Story 9: Edge and permission states",
 "refs": "SV-13762, S9-R7",
 "pre": [
@@ -15454,7 +15646,7 @@
 "id": "10006388",
 "item": "587540",
 "title": "A line reopened and completed again moves to its new date",
-"section": "09",
+"section": "10",
 "area": "Story 9: Edge and permission states",
 "refs": "SV-13762, S9-E1",
 "pre": [
@@ -15539,7 +15731,7 @@
 "id": "10006387",
 "item": "587667",
 "title": "A date range over one year sent in a link is refused",
-"section": "09",
+"section": "10",
 "area": "Story 9: Edge and permission states",
 "refs": "SV-13762, S9-N2, MSG-8",
 "pre": [
@@ -15599,7 +15791,7 @@
 "id": "10008065",
 "item": "742109",
 "title": "Clicking Invoiced then Completed quickly ends on the Completed rows",
-"section": "09",
+"section": "10",
 "area": "Story 9: Edge and permission states",
 "refs": "SV-13762, SV-13756, S9-R7, S3-R4, S3-R3",
 "pre": [
@@ -15655,7 +15847,7 @@
 "id": "10006389",
 "item": "587541",
 "title": "The page uses the same layout as Sales By Customer",
-"section": "10",
+"section": "11",
 "area": "Story 10: Layout and dark mode",
 "refs": "SV-13763, S10-R1",
 "pre": [
@@ -15691,7 +15883,7 @@
 "id": "10006390",
 "item": "587542",
 "title": "Margins and table corners match Sales By Customer",
-"section": "10",
+"section": "11",
 "area": "Story 10: Layout and dark mode",
 "refs": "SV-13763, S10-R2",
 "pre": [
@@ -15727,7 +15919,7 @@
 "id": "10006391",
 "item": "587543",
 "title": "The gap above the column headers is 24 px",
-"section": "10",
+"section": "11",
 "area": "Story 10: Layout and dark mode",
 "refs": "SV-13763, S10-R3",
 "pre": [
@@ -15765,7 +15957,7 @@
 "id": "10006392",
 "item": "587544",
 "title": "In dark mode every part of the page takes the dark background",
-"section": "10",
+"section": "11",
 "area": "Story 10: Layout and dark mode",
 "refs": "SV-13763, S10-R4",
 "pre": [
@@ -15807,7 +15999,7 @@
 "id": "10006393",
 "item": "587545",
 "title": "Labor Delta keeps the same green and red in dark mode",
-"section": "10",
+"section": "11",
 "area": "Story 10: Layout and dark mode",
 "refs": "SV-13763, S10-R5",
 "pre": [
@@ -15854,7 +16046,7 @@
 "id": "10006394",
 "item": "587546",
 "title": "The Not clocked tag is smaller and in muted text",
-"section": "10",
+"section": "11",
 "area": "Story 10: Layout and dark mode",
 "refs": "SV-13763, S10-R6",
 "pre": [
@@ -15893,7 +16085,7 @@
 "id": "10006395",
 "item": "587547",
 "title": "Below 1,024 px the filters become the mobile chip row",
-"section": "10",
+"section": "11",
 "area": "Story 10: Layout and dark mode",
 "refs": "SV-13763, S10-N1, OOS-PHONE",
 "pre": [
@@ -15934,7 +16126,7 @@
 "id": "10006396",
 "item": "587548",
 "title": "A summary card with three sections sits above the table",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R1, S11-R2, S11-R9",
 "pre": [
@@ -15969,7 +16161,7 @@
 "id": "10006397",
 "item": "587549",
 "title": "WO Hours counts only time clocked on work orders",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R3",
 "pre": [
@@ -16004,7 +16196,7 @@
 "id": "10006398",
 "item": "587550",
 "title": "WO Hours equals the WO Hours of the table's Totals row",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R4",
 "pre": [
@@ -16038,7 +16230,7 @@
 "id": "10006399",
 "item": "587551",
 "title": "The Totals row covers the whole range before every row loads",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R5, S11-R4, KD-MTS-TOTALS",
 "pre": [
@@ -16084,7 +16276,7 @@
 "id": "10006400",
 "item": "587552",
 "title": "Completed Hours matches Technician Production's Completed tab",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R6, S11-R9",
 "pre": [
@@ -16146,7 +16338,7 @@
 "id": "10006401",
 "item": "587553",
 "title": "Invoiced Hours matches Technician Production's Invoiced tab",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R7",
 "pre": [
@@ -16193,7 +16385,7 @@
 "id": "10006402",
 "item": "587554",
 "title": "A Tech view user sees only Tech Time rows",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R8",
 "pre": [
@@ -16227,7 +16419,7 @@
 "id": "10006403",
 "item": "587555",
 "title": "Every figure has two decimals and zero reads 0.00",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R10",
 "pre": [
@@ -16260,7 +16452,7 @@
 "id": "10006404",
 "item": "587556",
 "title": "Changing the Date Range updates every figure",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R11",
 "pre": [
@@ -16302,7 +16494,7 @@
 "id": "10006405",
 "item": "587557",
 "title": "The card shows hours only and nothing on it can be clicked",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R12, OOS-MTS",
 "pre": [
@@ -16343,7 +16535,7 @@
 "id": "10006406",
 "item": "587558",
 "title": "The card shows a placeholder while loading, never old figures",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R13",
 "pre": [
@@ -16384,7 +16576,7 @@
 "id": "10006407",
 "item": "587559",
 "title": "On a phone the card sections stack with dividers",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R14",
 "pre": [
@@ -16417,7 +16609,7 @@
 "id": "10006408",
 "item": "587560",
 "title": "The card shows only the user's own hours and share",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R15, S11-E2",
 "pre": [
@@ -16454,7 +16646,7 @@
 "id": "10006409",
 "item": "587561",
 "title": "Without a Work Orders view mode only Clocked Hours shows",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-N1",
 "pre": [
@@ -16485,7 +16677,7 @@
 "id": "10006411",
 "item": "587563",
 "title": "With only one date picked the card and table keep the last range",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-N3",
 "pre": [
@@ -16542,7 +16734,7 @@
 "id": "10006412",
 "item": "587564",
 "title": "A user without Time Clock cannot open My Timesheets",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-N4, KD-TIMECLOCK",
 "pre": [
@@ -16574,7 +16766,7 @@
 "id": "10006413",
 "item": "587565",
 "title": "A clock running for less than 24 hours counts up to now",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-E1b",
 "pre": [
@@ -16616,7 +16808,7 @@
 "id": "10006414",
 "item": "587566",
 "title": "Switching location from My Timesheets goes to Work Orders",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-E3",
 "pre": [
@@ -16647,7 +16839,7 @@
 "id": "10008066",
 "item": "742110",
 "title": "Picking two date ranges quickly shows the figures of the second one",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R13, S11-R11, S11-R10",
 "pre": [
@@ -16699,7 +16891,7 @@
 "id": "10008084",
 "item": "771698",
 "title": "Totals count only the hours inside the range of a clock-in over midnight",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R5, S11-R4",
 "pre": [
@@ -16741,7 +16933,7 @@
 "id": "10008085",
 "item": "771699",
 "title": "A forgotten clock-out is listed as Not counted and left out of the totals",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-E1, S11-E1a",
 "pre": [
@@ -16793,7 +16985,7 @@
 "id": "10008086",
 "item": "771700",
 "title": "A clock still open after 24 hours is listed as Not counted",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-E1, S11-E1a",
 "pre": [
@@ -16836,7 +17028,7 @@
 "id": "10008094",
 "item": "771713",
 "title": "My Timesheets counts a 26-hour entry typed in by hand, with no tag",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-13757, SV-14146, S4-E2, S11-E1",
 "pre": [
@@ -16878,7 +17070,7 @@
 "id": "10008095",
 "item": "771714",
 "title": "My Timesheets counts a forgotten clock-out again once it is corrected",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-13757, SV-14146, S4-E2, S11-E1",
 "pre": [
@@ -16920,7 +17112,7 @@
 "id": "10008161",
 "item": "786648",
 "title": "A clock still running past midnight stays one row until the clock-out",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R5a",
 "pre": [
@@ -16988,7 +17180,7 @@
 "id": "10008407",
 "item": "786897",
 "title": "A new shop has no My Timesheets summary card until ShopView turns it on",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S0-R1, S0-R3",
 "pre": [
@@ -17023,7 +17215,7 @@
 "id": "10008622",
 "item": "787117",
 "title": "The My Timesheets card counts only the location you are signed in to",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R3, S11-R6, S11-R7, S11-R13",
 "pre": [
@@ -17095,7 +17287,7 @@
 "id": "10008623",
 "item": "787118",
 "title": "The card counts clocked, completed and invoiced work each on its own day",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R3, S11-R6, S11-R7",
 "pre": [
@@ -17150,7 +17342,7 @@
 "id": "10008624",
 "item": "787119",
 "title": "The card counts lines assigned to the technician that nobody clocked",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R6, S11-E2, S4-R2",
 "pre": [
@@ -17194,7 +17386,7 @@
 "id": "10008625",
 "item": "787120",
 "title": "Yesterday leaves out a running clock until the technician clocks out",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-E1b, S11-R3, S11-R4, S11-R5, S11-R5a",
 "pre": [
@@ -17280,7 +17472,7 @@
 "id": "10008626",
 "item": "787121",
 "title": "The day changes at the location's midnight, not the computer's",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R5a, S11-R5",
 "pre": [
@@ -17329,7 +17521,7 @@
 "id": "10008627",
 "item": "787122",
 "title": "My Timesheets and Timesheet Activities give the same totals",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R5, S11-E1, KD-MTS-TOTALS",
 "pre": [
@@ -17399,7 +17591,7 @@
 "id": "10008628",
 "item": "787123",
 "title": "The next user on the same computer sees only their own figures",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-R13, S11-R15",
 "pre": [
@@ -17454,7 +17646,7 @@
 "id": "10008629",
 "item": "787124",
 "title": "A forgotten internal clock-in is left out of the Totals row",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-E1, S11-E1a, S11-R5",
 "pre": [
@@ -17496,7 +17688,7 @@
 "id": "10008649",
 "item": "787150",
 "title": "My Timesheets does not apply a date range over 366 days",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-N3, S5-N4",
 "pre": [
@@ -17571,7 +17763,7 @@
 "id": "10008862",
 "item": "864132",
 "title": "Yesterday does not list a clock still open after 24 hours",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-E1, S11-E1a",
 "pre": [
@@ -17623,7 +17815,7 @@
 "id": "10008863",
 "item": "864133",
 "title": "A date range in the future leaves out a running clock",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-E1b, S11-R10",
 "pre": [
@@ -17681,7 +17873,7 @@
 "id": "10008864",
 "item": "864134",
 "title": "A date range in the future leaves out a clock open more than 24 hours",
-"section": "11",
+"section": "12",
 "area": "Story 11: My Timesheets summary",
 "refs": "SV-14146, S11-E1, S11-E1a, S11-R10",
 "pre": [
@@ -17736,10 +17928,68 @@
 "why_staging": "Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December"
 },
 {
+"id": "10008883",
+"item": "879501",
+"title": "One date picked and applied on My Timesheets shows only that day",
+"section": "12",
+"area": "Story 11: My Timesheets summary",
+"refs": "SV-14146, S11-N3, S11-R5, S11-R11",
+"pre": [
+"Sign in as \"TP-S11-44 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+"Have a customer named \"TP-S11-44 Customer\".",
+"Have work order 1 for \"TP-S11-44 Customer\" at this location with one approved line, \"TP-S11-44 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+"TP-S11-44 Ana has three clock records on \"TP-S11-44 Line 1\" (Reports → Timesheet Activities → New, with Start and End exactly that long apart, during the day, for example around midday, none passing midnight): 1.00 hour two days ago, 1.50 hours yesterday and 0.75 hours today.",
+"After that, \"TP-S11-44 Line 1\" is marked Complete today.",
+"TP-S11-44 Ana has no other clocked or completed work on these three days."
+],
+"steps": [
+"Click your name at the top right.",
+"Click My Timesheets.",
+"Click the Date Range chip.",
+"Click \"Today\".",
+"Click the Date Range chip.",
+"In the calendar, click yesterday's date once. Use the arrow beside the month first if yesterday is in last month.",
+"Click \"Apply\"."
+],
+"exp": {
+"1": [
+"The profile menu opens."
+],
+"2": [
+"My Timesheets opens."
+],
+"3": [
+"The Date Range panel opens."
+],
+"4": [
+"WO Hours on the card and in the Totals row read 0.75.",
+"Estimated Time under Completed Hours on the card reads 2.00."
+],
+"5": [
+"The Date Range panel opens."
+],
+"6": [
+"Only yesterday is picked.",
+"Nothing changes behind the panel yet: WO Hours on the card and in the Totals row still read 0.75."
+],
+"7": [
+"The Date Range chip shows yesterday's date only, not a range of days.",
+"Only the clock-in of 1.50 hours is listed.",
+"WO Hours on the card and in the Totals row read 1.50.",
+"Estimated Time under Completed Hours on the card reads 0.00: the line was completed today, not yesterday."
+]
+},
+"pics": [],
+"site": "hold",
+"why_staging": "Developer: the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December"
+},
+{
 "id": "10006415",
 "item": "587567",
 "title": "Opening and exporting the report changes no work order, timesheet or pay",
-"section": "12",
+"section": "13",
 "area": "What must not change",
 "refs": "SV-12778, RO",
 "pre": [
@@ -17798,7 +18048,7 @@
 "id": "10006421",
 "item": "587568",
 "title": "Tech time with clocked lines only matches Technician Efficiency's hours",
-"section": "12",
+"section": "13",
 "area": "What must not change",
 "refs": "SV-12778, REL-TE",
 "pre": [
@@ -17864,7 +18114,7 @@
 "id": "10006422",
 "item": "587569",
 "title": "ELR matches Service Advisor Analysis for the same work",
-"section": "12",
+"section": "13",
 "area": "What must not change",
 "refs": "SV-12778, REL-SAA",
 "pre": [
@@ -17915,7 +18165,7 @@
 "id": "10006423",
 "item": "587570",
 "title": "Sales takes off credits and supplies that this report leaves out",
-"section": "12",
+"section": "13",
 "area": "What must not change",
 "refs": "SV-12778, REL-SALES",
 "pre": [
@@ -17970,7 +18220,7 @@
 "id": "10006424",
 "item": "587571",
 "title": "Technician Utilization dates clock time by the day it was clocked",
-"section": "12",
+"section": "13",
 "area": "What must not change",
 "refs": "SV-12778, REL-SBE",
 "pre": [
@@ -18034,7 +18284,7 @@
 "id": "10006425",
 "item": "587572",
 "title": "Estimated Hrs read the same line estimate as the other reports",
-"section": "12",
+"section": "13",
 "area": "What must not change",
 "refs": "SV-12778, REL-EST",
 "pre": [
@@ -18113,7 +18363,7 @@
 "id": "10008584",
 "item": "787125",
 "title": "Labor Delta matches Sales By Customer for the same work",
-"section": "12",
+"section": "13",
 "area": "What must not change",
 "refs": "SV-12778, REL-SBC, COL-LD",
 "pre": [
@@ -18164,7 +18414,7 @@
 "id": "10006426",
 "item": "587573",
 "title": "Design: Technician Production sits third in Performance, highlighted when open",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13754, S1-R1, S1-R2",
 "pre": [
@@ -18198,7 +18448,7 @@
 "id": "10006427",
 "item": "587574",
 "title": "Design: The report page looks as in the design on first opening",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13755, SV-13760, S2-R1, S2-R2, S2-R3, S2-R9, S7-R7, S7-R10, S7-R14, T-DASH",
 "pre": [
@@ -18246,7 +18496,7 @@
 "id": "10006428",
 "item": "587575",
 "title": "Design: The info icon turns blue and shows a dark tooltip",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13754, S1-R5",
 "pre": [
@@ -18282,7 +18532,7 @@
 "id": "10006429",
 "item": "587576",
 "title": "Design: The active tab is blue with a blue underline",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13756, S3-R1, S3-R2, S3-R7, S3-R8",
 "pre": [
@@ -18329,7 +18579,7 @@
 "id": "10006430",
 "item": "587577",
 "title": "Design: At 1,600 px the chips move to their own lines under the tabs",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, S5-R1, S5-E3, KD-WRAP",
 "pre": [
@@ -18373,7 +18623,7 @@
 "id": "10006431",
 "item": "587578",
 "title": "Design: The Date panel has a calendar beside a list of ready ranges",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, S5-R2",
 "pre": [
@@ -18410,7 +18660,7 @@
 "id": "10006432",
 "item": "587579",
 "title": "Design: The Hours and Lines panels show two radio options each",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, S5-R5, S5-R6",
 "pre": [
@@ -18453,7 +18703,7 @@
 "id": "10006433",
 "item": "587580",
 "title": "Design: The Technician panel has a search box and blue checkboxes",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, S5-R8, S5-R20",
 "pre": [
@@ -18497,7 +18747,7 @@
 "id": "10006434",
 "item": "587581",
 "title": "Design: The Labor Rate panel lists No labor rate first, then A to Z",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, S5-R12",
 "pre": [
@@ -18539,7 +18789,7 @@
 "id": "10006435",
 "item": "587582",
 "title": "Design: The Location panel ticks the current location only",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, S5-R18",
 "pre": [
@@ -18577,7 +18827,7 @@
 "id": "10006436",
 "item": "587583",
 "title": "Design: Without Full View the Hours panel shows one option",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, S5-N1",
 "pre": [
@@ -18612,7 +18862,7 @@
 "id": "10006437",
 "item": "587584",
 "title": "Design: Expanded lines show blue links, colored deltas and a bold Subtotal",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13759, S6-R1, S6-R6, S6-R7, S6-R15a, S6-R16, S6-R17",
 "pre": [
@@ -18657,7 +18907,7 @@
 "id": "10006438",
 "item": "587585",
 "title": "Design: The Not clocked tag is small grey text with no pill",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13759, SV-13763, S6-R14, S10-R6, S6-R10",
 "pre": [
@@ -18700,7 +18950,7 @@
 "id": "10006439",
 "item": "587586",
 "title": "Design: Pointing at a cut-off cell shows its full text in a dark box",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13759, S6-R17",
 "pre": [
@@ -18746,7 +18996,7 @@
 "id": "10006440",
 "item": "587587",
 "title": "Design: Negative money shows in brackets in the normal text colour",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-12778, SC-4, COL-PARTS",
 "pre": [
@@ -18787,7 +19037,7 @@
 "id": "10006441",
 "item": "587588",
 "title": "Design: The pinned technician row covers the lines scrolled under it",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13759, S6-R3, S6-R4",
 "pre": [
@@ -18830,7 +19080,7 @@
 "id": "10006442",
 "item": "587589",
 "title": "Design: Expand all shows every technician's lines, Unassigned first",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13759, S6-R2",
 "pre": [
@@ -18875,7 +19125,7 @@
 "id": "10006443",
 "item": "587590",
 "title": "Design: Column Selection shows on and off toggles",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13760, S7-R2, S7-R3, S7-R5",
 "pre": [
@@ -18922,7 +19172,7 @@
 "id": "10006444",
 "item": "587591",
 "title": "Design: Turning on Jobs and Billed Labor Rate keeps Subtotal at the right",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13759, SV-13760, S7-R5, S7-R6, S7-R8, S6-R13, S7-N1",
 "pre": [
@@ -18980,7 +19230,7 @@
 "id": "10006445",
 "item": "587592",
 "title": "Design: Scrolled sideways, only Subtotal stays in view",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13760, S7-R7, S7-R8",
 "pre": [
@@ -19027,7 +19277,7 @@
 "id": "10006446",
 "item": "587593",
 "title": "Design: A Location column appears when both locations are selected",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13759, SV-13760, S7-R3, S6-N3, S6-R15a",
 "pre": [
@@ -19080,7 +19330,7 @@
 "id": "10006447",
 "item": "587594",
 "title": "Design: The sort arrow shows on the header the table is sorted by",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13760, S7-R13, S7-R15, S7-R16",
 "pre": [
@@ -19131,7 +19381,7 @@
 "id": "10006448",
 "item": "587595",
 "title": "Design: At 1,920 px Customer widens and no line hides behind Totals",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13760, S7-R23",
 "pre": [
@@ -19173,7 +19423,7 @@
 "id": "10006449",
 "item": "587596",
 "title": "Design: The three-dot menu lists four downloads with no icons",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13761, S8-R1",
 "pre": [
@@ -19208,7 +19458,7 @@
 "id": "10006450",
 "item": "587597",
 "title": "Design: The Summary PDF reads like the screen",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13761, S8-R8, S8-R9, S8-R12, S8-R14, S8-R19, MSG-2",
 "pre": [
@@ -19265,7 +19515,7 @@
 "id": "10006451",
 "item": "587598",
 "title": "Design: The Expanded PDF shows each line in full under its technician",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13761, S8-R2, S8-R4, S8-R14, S8-R17",
 "pre": [
@@ -19316,7 +19566,7 @@
 "id": "10006452",
 "item": "587599",
 "title": "Design: The CSV files are plain grids with the filter lines on top",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13761, S8-R13, S8-R15, S8-R16",
 "pre": [
@@ -19371,7 +19621,7 @@
 "id": "10006453",
 "item": "587600",
 "title": "Design: The PDF-too-large message is a red toast with a warning icon",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13761, S8-N2, MSG-4",
 "pre": [
@@ -19419,7 +19669,7 @@
 "id": "10006454",
 "item": "587601",
 "title": "Design: The Invoiced Summary PDF uses the Invoiced headers",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13756, SV-13761, S8-R9, S3-R7, S8-R14",
 "pre": [
@@ -19478,7 +19728,7 @@
 "id": "10006455",
 "item": "587602",
 "title": "Design: Each chip shows its current value and grows with it",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, S5-R6, S5-R18, S5-E3",
 "pre": [
@@ -19543,7 +19793,7 @@
 "id": "10006456",
 "item": "587603",
 "title": "Design: The empty state shows a magnifier and two lines of text",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13755, SV-13762, S9-R1, S2-N2, MSG-1",
 "pre": [
@@ -19597,7 +19847,7 @@
 "id": "10006457",
 "item": "587604",
 "title": "Design: With every technician cleared, Clear all filters is an outlined button",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, SV-13762, S5-N5, S9-R2, MSG-1",
 "pre": [
@@ -19650,7 +19900,7 @@
 "id": "10006458",
 "item": "587605",
 "title": "Design: The Deleted technician row looks like any technician row",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13755, SV-13758, S2-R5, S2-R6, S5-R8, S6-R6",
 "pre": [
@@ -19720,7 +19970,7 @@
 "id": "10006459",
 "item": "587606",
 "title": "Design: In dark mode the report, chips and tabs look as in the design",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13756, SV-13763, S10-R4, S10-R5, S3-R2",
 "pre": [
@@ -19763,7 +20013,7 @@
 "id": "10006460",
 "item": "587607",
 "title": "Design: In dark mode the panels and the export menu are dark cards",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13763, S10-R4",
 "pre": [
@@ -19815,7 +20065,7 @@
 "id": "10006461",
 "item": "587608",
 "title": "Design: In dark mode expanded lines keep blue links and a bold Subtotal",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13763, S10-R4, S10-R6",
 "pre": [
@@ -19857,7 +20107,7 @@
 "id": "10006462",
 "item": "587609",
 "title": "Design: The My Timesheets card has three bordered sections side by side",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-14146, S11-R1, S11-R2, S11-R9, S11-R10, S11-R12",
 "pre": [
@@ -19895,7 +20145,7 @@
 "id": "10006463",
 "item": "587610",
 "title": "Design: The My Timesheets Totals row is bold and matches WO Hours",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-14146, S11-R4, S11-R5",
 "pre": [
@@ -19932,7 +20182,7 @@
 "id": "10006464",
 "item": "587611",
 "title": "Design: In dark mode the My Timesheets card is a dark card",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13763, SV-14146, S11-R2, S10-R4",
 "pre": [
@@ -19966,7 +20216,7 @@
 "id": "10006465",
 "item": "587612",
 "title": "Design: At phone width the card's sections stack with dividers",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-14146, S11-R14",
 "pre": [
@@ -20000,7 +20250,7 @@
 "id": "10006466",
 "item": "587613",
 "title": "Design: With Tech view the card shows one row per section",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-14146, S11-R8",
 "pre": [
@@ -20034,7 +20284,7 @@
 "id": "10006467",
 "item": "587614",
 "title": "Design: At 1,440 and 1,536 px the table scrolls with Subtotal in view",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, SV-13760, S7-R10, S7-R12, S7-N1, S5-E3",
 "pre": [
@@ -20080,7 +20330,7 @@
 "id": "10006468",
 "item": "587615",
 "title": "Design: Long and special names stay on one line on the report",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13759, SV-13760, S6-R17, S7-R11",
 "pre": [
@@ -20123,7 +20373,7 @@
 "id": "10006469",
 "item": "587616",
 "title": "Design: Long names stay inside the filter panels",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, S5-R8, S5-R12",
 "pre": [
@@ -20172,7 +20422,7 @@
 "id": "10006470",
 "item": "587617",
 "title": "Design: Long and special names show in full in the exports",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13761, S8-R14, S8-R17",
 "pre": [
@@ -20232,7 +20482,7 @@
 "id": "10006471",
 "item": "587618",
 "title": "Design: Opening and closing a technician keeps every column in place",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13760, S7-R11",
 "pre": [
@@ -20283,7 +20533,7 @@
 "id": "10006472",
 "item": "587619",
 "title": "Design: Expand all and collapse all keep every column in place",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13760, S7-R11",
 "pre": [
@@ -20338,7 +20588,7 @@
 "id": "10006473",
 "item": "587620",
 "title": "Design: Sorting keeps every column in place",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13760, S7-R11",
 "pre": [
@@ -20394,7 +20644,7 @@
 "id": "10006474",
 "item": "587621",
 "title": "Design: Changing a filter keeps every column in place",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13760, SV-13762, S7-R11, S9-R7",
 "pre": [
@@ -20454,7 +20704,7 @@
 "id": "10006475",
 "item": "587622",
 "title": "Design: The Expanded CSV has a Clock Status column after Technician",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13759, SV-13761, S8-R4, S8-R4a, S8-R16, S6-R14",
 "pre": [
@@ -20505,7 +20755,7 @@
 "id": "10006479",
 "item": "587668",
 "title": "Design: Filter panels have Select all, a grey count and Clear selection",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, S5-R8, S5-R12, S5-R18",
 "pre": [
@@ -20558,7 +20808,7 @@
 "id": "10006480",
 "item": "587669",
 "title": "Design: Labor rates starting with a bracket come before an asterisk",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, SV-13760, S5-R12, S7-R19",
 "pre": [
@@ -20598,7 +20848,7 @@
 "id": "10006481",
 "item": "587670",
 "title": "Design: With no records the Technician chip looks like other reports' chips",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, S5-R1",
 "pre": [
@@ -20639,7 +20889,7 @@
 "id": "10006483",
 "item": "587671",
 "title": "Design: The pinned technician row shows only the name and chevron",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13755, SV-13759, S6-R3, S2-R2",
 "pre": [
@@ -20683,7 +20933,7 @@
 "id": "10008059",
 "item": "742107",
 "title": "Design: The grey count in the Technician panel follows the ticks",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, S5-R8",
 "pre": [
@@ -20728,7 +20978,7 @@
 "id": "10008060",
 "item": "742108",
 "title": "Design: In dark mode the pinned technician name stays readable",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13763, S6-R3, S10-R4",
 "pre": [
@@ -20770,7 +21020,7 @@
 "id": "10008062",
 "item": "771701",
 "title": "Design: Clear selection works the same in all three filter panels",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, S5-R8, S5-R8a, S5-N5, S9-R3",
 "pre": [
@@ -20848,7 +21098,7 @@
 "id": "10008063",
 "item": "771702",
 "title": "Design: Hours of 1,000 or more on the card show a comma",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-14146, S11-R10",
 "pre": [
@@ -20889,7 +21139,7 @@
 "id": "10008087",
 "item": "771703",
 "title": "Design: The unavailable location line sits between the chips and the table",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, S5-N6",
 "pre": [
@@ -20937,7 +21187,7 @@
 "id": "10008088",
 "item": "771704",
 "title": "Design: The Forgotten tag is an orange box with a warning sign",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13759, S6-R14a",
 "pre": [
@@ -20986,7 +21236,7 @@
 "id": "10008089",
 "item": "771705",
 "title": "Design: A forgotten clock-in on My Timesheets is marked and struck through",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-14146, S11-E1a",
 "pre": [
@@ -21030,7 +21280,7 @@
 "id": "10008585",
 "item": "787126",
 "title": "Design: The Location chip shows how many locations are ticked",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13758, S5-R1, S5-R19",
 "pre": [
@@ -21072,7 +21322,7 @@
 "id": "10008586",
 "item": "787127",
 "title": "Design: Three blue dots show under a technician while the lines load",
-"section": "13",
+"section": "14",
 "area": "Design — how it looks",
 "refs": "SV-13759, S6-R18",
 "pre": [
@@ -21137,7 +21387,7 @@
 "id": "10006416",
 "item": "587678",
 "title": "Technician Efficiency shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER, RO",
 "pre": [
@@ -21182,7 +21432,7 @@
 "id": "10006417",
 "item": "587679",
 "title": "Sales By Customer shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER, RO",
 "pre": [
@@ -21228,7 +21478,7 @@
 "id": "10006418",
 "item": "587680",
 "title": "Technician Utilization shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER, RO",
 "pre": [
@@ -21273,7 +21523,7 @@
 "id": "10006419",
 "item": "587681",
 "title": "Sales By Representative shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER, RO",
 "pre": [
@@ -21318,7 +21568,7 @@
 "id": "10006420",
 "item": "587682",
 "title": "Timesheet Activities shows the same records once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER, RO",
 "pre": [
@@ -21368,7 +21618,7 @@
 "id": "10008099",
 "item": "771719",
 "title": "A long entry from before ShopView kept the Forgotten mark shows no tag",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-13757, SV-13759, S4-E2, S6-R14a",
 "pre": [
@@ -21431,7 +21681,7 @@
 "id": "10008100",
 "item": "771720",
 "title": "My Timesheets counts a long entry from before the Forgotten mark existed",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-13757, SV-14146, S4-E2, S11-E1, S11-R5, S11-R5a",
 "pre": [
@@ -21484,7 +21734,7 @@
 "id": "10008149",
 "item": "786638",
 "title": "When a technician's lines cannot load, Retry loads them",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-13759, SV-13762, S6-R1, S9",
 "pre": [
@@ -21549,7 +21799,7 @@
 "id": "10008150",
 "item": "786639",
 "title": "When the report cannot load, it says so and Retry loads it",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-13762, S9",
 "pre": [
@@ -21611,7 +21861,7 @@
 "id": "10008158",
 "item": "786644",
 "title": "Expand all shows every line within 10 seconds, up to 10,000 lines",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-13759, S6-R18a, S6-R2b, S6-R18, S6-R18c",
 "pre": [
@@ -21668,7 +21918,7 @@
 "id": "10008160",
 "item": "786645",
 "title": "When more lines cannot load while scrolling, the lines already shown stay",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-13759, SV-13762, S6-R2a, S9",
 "pre": [
@@ -21736,7 +21986,7 @@
 "id": "10008164",
 "item": "786649",
 "title": "Expand all above 10,000 lines shows the technicians on screen in 10 seconds",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-13759, S6-R18b, S6-R18c",
 "pre": [
@@ -21773,7 +22023,7 @@
 "id": "10008165",
 "item": "786650",
 "title": "A technician deleted before the release leaves a shared line to the others",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-13757, S4-E5b",
 "pre": [
@@ -21838,7 +22088,7 @@
 "id": "10008166",
 "item": "786651",
 "title": "A line only a technician deleted before the release had stays with them",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-13757, S4-E5b",
 "pre": [
@@ -21903,7 +22153,7 @@
 "id": "10008167",
 "item": "786653",
 "title": "A finished shared line goes to the others when one was deleted before release",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-13757, S4-E5b",
 "pre": [
@@ -21968,7 +22218,7 @@
 "id": "10008168",
 "item": "786654",
 "title": "A finished line only a technician deleted before release had stays with them",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-13757, S4-E5b",
 "pre": [
@@ -22033,7 +22283,7 @@
 "id": "10008396",
 "item": "786886",
 "title": "When Completed and Invoiced Hours cannot load, My Timesheets says so",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-14146, S11-R2, S11-R13",
 "pre": [
@@ -22071,7 +22321,7 @@
 "id": "10008403",
 "item": "786896",
 "title": "A line only a deleted technician had from the Schedule goes to Unassigned",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-13757, S4-E5b, S4-R3",
 "pre": [
@@ -22136,7 +22386,7 @@
 "id": "10008587",
 "item": "787128",
 "title": "A part credited back on its own keeps its minus amount",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-13757, S4-R18, SC-4",
 "pre": [
@@ -22192,7 +22442,7 @@
 "id": "10008630",
 "item": "787129",
 "title": "Sales shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22240,7 +22490,7 @@
 "id": "10008631",
 "item": "787130",
 "title": "Advisor Analysis shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22288,7 +22538,7 @@
 "id": "10008632",
 "item": "787131",
 "title": "Shop Efficiency shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22333,7 +22583,7 @@
 "id": "10008633",
 "item": "787132",
 "title": "Work In Progress shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22379,7 +22629,7 @@
 "id": "10008634",
 "item": "787133",
 "title": "Internal Work Orders shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22423,7 +22673,7 @@
 "id": "10008635",
 "item": "787134",
 "title": "Sales By Tier shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22468,7 +22718,7 @@
 "id": "10008636",
 "item": "787135",
 "title": "Sales By Category shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22513,7 +22763,7 @@
 "id": "10008637",
 "item": "787136",
 "title": "Parts Velocity shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22558,7 +22808,7 @@
 "id": "10008638",
 "item": "787137",
 "title": "Inventory Value shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22604,7 +22854,7 @@
 "id": "10008639",
 "item": "787138",
 "title": "Sales Tax Collected shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22650,7 +22900,7 @@
 "id": "10008640",
 "item": "787139",
 "title": "A/R Aging Summary shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22696,7 +22946,7 @@
 "id": "10008641",
 "item": "787140",
 "title": "A/R Aging Detail keeps its figures and pinned row once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22750,7 +23000,7 @@
 "id": "10008642",
 "item": "787141",
 "title": "A/R Aging Collection shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22795,7 +23045,7 @@
 "id": "10008643",
 "item": "787142",
 "title": "A/P Aging Summary shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22840,7 +23090,7 @@
 "id": "10008644",
 "item": "787143",
 "title": "A/P Aging Detail keeps its figures and pinned row once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22894,7 +23144,7 @@
 "id": "10008645",
 "item": "787144",
 "title": "A/P Unpaid Invoices shows the same figures once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22939,7 +23189,7 @@
 "id": "10008646",
 "item": "787145",
 "title": "Saved links of two other reports still open with the same filters",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -22974,7 +23224,7 @@
 "id": "10008652",
 "item": "787151",
 "title": "A deleted technician reads the same on the work order page as before",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -23025,7 +23275,7 @@
 "id": "10008665",
 "item": "802519",
 "title": "A deleted technician reads the same in Edit Line and in print as before",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -23099,7 +23349,7 @@
 "id": "10008666",
 "item": "802520",
 "title": "A deleted technician's shift reads the same on the Schedule as before",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, NO-OTHER",
 "pre": [
@@ -23154,7 +23404,7 @@
 "id": "10008667",
 "item": "802521",
 "title": "The Part Sales list shows the same prices once the feature is on staging",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-12778, SV-13755, NO-OTHER",
 "pre": [
@@ -23247,7 +23497,7 @@
 "id": "10008813",
 "item": "848741",
 "title": "Right after the release the Reports menu is the same as before",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-13754, S0-R1, S0-R2",
 "pre": [
@@ -23285,7 +23535,7 @@
 "id": "10008814",
 "item": "848742",
 "title": "Right after the release My Timesheets is the same as before",
-"section": "14",
+"section": "15",
 "area": "To be Run On Staging",
 "refs": "SV-14146, S0-R1, S0-R3",
 "pre": [
@@ -23368,7 +23618,7 @@
 "id": "10006378",
 "item": "786610",
 "title": "A CSV over 50,000 rows is refused",
-"section": "15",
+"section": "16",
 "area": "Run at the end - discuss with Bilal first",
 "refs": "SV-13761, S8-N3, MSG-5",
 "pre": [
@@ -23451,7 +23701,7 @@
 "id": "10006320",
 "item": "786611",
 "title": "Expand all on a year opens every technician within 1 second",
-"section": "15",
+"section": "16",
 "area": "Run at the end - discuss with Bilal first",
 "refs": "SV-13759, S6-R18",
 "pre": [
@@ -23494,7 +23744,7 @@
 "id": "10008848",
 "item": "848787",
 "title": "Timesheet Activities also leaves a running clock out of Yesterday",
-"section": "16",
+"section": "17",
 "area": "Prepare the day before - needs a wait past midnight",
 "refs": "SV-14146, S11-E1b, KD-MTS-TOTALS",
 "pre": [
@@ -23561,7 +23811,7 @@
 "id": "10008802",
 "item": "848743",
 "title": "Turning the report on for a shop makes it appear at once",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13754, S0-R1, S0-R4",
 "pre": [
@@ -23606,7 +23856,7 @@
 "id": "10008803",
 "item": "848744",
 "title": "Turning the report off for a shop closes it for someone who has it open",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13754, S0-R2",
 "pre": [
@@ -23663,7 +23913,7 @@
 "id": "10008804",
 "item": "848745",
 "title": "With only the report on, My Timesheets has no summary card",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13754, SV-14146, S0-R1, S0-R3",
 "pre": [
@@ -23706,7 +23956,7 @@
 "id": "10008805",
 "item": "848746",
 "title": "With only the summary card on, My Timesheets has it but the report is absent",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13754, SV-14146, S0-R1, S0-R2",
 "pre": [
@@ -23754,7 +24004,7 @@
 "id": "10008806",
 "item": "848747",
 "title": "With the summary card off, a forgotten clock-out has no mark on My Timesheets",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-14146, S0-R3",
 "pre": [
@@ -23798,7 +24048,7 @@
 "id": "10008807",
 "item": "848748",
 "title": "With the summary card off, Totals adds up only the rows loaded so far",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-14146, S0-R3",
 "pre": [
@@ -23848,7 +24098,7 @@
 "id": "10008808",
 "item": "848749",
 "title": "Turning the summary card on changes nothing else on My Timesheets",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-14146, S0-R3",
 "pre": [
@@ -23917,7 +24167,7 @@
 "id": "10008809",
 "item": "848750",
 "title": "Turning the report off and on again changes no figures",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13754, S0-R4",
 "pre": [
@@ -23973,7 +24223,7 @@
 "id": "10008810",
 "item": "848751",
 "title": "Turning the summary card off and on again changes no hours",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-14146, S0-R4",
 "pre": [
@@ -24032,7 +24282,7 @@
 "id": "10008811",
 "item": "848752",
 "title": "A shop has no setting for the report or the summary card",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13754, SV-14146, S0-R1",
 "pre": [
@@ -24067,7 +24317,7 @@
 "id": "10008812",
 "item": "848753",
 "title": "With the report off, the phone menu does not list it",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13754, S0-R2",
 "pre": [
@@ -24103,7 +24353,7 @@
 "id": "10008815",
 "item": "848754",
 "title": "Over 4,000 work orders the report shows a message with Retry",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4",
 "pre": [
@@ -24174,7 +24424,7 @@
 "id": "10008816",
 "item": "848755",
 "title": "The report still loads at exactly 4,000 work orders and stops at 4,001",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4",
 "pre": [
@@ -24277,7 +24527,7 @@
 "id": "10008817",
 "item": "848756",
 "title": "Picking a shorter date range loads the report again after the limit message",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4",
 "pre": [
@@ -24363,7 +24613,7 @@
 "id": "10008818",
 "item": "848757",
 "title": "Unticking a location loads the report again after the limit message",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4",
 "pre": [
@@ -24441,7 +24691,7 @@
 "id": "10008819",
 "item": "848758",
 "title": "The 4,000 limit counts every work order, also with one technician selected",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4",
 "pre": [
@@ -24545,7 +24795,7 @@
 "id": "10008820",
 "item": "848759",
 "title": "The 4,000 limit counts every work order, also with Lines and Labor Rate narrowed",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4",
 "pre": [
@@ -24660,7 +24910,7 @@
 "id": "10008821",
 "item": "848760",
 "title": "With every technician unticked the empty state shows, not the limit message",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4, S5-N5",
 "pre": [
@@ -24759,7 +25009,7 @@
 "id": "10008822",
 "item": "848761",
 "title": "With every labor rate unticked the empty state shows, not the limit message",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4, S5-N5",
 "pre": [
@@ -24858,7 +25108,7 @@
 "id": "10008823",
 "item": "848762",
 "title": "The 4,000 limit counts only the work orders of the open tab",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4",
 "pre": [
@@ -24932,7 +25182,7 @@
 "id": "10008824",
 "item": "848763",
 "title": "A quick change from a too long range to this month leaves no limit message",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4, S9-R7",
 "pre": [
@@ -25008,7 +25258,7 @@
 "id": "10008825",
 "item": "848764",
 "title": "A link to a range over 4,000 work orders opens with the limit message",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13762, S9-N4, S5-R21",
 "pre": [
@@ -25084,7 +25334,7 @@
 "id": "10008826",
 "item": "848765",
 "title": "Over 4,000 work orders all four downloads are refused",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13761, S9-N4, S8-N2",
 "pre": [
@@ -25182,7 +25432,7 @@
 "id": "10008827",
 "item": "848766",
 "title": "The 4,000 limit message comes before the 50,000 row message",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13761, S9-N4, S8-N3",
 "pre": [
@@ -25261,7 +25511,7 @@
 "id": "10008828",
 "item": "848767",
 "title": "The 4,000 limit message comes before the Empty export message",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13761, S9-N4, S8-N1",
 "pre": [
@@ -25373,7 +25623,7 @@
 "id": "10008829",
 "item": "848768",
 "title": "A technician with a finished line cannot be deleted",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -25426,7 +25676,7 @@
 "id": "10008830",
 "item": "848769",
 "title": "A technician with a line on an invoiced work order cannot be deleted",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -25478,7 +25728,7 @@
 "id": "10008831",
 "item": "848770",
 "title": "A technician with a line on a paid work order cannot be deleted",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -25530,7 +25780,7 @@
 "id": "10008832",
 "item": "848771",
 "title": "A technician only on a declined line of a Complete work order can be deleted",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5, S4-E5a",
 "pre": [
@@ -25594,7 +25844,7 @@
 "id": "10008833",
 "item": "848772",
 "title": "A technician only on a declined line of an invoiced work order can be deleted",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5, S4-E5a",
 "pre": [
@@ -25658,7 +25908,7 @@
 "id": "10008834",
 "item": "848773",
 "title": "A technician with clocked time on an unfinished line cannot be deleted",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -25711,7 +25961,7 @@
 "id": "10008835",
 "item": "848774",
 "title": "A technician who is clocked in right now cannot be deleted",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -25764,7 +26014,7 @@
 "id": "10008836",
 "item": "848775",
 "title": "A technician with finished work at another location cannot be deleted",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -25818,7 +26068,7 @@
 "id": "10008837",
 "item": "848776",
 "title": "A deactivated technician with finished work still cannot be deleted",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -25876,7 +26126,7 @@
 "id": "10008838",
 "item": "848777",
 "title": "A shop with the report switched off also cannot delete a technician with work",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5, S0-R1",
 "pre": [
@@ -25935,7 +26185,7 @@
 "id": "10008839",
 "item": "848778",
 "title": "A line finished while the staff window is open still stops the delete",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -26022,7 +26272,7 @@
 "id": "10008840",
 "item": "848779",
 "title": "A clock-in made while the staff window is open still stops the delete",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -26090,7 +26340,7 @@
 "id": "10008841",
 "item": "848780",
 "title": "A technician taken off a finished line can be deleted, and the others get it",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5, S4-E5a, S4-R2",
 "pre": [
@@ -26167,7 +26417,7 @@
 "id": "10008842",
 "item": "848781",
 "title": "A technician whose only finished line is reopened can be deleted",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5, S4-E5a, S4-R3",
 "pre": [
@@ -26257,7 +26507,7 @@
 "id": "10008843",
 "item": "848782",
 "title": "A technician whose reopened line is finished again cannot be deleted",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -26311,7 +26561,7 @@
 "id": "10008844",
 "item": "848783",
 "title": "A technician with no work can still be deleted",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -26367,7 +26617,7 @@
 "id": "10008845",
 "item": "848784",
 "title": "A technician put on a finished line from the Schedule cannot be deleted",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5",
 "pre": [
@@ -26421,7 +26671,7 @@
 "id": "10008846",
 "item": "848785",
 "title": "Removing the shift lets a technician on a finished line be deleted",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5, S4-R3",
 "pre": [
@@ -26515,7 +26765,7 @@
 "id": "10008847",
 "item": "848786",
 "title": "A technician with only an unfinished line from the Schedule can be deleted",
-"section": "17",
+"section": "18",
 "area": "On hold - waiting for the developer",
 "refs": "SV-13757, S4-E5, S4-E5a, S4-R3",
 "pre": [
