@@ -18,3 +18,5 @@ No rule is to be learnt from this message. It is only for the task you are doing
 **4. The main test shop now has 176 locations, most of them named "TP ...".** A user is offered only the first 100. The administrator therefore no longer finds South Dallas Service Center and Fort Worth Fleet Center, and the report shows an error for them. The tests on the 4,000 work order limit need a user who has only the needed locations. If you made "TP ..." locations that no test needs any more, tell the QA lead which ones.
 
 **5. What I changed in the tests:** the set-up line of C10008860, and in all of them the line "Last checked against build v26.52.5-42a1b5e (QA site sv13755) on 12/31/2026." above "AUTOMATION: READY". Nothing else.
+
+**6. PO and Receiving, your 10 new tests C10008869 to C10008878:** received and noted. Nothing is checked yet, because there is no test site. I looked myself: the four stories are still Open and there is no branch for them. I start when a site is there and the QA lead says yes.
