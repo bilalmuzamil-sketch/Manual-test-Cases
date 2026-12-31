@@ -4995,7 +4995,9 @@
 "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
 "Have a staff member \"TP-S4-87 Pat\" who is not a technician: active at this location, role Office User, with Time Clock on and Technician off.",
 "Have a department at this location with \"Enable time clock?\" on (Settings → Departments). TP-S4-87 Pat belongs to it (Settings → Staff, the department link on that row → Select Department → Enroll).",
-"TP-S4-87 Pat has exactly 1.00 hour of internal time today (Reports → Timesheet Activities → New, with a department and no work order).",
+"TP-S4-87 Pat has exactly 1.00 hour of internal time today. Timesheet Activities offers only technicians, so make Pat a technician first: Settings → Staff → the pencil icon on the TP-S4-87 Pat row, choose the Role \"Technician\", turn Technician on and click \"Save & Close\".",
+"Then add the 1.00 hour: Reports → Timesheet Activities → New, with TP-S4-87 Pat, a department and no work order.",
+"After that, make Pat an office user again: Settings → Staff → the pencil icon on the TP-S4-87 Pat row, choose the Role \"Office User\" and click \"Save & Close\". Technician goes off by itself.",
 "TP-S4-87 Pat is not on any work order line and has no other clocked time."
 ],
 "steps": [
@@ -8183,7 +8185,7 @@
 {
 "id": "10008599",
 "item": "787094",
-"title": "A link copied with nothing selected still opens on the empty state",
+"title": "SV-15412 - A link copied with nothing selected still opens on the empty state",
 "section": "05",
 "area": "Story 5: Filters",
 "refs": "SV-13758, S5-R21, S5-N5",
