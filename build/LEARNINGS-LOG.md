@@ -1308,3 +1308,15 @@ C10006320 (every technician opens within 1 second) stood on hold as not possible
 
 ## L0138 — 2026-12-29 — Our own shops already stand in different on/off states, and Schedule messages need a picture
 On sv13755 (29 Dec 2026) the main shop has the Technician Production report and the My Timesheets card on, Org B has only the report, Org C has neither. A test of an off state is seen there without asking a developer. The Tech stories window opens only in the main shop. The Schedule page shows its messages ("Shift deleted.") in its own box, not in the usual toast element: a script that reads only the usual toast says "nothing", so take a picture before calling a message missing. A technician name also stands on the Schedule work order cards: take the last match for the row.
+
+## L0139 — 2026-12-31 — A user of a shop gets only the first 100 locations; a location beyond that looks like a broken report
+Main QA shop sv13755 had 176 locations on 31 Dec 2026. The administrator's location list and the report's Location filter hold 100, so South Dallas and Fort Worth were missing and a link with them showed 'Something went wrong loading this report'. Use one of our own users who has only the needed locations (probe/p361_twoshops.mjs enrol, remove afterwards).
+
+## L0140 — 2026-12-31 — My Timesheets lists only the clock-ins of the location you are signed in at
+A clock added by the administrator is stored at the administrator's own location: the person sees it in the header but not in My Timesheets. Add it as a user who works at that location, or clock in on screen there.
+
+## L0141 — 2026-12-31 — How long a message stays: time it inside the page and split appearing, full, fading
+From first sight to gone is 7 seconds for a message set to 5: 1 second appearing, 5 full, 1 fading. Measured with requestAnimationFrame and opacity in p351_limit.mjs time. So 7 seconds measured is not a difference with 'fades after about 5 seconds'.
+
+## L0142 — 2026-12-31 — Reports, Timesheet Activities, New offers only people marked Technician
+An office user cannot be given time there. By hand: set Role Technician and Technician on, add the time, set the role back to Office User.

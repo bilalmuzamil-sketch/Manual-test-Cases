@@ -1,0 +1,4 @@
+// C10008860 / C10008861 in our own shop Org B: shop time by hand in Reports > Timesheet Activities > New, department without a work order. args: groups "D87 Ben|start|end" (end empty = still running)
+import { openB, A, T } from './orgb.mjs'; import { newTs } from './ts.mjs'; const k = await openB('shop'), { page, step, log } = k; k.popt = k.popt || (async n => (await page.locator('.q-dialog:visible, .q-notification:visible').allInnerTexts()).map(T).join(' || ').slice(0, n));
+for (const x of process.argv.slice(2)) await step(x, async () => { const [n, a, b] = x.split('|'); await page.goto(A + '/reports'); await page.waitForTimeout(2500); await page.getByText('Timesheet Activities', { exact: true }).filter({ visible: true }).first().click(); await page.waitForTimeout(6500); await newTs(k, { staff: 'Test-SV-13755 ' + n, dep: 'Test-SV-13755 Shop', start: a, end: b }); });
+await k.done();
