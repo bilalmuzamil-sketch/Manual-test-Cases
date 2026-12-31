@@ -777,6 +777,16 @@
 - **New general wording must be tried with OTHER values than the example** (`ST_OWN=1` in the Ship To engine): five of 93 proposals were wrong (a nine-digit code, a wrong-shape code, addresses Google must know). Look for tests whose point is the value itself before proposing.
 - In search words: new PRD version found in commits, declined line delete technician, delete staff member with only shop time, set-up sentence ignored by script, false fault missing clock record, example value general wording proof.
 
+## L1049 — 2026-12-31 — Repeating the tests around a fix: what stops them that is no fault, and a new limit for very long filter lists
+**Tags:** #technician-production #retest #around-a-fix #labor-rates #link #header-too-large #record-names #one-user-two-browsers
+- **Technician Production, link or reload with more than about 330 choices left out:** the site answers "RequestHeaderSectionTooLarge" (8,192 bytes) instead of the page. SV-15044 packed each left-out choice into 21 characters (before 60), which moved the limit from about 110 to about 330. The report itself loads fine with one of 336 ticked; only reload / copied link fails. Seen because our own tests had made 336 labor rates; test 10008599 step 15 stops on it. In a small shop (`208-empty-link-small-shop`, SW=3) every step is right. Measure with `205-rates-unticked-reload`, `206-one-of-many`.
+- **A new round (TP_ROUND) must take name counters that nobody used:** copying the counters of ONE earlier round was not enough (r1231b used fc and fk of other rounds); setting every `made/*.n` to 9 was. Sign: figures doubled, or a technician who "did not work yesterday" has a row.
+- **Two browsers with the same second user ("TP Two Locations") throw each other out:** "the top menu did not come", empty name at the top right, "apiRequestContext.fetch: Timeout". Put 10006298, 10006384, 10006385, 10008054 in ONE lane.
+- **10008149, 10008150, 10008160 belong to Staging** ("Staging Heavy Duty - 9919"): leave them out of a lane on the test site. The message itself can be checked with `207-error-texts` (server error and lost connection, Retry).
+- **After F5 a ticked technician who is out of the list is unticked:** as required (S5-E1a: a link counts the technicians listed when it opens). No fault.
+- **The version label carries the main code's name, not the feature's commit:** read the branch of the pull request (`gh api repos/ShopView/shopview/pulls/5336`) to see the fix.
+- In search words: request header section too large, 336 labor rates, copied link does not open, top menu did not come two browsers, tests around a fix.
+
 ## L1048 — 2026-12-31 — Is a sign-in still alive? The start page answers 200 without any sign-in; ask the sign-in route of the server
 **Tags:** #sign-in #sso #401 #google #site-access #negative-control
 - **`https://<site>/` answers 200 with no sign-in at all**, so it proves nothing. Ask `POST https://<ticket>api.qa.shopview.com/api/quick-login` (Staging: `api.staging.shopview.com`) with the cookie and a made-up key: `401 sso_required` = the sign-in has ended. The made-up key signs nobody in and ends nobody's session. Always ask once without a cookie as the control.

@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/aging-reports/PROJECT-STATE.md · build/report-suite/PROJECT-STATE.md · build/filters/PROJECT-STATE.md · playbook "N. REPORT SUITE QA BRANCH sv8582" · playbook "§O — FILTERS QA BRANCH" · playbook "§S — LIST ENDPOINTS DO NOT ALL TAKE THE SAME PAGING PARAMETERS"
 
-## Facts (123)
+## Facts (124)
 
+- Repeating the tests around a fix: what stops them that is no fault, and a new limit for very long filter lists · Technician Production, link or reload with more than about 330 choices left out: the site answers "RequestHeaderSectionTooLarge" (8,192 bytes) instead of the page. (L1049 · 2026-12-31)
 - Retest of a list that opens outside the window (SV-15355): which openings to try, and the control on Staging · One spec does all: ship-to/e2e/tests/203-sv15355-list-place.spec.ts (PLAN="8:last,14:mid" HS="1000,700" PS=0|only DELAY=ms OUT=dir), and it runs on Staging too as the control (list bottom at 1183 of 1000 there). (L1047 · 2026-12-31)
 - Before proposing new words for a test, look for a test that already does the same; a list that opens below the window only on its first opening · Before showing him new words or a new test: search the whole library and run for the same action and the same message (here: grep the case texts for "was not found", "second tab"), and name the nearest existing test in the question. (L1035 · 2026-12-30)
 - The app lists at most 100 locations to an administrator: standing test locations disappear, a report answers "Unknown location"; and three script lessons · Way round: TP_AS="<place>|<place>" TP_AS_NAME="<name>" final/lane.sh … (technician-production-run/e2e/final-run.ts) runs the test as an own user with the role Admin who has only those locations; the place of the test is added by itself. (L1028 · 2026-12-30)

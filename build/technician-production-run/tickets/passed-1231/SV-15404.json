@@ -1,0 +1,16 @@
+{
+ "key": "SV-15404",
+ "site": "https://sv13755.qa.shopview.com",
+ "build": "v26.52.5-2880c9f",
+ "date": "31 Dec 2026",
+ "intro": "The test of this fault, https://tms.shopview.com/cases/10006385 in https://tms.shopview.com/runs/90, passes. The other tests of the Technician filter were run again on this version.",
+ "checks": [
+  "Only one technician is ticked. After \"Yesterday\", a day on which only others worked, and back to \"Today\", this technician is ticked again and the row shows. Tried with and without a location switch before. (Picture 1)",
+  "A technician who was not ticked is still not ticked. (Picture 1)",
+  "With two technicians ticked, of whom only one worked \"Yesterday\", both are ticked again on \"Today\". (Picture 2)"
+ ],
+ "pictures": [
+  "15404-1.png",
+  "15404-2.png"
+ ]
+}

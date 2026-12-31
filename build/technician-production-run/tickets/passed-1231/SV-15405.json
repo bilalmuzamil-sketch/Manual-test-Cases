@@ -1,0 +1,17 @@
+{
+ "key": "SV-15405",
+ "site": "https://sv13755.qa.shopview.com",
+ "build": "v26.52.5-2880c9f",
+ "date": "31 Dec 2026",
+ "intro": "The test of this fault, https://tms.shopview.com/cases/10006387 in https://tms.shopview.com/runs/90, passes. The tests of the other messages of the report were run again on this version.",
+ "checks": [
+  "A link with a period of 367 days shows \"Date range cannot be over one year.\" above the table, in the same tab and in a new tab. (Picture 1)",
+  "A period of 366 days still loads. (Picture 2)",
+  "A server error and a lost connection still show \"Something went wrong loading this report. Please try again.\", and \"Retry\" loads the report. (Picture 2)",
+  "The message for more than 4,000 work orders still shows as before. (Picture 2)"
+ ],
+ "pictures": [
+  "15405-1.png",
+  "15405-2.png"
+ ]
+}
