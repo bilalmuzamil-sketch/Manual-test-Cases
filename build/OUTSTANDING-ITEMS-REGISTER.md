@@ -21,6 +21,10 @@
 - **Ship To: answered and written, 29 Dec** (`build/ship-to-bv/ALL-TESTS-CHECK-2026-12-29.md`). Ready for the test-running session; C10008661 to C10008664 still to run. Waits for SV-15114 (In Progress): 14 drafted tests, and C10005583, C10005584, C10005822, C10005884 change then.
 - **Technician Production:** nine tests wait for the report on staging, and staging needs a new sign-in (ended 28 Dec). C10006205 waits for Chris Ward.
 
+## 2026-12-31: Technician Production, waiting for the QA lead
+- **C10008860, one set-up line:** the hour for an office user cannot be added the way the test says. Proposed: make the person a technician, add the hour, set the role back to Office User. Evidence: `build/technician-production-bv/findings-2026-12-29.md`, last section.
+- **40 tests** wait for the release to staging.
+
 ## 2026-12-27, 16:05 UTC: Technician Production, waiting for the QA lead, Chris Ward and staging
 - **QA lead:** nothing. The sign-in arrived at 22:41 UTC; the tests it held are done.
 - **Chris Ward:** question 27 (waits for Nikola) holds C10006205. Question 34 is answered.
