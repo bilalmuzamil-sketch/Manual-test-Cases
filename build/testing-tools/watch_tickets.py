@@ -19,7 +19,9 @@ def look():
         d = re.search(r'(?im)^last-modified: *(.+?)\r?$', sh('curl', '-sI', '-m', '30', a.site))   # 30 Dec 2026: sv13755 got a new version while its version label stayed the same
         if m and d: o['site'] += ' put there ' + d[1]
     return o
-first = look(); print('START', json.dumps(first)[:900], flush=True); end = time.time() + float(a.hours) * 3600
+first = look()
+if a.site and 'site' not in first: sys.exit(f'NOT WATCHING: no version could be read from {a.site} (wrong address, or the site is asleep). Staging is https://app.staging.shopview.com')   # 31 Dec 2026: a wrong Staging address was "watched" for hours without a word
+print('START', json.dumps(first)[:900], flush=True); end = time.time() + float(a.hours) * 3600
 while time.time() < end:
     time.sleep(int(a.every)); now = look(); d = {k: (first.get(k), v) for k, v in now.items() if first.get(k) != v and k in first and v not in a.ignore.split(',')}
     if d: print('CHANGED', json.dumps(d, ensure_ascii=False, indent=1)); sys.exit(0)

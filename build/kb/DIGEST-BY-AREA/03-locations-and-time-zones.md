@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** Rule 125 (set the location zone to the browser zone and prove it) · playbook §B. Environment / location · build/testing-tools/tz-match-check.mjs (if present: recall.py "tz-match-check")
 
-## Facts (36)
+## Facts (37)
 
+- Repeating a whole feature: notes of an earlier round hide new faults; one own administrator for all places; two faults that came in with fixes · A two-day test that stopped once must not be started without TP_DAY=0: it makes the day's records again (hours doubled). 163-remove-doubles (ID=…, DEL=1) takes the doubles away, clock-ins first. (L1044 · 2026-12-31)
 - Repeating the tests of one story on a new version: a new round needs the old name counters, and the places outside the admin's list of 100 · The set-up makes its invoices as that own administrator too (final-run.ts); before, "Create Invoice" never came because the admin was sent to the Work Orders list. (L1043 · 2026-12-30)
 - A fault the developer has already fixed in code is no ticket; and the twelve tests of requirements version 49 · Posting results of a rewording round (Ship To): ST_SITE=staging ST_ROUND=r34 post_run70.py <section> --only …, start time in /tmp/claude-0/shipto/r34.start, design lines in judged-r34.json, snapshots before and after. (L1041 · 2026-12-30)
 - PRD v49 answers question 47; a developer's commit text is the first sign of a new PRD; and "a fault" that was my missing record · The version tag of a test site is develop's, not the branch's: v26.52.5-42a1b5e = develop's last merge; Nikola's own commits show only in the head of pull request 5336. (L1040 · 2026-12-30)
