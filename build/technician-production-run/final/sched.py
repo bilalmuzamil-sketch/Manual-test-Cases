@@ -6,7 +6,7 @@ Q = J(f'{R}/queue.json', []); S = J(f'{R}/state.json', {}); Z = J(f'{R}/round.js
 def say(t): open(f'{R}/status', 'a').write(f"{dt.datetime.utcnow():%H:%M:%S} {t}\n"); print(t, flush=True)
 def save(): json.dump(S, open(f'{R}/state.json', 'w'), indent=0)
 def lanes():
-    try: return max(1, min(3, int(open(f'{R}/lanes').read().strip())))
+    try: return max(1, min(5, int(open(f'{R}/lanes').read().strip())))
     except Exception: return 2
 def tz(q): return {'MAIN': Z['main'], 'NIGHT': Z['night']}.get(q['tz'], q['tz'])
 def cmd(q):
