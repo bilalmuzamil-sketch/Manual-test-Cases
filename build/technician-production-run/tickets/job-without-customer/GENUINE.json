@@ -1,0 +1,86 @@
+{
+ "claim": "One finished, not invoiced work order whose customer does not exist any more makes the whole Completed tab of its location fail; the requirement wants that line shown with \"(No company)\".",
+ "title": "Technician Production - One Work Order Without a Customer Stops the Whole Completed Tab",
+ "C1_own_setup": {
+  "state_made_through_screen": false,
+  "settings_checked": [
+   {
+    "setting": "the job",
+    "value": "made by two requests at the same moment: the customer of the job changed, and that new customer deleted",
+    "why_it_could_cause_this": "no screen makes such a job"
+   },
+   {
+    "setting": "location",
+    "value": "TP Quiet 2",
+    "why_it_could_cause_this": "loads before and after the job, same minute"
+   }
+  ],
+  "what_would_make_this_my_fault": "the load fails for another reason, e.g. the site is busy",
+  "how_ruled_out": "the tab loads before (07:12 UTC), fails twice with the job (07:16) and loads again after only that job was deleted (07:16)",
+  "finding_gate": "n/a"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-31",
+  "result": "not_on_production",
+  "evidence": "the report is only on the test site",
+  "not_on_production_reason": "Technician Production is new and not released"
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Technician Production Report PRD, Confluence page 1042710552",
+   "version": "49",
+   "section": "S6-N6 and S9-E2",
+   "read_on": "2026-12-31",
+   "quote": "A work order with no customer shows \"(No company)\" in Customer, as plain text."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "not searched yet",
+  "jira_search": "\"No company\", \"work order without customer\", 120 days: 25 read, none about this",
+  "newest_po_statements": "PRD version 49 of 30 Dec 2026, read live on 31 Dec, holds the sentence",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "the Invoiced tab with an invoiced job without a customer (S-19920): shows \"(No company)\", tests 10006326 and 10008650 passed"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 2,
+  "build": "v26.52.5-42a1b5e",
+  "last_reproduced_at": "2026-12-31T07:16:40+00:00",
+  "evidence": "e2e/tests/201-no-customer-job.spec.ts, try 31; two loads, both answered 500; build verification session saw the same twice on 26 Dec on v26.50.1"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND (text ~ \"No company\" OR text ~ \"work order without customer\") AND created >= -120d",
+  "results_read": 25,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13762",
+  "priority": "Medium",
+  "other_type_reason": ""
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "two rules of the requirement name such jobs; pricing of a not invoiced job reads its customer and stops when there is none (WorkOrderShopSuppliesCalculator)"
+ },
+ "C9_user_reachable": {
+  "through_screen": false,
+  "evidence": "no screen makes such a job today: create and change customer both refuse. Only two requests at the same moment did it (1 of 32 tries). None among 212 loads of all locations of the test site. Whether old data of real shops holds one is not known"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "the invoiced case works"
+ },
+ "C12_passed_on_qa_before": {
+  "passed_before": false,
+  "which_result": "no test covers a NOT invoiced job without a customer; 10006326 covers an invoiced one",
+  "why_not_caught": "test did not ask",
+  "checked_again_how": "before, with and after the job",
+  "reported_to_him": "",
+  "his_yes": ""
+ }
+}
