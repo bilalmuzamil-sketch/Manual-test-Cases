@@ -782,6 +782,8 @@
 - **`https://<site>/` answers 200 with no sign-in at all**, so it proves nothing. Ask `POST https://<ticket>api.qa.shopview.com/api/quick-login` (Staging: `api.staging.shopview.com`) with the cookie and a made-up key: `401 sso_required` = the sign-in has ended. The made-up key signs nobody in and ends nobody's session. Always ask once without a cookie as the control.
 - **A sign-in can end within half an hour** (sent 31 Dec 08:32 UTC, ended 09:00 UTC in the middle of a test: steps 1 to 3 right, then a Google "Sign in" page and a time-out in the script). The cause is not known. Do the runs that need it first, write-ups later; one that ends mid-run is no fault of the product.
 - **Tests with "this month" records:** the records made in December are "last month" from 1 January; make new ones before a repeat (10008807, shop 6).
+- **A practice clock-in in a test's own shop changes its totals later** (61 records, 6.01 instead of 6 in shop 6, 31 Dec). `e2e/tests/204-move-practice-clock.spec.ts` (SW=6, DRY=1 first) puts the one short record on the last day of the month before; there is no delete button for time records. The page's sum was right both times: look at the rows before calling a total wrong.
+- After a run in a ready shop (`132-sw-run`) prove a corrected test with `corrected_case_gate.py record --hand <id>`.
 - In search words: sign-in ended in the middle of a test, google sign in page in screenshot, check cookie alive, sso_required.
 
 ## L1047 — 2026-12-31 — Retest of a list that opens outside the window (SV-15355): which openings to try, and the control on Staging
