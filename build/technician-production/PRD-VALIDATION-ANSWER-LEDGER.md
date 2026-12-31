@@ -70,3 +70,11 @@ Questions page, answers changed 29 Dec: 27 (two switches, both off: new S0-01 to
 | T17 | A: an open clock is listed and counted only when the range includes today | 10008862, 10008863, 10008864 new; 10008625, 10008848 |
 
 Questions page: 47 (b, declined line is not finished work): 10008832, 10008833 rewritten; 10008855 to 10008859 new. Word for word: `po-answers-2026-12-30/`.
+
+## 31 Dec 2026 (PRD version 50)
+| Question | Answer in force | Tests |
+|---|---|---|
+| 16 | A: Apply with one date shows that one day, as today, in the report and on My Timesheets | 10008882, 10008883 new; 10006411, 10006273, 10008598, 10008649 still right |
+| T18 | A: leaving an open clock out of a future range is a change from today, card's switch on or off | 10008884, 10008885 new; 10008863, 10008864 still right |
+
+Word for word: `po-answers-2026-12-31/`.
