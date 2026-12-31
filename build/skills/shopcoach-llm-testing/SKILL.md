@@ -35,7 +35,7 @@ No yes = the normal way. A yes is for that ticket only.
 
 ## A fixed ticket comes first (QA lead, 30 Dec 2026)
 "Make sure that every shop coach ticket which you create if it gets fixed you pause your testing and start testing it."
-- Only Shop Coach tickets that WE created. `tools/fixed_tickets.py` lists them; a scheduled check runs it every 6 hours (changed from 2 by the QA lead, 30 Dec 2026).
+- Only Shop Coach tickets that WE created. `tools/fixed_tickets.py` lists them; a scheduled check runs it every 12 hours, 9:40 AM and 9:40 PM Pakistan time (QA lead, 31 Dec 2026: "keep this 12 hours only"; one schedule, never add another).
 - Fixed = a testing status, or a comment that says the fix is in place. Code Review = wait, even if the code is merged.
 
 ## Before filing: check the expected result against ALL of these (30 Dec 2026)
