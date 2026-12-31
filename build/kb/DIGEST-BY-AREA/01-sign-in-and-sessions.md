@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §A. Auth & session · playbook "THE THREE-COOKIE LADDER ON A QA BRANCH API HOST" · playbook "CORRECTION 2026-09-17 — sv_sso_session DOES EXPIRE" · build/SITE-FACTS.md (sign-in per site) · build/skills/14-ACCESS-RESILIENCE.md · build/ENVIRONMENT-CREDENTIALS.md
 
-## Facts (103)
+## Facts (104)
 
+- Is a sign-in still alive? The start page answers 200 without any sign-in; ask the sign-in route of the server · Do the runs that need it first, write-ups later; one that ends mid-run is no fault of the product. (L1048 · 2026-12-31)
 - A message of another session about two faults, checked: one was filed already, the other needs a record no screen can make · Compare the message with the live tickets first, then try more ways than the message names (technician-production-run/e2e/tests/199-date-and-back.spec.ts: nothing narrowed, one labor rate, one technician, both tabs). (L1046 · 2026-12-31)
 - A speed fix is proved with BEFORE and AFTER on two sites that hold the same amount of data (SV-15078) · The QA lead's order: a round that "actually tells us where it was before the fix and where it is now after the fix", with "the same number of taxes on the QA branch too", and before and after pictures. (L1018 · 2026-12-29)
 - The site can end every sign-in of the shared Admin user in the middle of a run (401 "session_expired"); a test then starts over once, by itself · Before calling several failures at one moment a product fault, look at the notes "server answered 401" and compare fe_permissions of the sign-ins before and after. (L1007 · 2026-12-28)

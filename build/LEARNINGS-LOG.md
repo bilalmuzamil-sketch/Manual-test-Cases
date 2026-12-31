@@ -777,6 +777,13 @@
 - **New general wording must be tried with OTHER values than the example** (`ST_OWN=1` in the Ship To engine): five of 93 proposals were wrong (a nine-digit code, a wrong-shape code, addresses Google must know). Look for tests whose point is the value itself before proposing.
 - In search words: new PRD version found in commits, declined line delete technician, delete staff member with only shop time, set-up sentence ignored by script, false fault missing clock record, example value general wording proof.
 
+## L1048 — 2026-12-31 — Is a sign-in still alive? The start page answers 200 without any sign-in; ask the sign-in route of the server
+**Tags:** #sign-in #sso #401 #google #site-access #negative-control
+- **`https://<site>/` answers 200 with no sign-in at all**, so it proves nothing. Ask `POST https://<ticket>api.qa.shopview.com/api/quick-login` (Staging: `api.staging.shopview.com`) with the cookie and a made-up key: `401 sso_required` = the sign-in has ended. The made-up key signs nobody in and ends nobody's session. Always ask once without a cookie as the control.
+- **A sign-in can end within half an hour** (sent 31 Dec 08:32 UTC, ended 09:00 UTC in the middle of a test: steps 1 to 3 right, then a Google "Sign in" page and a time-out in the script). The cause is not known. Do the runs that need it first, write-ups later; one that ends mid-run is no fault of the product.
+- **Tests with "this month" records:** the records made in December are "last month" from 1 January; make new ones before a repeat (10008807, shop 6).
+- In search words: sign-in ended in the middle of a test, google sign in page in screenshot, check cookie alive, sso_required.
+
 ## L1047 — 2026-12-31 — Retest of a list that opens outside the window (SV-15355): which openings to try, and the control on Staging
 **Tags:** #ship-to #retest #dropdown #window-height #first-opening #control #automated-title #snapshot
 - **A list's place depends on more than its length.** Tried and useful: chosen address first / middle / last, 8 and 14 addresses, window heights 1000, 800, 768, 700, FIRST opening after F5 and second opening, a slowed page (3 s), work order AND part sale. One spec does all: `ship-to/e2e/tests/203-sv15355-list-place.spec.ts` (PLAN="8:last,14:mid" HS="1000,700" PS=0|only DELAY=ms OUT=dir), and it runs on Staging too as the control (list bottom at 1183 of 1000 there).
