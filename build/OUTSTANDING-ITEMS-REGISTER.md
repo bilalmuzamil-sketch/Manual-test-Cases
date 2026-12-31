@@ -22,7 +22,7 @@
 - **Technician Production:** nine tests wait for the report on staging, and staging needs a new sign-in (ended 28 Dec). C10006205 waits for Chris Ward.
 
 ## 2026-12-31: Technician Production, waiting for the QA lead
-- **C10008860, one set-up line:** the hour for an office user cannot be added the way the test says. Proposed: make the person a technician, add the hour, set the role back to Office User. Evidence: `build/technician-production-bv/findings-2026-12-29.md`, last section.
+- **DONE 31 Dec (QA lead's yes). C10008860, one set-up line:** the hour for an office user cannot be added the way the test says. Proposed: make the person a technician, add the hour, set the role back to Office User. Evidence: `build/technician-production-bv/findings-2026-12-29.md`, last section.
 - **40 tests** wait for the release to staging.
 
 ## 2026-12-27, 16:05 UTC: Technician Production, waiting for the QA lead, Chris Ward and staging
