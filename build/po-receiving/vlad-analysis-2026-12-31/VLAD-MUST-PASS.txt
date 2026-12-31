@@ -1,0 +1,280 @@
+Must-pass list
+These 237 cases must pass before release: 116 in dev automation, 93 in E2E and 28 manual. They replace 527 of today’s cases.
+Each number under “Replaces” becomes one row in the case. Numbers are the last four digits of the TMS id: 6602 is 10006602. Manual QA fills in the last column after checking the case, and again after checking the finished test.
+Gather and follow parts needs
+No. | Case | Layer | Replaces | Verified by
+MP-001 | Overdue clock starts on order or on approval | Dev | 6602 6605 | 
+MP-002 | Destination list hides jobs the user can't add parts to | Dev | 8327 7938 7939 7951 7952 | 
+MP-003 | When a new part enters the Part Library | Dev | 8043 8197 8198 | 
+MP-004 | Cost, sell price and vendor lock after invoicing | Dev | 8423 8425 8426 | 
+MP-005 | An ordered part stays on its PO when the line loses approval | Dev | 6584 8414 | 
+MP-006 | Tasks opens from Supply Chain with its tabs and toolbar in order | E2E | 6569 7671 7672 7674 | 
+MP-007 | Row Save works only for a changed, complete row | E2E | 6655 6660 6674 | 
+MP-008 | Leaving Tasks with unsaved rows asks first | E2E | 6668 6669 6671 6672 | 
+MP-009 | Add Part from a job's group on Tasks | E2E | 6676 6677 | 
+MP-010 | Page-level Add Part makes a stock order | E2E | 6683 6679 | 
+MP-011 | New vendor on Receive moves only that part | E2E | 6667 | 
+MP-012 | A missing cost can still be entered after invoicing | E2E | 8424 7056 | 
+MP-013 | Ordering not required: approval sends parts to Receive | E2E | 6574 6826 6827 | 
+MP-014 | Each Tasks row shows its job, part sale or Inventory | E2E | 6570 6587 6585 6589 | 
+MP-015 | Which parts show on Tasks and on which tab | E2E | 6580 6579 6581 6586 | 
+MP-016 | Switching location never shows or carries the old location's parts | E2E | 6572 7944 | 
+MP-017 | Edits on the Receive tab reach the PO, the job and the sell price | E2E | 6665 6664 8190 | 
+Order work-order parts and inventory
+No. | Case | Layer | Replaces | Verified by
+MP-018 | Job parts a teammate already ordered are not ordered again | Dev | 6719 7941 | 
+MP-019 | Stock a teammate already ordered is not ordered again | Dev | 6720 8213 | 
+MP-020 | Double-clicking Order orders once | Dev | 6722 6847 | 
+MP-021 | A failed Order saves nothing and keeps the entries | Dev | 6721 | 
+MP-022 | Suggested order quantity around Min and Max | Dev | 6738 6739 6740 | 
+MP-023 | Another job's part goes on that job's own PO | Dev | 8674 8869 8870 | 
+MP-024 | Changing an ordered quantity on the job updates the PO | Dev | 8182 8183 8184 | 
+MP-025 | What staff who only order for jobs can do on a PO | Dev | 7940 8441 6729 | 
+MP-026 | Order with unsaved edits asks first and orders the edited values | E2E | 8687 8688 | 
+MP-027 | Order puts job parts on each job's own PO | E2E | 6713 6715 6718 | 
+MP-028 | Order makes one stock PO per vendor | E2E | 6749 | 
+MP-029 | Order stock from the Inventory tab | E2E | 6742 6748 | 
+MP-030 | Vendor and cost changes apply to this stock order only | E2E | 6744 6745 | 
+MP-031 | Ticks work across vendors, groups and pages | E2E | 6757 6762 7931 | 
+MP-032 | Add Part on a stock, job and part sale PO | E2E | 6726 6732 6737 | 
+MP-033 | Receiving part of an Inventory order raises Total Qty and leaves the rest | E2E | 6751 | 
+MP-034 | A part still to order keeps the work order from completing and invoicing | E2E | 7784 | 
+Obtain and share the PO reference
+No. | Case | Layer | Replaces | Verified by
+MP-035 | A new job part goes on the job's most recent PO | Dev | 8677 7431 7789 | 
+MP-036 | Two users saving at once get different PO numbers | Dev | 6793 6794 | 
+MP-037 | Job and part sale POs take the job's number | Dev | 6783 7544 6796 | 
+MP-038 | Vendor copy lists the right parts, costs and total | Dev | 6787 8226 | 
+MP-039 | A reserved PO becomes the job's PO | Dev | 6815 6819 | 
+MP-040 | Destination list hides jobs whose status doesn't allow parts | E2E | 8320 8321 8324 8325 | 
+MP-041 | Reopen a Draft from Drafts and place it | E2E | 6806 8229 | 
+MP-042 | Save a New PO as a Draft | E2E | 6773 6776 | 
+MP-043 | New PO destination: one approved line or several | E2E | 6779 6781 | 
+MP-044 | New PO places a stock order, and one PO per job | E2E | 7933 6775 | 
+MP-045 | Two vendors on one job share one PO | E2E | 6786 7375 | 
+Hold estimates and confirm actual placement
+No. | Case | Layer | Replaces | Verified by
+MP-046 | Ordering from the work order uses its full quantity | Dev | 8692 8693 8694 | 
+MP-047 | Switching ordering off leaves parts that should not move | Dev | 7924 8364 | 
+MP-048 | Phone order is recorded, and its Overdue clock starts then | Dev | 6836 8434 | 
+MP-049 | Only parts on approved lines can be ordered, one at a time | Dev | 6828 6829 | 
+MP-050 | Who and what can't be ordered from a job | Dev | 7558 7446 7557 7447 | 
+MP-051 | Order part of a line, then the rest, and never more than needed | E2E | 8695 6725 | 
+MP-052 | Switching ordering off moves approved parts to Receive | E2E | 7923 7928 | 
+MP-053 | Add phoned-in parts and complete the order details | E2E | 6838 6839 | 
+MP-054 | Ordering required: approve, order, then Receive | E2E | 6825 6576 | 
+MP-055 | Receiving a Draft line, with and without the right to order | E2E | 6834 6835 | 
+Correct preparation and resolve actual commitments
+No. | Case | Layer | Replaces | Verified by
+MP-056 | Undo Placement is blocked after a receipt | Dev | 6904 6856 | 
+MP-057 | Cancel is refused after a teammate receives | Dev | 6871 | 
+MP-058 | Cancel on a paid work order | Dev | 6867 | 
+MP-059 | Received or invoiced parts can't be deleted from the job | Dev | 8033 8237 8238 | 
+MP-060 | Delete PO on a part-received PO cancels only what is still to come | Dev | 8417 8418 8421 | 
+MP-061 | Delete PO keeps parts received meanwhile and invoiced POs | Dev | 7946 8034 | 
+MP-062 | Parts not received when the job is invoiced | Dev | 8670 8672 | 
+MP-063 | Undo Placement returns parts to order | E2E | 6896 6854 | 
+MP-064 | Cancel the rest with the box ticked or cleared | E2E | 6864 6865 | 
+MP-065 | Remove Item sends the part back to the right tab | E2E | 6873 6875 | 
+MP-066 | Deleting an ordered part warns and updates the PO | E2E | 6882 6883 | 
+MP-067 | Delete PO returns job parts and removes stock lines | E2E | 6889 6891 | 
+Receive actual quantities in one flow
+No. | Case | Layer | Replaces | Verified by
+MP-068 | A failed receipt saves nothing and Try Again saves once | Dev | 6976 6997 7124 | 
+MP-069 | Who can change the vendor in Receive Parts | Dev | 8252 8253 8254 8256 | 
+MP-070 | One failed PO does not undo or repeat the saved one | Dev | 7959 | 
+MP-071 | Quick Receive needs every required field | Dev | 6989 6990 | 
+MP-072 | Received stock goes to the right bin once | Dev | 6955 6956 | 
+MP-073 | Extra parts received are charged, and a return reverses it | Dev | 8460 8461 | 
+MP-074 | Receipt totals round to the cent and match the bill | Dev | 6963 7470 | 
+MP-075 | Five-decimal costs are kept | Dev | 6964 6965 | 
+MP-076 | Two people receiving at once count each part once | Dev | 7960 7197 | 
+MP-077 | A stale receipt is stopped and keeps the entries | Dev | 6977 7196 8027 | 
+MP-078 | Receiving without See Financial Data shows no money | Dev | 6969 7603 7641 | 
+MP-079 | Packages are received as packages and stocked in units | Dev | 6939 7580 | 
+MP-080 | A receipt is stopped if location or permission changed | Dev | 6975 7460 | 
+MP-081 | Receive Parts saves only the ticked parts, once, when double-clicked | Dev | 6920 | 
+MP-082 | An invoice date in a closed accounting period saves nothing | Dev | 6922 | 
+MP-083 | Bulk receive two POs on one invoice, new or saved | E2E | 6932 6934 | 
+MP-084 | Open bulk receive, and it waits for part numbers | E2E | 6931 8449 | 
+MP-085 | Receive Parts enables only when complete | E2E | 6944 8451 | 
+MP-086 | Quick Receive saves POs and one vendor invoice | E2E | 6992 6991 | 
+MP-087 | Quick Receive with stock and job destinations | E2E | 6987 6988 | 
+MP-088 | Choose the right row when one part waits twice | E2E | 6958 8257 | 
+MP-089 | Receiving more than ordered asks first | E2E | 6961 7950 | 
+MP-090 | Receive opens with the right parts ticked | E2E | 6917 6919 | 
+MP-091 | When the vendor bills fewer than arrived the rest stays to receive | E2E | 6960 | 
+MP-092 | A later purchase on the same work order receives only the new part | E2E | 6962 | 
+Track delivery problems and corrections
+No. | Case | Layer | Replaces | Verified by
+MP-093 | Never return, credit or correct below what is left | Dev | 8750 8762 8763 8764 | 
+MP-094 | Tax and stock on a freight or mixed credit | Dev | 8755 8756 | 
+MP-095 | Stock comes off once for a return or credit | Dev | 7009 8743 | 
+MP-096 | Create Return and Create Credit from a vendor invoice | E2E | 7000 7001 7002 | 
+MP-097 | Return and credit rows fill in from the invoice | E2E | 8748 8749 | 
+MP-098 | A return or credit leaves the vendor invoice unchanged and linked | E2E | 7005 7006 | 
+MP-099 | A received part split to a new job keeps its PO and vendor invoice | E2E | 7008 | 
+Receive when a packing slip comes before the vendor invoice
+No. | Case | Layer | Replaces | Verified by
+MP-100 | Parts that must not block completion | Dev | 7591 8248 8249 | 
+MP-101 | Receive Later, complete the job, then receive the invoice once | E2E | 7014 7015 7590 | 
+MP-102 | Completing and invoicing with parts still waiting | E2E | 7017 8245 | 
+Price parts at receipt and complete missing costs
+No. | Case | Layer | Replaces | Verified by
+MP-103 | A new cost reprices the part at the same margin | Dev | 7028 7030 7053 | 
+MP-104 | Fixed Sell Price, Fixed Line Total and Fixed Labor | Dev | 7032 7033 7034 | 
+MP-105 | Avg Cost is a weighted average per location | Dev | 7043 7598 | 
+MP-106 | A missing cost entered later corrects Avg Cost | Dev | 7047 7048 | 
+MP-107 | Avg Cost with stock at or below zero | Dev | 8549 8550 8551 | 
+MP-108 | Profit and totals show Cost Pending when a cost is missing | Dev | 7082 8344 8346 | 
+MP-109 | A new cost puts no price on Internal and No Charge jobs | Dev | 7061 7969 | 
+MP-110 | A closed-period correction changes nothing until confirmed | Dev | 7069 7974 | 
+MP-111 | Confirm or discard a held correction | Dev | 7070 7071 7975 | 
+MP-112 | Correct the cost on a paid or partly paid vendor invoice | Dev | 7064 7068 | 
+MP-113 | Sales report leaves vendor freight out | Dev | 7083 | 
+MP-114 | Double-clicking Receive Parts saves one receipt | E2E | 7052 6995 7123 | 
+MP-115 | A part with no price gets the matrix price | E2E | 7036 7038 | 
+MP-116 | Stock received with a blank cost | E2E | 7046 7597 | 
+MP-117 | Correcting a cost leaves the customer's price and invoice | E2E | 7065 7275 | 
+MP-118 | Canada QuickBooks: closed-month corrections on paid invoices are not held | Manual | 7072 8365 | 
+Enter vendor and carrier freight on Receive
+No. | Case | Layer | Replaces | Verified by
+MP-119 | Freight shares always add up to the freight | Dev | 7100 7102 8277 | 
+MP-120 | Changing saved freight updates the job | Dev | 8492 8496 8497 | 
+MP-121 | Freight never changes part or stock costs | Dev | 7106 7107 | 
+MP-122 | Add and change freight on a receipt | E2E | 7089 7092 | 
+MP-123 | Record a carrier invoice during a receipt | E2E | 7112 7113 | 
+MP-124 | QuickBooks: freight posts in full to the Freight account | Manual | 7109 7110 7108 | 
+MP-125 | A carrier invoice exports to the QuickBooks Freight account | Manual | 7121 | 
+Show work-order freight and vendor extras
+No. | Case | Layer | Replaces | Verified by
+MP-126 | A freight credit is divided over jobs and stock | Dev | 8482 8483 8484 | 
+MP-127 | Percentage fees and shop supplies leave Freight out | Dev | 7153 7980 | 
+MP-128 | Each job gets only its own freight share | Dev | 7130 7131 | 
+MP-129 | No Freight line on an invoiced or paid job | Dev | 7133 8125 | 
+MP-130 | Customer freight uses the Freight Item, or else the Fee Item | Dev | 7160 7161 | 
+MP-131 | Two receipts saved at once both add to the job's Freight line | Dev | 7173 | 
+MP-132 | Edit and delete a job's Freight line | E2E | 7137 7141 | 
+MP-133 | A vendor freight credit lowers the job's Freight | E2E | 7135 | 
+MP-134 | Freight counts in work order tax and totals | E2E | 7144 | 
+MP-135 | Receive with and without Charge freight to customers | E2E | 7128 7129 | 
+MP-136 | Invoice, PDF, email and portal show freight once | Manual | 7145 | 
+MP-137 | QuickBooks US and Canada: taxed freight on the customer invoice | Manual | 8787 8788 | 
+MP-138 | Lowering the customer freight leaves the vendor freight posting | Manual | 7165 | 
+Open Receive Parts from Waiting On Parts
+No. | Case | Layer | Replaces | Verified by
+MP-139 | Parts Waiting shows the count and opens every waiting part | E2E | 7023 7027 | 
+Keep one vendor invoice across POs
+No. | Case | Layer | Replaces | Verified by
+MP-140 | Double-clicking a correction or receipt makes one document and one bill | Dev | 7277 7075 7496 | 
+MP-141 | Paid or closed-period invoices can't take more parts | Dev | 7188 7189 | 
+MP-142 | What counts as the same invoice number | Dev | 7177 7184 | 
+MP-143 | 100 characters allowed, 101 refused | Dev | 7176 7985 | 
+MP-144 | Number used at another location holds the invoice | Dev | 7217 8473 | 
+MP-145 | Which company books share invoice numbers | Dev | 8724 8725 8726 8727 | 
+MP-146 | A duplicate hold clears when the other invoice changes | Dev | 8713 8714 8717 | 
+MP-147 | Clearing one hold keeps the other | Dev | 7990 8718 | 
+MP-148 | Not A Separate is blocked after use, invoice or return | Dev | 7226 8312 8530 | 
+MP-149 | Shares above the printed total hold, below do not | Dev | 7208 7210 7989 | 
+MP-150 | Which missing or $0.00 costs hold the invoice | Dev | 7231 8118 8304 | 
+MP-151 | Continue Receiving is refused on a paid invoice | Dev | 7193 7986 | 
+MP-152 | When Delete Vendor Invoice is not offered | Dev | 7293 7294 8315 | 
+MP-153 | Delete is refused if someone just paid, returned or credited | Dev | 7987 7988 8313 | 
+MP-154 | A second correction starts from the corrected figures | Dev | 8761 8781 7259 | 
+MP-155 | Correct a paid invoice's quantity or price: stock is right | Dev | 7973 8742 | 
+MP-156 | Lowering a received quantity sends the rest to Receive | Dev | 7262 7981 | 
+MP-157 | A discount can't take the invoice below $0.00 | Dev | 7955 7971 | 
+MP-158 | A $0.00 payment settles a bill and its credit | Dev | 8759 7283 | 
+MP-159 | A held invoice can't be paid | Dev | 7233 7234 8001 | 
+MP-160 | A held invoice stays out of balances and A/P reports | Dev | 7232 | 
+MP-161 | Deleting an invoice on a Complete or closed job | Dev | 7301 7303 | 
+MP-162 | Deleting a vendor invoice sends cores back with their parts | Dev | 7300 | 
+MP-163 | More of a job's part on a paid vendor invoice adds its cost to the job once | Dev | 8476 | 
+MP-164 | Quick Receive onto a saved vendor invoice | E2E | 7187 | 
+MP-165 | Add parts, tax and freight to a saved invoice | E2E | 7180 7182 | 
+MP-166 | Clear a duplicate hold: separate documents or correct number | E2E | 7218 7220 | 
+MP-167 | Not A Separate takes stock and job cost off | E2E | 7224 7225 | 
+MP-168 | Second location's share confirms against the total | E2E | 7205 | 
+MP-169 | A blank cost holds the invoice until it is entered | E2E | 7227 7230 | 
+MP-170 | Continue Receiving adds the rest to the same invoice | E2E | 7192 | 
+MP-171 | Deleting a vendor invoice reverses stock and job cost | E2E | 7290 7291 | 
+MP-172 | Edit an unpaid vendor invoice in place | E2E | 7254 | 
+MP-173 | Correct a paid invoice: additional invoice or credit | E2E | 7257 7258 | 
+MP-174 | Correct an unpaid carrier invoice | E2E | 8022 8317 | 
+MP-175 | Fix a wrong vendor with a full credit | E2E | 7272 7273 | 
+MP-176 | One vendor invoice for job, part sale and stock parts | E2E | 7175 6972 6973 | 
+MP-177 | Deleting the vendor invoice of an invoiced job or part sale | E2E | 7296 7166 7167 | 
+MP-178 | Vendor invoices, credits and deletions in the exports | E2E | 7244 7246 8540 8539 | 
+MP-179 | Two POs from one vendor save as one vendor invoice | E2E | 7174 | 
+MP-180 | Different vendors on one work-order PO give separate invoices | E2E | 7248 | 
+MP-181 | Paying a vendor invoice does not receive any parts | E2E | 7252 | 
+MP-182 | Receiving again after delete on an invoiced job takes the new cost | E2E | 7297 | 
+MP-183 | Closed-period correction and its accounting date | Manual | 7281 7282 | 
+MP-184 | QuickBooks bills follow the vendor invoice, not the PO | Manual | 7249 7250 | 
+MP-185 | QuickBooks blocks delete, edit or adding when paid or closed | Manual | 7286 7287 7785 | 
+Keep confirmed alternate part numbers searchable
+No. | Case | Layer | Replaces | Verified by
+MP-186 | When a part number locks | Dev | 7313 7314 7315 7318 | 
+MP-187 | What counts as a duplicate part number | Dev | 7345 7346 7347 | 
+MP-188 | An alternate number never makes a second part | Dev | 8709 8710 8711 | 
+MP-189 | Edit a part number before receiving | E2E | 7310 7311 7312 | 
+MP-190 | Add or cancel an alternate part number | E2E | 7330 7331 | 
+MP-191 | A number can belong to one part only | E2E | 7338 7339 7961 | 
+MP-192 | A linked number finds the part without showing other locations or companies | E2E | 7342 7343 7344 7459 | 
+Find POs and trace purchasing history
+No. | Case | Layer | Replaces | Verified by
+MP-193 | PO history records orders, receipts and cost changes | Dev | 7363 7368 7373 | 
+MP-194 | Work order Audit Log records order, receipt and changes | Dev | 7377 7379 | 
+MP-195 | Find a fully received PO | E2E | 7357 7358 | 
+Preserve page permissions and financial visibility
+No. | Case | Layer | Replaces | Verified by
+MP-196 | Without Delete permission there is no Remove Item, Delete PO or Discard Draft | Dev | 7435 7661 7438 | 
+MP-197 | Histories and prompts hide money without See Financial Data | Dev | 7462 7463 7185 | 
+MP-198 | Receive Later needs its permission and See Financial Data | Dev | 7466 8274 | 
+MP-199 | Part sales permission receives part-sale lines only | Dev | 7443 7556 | 
+MP-200 | View-only users can't change POs or Tasks | Dev | 7432 7454 | 
+MP-201 | Without See Financial Data a held freight correction cannot be confirmed | Dev | 7452 | 
+MP-202 | Tasks hides money without See Financial Data | E2E | 7448 | 
+MP-203 | Order parts permission receives job lines only | E2E | 7442 7555 | 
+MP-204 | Only the active location's records show | E2E | 7457 7652 | 
+Keep QuickBooks bills complete and recoverable
+No. | Case | Layer | Replaces | Verified by
+MP-205 | Retry needs See Financial Data and Create & Edit | Dev | 7478 7479 8518 8519 8576 8577 8121 8122 8773 8774 | 
+MP-206 | Changed tax or cost updates the bill, US and Canada | Dev | 8334 8335 | 
+MP-207 | Tax on additional invoices and credits, US and Canada | Dev | 8359 8360 8361 8362 | 
+MP-208 | A failed QuickBooks send keeps the receipt and shows why | Dev | 7474 8018 | 
+MP-209 | Retry on a vendor credit, success and failure | Dev | 8515 8516 | 
+MP-210 | What Mark as Exported changes | Dev | 8523 8529 | 
+MP-211 | QuickBooks: a held invoice is sent only after it clears | Manual | 7490 | 
+MP-212 | QuickBooks Canada: a bill matches ShopView, with tax | Manual | 8357 | 
+MP-213 | QuickBooks US: a bill leaves out the tax | Manual | 8333 | 
+MP-214 | QuickBooks: Retry after fixing setup sends the bill once | Manual | 7476 | 
+MP-215 | QuickBooks credits and additional invoices carry the original number | Manual | 7482 7483 | 
+MP-216 | Nothing goes to QuickBooks when not connected or bookkeeping is off | Manual | 7489 7645 | 
+Keep Accounting Hub bills and credits aligned
+No. | Case | Layer | Replaces | Verified by
+MP-217 | Accounting Hub: each line type posts to its account | Dev | 7494 | 
+MP-218 | Accounting Hub: a vendor charge posts to Other Vendor Charges | Dev | 7505 | 
+MP-219 | Accounting Hub: a missing account holds the invoice | Dev | 7497 7506 | 
+MP-220 | Accounting Hub: a failed credit shows it and Retry sends it once | Dev | 8771 8772 | 
+MP-221 | Accounting Hub: freight and charge credits post to their accounts | Dev | 7515 8510 | 
+MP-222 | Accounting Hub: Retry posts once after the account is set | Manual | 7499 7507 | 
+MP-223 | Accounting Hub: a part credit posts to the original account | Manual | 7514 | 
+MP-224 | A held invoice and closing an Accounting Hub period | Manual | 7510 7511 | 
+MP-225 | A vendor invoice with no hold posts to Accounting Hub as one bill | Manual | 7493 | 
+MP-226 | Deleting a vendor invoice dates the Accounting Hub reversal on its own date | Manual | 7512 | 
+What must not change
+No. | Case | Layer | Replaces | Verified by
+MP-227 | Where Receive is hidden without the right permission | Dev | 7663 8557 | 
+MP-228 | When a PO is Fulfilled and when it stays open | E2E | 7540 6913 8239 | 
+MP-229 | Ordering from the work order bar and the Complete wizard | E2E | 7780 7781 7782 | 
+To be Run On Staging
+No. | Case | Layer | Replaces | Verified by
+MP-230 | Release: a multi-vendor PO keeps its identity when part received | Manual | 6999 7429 | 
+MP-231 | Release: open POs keep their number, data and status | Manual | 7417 7421 7424 8680 | 
+MP-232 | Release, ordering off: which parts move to Receive | Manual | 7420 7996 7997 7998 | 
+MP-233 | Release: bills already sent stay unchanged | Manual | 7422 7486 7518 | 
+MP-234 | Release: older vendor invoice numbers are kept | Manual | 7599 7600 7601 | 
+MP-235 | Release: parts whose numbers differ only by a period | Manual | 8279 8280 | 
+MP-236 | An invoiced work order's part quantity still cannot be changed | Manual | 7568 | 
+MP-237 | A part not received stops the work order at Create Invoice, as before | Manual | 7667 | 
