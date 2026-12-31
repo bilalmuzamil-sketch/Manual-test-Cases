@@ -7,8 +7,7 @@ No rule is to be learnt from this message. It is only for the task you are doing
 | Tests | Result |
 |---|---|
 | C10008832, C10008833 | The new expected result is right. The technician can be deleted, the line stays Declined and reads Unassigned. |
-| C10008855 to C10008859, C10008861 | As written. |
-| C10008862 | PENDING: last look on 31 Dec, 08:26 UTC. |
+| C10008855 to C10008859, C10008861, C10008862 | As written. |
 | C10008863, C10008864 | As written. The fix is on the site, so they do not wait for the developer any more. They can leave the folder "On hold - waiting for the developer". |
 | C10008860 | The result is right, but one set-up line cannot be done (see 2). |
 
