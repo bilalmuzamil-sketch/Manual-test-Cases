@@ -1,0 +1,87 @@
+{
+ "claim": "A link with a period over 366 days is refused, but the report no longer says \"Date range cannot be over one year.\"; it only says that something went wrong.",
+ "title": "Technician Production - No Message That the Date Range Is Over One Year",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "user",
+    "value": "the site's administrator and our own administrator",
+    "why_it_could_cause_this": "another user could be refused for another reason; the server's answer is the one-year refusal for both"
+   },
+   {
+    "setting": "location",
+    "value": "TP S9, TP Quiet 1 and TP Location-A",
+    "why_it_could_cause_this": "a location without data could show another state; the same three times"
+   }
+  ],
+  "what_would_make_this_my_fault": "the message comes and goes before the picture is taken, or the script reads only one part of the page",
+  "how_ruled_out": "the page was read every half second for 40 seconds, the whole text of it, in the same tab and in a new tab; the message of 29 December was seen with the same script and stands in its picture",
+  "finding_gate": "n/a: a control run of 29 December with the same script shows the message"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-31",
+  "result": "not_on_production",
+  "evidence": "the report is only on the test site",
+  "not_on_production_reason": "Technician Production is new and not released"
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Technician Production Report PRD, Confluence page 1042710552",
+   "version": "49",
+   "section": "Story 9, S9-N2 and the list of messages",
+   "read_on": "2026-12-31",
+   "quote": "A date range over 366 days (S5-R4) is refused with \"Date range cannot be over one year.\""
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "the thread with the developer of 29 to 31 Dec: nothing about this message",
+  "jira_search": "text ~ \"over one year\": only the stories themselves and done tasks of other reports",
+  "newest_po_statements": "PRD version 49 of 30 Dec 2026, read live on 31 Dec, holds the sentence",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "the same report on 29 December (version v26.52.5-472a6b0): the message at the bottom right",
+   "the report over 4,000 work orders: says its reason above the table"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 5,
+  "build": "v26.52.5-42a1b5e",
+  "last_reproduced_at": "2026-12-31T03:03:00+00:00",
+  "evidence": "test 10006387 twice (01:47 and 02:30 UTC), e2e/tests/167-year-link and 19-overyear by hand (02:57, 03:00, 03:03 UTC); the server answers 400 with the sentence each time"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND created >= -90d AND (text ~ \"over one year\" OR text ~ \"one year date range link report\")",
+  "results_read": 7,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13762",
+  "priority": "Medium",
+  "other_type_reason": ""
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the requirement says it word for word and the message was there two days ago"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "a link kept or sent with a longer period, or an end date changed in the address bar"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "the refusal itself works; only its message is gone"
+ },
+ "C12_passed_on_qa_before": {
+  "passed_before": true,
+  "which_result": "10006387 passed on 29 Dec 2026, version v26.52.5-472a6b0, with the message in its picture; the message went away with a later change on 30 Dec (the fix of SV-15337)",
+  "why_not_caught": "changed since: on 29 Dec the message stands in the picture of the Passed result; the change of 30 Dec 12:15 (commit 44c5580bd8, fix of SV-15337) stopped the red message for every refused load of this report",
+  "checked_again_how": "31 Dec: the test twice, two other scripts three times, three locations, two users, requirement version 49 read live",
+  "reported_to_him": "",
+  "his_yes": ""
+ }
+}

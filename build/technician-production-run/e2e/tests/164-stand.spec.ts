@@ -1,0 +1,3 @@
+// 164-stand — makes our own administrator "TP Stand Admin" (../stand.ts), enrolled in every standing location, and shows how many the app now lists to them.
+import { test } from '../../../bill-to/e2e/fixtures/test.js'; import { stand } from '../stand.js'; import { call } from '../../../bill-to/e2e/fixtures/api.js';
+test('stand', async ({ s }) => { test.setTimeout(600_000); const q = await stand(s); const d = (await call(q, '/api/staff/my-workplaces')).j?.data; const L = Array.isArray(d) ? d : d?.workplaces || d?.collection || []; console.log('LISTED', L.length, L.map((w: any) => w.name).join(' · ')); await q.page.screenshot({ path: '/tmp/claude-0/tp/stand.png' }); });

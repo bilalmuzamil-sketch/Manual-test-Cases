@@ -1,6 +1,6 @@
 """qa_pass_ticket.py — a ticket passes QA, in one go (Rules 154, 155, 170): live status must be Ready for QA or Testing QA → Passed comment with
 pictures through the QA lead's own Jira key → every picture opens → TESTING QA → QA Complete → label QAcomplete → QA Assignee filled if empty → read back.
-Usage: python3 qa_pass_ticket.py <spec.json> [--dry]    spec: {"key","site","build","date","intro","checks":["… (Picture 1)", …],"pictures":["a.png", …]}
+Usage: python3 qa_pass_ticket.py <spec.json> [--dry]    spec: {"key","site","build","date","intro","checks":["… (Picture 1)", …],"pictures":["a.png", …],"keep_status":"why the status is left alone" (optional)}
 --dry prints the comment text and runs the comment gate, writes nothing. Refuses a check without "(Picture N)" and a picture no check names. 25 Dec 2026."""
 import html, json, os, re, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import jira_comment_as_him as J
@@ -20,6 +20,7 @@ body = {'type': 'doc', 'version': 1, 'content': [para(txt('→ QA Status: Passed
     {'type': 'orderedList', 'attrs': {'order': 1}, 'content': [{'type': 'listItem', 'content': [para(txt(c + ' '), txt('(PASSED)', bold, green))]} for c in s['checks']]}] + [J.figure(i, q) for i, q in zip(ids, s['pictures'])]}
 cid = J.post(K, body); print('comment', cid)
 if J.check(K): sys.exit('a picture does not open: NOT moved, look at the comment')
+if s.get('keep_status'): print('status left as it is:', st, '-', s['keep_status']); sys.exit()   # somebody else is testing it (31 Dec 2026, SV-13755)
 def move(to):
     _, t = J.call('GET', f'/issue/{K}/transitions'); m = [x['id'] for x in t['transitions'] if x['to']['name'].lower() == to.lower()]
     if not m: sys.exit(f'{K}: no way to "{to}" from here: {[x["to"]["name"] for x in t["transitions"]]}')

@@ -1,0 +1,42 @@
+{
+ "case": "10006385",
+ "status": 5,
+ "defects": "",
+ "held": true,
+ "lines": [
+  "**Failed at steps 14 and 15** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-42a1b5e, 31 Dec 2026, 02:44 UTC.",
+  "**Fails against:** Technician Production Report PRD, version 49, S5-E1: \"A technician the user left selected stays selected when listed again.\"",
+  "- What to set up: two technicians with work today and none yesterday, at a location where other technicians did work yesterday. Tick only the first technician. (Screenshot 1)",
+  "- What to do: click \"Yesterday\" in the Date chip, then \"Today\".",
+  "- **Step 14: the row of TP-S9-6fd Ana does not come back.** The table says \"No record matches these filters\" and the chip reads \"Technician: No technicians\". (Screenshot 2)",
+  "- **Step 15: TP-S9-6fd Ana is not ticked any more**, nobody in the list is. (Screenshot 3)",
+  "- What changed: this test passed on 29 Dec, but then nobody had worked \"yesterday\" at the location, so the list was empty and the choice was kept.",
+  "- What to do next: nothing new to report. Run this test again when it is fixed.",
+  "The ticket for this is prepared and waits for the QA lead."
+ ],
+ "pics": [
+  {
+   "src": "failed/6385-1.png",
+   "title": "Before - Only TP-S9-6fd Ana is ticked, This month",
+   "marks": [
+    "1785,325,500,76:good:Technician TP-S9-6fd Ana",
+    "560,535,2780,190:good:The row of TP-S9-6fd Ana and the Totals"
+   ]
+  },
+  {
+   "src": "failed/6385-3.png",
+   "title": "Step 14 - After Yesterday and Today",
+   "marks": [
+    "1785,325,470,76:bad:No technicians. It should still read TP-S9-6fd Ana",
+    "1650,680,650,360:bad:Here the row of TP-S9-6fd Ana should stand"
+   ]
+  },
+  {
+   "src": "failed/6385-4.png",
+   "title": "Step 15 - The Technician list",
+   "marks": [
+    "1700,415,600,990:bad:Nobody is ticked. TP-S9-6fd Ana should be"
+   ]
+  }
+ ]
+}

@@ -11,7 +11,9 @@ def wrong(s):
     if not L[1].startswith('**Fails against:**'): w.append('the second line is not "Fails against:"')
     if not 4 <= len(b) <= 7: w.append(f'{len(b)} bullets, 4 to 7 wanted')
     if not re.search(r'build v[\d.]+-[0-9a-f]+', L[0]): w.append('no build in the first line')
-    if not L[-1].startswith('Follow the status here https://shopview.atlassian.net/browse/' + s['defects'].split(',')[0]): w.append('the last line is not the ticket')
+    if s.get('held'):   # Rule 113: the result goes in now, the ticket waits for the QA lead's yes (31 Dec 2026, 10006387)
+        if s['defects'] or L[-1] != 'The ticket for this is prepared and waits for the QA lead.': w.append('held: no ticket number, and the last line must say that the ticket waits')
+    elif not L[-1].startswith('Follow the status here https://shopview.atlassian.net/browse/' + s['defects'].split(',')[0]): w.append('the last line is not the ticket')
     if set(n) != set(range(1, len(s['pics']) + 1)): w.append(f'pictures named {sorted(set(n))}, there are {len(s["pics"])}')
     for l in b:
         m = re.match(r'- \*\*Steps? ([\d, and]+)', l)

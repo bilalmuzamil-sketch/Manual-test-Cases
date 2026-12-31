@@ -1,0 +1,33 @@
+{
+ "case": "10006387",
+ "status": 5,
+ "defects": "",
+ "held": true,
+ "lines": [
+  "**Failed at step 10** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.5-42a1b5e, 31 Dec 2026, 02:30 UTC.",
+  "**Fails against:** Technician Production Report PRD, version 49, S9-N2: \"A date range over 366 days (S5-R4) is refused with \"Date range cannot be over one year.\"\"",
+  "- What to set up: open the report with the dates January 1, 2025 to January 1, 2026.",
+  "- What to do: in the address bar change the end date in the link to 2026-01-02 and press Enter.",
+  "- **Step 10: the message \"Date range cannot be over one year.\" does not show.** The table is empty and the page only says \"Something went wrong loading this report. Please try again.\" (Screenshot 1)",
+  "- What changed: on 29 Dec, build v26.52.5-472a6b0, the message still showed at the bottom right and this test passed. (Screenshot 2)",
+  "- What to do next: nothing new to report. Run this test again when it is fixed.",
+  "The ticket for this is prepared and waits for the QA lead."
+ ],
+ "pics": [
+  {
+   "src": "failed/6387-1.png",
+   "title": "Step 10 - The link with 367 days",
+   "marks": [
+    "540,512,940,72:bad:Only this general text. The reason, a date range over one year, is not shown",
+    "2395,1870,812,110:bad:Here the message should show"
+   ]
+  },
+  {
+   "src": "failed/6387-2.png",
+   "title": "The same step on 29 December, build v26.52.5-472a6b0",
+   "marks": [
+    "2395,1885,812,112:good:The message was there"
+   ]
+  }
+ ]
+}
