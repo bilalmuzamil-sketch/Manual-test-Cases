@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/skills/06-DEFECT-PREP.md · playbook "Filing a defect ticket — the organisation's required format" · playbook "§Z — jira.sh OUTPUT CARRIES A STATUS SUFFIX" · build/ATLASSIAN-JIRA-ACCESS-METHOD.md · Rules 62, 112, 113, 120, 140, 143, 152, 154, 155, 162
 
-## Facts (57)
+## Facts (58)
 
+- A story cannot be "Rejected from Testing" in Jira; a half-fixed story gets its two comments with one tool; an old status line started a reader too early · Two comments in one go: qa_pass_ticket.py <KEY>.json with keep_status, then qa_half_fixed_ticket.py <KEY>-failed.json (--dry first, --move-only when the comment is there). (L1045 · 2026-12-31)
 - A comparison line made by a script put a wrong sentence into my own ticket (SV-15300); the ticket's own test site has other locations · Not true for a user: I had made that line behind the screen (/api/work-orders/lines/create with tech_assigned_id + assigned_techs), and only such a line doubles the name. (L1042 · 2026-12-30)
 - A release is seen first in the ticket statuses; how to compare it with what I tested; and fixed values out of a whole suite by script · For another suite change only the run number and the patterns. (L1039 · 2026-12-30)
 - "Is my ticket fixed already?": look into the code, then run the test; a posting script must refuse unknown options; page names every defect · Read the head of a script with sed, never "try" an option on something that writes. (L1032 · 2026-12-30)

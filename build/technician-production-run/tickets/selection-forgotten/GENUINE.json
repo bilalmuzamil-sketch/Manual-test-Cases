@@ -1,13 +1,87 @@
-{"claim":"When every ticked technician is missing in a new date range while others are listed, the report forgets them: back in the first range nobody is ticked and the table stays empty.",
-"title":"Technician Production - Ticked Technician Is Forgotten After a Day on Which Only Others Worked",
-"C1_own_setup":{"state_made_through_screen":true,"settings_checked":[{"setting":"location switch","value":"with and without a switch before","why_it_could_cause_this":"the test switches the location first; the fault comes without it too"},{"setting":"a second ticked technician who worked on both days","value":"control","why_it_could_cause_this":"with a second one the first comes back ticked, so the steps and the records are right"}],"what_would_make_this_my_fault":"the technician has no work in the first range, or the script unticks her itself","how_ruled_out":"her row shows in the first range with 1.00 hour; the control with a second technician brings her back ticked with the same clicks","finding_gate":"n/a: control run with the same script"},
-"C2_production":{"observed_on":"2026-12-31","result":"not_on_production","evidence":"the report is only on the test site","not_on_production_reason":"Technician Production is new and not released"},
-"C3_already_decided":{"source":{"document":"Technician Production Report PRD, Confluence page 1042710552","version":"49","section":"Story 5, S5-E1 and S5-R10","read_on":"2026-12-31","quote":"A technician the user left selected stays selected when listed again."},"whole_section_notes_and_comments_read":true,"slack_search":"the thread with the developer of 29 to 31 Dec: nothing about it","jira_search":"children of SV-13758 and SV-13762, text ~ \"No technicians\": none about this report (SV-15155 is Technician Utilization)","newest_po_statements":"PRD version 49 of 30 Dec 2026, read live on 31 Dec","decided_already":false},
-"C4_app_standard":{"compared_screens":["the same clicks with a second technician who stays: both come back ticked","Lines changed and back (test 10008162): the ticked ones come back"],"build_matches_app_standard":false,"only_styling_differs":false},
-"C5_reproduced":{"times":4,"build":"v26.52.5-42a1b5e","last_reproduced_at":"2026-12-31T03:09:00+00:00","evidence":"test 10006385 (02:44 UTC) and e2e/tests/168-left-selected three times (03:06 UTC), control 03:09 UTC"},
-"C6_duplicate":{"jql":"project = SV AND (parent in (SV-13758, SV-13762) OR (created >= -30d AND text ~ \"No technicians\"))","results_read":8,"duplicate_of":null},
-"C7_ticket_shape":{"issuetype":"Story Defect","parent":"SV-13758","priority":"Medium","other_type_reason":""},
-"C8_not_a_test_gap":{"is_product_fault":true,"explain":"the requirement says it word for word"},
-"C9_user_reachable":{"through_screen":true,"evidence":"Technician chip and Date chip, nothing else"},
-"C11_feature_in_build":{"in_build":true,"evidence":"with a second technician who stays the rule works"},
-"C12_passed_on_qa_before":{"passed_before":true,"which_result":"10006385 passed on 29 Dec 2026, version v26.52.5-15cfb97","why_not_caught":"could not show there: nobody had worked the day before at that location, so the list was empty and the choice was kept; and the code that forgets it came on 30 Dec 12:20 (commit 535912bea0, fix of SV-15340)","checked_again_how":"31 Dec: with and without the location switch, a control with a second technician, requirement version 49 read live","reported_to_him":"","his_yes":""}}
+{
+ "claim": "When every ticked technician is missing in a new date range while others are listed, the report forgets them: back in the first range nobody is ticked and the table stays empty.",
+ "title": "Technician Production - Ticked Technician Is Forgotten After a Day on Which Only Others Worked",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "location switch",
+    "value": "with and without a switch before",
+    "why_it_could_cause_this": "the test switches the location first; the fault comes without it too"
+   },
+   {
+    "setting": "a second ticked technician who worked on both days",
+    "value": "control",
+    "why_it_could_cause_this": "with a second one the first comes back ticked, so the steps and the records are right"
+   }
+  ],
+  "what_would_make_this_my_fault": "the technician has no work in the first range, or the script unticks her itself",
+  "how_ruled_out": "her row shows in the first range with 1.00 hour; the control with a second technician brings her back ticked with the same clicks",
+  "finding_gate": "n/a: control run with the same script"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-31",
+  "result": "not_on_production",
+  "evidence": "the report is only on the test site",
+  "not_on_production_reason": "Technician Production is new and not released"
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Technician Production Report PRD, Confluence page 1042710552",
+   "version": "49",
+   "section": "Story 5, S5-E1 and S5-R10",
+   "read_on": "2026-12-31",
+   "quote": "A technician the user left selected stays selected when listed again."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "the thread with the developer of 29 to 31 Dec: nothing about it",
+  "jira_search": "children of SV-13758 and SV-13762, text ~ \"No technicians\": none about this report (SV-15155 is Technician Utilization)",
+  "newest_po_statements": "PRD version 49 of 30 Dec 2026, read live on 31 Dec",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "the same clicks with a second technician who stays: both come back ticked",
+   "Lines changed and back (test 10008162): the ticked ones come back"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 4,
+  "build": "v26.52.5-42a1b5e",
+  "last_reproduced_at": "2026-12-31T03:09:00+00:00",
+  "evidence": "test 10006385 (02:44 UTC) and e2e/tests/168-left-selected three times (03:06 UTC), control 03:09 UTC"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND (parent in (SV-13758, SV-13762) OR (created >= -30d AND text ~ \"No technicians\"))",
+  "results_read": 8,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13758",
+  "priority": "Medium",
+  "other_type_reason": ""
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the requirement says it word for word"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "Technician chip and Date chip, nothing else"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "with a second technician who stays the rule works"
+ },
+ "C12_passed_on_qa_before": {
+  "passed_before": true,
+  "which_result": "10006385 passed on 29 Dec 2026, version v26.52.5-15cfb97",
+  "why_not_caught": "could not show there: nobody had worked the day before at that location, so the list was empty and the choice was kept; and the code that forgets it came on 30 Dec 12:20 (commit 535912bea0, fix of SV-15340)",
+  "checked_again_how": "31 Dec: with and without the location switch, a control with a second technician, requirement version 49 read live",
+  "reported_to_him": "31 Dec 2026, in chat, 8:27 AM, 8:28 AM and 10:56 AM Pakistan time: what it is for, what happened, why it was not caught, the options, my recommendation",
+  "his_yes": "31 Dec 2026, 11:16 AM Pakistan time: \"yes, file both defects and move their two stories\""
+ }
+}

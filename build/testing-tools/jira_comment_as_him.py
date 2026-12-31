@@ -21,7 +21,7 @@ def call(m, p, d=None):
 
 def same(b):
     """the content without the ids Jira makes up itself"""
-    if isinstance(b, dict): return {k: same(v) for k, v in b.items() if k not in ('localId', 'collection', 'occurrenceKey', '__fileName')}
+    if isinstance(b, dict): return {k: same(v) for k, v in b.items() if k not in ('localId', 'collection', 'occurrenceKey', '__fileName', 'accessLevel')}
     return [same(x) for x in b] if isinstance(b, list) else b
 
 
