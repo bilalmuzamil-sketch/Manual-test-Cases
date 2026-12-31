@@ -7,6 +7,7 @@
 // Usage: node build/testing-tools/wake_branch.mjs <branch> [maxMinutes]
 import pw from '/opt/node22/lib/node_modules/playwright/index.js';
 import fs from 'fs';
+import { execFileSync } from 'child_process';
 const { chromium } = pw;
 const branch = process.argv[2] || 'sv9315';
 const maxMin = Number(process.argv[3] || 6);
@@ -37,6 +38,9 @@ while (Date.now() < deadline){
     await p.waitForTimeout(30000);
     continue;
   }
+  // 31 Dec 2026: some sites show Google's sign-in page and never the Admin button; the API's own answer decides: 401 (sign-in asked) or 404 (made-up key) = awake, a redirect = asleep
+  const code = (() => { try { return execFileSync('curl', ['-s','-m','30','-o','/dev/null','-w','%{http_code}','-X','POST','-H','Content-Type: application/json','-d','{"key":"zz-nobody"}',`https://${branch}api.qa.shopview.com/api/quick-login`]).toString(); } catch { return '000'; } })();
+  if (['401','404','422'].includes(code)){ log('the site answers sign-in calls (HTTP %s)', code); woke = true; break; }
   // awake enough to serve the login page — but the DEV MODE panel is filled by an API call
   const hasBtn = await p.locator('button:has-text("Admin")').count();
   log('login page reached (%s) — DEV MODE Admin button present: %s', p.url(), hasBtn>0);

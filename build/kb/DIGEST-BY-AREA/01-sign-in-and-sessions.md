@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §A. Auth & session · playbook "THE THREE-COOKIE LADDER ON A QA BRANCH API HOST" · playbook "CORRECTION 2026-09-17 — sv_sso_session DOES EXPIRE" · build/SITE-FACTS.md (sign-in per site) · build/skills/14-ACCESS-RESILIENCE.md · build/ENVIRONMENT-CREDENTIALS.md
 
-## Facts (105)
+## Facts (106)
 
+- The wake script said "did NOT come up" for a test site that was awake · The check "did another session change a test" (technician-production-run/baseline_words.py compare, 15 seconds): a changed "Last checked" line only is no reason to run the test again; save afterwards. (L1054 · 2026-12-31)
 - Which tests did another session change since a moment? One tool, 12 seconds; the list calls of the test system · List calls of TMS: tests of a section = GET /projects/1/cases?section_id=<id> (/sections/<id>/cases only takes POST); newest first = &sort=-id; the count stands in meta.total. (L1052 · 2026-12-31)
 - Is a sign-in still alive? The start page answers 200 without any sign-in; ask the sign-in route of the server · Do the runs that need it first, write-ups later; one that ends mid-run is no fault of the product. (L1048 · 2026-12-31)
 - A message of another session about two faults, checked: one was filed already, the other needs a record no screen can make · Compare the message with the live tickets first, then try more ways than the message names (technician-production-run/e2e/tests/199-date-and-back.spec.ts: nothing narrowed, one labor rate, one technician, both tabs). (L1046 · 2026-12-31)

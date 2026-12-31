@@ -777,6 +777,11 @@
 - **New general wording must be tried with OTHER values than the example** (`ST_OWN=1` in the Ship To engine): five of 93 proposals were wrong (a nine-digit code, a wrong-shape code, addresses Google must know). Look for tests whose point is the value itself before proposing.
 - In search words: new PRD version found in commits, declined line delete technician, delete staff member with only shop time, set-up sentence ignored by script, false fault missing clock record, example value general wording proof.
 
+## L1054 — 2026-12-31 — The wake script said "did NOT come up" for a test site that was awake
+- `testing-tools/wake_branch.mjs` waited for the "DEV MODE Admin" button; sv13755 shows Google's sign-in page instead, so it never saw it. Now it asks the site's own sign-in address first: HTTP 401 or 404 = awake, a redirect (302 to sleep.qa) = asleep. Proved on sv13755 (awake) and a made-up site (stays "did NOT come up").
+- The check "did another session change a test" (`technician-production-run/baseline_words.py compare`, 15 seconds): a changed "Last checked" line only is no reason to run the test again; `save` afterwards.
+- In search words: wake script says site did not come up, sleeping test site awake but no Admin button, only last checked line changed.
+
 ## L1053 — 2026-12-31 — Chris answered five hours before I saw it: a direct chat is watched whole, not only the thread; four new tests of requirements version 50
 **Tags:** #slack #watching #chris #run-90 #new-shop #date-panel
 - **What went wrong:** Chris wrote "All answered brother." at 13:44 UTC in the chat itself; `watch_tickets.py` looked only into the thread, and it also never counted a FIRST reply (a value that was not there at the start was ignored). Both mended: with a direct chat (channel starts with D) every message after the given time counts, and when somebody already wrote after it the tool says so at once. **Give the time of the newest message you know.**

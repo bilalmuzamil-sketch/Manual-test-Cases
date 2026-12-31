@@ -1,5 +1,5 @@
 {
-"at": "2026-12-31 19:23 UTC",
+"at": "2026-12-31 23:23 UTC",
 "cases": {
 "10006197": {
 "title": "Technician Production is third in the Performance group",
@@ -21943,7 +21943,7 @@
 },
 "10008882": {
 "title": "One date picked and applied on the report shows only that day",
-"updated_at": "2026-12-31T18:14:23+00:00",
+"updated_at": "2026-12-31T19:37:28+00:00",
 "status": null,
 "preconditions": [
 "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
@@ -21989,13 +21989,14 @@
 "Step 9:",
 "The Date chip shows yesterday's date only, not a range of days.",
 "There is no TP-S5-63 Ana row: work completed today is not shown.",
+"Last checked against build v26.53.1-e1be285 (QA site sv13755) on 12/31/2026.",
 "AUTOMATION: READY"
 ],
-"raw": "dd29792a490dc1cf"
+"raw": "f073c28174f981ee"
 },
 "10008883": {
 "title": "One date picked and applied on My Timesheets shows only that day",
-"updated_at": "2026-12-31T18:14:24+00:00",
+"updated_at": "2026-12-31T19:37:28+00:00",
 "status": null,
 "preconditions": [
 "Sign in as \"TP-S11-44 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
@@ -22036,9 +22037,10 @@
 "Only the clock-in of 1.50 hours is listed.",
 "WO Hours on the card and in the Totals row read 1.50.",
 "Estimated Time under Completed Hours on the card reads 0.00: the line was completed today, not yesterday.",
+"Last checked against build v26.53.1-e1be285 (QA site sv13755) on 12/31/2026.",
 "AUTOMATION: READY"
 ],
-"raw": "35660be3a4cd60f8"
+"raw": "b1b2fb398351824d"
 },
 "10008884": {
 "title": "With the summary card off, a future date range leaves out a running clock",
@@ -22093,7 +22095,7 @@
 },
 "10008885": {
 "title": "With the summary card off, a future range leaves out a clock open over 24 hours",
-"updated_at": "2026-12-31T18:14:24+00:00",
+"updated_at": "2026-12-31T19:46:32+00:00",
 "status": null,
 "preconditions": [
 "Sign in as the administrator of a second organization, made as below; its role Admin has 'Page Access → Reports' and 'Work orders → View mode → Full View'.",
@@ -22139,9 +22141,10 @@
 "Step 8:",
 "The clock-in that is still open is not listed.",
 "Its hours are not counted anywhere: WO Hours and Total Hours in the Totals row read 0 or 0.00 (no negative number), or there is no Totals row because the table is empty.",
+"Last checked against build v26.53.1-e1be285 (QA site sv13755) on 12/31/2026.",
 "AUTOMATION: READY"
 ],
-"raw": "1f0ab2f7a62970df"
+"raw": "f070bbf08b17df85"
 }
 },
 "not_in_run": {
