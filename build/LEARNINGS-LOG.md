@@ -777,6 +777,17 @@
 - **New general wording must be tried with OTHER values than the example** (`ST_OWN=1` in the Ship To engine): five of 93 proposals were wrong (a nine-digit code, a wrong-shape code, addresses Google must know). Look for tests whose point is the value itself before proposing.
 - In search words: new PRD version found in commits, declined line delete technician, delete staff member with only shop time, set-up sentence ignored by script, false fault missing clock record, example value general wording proof.
 
+## L1047 — 2026-12-31 — Retest of a list that opens outside the window (SV-15355): which openings to try, and the control on Staging
+**Tags:** #ship-to #retest #dropdown #window-height #first-opening #control #automated-title #snapshot
+- **A list's place depends on more than its length.** Tried and useful: chosen address first / middle / last, 8 and 14 addresses, window heights 1000, 800, 768, 700, FIRST opening after F5 and second opening, a slowed page (3 s), work order AND part sale. One spec does all: `ship-to/e2e/tests/203-sv15355-list-place.spec.ts` (PLAN="8:last,14:mid" HS="1000,700" PS=0|only DELAY=ms OUT=dir), and it runs on Staging too as the control (list bottom at 1183 of 1000 there).
+- **In a small window (700) the fixed list is inside the window, but at the first opening the chosen row stands just below the seen part.** Not the ticket's fault; written on the ticket as a note.
+- **Windows "New Line" and "Add Part" open by themselves** on a new work order and part sale and lie over the page: close them first, and do not fail when they are not there.
+- **One live sign-in opens Staging and every test site** (`/tmp/qa-cookies/<site>-sso.txt` is the same value): ask him for one, not one per site.
+- **The posting check refuses a "Note:" that the test does not carry.** A note that changes nothing goes on the ticket and into the report, not into the test's result.
+- **A test can become "Automated" between two results** (the build session sets it): the title sweep then says "automated - needs the QA lead"; ask, never switch the guard off.
+- **`run90_snapshot.py` and `run70_snapshot.py` try again when TMS answers empty;** an empty answer once looked like lost results.
+- In search words: dropdown opens below the window, long address list first opening, list position window height, title number stays on automated test, note refused by new tester check.
+
 ## L1046 — 2026-12-31 — A message of another session about two faults, checked: one was filed already, the other needs a record no screen can make
 - **Compare the message with the live tickets first, then try more ways than the message names** (`technician-production-run/e2e/tests/199-date-and-back.spec.ts`: nothing narrowed, one labor rate, one technician, both tabs). "The report goes empty after changing the date and back" = SV-15404 only.
 - **Its facts stand in its own notes** (`git grep` in the other session's branch): there the job had NO customer, in the message "another organization's customer". Say such a difference.

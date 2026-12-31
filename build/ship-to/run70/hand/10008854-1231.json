@@ -1,0 +1,27 @@
+{
+ "case": "10008854",
+ "status": 1,
+ "lines": [
+  "Passed - test site of the fix (sv15355.qa.shopview.com, South Dallas Service Center), build v26.53.0-42a1b5e, 31 Dec 2026, 08:45 UTC. The fix (SV-15355) is on this site and not on Staging yet. The steps were followed on the screen from the text of the test, two times with new records.",
+  "- What the test checks holds: a long Ship To list is seen completely the first time it opens. → Passed",
+  "- Step 1: work order S15355-19852 opened and Ship To shows the last of the eight addresses, \"Hill Yard\". → Verified (Screenshot 1)",
+  "- Step 2: the list opened above the field, completely inside the window (1000 pixels high). → Verified (Screenshot 2)",
+  "- Step 2: the chosen address \"Hill Yard\" and \"Add Address\" are seen without scrolling the page. → Verified (Screenshot 2)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/sv15355/b/step-1.png",
+   "title": "Step 1: the work order, Ship To shows the last address",
+   "marks": [
+    "60,1365,490,130:good:Ship To shows Hill Yard, the last address"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/sv15355/b/step-2.png",
+   "title": "Step 2: the whole list is inside the window",
+   "marks": [
+    "75,462,650,908:good:Hill Yard and Add Address are both seen"
+   ]
+  }
+ ]
+}

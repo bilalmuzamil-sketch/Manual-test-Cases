@@ -5,3 +5,8 @@
 4. **10008807, steps 5 and 6 expected:** add "Without the card the page may leave out closing zeros: 6 is the same as 6.00." (the sentence he approved for 10008808).
 5. After the run of 10008806: whatever it shows about its set-up (is the user on the line?).
 Left out on purpose: "Save & close" against "Save & Close" (only capitals) and "Click Settings" (works as written).
+
+## Decided 31 Dec 2026, 09:00 UTC
+- **Point 4 is asked** (test 10008807, together with the title number of 10008854, W128).
+- **Points 1 and 2 are dropped:** "(4,001)" tells the tester that the place still fits the test, and the writing session's own rule wants the record counts of the needed data in the set-up. Nothing is changed, so there is no conflict to ask about.
+- Point 3 is already in the live text (read 08:55 UTC). Point 5: 10008806 ran and passed with its set-up as written, nothing to change.
