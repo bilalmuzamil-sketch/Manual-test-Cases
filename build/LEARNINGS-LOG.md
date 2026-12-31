@@ -782,7 +782,8 @@
 - **Two comments in one go:** `qa_pass_ticket.py <KEY>.json` with `keep_status`, then `qa_half_fixed_ticket.py <KEY>-failed.json` (`--dry` first, `--move-only` when the comment is there). Examples: `technician-production-run/tickets/passed-1231/SV-13758*.json`.
 - **A script that waits for a word in a status file reads only what came after its own start line:** "US35 DONE" of 25 Dec let the QuickBooks reader of round r35 start at once. Round numbers are used again after some days.
 - **A small QuickBooks round:** `stg/next_round.py 33 35 <version>`, then cut `lists.json` to the wanted tests; the reading scripts want the six before/after tests (10007840 to 10007844, 10007846) and both refund tests of a country together.
-- In search words: story no way to rejected from testing, half fixed story two comments, reader started too early old status line, run only a few QuickBooks tests again after new wording, small round of the reworded tests.
+- **A test run that stops right after "signed in … shop: TP Location-A" and prints nothing more** is looking for "TP Main", which dropped out of the administrator's list of 100 places. Name the lane `re-…` (own administrator, sees all): the same two tests then took under three minutes.
+- In search words: story no way to rejected from testing, run hangs after sign in location not in the list of 100, half fixed story two comments, reader started too early old status line, run only a few QuickBooks tests again after new wording, small round of the reworded tests.
 
 ## L1044 — 2026-12-31 — Repeating a whole feature: notes of an earlier round hide new faults; one own administrator for all places; two faults that came in with fixes
 **Tags:** #technician-production #run-90 #judged-notes #regression #more-than-100-locations #site-stall #doubled-records
