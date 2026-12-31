@@ -1,0 +1,32 @@
+Hi [~accountid:712020:aeca752b-ffe8-4165-80de-461d7eb74e83], I tried your example on staging today. *An exact number of hours works there: right in all 36 tries.* Percentages and "take 30 minutes off" are still wrong.
+
+h3. An exact number of hours: right every time
+
+||What I asked for||Work orders||Right||
+|Your message: _Make the headlight diagnosis 1 hour, and add a grease fitting to the U-joint line._|[S2-86924|https://app.staging.shopview.com/workorders/cc27b806-f24e-4930-a8bf-e497877ba60c/lines], [S2-86889|https://app.staging.shopview.com/workorders/680ba2b7-ab79-45a3-8569-60757a4959ba/lines], [S2-86888|https://app.staging.shopview.com/workorders/cd15c7fc-ea2a-4144-87bf-0e89476f9226/lines], [S2-86887|https://app.staging.shopview.com/workorders/0b1dd02c-6ee1-4600-9275-c260a43fe506/lines], [S2-86886|https://app.staging.shopview.com/workorders/4e483600-6e4f-4c0e-9dd6-91ff1c739271/lines], [S2-86900|https://app.staging.shopview.com/workorders/38e15428-7065-41e4-8e6d-7d8effa9df90/lines], [S2-86901|https://app.staging.shopview.com/workorders/e62513dd-1fa1-4558-b6cd-fbc288577adf/lines]|7 of 7|
+|Only the hours: _Make it 1 hour_|[S2-86885|https://app.staging.shopview.com/workorders/87b81921-ec83-4504-8c8f-a600b84188e3/lines]|13 of 13|
+|The hours and one more change, on the same line or another line: _Make it 2 hours and replace the belt too, same line_|[S2-86912|https://app.staging.shopview.com/workorders/6635a1d1-52b7-4d51-ae70-7771a6fcf86a/lines], [S2-86913|https://app.staging.shopview.com/workorders/b19dd074-d033-482f-b937-00cb5e192867/lines], [S2-86927|https://app.staging.shopview.com/workorders/050cddfe-0f44-4b38-a425-be56c621d80f/lines]|16 of 16|
+
+34 of the 36 were on 2014 and 2019 trucks, which get the extra time for age. The other two ([S2-86900|https://app.staging.shopview.com/workorders/38e15428-7065-41e4-8e6d-7d8effa9df90/lines], [S2-86901|https://app.staging.shopview.com/workorders/e62513dd-1fa1-4558-b6cd-fbc288577adf/lines]) were on 2026 trucks. The line shows the asked number. In Details of S2-86889 it says "Set by you", with no extra time for age.
+
+!1-exact-number-right-hd.png|width=640,height=690!
+
+h3. Percentages and "take off": still wrong, 4 of 6 times
+
+All on 2014 trucks, where 25% is added for age. In the four wrong ones that 25% is added a second time.
+
+||Message||Work order||Hours before||Should be||Hours after||
+|Add 25% to the time|[S2-86918|https://app.staging.shopview.com/workorders/248d55dc-1ac5-4397-b18e-12df6b2cb6c8/lines]|8.75|11|*13.75*|
+|Add 25% to the time|[S2-86923|https://app.staging.shopview.com/workorders/b7a7bdf2-5238-4063-86e2-c803ab57e1c7/lines]|2.5|3.25|*4*|
+|Take 30 minutes off it|[S2-86920|https://app.staging.shopview.com/workorders/5b0ae41d-5984-404d-9e40-b3e2b03419e7/lines]|9.25|8.75|*11*|
+|Add 50% to the headlight diagnosis, and add a grease fitting to the U-joint line.|[S2-86919|https://app.staging.shopview.com/workorders/d3dc6e6d-b75f-4c52-9961-3606fe4f16fa/lines]|1.25|2|*2.5*|
+|Bump the time up 25 percent, it is all rusted|[S2-86922|https://app.staging.shopview.com/workorders/9cbc52a2-3a50-4e1a-ac3b-5478f64891b3/lines]|3.5|4.5|4.5 (right)|
+|Increase the hours by 25%|[S2-86921|https://app.staging.shopview.com/workorders/a3d7b6a1-d8ea-420c-baf4-4239284759c7/lines]|7|8.75|8.75 (right)|
+
+"Should be" is rounded up to the quarter hour.
+
+!2-percentage-still-wrong-hd.png|width=640,height=620!
+
+So on staging this ticket is still about percentages and "take off". What you saw may come from the older ShopCoach on your copy. When this is fixed, I will check an exact number again too.
+
+_Tested on 31 December 2026, staging, version v26.52.5-16c3ca9, Chrome, as Admin at Staging Heavy Duty - 9919. I typed your message on the screen in S2-86924. The other messages were sent straight to the same chat without typing them on the screen._

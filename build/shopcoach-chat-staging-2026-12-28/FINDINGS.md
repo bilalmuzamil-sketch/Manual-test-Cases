@@ -733,3 +733,13 @@ Next (round 56): the lists behind "same thing on the other side" (isJobReference
 ## Round 56 (30 December 2026, 10:53 to 10:57 UTC; stopped)
 - No new bug. Right: "same thing on the other side" and "do the right one too" with two jobs ask which one (84136, 84138); "take the shocks off axle 3" (84137); "driver" as a person is not read as the left side (84140 to 84143). Seen once, not filed: "Rear ones are fine, leave them." keeps the rear seals on the plan and says so (84139).
 - **HUNTING STOPPED on the QA lead's word at 10:57 UTC**, after Stefan Mitrovic in the thread: "stop reporting ShopCoach tickets for now, we have more than enough, we'll take it from here". No new ShopCoach tickets and no posts in that thread. **Still on:** testing the fixes of our own tickets (check every 6 hours). Don't start a round 57 without his word.
+
+## 31 December 2026: Joe's "make it 1 hour" example (SV-15213, comment 85379)
+Recall: "hours", "older truck" → used the skill's ta.py/qs.py, RULES "work out every changed hour", playbook §CF.
+QA lead said yes to trying it on staging and commenting. Staging v26.52.5-16c3ca9, same before and after. Files: `sv15213-exact-hours-2026-12-31/`.
+- **Exact number of hours: 36 of 36 right** (Joe's message 7, one typed on screen S2-86924; only hours 13; hours plus another change 16). 34 on 2014/2019 trucks, 2 on 2026.
+- Not counted: S2-86904 "One hour max, the customer won't pay for more" = answered "0.25 over the 1-hour limit", hours not changed; S2-86911 "My guy does this in 1.5 hours" = Tech set to 1.5, right.
+- **Percent / take off: 4 of 6 wrong**: age allowance added twice (steps 10.94 h + 25% = 13.75 h, S2-86918).
+- Joe's fault not seen on staging; his copy runs ShopCoach from 15 December. Ticket stays Open, status not touched.
+- Gate: version and ticket re-read just before posting; 4 marks viewed in close-up; comment read back (2 pictures, 2 tables, mention).
+- Lesson: never sign in again (setup()) while chats are running: it replaces the cookie file and running reads fail with 401. Make all work orders first.
