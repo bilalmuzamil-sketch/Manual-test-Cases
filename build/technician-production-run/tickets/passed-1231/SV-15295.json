@@ -1,0 +1,18 @@
+{
+ "key": "SV-15295",
+ "site": "https://sv15295.qa.shopview.com",
+ "build": "v26.53.0-2880c9f",
+ "date": "31 Dec 2026",
+ "intro": "The steps of the ticket were followed at South Dallas Service Center, with the slow connection and with a normal one. Staging does not have the fix yet: the same steps on the same day still lose the technician there, that is the \"before\" picture. Only a note: with the slow connection, saving about 1.5 seconds after the pick still leaves the line without a technician (picture 3, right). Edit Line did not show the lead yet at that moment, so it is not the fault of this ticket, and the developer names this limit in the fix.",
+ "checks": [
+  "The lead technician is picked and the line is opened right away: after \"Save & Close\" and a reload the new lead is still on the line. Slow connection 2 of 2, normal connection 2 of 2. (Picture 1)",
+  "A second technician added in Edit Line before saving: both technicians stay on the line. (Picture 2)",
+  "The new lead taken off the line in Edit Line before saving: the line stays without a technician, as the user chose. (Picture 2)",
+  "Saving about 1.5 seconds after the pick, before Edit Line shows the new lead, on a normal connection: the lead is on the line after a reload, 3 of 3. (Picture 3)"
+ ],
+ "pictures": [
+  "15295-1.png",
+  "15295-2.png",
+  "15295-3.png"
+ ]
+}

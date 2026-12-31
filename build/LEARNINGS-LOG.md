@@ -777,6 +777,15 @@
 - **New general wording must be tried with OTHER values than the example** (`ST_OWN=1` in the Ship To engine): five of 93 proposals were wrong (a nine-digit code, a wrong-shape code, addresses Google must know). Look for tests whose point is the value itself before proposing.
 - In search words: new PRD version found in commits, declined line delete technician, delete staff member with only shop time, set-up sentence ignored by script, false fault missing clock record, example value general wording proof.
 
+## L1050 — 2026-12-31 — Retest of a "too quick" fault (SV-15295): the control on Staging in the same minute, the user's own changes, and the limit the developer names
+**Tags:** #work-orders #lead-technician #edit-line #race #slow-connection #control #known-limit
+- `technician-production-run/e2e/tests/110-lead-lost.spec.ts`: ROUNDS=m1000 with NET=2000/400 is the ticket's slow connection; new endings `+add`, `+remove`, `+swap` (the user's own change in Edit Line) and QUICK=1 (saves about 1.5 s after the pick, slow connection stays on). The line KEPT … SAME / DIFFERENT compares the technicians before saving with those after a reload.
+- **A fix that merges two sources is tried with the user's own change too:** a technician added must stay, a technician taken off must not come back.
+- **"Known limit, not in this fix" in a pull request is tried, not believed:** with a slow connection a save about 1.5 s after the pick still leaves nobody on the line; the window did not show the lead then, so it is no fault of the ticket; written as a note with its picture.
+- **Whose ticket is it?** The history of the ticket shows who set the QA Assignee and when (`/issue/KEY?expand=changelog`): set by the QA lead to another tester = leave it until he asks.
+- `qa_pass_ticket.py` takes `"first": 5` when the numbering goes on after an earlier comment.
+- In search words: lead technician lost edit line, slow connection retest, very quick save, own changes kept after merge, QA assignee another tester.
+
 ## L1049 — 2026-12-31 — Repeating the tests around a fix: what stops them that is no fault, and a new limit for very long filter lists
 **Tags:** #technician-production #retest #around-a-fix #labor-rates #link #header-too-large #record-names #one-user-two-browsers
 - **Technician Production, link or reload with more than about 330 choices left out:** the site answers "RequestHeaderSectionTooLarge" (8,192 bytes) instead of the page. SV-15044 packed each left-out choice into 21 characters (before 60), which moved the limit from about 110 to about 330. The report itself loads fine with one of 336 ticked; only reload / copied link fails. Seen because our own tests had made 336 labor rates; test 10008599 step 15 stops on it. In a small shop (`208-empty-link-small-shop`, SW=3) every step is right. Measure with `205-rates-unticked-reload`, `206-one-of-many`.
