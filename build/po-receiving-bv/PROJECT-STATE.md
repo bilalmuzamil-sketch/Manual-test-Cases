@@ -1,4 +1,6 @@
-# PO and Receiving: build verification, NOT STARTED (no test site)
+# PO and Receiving: build verification, PAUSED by the QA lead
+
+**PAUSED, 31 Dec 2026 (QA lead):** "no need to do anything about ... PO and Receiving until I ask you to resume with it". It is handed over to the other two QAs while the QA lead is on vacation (Slack channel C0D0N62PBKL). Do nothing here: no checks for a test site (the scheduled check is off), no test changes, no reminders. Resume only on the QA lead's word. The order below is suspended.
 
 **31 Dec 2026.** Order of the QA lead: keep the 10 new tests, and ask him when the test site is available. Do not start before he says so.
 

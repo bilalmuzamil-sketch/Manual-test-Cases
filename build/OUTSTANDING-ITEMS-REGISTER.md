@@ -7,8 +7,8 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
-## 2026-12-31: PO and Receiving, 10 new tests wait for a test site
-- C10008869 to C10008878. The feature has no test site and its stories are not started. When a site is there: tell the QA lead and ask whether to start. Details: `build/po-receiving-bv/PROJECT-STATE.md`.
+## 2026-12-31: PO and Receiving, PAUSED until the QA lead asks to resume (handed to the other two QAs)
+- C10008869 to C10008878. The feature has no test site and its stories are not started. Do nothing and do not ask until the QA lead resumes it. Details: `build/po-receiving-bv/PROJECT-STATE.md`.
 
 ## 2026-12-29 — Technician Production: all QA-site tests verified
 - 438 of 478 ready in run 90; 40 wait for the release to staging. With the tester session: 6 switch changes and ticket texts 1 and 4 to 10 (`build/technician-production-bv/ticket-texts-2026-12-29.md`). Nothing is with the QA lead.
