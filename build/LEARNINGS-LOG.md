@@ -1320,3 +1320,9 @@ From first sight to gone is 7 seconds for a message set to 5: 1 second appearing
 
 ## L0142 — 2026-12-31 — Reports, Timesheet Activities, New offers only people marked Technician
 An office user cannot be given time there. By hand: set Role Technician and Technician on, add the time, set the role back to Office User.
+
+## L0143 — 2026-12-31 — The administrator of a new organization can clock into a line only as a Technician who is on that line
+A new organization's administrator with only Time Clock on: Clock In in the top bar says not assigned to anything, and Add Technician on the line says No results. Turn Technician on in Settings, Staff, then choose the person in the line's Add Technician. Reports, Timesheet Activities, New needs only Time Clock (without it: No results). Checked on v26.53.1-e1be285 (probe/p372_assign.mjs, p375_d85.mjs, p377_dtc.mjs).
+
+## L0144 — 2026-12-31 — Stopping a clock from the top bar takes two clicks when another page is open
+The first click on the running time in the top bar opens the work order; only a second click there opens the window with Clock Out. A script that clicks once sees nothing. See probe/p376_dstop.mjs.

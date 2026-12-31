@@ -1,0 +1,4 @@
+// Our own people and where they belong; the newest clock-ins of ours; which $100 labor rates of ours exist. Looks only.
+import { open } from './common.mjs'; const k = await open('p364', '/workorders'), { step, log, done, api } = k;
+await step('x', async () => { const w = (await api('GET', 'workplaces?pagination%5Bpage%5D=1&pagination%5BrowsPerPage%5D=1000')).d.collection, s = (await api('GET', 'staff?search=13755&pagination%5Bpage%5D=1&pagination%5BrowsPerPage%5D=1000')).d.collection; for (const x of s.filter(x => /13755/.test(x.first_name))) log(x.last_name, x.role_label, w.find(p => p.id === x.workplace_id)?.name || 'not reachable', 'clock', x.is_clockable ?? x.clockable, 'tech', x.is_technician); log('rates', (await api('GET', 'labour-types')).d.collection.filter(x => /13755/.test(x.name)).map(x => [x.name, x.labour_rate ?? x.rate, x.id]).slice(0, 20)); });
+await done();
