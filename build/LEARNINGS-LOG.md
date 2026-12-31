@@ -777,6 +777,14 @@
 - **New general wording must be tried with OTHER values than the example** (`ST_OWN=1` in the Ship To engine): five of 93 proposals were wrong (a nine-digit code, a wrong-shape code, addresses Google must know). Look for tests whose point is the value itself before proposing.
 - In search words: new PRD version found in commits, declined line delete technician, delete staff member with only shop time, set-up sentence ignored by script, false fault missing clock record, example value general wording proof.
 
+## L1052 — 2026-12-31 — Which tests did another session change since a moment? One tool, 12 seconds; the list calls of the test system
+**Tags:** #tms #changed-tests #baseline #run-90 #compare #quickbooks #sign-in
+- `technician-production-run/baseline_words.py save | compare`: copy of the words of every test of the run, then what changed (old and new line), what is only a "Last checked" line, what is new in the run, in the sections or anywhere. Proved with deliberate changes. For another feature: change the run number.
+- **List calls of TMS:** tests of a section = `GET /projects/1/cases?section_id=<id>` (`/sections/<id>/cases` only takes POST); newest first = `&sort=-id`; the count stands in `meta.total`. Trying numbers one by one takes minutes: never.
+- **A sign-in message is read from the session's own record by a script, not typed again:** last user message in the .jsonl, values by pattern into /tmp/qa-cookies, nothing printed.
+- **QuickBooks list copied from the sign-in page (38 cookies, no company named) works too:** the page then shows "Choose your company" with the companies. The older rule "only good with a company in it" is too strict.
+- In search words: tests changed by another session, compare test wording since yesterday, list tests of a section, newest tests in TMS, choose your company QuickBooks.
+
 ## L1051 — 2026-12-31 — Message of the build session, checked point by point; a time entry for an office user goes through the Technician role; leftover test locations
 **Tags:** #technician-production #run-90 #timesheet #office-user #staff #locations #message-check #set-up-on-screen
 - **Reports > Timesheet Activities > New offers only technicians** (`210-who-new-offers.spec.ts`: 170 names at TP Main, no office user). An office user's internal time: Settings > Staff > pencil, Role "Technician" (the Technician switch stays OFF: turn it on), Save & Close; New with department and no work order; Role back to "Office User" (Technician goes off by itself). 10008860 does it on the screen now (`onhold-delete.ts`).
