@@ -1,0 +1,15 @@
+{
+ "key": "SV-13759",
+ "site": "https://sv13755.qa.shopview.com",
+ "build": "v26.52.5-42a1b5e (site files of 30 Dec 2026, 21:27 UTC)",
+ "date": "31 Dec 2026",
+ "intro": "All 56 tests of this story that can run on the test site were run again on this version, and all passed. They are in https://tms.shopview.com/runs/90, section \"Story 6: Technician lines\". Still to come on Staging: 10008099, 10008149, 10008158, 10008160 and 10008164; they need old records or thousands of lines that exist only there. No test covers S6-N1a (a work order without a number): we do not know a way to make one on screen.",
+ "checks": [
+  "An opened technician shows one row for each line, with blue links and the tag \"Not clocked\"; pointing at a cut name shows it in full. (Picture 1)",
+  "A clock-in that stayed open for more than 24 hours has the orange tag \"Forgotten\", which explains itself. (Picture 1)",
+  "With two locations, the line of the active location has a link and the line of the other location is plain text. (Picture 1)"
+ ],
+ "pictures": [
+  "13759-1.png"
+ ]
+}
