@@ -311,3 +311,5 @@ Run 90 read live: 443 tests (QA site sv13755, v26.52.3-6efa9de). Work list: `to-
 **31 Dec 2026, 08:35 UTC.** C10008862 seen with its exact set-up (finished 12:05 to 2:20 AM, open since 2:25 AM; read at 2:26 AM the next day) and its check line written; results guard 454 results, 0 problems. Our clocks are stopped and the extra location access of Ivy and Eli is removed. Open: C10008860 (set-up line, QA lead's yes), 40 tests for staging.
 
 **31 Dec 2026, later.** C10008860 corrected with the QA lead's yes (make the person a technician, add the hour, set the role back) and its check line written; results guard 454 results, 0 problems. 448 of 488 tests completed, 40 wait for staging.
+
+**31 Dec 2026, 12:20 UTC.** Read live: 448 ready tests, all Passed; 40 for staging. The site has v26.52.5-2880c9f since 11:02 UTC (fixes for C10006385, C10006387; the tester session repeated them and 40 tests around them). Our check lines name v26.52.5-42a1b5e. Message for the tester session: `build/technician-production-bv/MESSAGE-TO-TESTER-2026-12-31.md` (C10008860 to run once more, its set-up changed after its result).
