@@ -35,6 +35,12 @@ def first(q):   # three easy tests go first: when none of them runs to the end, 
     b = newest(); full = [i for i in q['ids'] if i in b and not b[i].get('stopped')]
     if full: return say(f'the first {len(full)} of {len(q["ids"])} tests ran to the end')
     S.pop('first', None); save(); say('STOPPED: none of the first three tests ran to the end: ' + '; '.join(f"{i} {b.get(i, {}).get('stopped', 'no result')[:140]}" for i in q['ids'])); [p.terminate() for p, _ in live.values()]; os._exit(3)
+def up():   # 31 Dec 2026: the site refused every sign-in for half an hour (HTTP 502) and 280 tests "failed" in seconds: nothing starts until a sign-in works
+    try: k = open('/tmp/qa-cookies/sv13755-sso.txt').read().strip().split('=', 1)[-1]; c = subprocess.run(['curl', '-s', '-m', '40', '-o', '/dev/null', '-w', '%{http_code}', '-X', 'POST', '-H', 'Cookie: sv_sso_session=' + k, '-H', 'content-type: application/json', '-d', '{"key":"admin"}', 'https://sv13755api.qa.shopview.com/api/quick-login'], capture_output=True, text=True, timeout=60).stdout
+    except Exception as e: c = str(e)[:60]
+    if c != '200': say(f'the site refuses the sign-in ({c}): waiting a minute'); time.sleep(60)
+    return c == '200'
+place = lambda q: q.get('place') or q['at']   # two groups at one location disturb each other (a new labor rate comes in selected)
 def loop(Q):
     global last
     while True:
@@ -49,7 +55,9 @@ def loop(Q):
                     if not live: pick = q
                     break
                 if q['mode'] == 'late' and any(x['name'] == 'late1' and S.get('late1') != 'done' for x in Q): continue
+                if q.get('place') and any(place(o) == place(q) for _, o in live.values()): continue
                 if may(q): pick = q; break
+        if pick and not up(): continue
         if pick: last = time.time(); live[pick['name']] = (subprocess.Popen(['bash', '-c', cmd(pick)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL), pick); say(f"group {pick['name']} started ({len(pick['ids'])} tests), {len(live)} of {lanes()} lanes busy")
         time.sleep(3)
 loop(Q); B = newest(); want = {i: q for q in Q if q['mode'] not in ('day-1', 'make') for i in q['ids']}; again = [i for i in want if i not in B or B[i].get('stopped')]
