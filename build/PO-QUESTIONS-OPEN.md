@@ -1,5 +1,7 @@
 # PO questions waiting for an answer (Rule 132)
 
+**PO and Receiving is PAUSED (QA lead, 31 Dec 2026): handed over to another QA person. No reminders about it, SV-14295 included, until he says resume.**
+
 Read every sheet's answer column, every answer page (each answer's own save time, not only lastAt) and the PRD's comments (Rule 162) before each report. Remove a row only when the answer is read and acted on.
 
 | Project | Sheet | Questions waiting | Cases held on them | Added |

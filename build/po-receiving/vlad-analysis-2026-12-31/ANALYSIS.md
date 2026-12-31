@@ -12,3 +12,5 @@ Source: "Cutting the PO and Receiving test suite without losing coverage" https:
 Of 11 pairs in his named merges that our second check of 29 Dec had judged, 9 need extra clicks and 2 would lose a check (10007654, 10007603).
 
 **Our own faults:** ranking of 29 Dec (313 / 834 / 369) stayed in the Excel file, all tests Medium in TMS; repeats were first cleared on 29 Dec (198 of 1,714); some overlap remains (10007597 and 10007046); reasons for rules without a test were only in our files.
+
+**Correction (31 Dec, later):** the Freight account clash is not new: our older text of 10007476 also needed the account mapped. It is a shared-setting risk in both versions, not a fault of the rewrite. The 168 merges "with different sign-ins" = the first precondition lines differ in wording or permissions.
