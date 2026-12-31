@@ -1,4 +1,6 @@
 test,case,area,title,state,waiting_on,ticket,site,tested_at
+879498,10008884,Turn the report and the card on or off for a shop,"With the summary card off, a future date range leaves out a running clock",Not run yet,"the newest changes (on/off switches, deleting a technician with finished work, the 4,000 work order limit) are not on the test site yet, expected 30 December",,Test site,
+879499,10008885,Turn the report and the card on or off for a shop,"With the summary card off, a future range leaves out a clock open over 24 hours",Passed,,,Test site,2026-12-31 19:18 UTC
 587356,10006197,Find the report,Technician Production is third in the Performance group,Passed,,,Test site,2026-12-31 02:39 UTC
 587357,10006198,Find the report,Performance keeps the same order without Internal Work Orders,Passed,,,Test site,2026-12-30 09:57 UTC
 587358,10006199,Find the report,The phone menu lists the Performance reports in the same order,Passed,,,Test site,2026-12-31 02:39 UTC
@@ -150,13 +152,14 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 787091,10008596,Filters,Each labor rate alone keeps its part of a work order's labor fee,Passed,,,Test site,2026-12-31 02:36 UTC
 787092,10008597,Filters,A link to another location opens for a user who has only one location,Passed,,,Test site,2026-12-31 02:38 UTC
 787093,10008598,Filters,A link with a Custom range opens on the same two dates,Passed,,,Test site,2026-12-31 02:37 UTC
-787094,10008599,Filters,A link copied with nothing selected still opens on the empty state,Failed,"Chris Ward - Product Owner: Says if a customer can have about 330 labor rates or technicians, so if we need to fix the defect [SV-15412](https://shopview.atlassian.net/browse/SV-15412). Then Nikola fixes it, or we close it, and we run this test again. Story: SV-13758. Document: [Technician Production Report PRD, rule S5-R21](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552)",SV-15412,Test site,2026-12-31 12:19 UTC
+787094,10008599,Filters,A link copied with nothing selected still opens on the empty state,Failed,"Nikola - Developer: Fixed the defect [SV-15412](https://shopview.atlassian.net/browse/SV-15412), the fix comes with the second release (Chris Ward - Product Owner, 31 Dec 2026). We run this test again when that version is on a test site. Story: SV-13758. Document: [Technician Production Report PRD, rule S5-R21](https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1042710552)",SV-15412,Test site,2026-12-31 12:19 UTC
 787095,10008600,Filters,"Labor Rate, Lines and Technician filters together keep the right figures",Passed,,,Test site,2026-12-31 11:48 UTC
 787096,10008601,Filters,"With every technician selected, one new to the list comes in selected",Passed,,,Test site,2026-12-31 02:39 UTC
 787097,10008602,Filters,"A labor rate list gets its search box at nine options, not at eight",Passed,,,Test site,2026-12-31 02:40 UTC
 787098,10008603,Filters,Deleted technician is offered only for a location that has such work,Passed,,,Test site,2026-12-31 03:13 UTC
 787099,10008604,Filters,Week and quarter ranges cover the same dates as Sales By Customer,Passed,,,Test site,2026-12-31 02:37 UTC
 787147,10008648,Filters,A link made with no location ticked opens with No locations,Passed,,,Test site,2026-12-31 11:47 UTC
+879500,10008882,Filters,One date picked and applied on the report shows only that day,Passed,,,Test site,2026-12-31 19:18 UTC
 587459,10006304,Technician lines,A technician's chevron shows and hides that technician's lines,Passed,,,Test site,2026-12-31 02:34 UTC
 587460,10006305,Technician lines,The header chevron expands and collapses every technician,Passed,,,Test site,2026-12-31 03:05 UTC
 587461,10006306,Technician lines,An expanded technician's row stays pinned while their lines scroll,Passed,,,Test site,2026-12-31 02:35 UTC
@@ -328,6 +331,7 @@ test,case,area,title,state,waiting_on,ticket,site,tested_at
 864132,10008862,My Timesheets summary,Yesterday does not list a clock still open after 24 hours,Passed,,,Test site,2026-12-31 17:24 UTC
 864133,10008863,My Timesheets summary,A date range in the future leaves out a running clock,Passed,,,Test site,2026-12-31 17:24 UTC
 864134,10008864,My Timesheets summary,A date range in the future leaves out a clock open more than 24 hours,Passed,,,Test site,2026-12-31 17:24 UTC
+879501,10008883,My Timesheets summary,One date picked and applied on My Timesheets shows only that day,Passed,,,Test site,2026-12-31 19:18 UTC
 587567,10006415,What must not change,"Opening and exporting the report changes no work order, timesheet or pay",Passed,,,Test site,2026-12-31 17:24 UTC
 587568,10006421,What must not change,Tech time with clocked lines only matches Technician Efficiency's hours,Passed,,,Test site,2026-12-31 17:24 UTC
 587569,10006422,What must not change,ELR matches Service Advisor Analysis for the same work,Passed,,,Test site,2026-12-31 02:38 UTC

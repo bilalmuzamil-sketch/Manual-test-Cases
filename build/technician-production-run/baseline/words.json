@@ -1,5 +1,5 @@
 {
-"at": "2026-12-31 13:23 UTC",
+"at": "2026-12-31 19:23 UTC",
 "cases": {
 "10006197": {
 "title": "Technician Production is third in the Performance group",
@@ -21940,6 +21940,208 @@
 "AUTOMATION: READY"
 ],
 "raw": "518261749f962627"
+},
+"10008882": {
+"title": "One date picked and applied on the report shows only that day",
+"updated_at": "2026-12-31T18:14:23+00:00",
+"status": null,
+"preconditions": [
+"Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+"Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+"Have a technician \"TP-S5-63 Ana\": active staff member at this location with Time Clock on.",
+"Have a customer named \"TP-S5-63 Customer\".",
+"Have work order 1 for \"TP-S5-63 Customer\" at this location with one approved line, \"TP-S5-63 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts. It is assigned to TP-S5-63 Ana, nobody clocked into it, and it is marked Complete today during the day, for example around midday, not close to midnight.",
+"TP-S5-63 Ana has no other completed work."
+],
+"steps": [
+"Click Reports in the top menu.",
+"Click Technician Production in the Performance group.",
+"Click the Date chip.",
+"In the calendar, click today's date once.",
+"Click \"Apply\".",
+"Reload the page.",
+"Click the Date chip.",
+"In the calendar, click yesterday's date once. Use the arrow beside the month first if yesterday is in last month.",
+"Click \"Apply\"."
+],
+"expected": [
+"Step 1:",
+"The Reports menu opens.",
+"Step 2:",
+"The \"Technician Production\" report opens on the Completed tab.",
+"The TP-S5-63 Ana row shows.",
+"Step 3:",
+"The Date panel opens.",
+"Step 4:",
+"Only today is picked.",
+"Step 5:",
+"The Date chip shows today's date only, not a range of days.",
+"TP-S5-63 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00.",
+"Step 6:",
+"The Date chip still shows today's date only.",
+"TP-S5-63 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00.",
+"Step 7:",
+"The Date panel opens.",
+"Step 8:",
+"Only yesterday is picked.",
+"Step 9:",
+"The Date chip shows yesterday's date only, not a range of days.",
+"There is no TP-S5-63 Ana row: work completed today is not shown.",
+"AUTOMATION: READY"
+],
+"raw": "dd29792a490dc1cf"
+},
+"10008883": {
+"title": "One date picked and applied on My Timesheets shows only that day",
+"updated_at": "2026-12-31T18:14:24+00:00",
+"status": null,
+"preconditions": [
+"Sign in as \"TP-S11-44 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+"Have a customer named \"TP-S11-44 Customer\".",
+"Have work order 1 for \"TP-S11-44 Customer\" at this location with one approved line, \"TP-S11-44 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+"TP-S11-44 Ana has three clock records on \"TP-S11-44 Line 1\" (Reports → Timesheet Activities → New, with Start and End exactly that long apart, during the day, for example around midday, none passing midnight): 1.00 hour two days ago, 1.50 hours yesterday and 0.75 hours today.",
+"After that, \"TP-S11-44 Line 1\" is marked Complete today.",
+"TP-S11-44 Ana has no other clocked or completed work on these three days."
+],
+"steps": [
+"Click your name at the top right.",
+"Click My Timesheets.",
+"Click the Date Range chip.",
+"Click \"Today\".",
+"Click the Date Range chip.",
+"In the calendar, click yesterday's date once. Use the arrow beside the month first if yesterday is in last month.",
+"Click \"Apply\"."
+],
+"expected": [
+"Step 1:",
+"The profile menu opens.",
+"Step 2:",
+"My Timesheets opens.",
+"Step 3:",
+"The Date Range panel opens.",
+"Step 4:",
+"WO Hours on the card and in the Totals row read 0.75.",
+"Estimated Time under Completed Hours on the card reads 2.00.",
+"Step 5:",
+"The Date Range panel opens.",
+"Step 6:",
+"Only yesterday is picked.",
+"Nothing changes behind the panel yet: WO Hours on the card and in the Totals row still read 0.75.",
+"Step 7:",
+"The Date Range chip shows yesterday's date only, not a range of days.",
+"Only the clock-in of 1.50 hours is listed.",
+"WO Hours on the card and in the Totals row read 1.50.",
+"Estimated Time under Completed Hours on the card reads 0.00: the line was completed today, not yesterday.",
+"AUTOMATION: READY"
+],
+"raw": "35660be3a4cd60f8"
+},
+"10008884": {
+"title": "With the summary card off, a future date range leaves out a running clock",
+"updated_at": "2026-12-31T18:14:24+00:00",
+"status": null,
+"preconditions": [
+"Sign in as the administrator of a second organization, made as below; its role Admin has 'Page Access → Reports' and 'Work orders → View mode → Full View'.",
+"Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name \"TP-S0-14 Organization\" and Work Order Start Number 1, then click Register.",
+"Log out of ShopView first (click your initials at the top right, then Logout); while you are signed in as Admin the invitation only opens the Work Orders page. Then open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.",
+"Make its first location: click New Location, fill Name \"TP-S0-14 Location\", Shop Id \"T1\", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.",
+"Make a department in it (Settings → Departments → New Department): a new organization has none.",
+"In Settings → Staff, on your own row, click \"0 Department\", pick that department in Select Department, click \"Enroll\" and close the window.",
+"On the same row click the pencil icon, choose \"TP-S0-14 Location\" in Location, turn Time Clock on and click \"Save & Close\". ShopView then signs you out: sign in again as the same administrator. My Timesheets is now in your profile menu.",
+"Nobody has turned on the My Timesheets summary card for this organization. A new organization starts with it off.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+"Have a customer named \"TP-S0-14 Customer\" and a work order for it with one approved line, \"TP-S0-14 Line 1\".",
+"You clocked into \"TP-S0-14 Line 1\" with Clock In in the top bar about 30 minutes ago and have not clocked out. You have no other clock records."
+],
+"steps": [
+"Click your initials at the top right.",
+"Click My Timesheets.",
+"Click the Date Range chip.",
+"Click \"Today\".",
+"Click the Date Range chip.",
+"In the calendar, click tomorrow's date. Use the arrow beside the month first if tomorrow is in the next month.",
+"Click the date one week after tomorrow. Use the arrow beside the month first if it is in the next month.",
+"Click \"Apply\"."
+],
+"expected": [
+"Step 1:",
+"The profile menu opens.",
+"Step 2:",
+"My Timesheets opens.",
+"There is no card with \"Clocked Hours\", \"Completed Hours\" and \"Invoiced Hours\" above the table.",
+"Step 3:",
+"The Date Range panel opens.",
+"Step 4:",
+"The clock-in on \"TP-S0-14 Line 1\" that is still running is listed.",
+"Step 5:",
+"The Date Range panel opens.",
+"Step 6:",
+"The start date is set.",
+"Step 7:",
+"The end date is set.",
+"Step 8:",
+"The clock-in that is still open is not listed.",
+"Its hours are not counted anywhere: WO Hours and Total Hours in the Totals row read 0 or 0.00 (no negative number), or there is no Totals row because the table is empty.",
+"AUTOMATION: READY"
+],
+"raw": "31a3751bc494de33"
+},
+"10008885": {
+"title": "With the summary card off, a future range leaves out a clock open over 24 hours",
+"updated_at": "2026-12-31T18:14:24+00:00",
+"status": null,
+"preconditions": [
+"Sign in as the administrator of a second organization, made as below; its role Admin has 'Page Access → Reports' and 'Work orders → View mode → Full View'.",
+"Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name \"TP-S0-15 Organization\" and Work Order Start Number 1, then click Register.",
+"Log out of ShopView first (click your initials at the top right, then Logout); while you are signed in as Admin the invitation only opens the Work Orders page. Then open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.",
+"Make its first location: click New Location, fill Name \"TP-S0-15 Location\", Shop Id \"T1\", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.",
+"Make a department in it (Settings → Departments → New Department): a new organization has none.",
+"In Settings → Staff, on your own row, click \"0 Department\", pick that department in Select Department, click \"Enroll\" and close the window.",
+"On the same row click the pencil icon, choose \"TP-S0-15 Location\" in Location, turn Time Clock on and click \"Save & Close\". ShopView then signs you out: sign in again as the same administrator. My Timesheets is now in your profile menu.",
+"Nobody has turned on the My Timesheets summary card for this organization. A new organization starts with it off.",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+"Have a customer named \"TP-S0-15 Customer\" and a work order for it with one approved line, \"TP-S0-15 Line 1\".",
+"You clocked into \"TP-S0-15 Line 1\" yesterday, more than 24 hours ago, and have not clocked out. You can add it in Reports → Timesheet Activities → New: Start more than 24 hours ago, End empty. You have no other clock records."
+],
+"steps": [
+"Click your initials at the top right.",
+"Click My Timesheets.",
+"Click the Date Range chip.",
+"Click \"Today\".",
+"Click the Date Range chip.",
+"In the calendar, click tomorrow's date. Use the arrow beside the month first if tomorrow is in the next month.",
+"Click the date one week after tomorrow. Use the arrow beside the month first if it is in the next month.",
+"Click \"Apply\"."
+],
+"expected": [
+"Step 1:",
+"The profile menu opens.",
+"Step 2:",
+"My Timesheets opens.",
+"There is no card with \"Clocked Hours\", \"Completed Hours\" and \"Invoiced Hours\" above the table.",
+"Step 3:",
+"The Date Range panel opens.",
+"Step 4:",
+"The clock-in on \"TP-S0-15 Line 1\" that is still open is listed.",
+"It has no \"Forgotten\" tag.",
+"Step 5:",
+"The Date Range panel opens.",
+"Step 6:",
+"The start date is set.",
+"Step 7:",
+"The end date is set.",
+"Step 8:",
+"The clock-in that is still open is not listed.",
+"Its hours are not counted anywhere: WO Hours and Total Hours in the Totals row read 0 or 0.00 (no negative number), or there is no Totals row because the table is empty.",
+"AUTOMATION: READY"
+],
+"raw": "1f0ab2f7a62970df"
 }
 },
 "not_in_run": {
@@ -21956,5 +22158,5 @@
 "10008173": "My Timesheets card shows a technician their own Tech Time from Technician Production",
 "10008851": "My Timesheets summary card follows its own switch, not the report switch"
 },
-"last_id": 10008880
+"last_id": 10008885
 }
