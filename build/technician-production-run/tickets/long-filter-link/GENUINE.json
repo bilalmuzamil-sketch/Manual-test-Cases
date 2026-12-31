@@ -1,0 +1,87 @@
+{
+ "claim": "With more than about 330 labor rates or technicians left out of a filter, reloading Technician Production or opening its copied link shows a technical error page instead of the report.",
+ "title": "Technician Production - Reload or Copied Link Shows an Error Page When About 330 Filter Choices Are Unticked",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "number of labor rates",
+    "value": "334 to 336 on the test site, 258 of them made by our tests, 76 are the company's own",
+    "why_it_could_cause_this": "the long list is what triggers it; said openly in the ticket, with a question to the Product Owner whether a customer can have so many"
+   },
+   {
+    "setting": "location",
+    "value": "TP S5 and TP Quiet 1",
+    "why_it_could_cause_this": "a single location could be special; the same at both"
+   }
+  ],
+  "what_would_make_this_my_fault": "the browser of the script sends more data than a normal one",
+  "how_ruled_out": "the sent headers were read: cookie 174, browser name 109, accept 145 characters; the page address alone is 7,282",
+  "finding_gate": "n/a: control in a small shop of our own with the same steps, where reload and link open the report"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-31",
+  "result": "not_on_production",
+  "evidence": "the report is only on the test site",
+  "not_on_production_reason": "Technician Production is new and not released"
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Technician Production Report PRD, Confluence page 1042710552",
+   "version": "49",
+   "section": "Story 5, S5-R21",
+   "read_on": "2026-12-31",
+   "quote": "Every filter value is part of the page link, so a shared link opens the same view, except as S5-N2, S5-N6 and S5-E2 say."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "the defects thread: SV-15044 is the smaller case (about 110), fixed on 27 Dec",
+  "jira_search": "text ~ RequestHeaderSectionTooLarge, header too large: SV-9478 (Done, other reports, a header of the requests) and SV-15044 (QA Complete, limit then about 110)",
+  "newest_po_statements": "PRD version 49 read live on 31 Dec 2026, 11:23 UTC; the Product Owner is asked in the ticket whether it needs a fix",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "the same steps in a small shop: reload and link open the report",
+   "the report itself with 336 labor rates and one ticked: loads"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 4,
+  "build": "v26.52.5-2880c9f",
+  "last_reproduced_at": "2026-12-31T12:17:00+00:00",
+  "evidence": "test 10008599 step 15 (11:27 UTC), e2e/tests/205 (11:29 UTC) and 206 at TP S5 (11:31 UTC) and at TP Quiet 1 with the link in a new tab (12:17 UTC)"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND (text ~ \"RequestHeaderSectionTooLarge\" OR text ~ \"header too large\" OR (parent = SV-13758 AND created >= -30d) OR (text ~ \"labor rates\" AND text ~ \"link\" AND created >= -40d))",
+  "results_read": 30,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13758",
+  "priority": "Medium",
+  "other_type_reason": ""
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the requirement says that a shared link opens the same view; with a very long list it opens an error page"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "untick all, tick one, F5; needs a list of about 330 choices"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "reload and link work with shorter lists"
+ },
+ "C12_passed_on_qa_before": {
+  "passed_before": true,
+  "which_result": "10008599 passed on 31 Dec 2026, 00:49 UTC, version v26.52.5-42a1b5e",
+  "why_not_caught": "could not show there: the list of labor rates was shorter then; our tests have added rates since",
+  "checked_again_how": "31 Dec: four times, two locations, reload and new tab, control in a small shop",
+  "reported_to_him": "31 Dec 2026, in chat, 4:51 PM Pakistan time: what it is for, what happened, the options, my recommendation (no ticket)",
+  "his_yes": "31 Dec 2026, about 5:05 PM Pakistan time: \"B / BUt ask Chris to confirm if we need to fix it.\""
+ }
+}
