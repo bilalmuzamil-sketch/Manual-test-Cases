@@ -783,6 +783,7 @@
 - **List calls of TMS:** tests of a section = `GET /projects/1/cases?section_id=<id>` (`/sections/<id>/cases` only takes POST); newest first = `&sort=-id`; the count stands in `meta.total`. Trying numbers one by one takes minutes: never.
 - **A sign-in message is read from the session's own record by a script, not typed again:** last user message in the .jsonl, values by pattern into /tmp/qa-cookies, nothing printed.
 - **QuickBooks list copied from the sign-in page (38 cookies, no company named) works too:** the page then shows "Choose your company" with the companies. The older rule "only good with a company in it" is too strict.
+- **New version on the test site, is there anything to repeat?** Branch `SV-13755-technician-production-hardening`: `git -c gc.auto=0 fetch --depth=60 origin <branch>`, then `git diff --stat <old merge>..<new merge>`. 31 Dec 13:44 UTC: v26.53.0-f36be01 differs from v26.52.5-2880c9f only in three files of `e2e/`, so no test is repeated. In /home/user/shopview `gc.auto` is now 0, else every git command prints 200 lines.
 - In search words: tests changed by another session, compare test wording since yesterday, list tests of a section, newest tests in TMS, choose your company QuickBooks.
 
 ## L1051 — 2026-12-31 — Message of the build session, checked point by point; a time entry for an office user goes through the Technician role; leftover test locations
