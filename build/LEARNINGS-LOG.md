@@ -777,6 +777,14 @@
 - **New general wording must be tried with OTHER values than the example** (`ST_OWN=1` in the Ship To engine): five of 93 proposals were wrong (a nine-digit code, a wrong-shape code, addresses Google must know). Look for tests whose point is the value itself before proposing.
 - In search words: new PRD version found in commits, declined line delete technician, delete staff member with only shop time, set-up sentence ignored by script, false fault missing clock record, example value general wording proof.
 
+## L1055 — 2027-01-01 — A second shop with a name that exists is refused; running the new-shop tests again in "… Organization B"
+**Tags:** #technician-production #new-shop #register #switch #clock-in #add-technician
+- **Register refuses a company name that exists:** HTTP 400 "Organization with that name already exists." So a test that names its organization ("TP-S0-5 Organization") can be set up as written only ONCE per test site. Location, department, customer and line names may repeat.
+- **A second shop of the same test:** script number with a letter, `SW=5b final/lane.sh … tests/130-sw-make.spec.ts`, records `SW=5b GO='^\s*Start\s*$' … 131-sw-data`, run `SFX=b TP_IDS=<id> … 132-sw-run` (10008806: `SFX=b … 133-sw-clockout`). Only the organization gets " B" behind its name, all other names are those of the test. Round r0101.
+- **Edit Line, Add Technician** has no `.q-field` text: use `[data-test-id="select_line_roster_add_technician"]`. It offers only staff with Technician on.
+- **Switch tests without anybody writing in between:** `final/switch-b.sh` waits for "on" (`217-sw-wait-on`), makes the records of THAT day, then both tests wait for "off" and "on again". The developer gets the organization's id (`216-org-id`), because old and new names are alike.
+- In search words: organization with that name already exists, register second shop same name, choose yourself as technician on a line, wait until the developer turns the report on.
+
 ## L1054 — 2026-12-31 — The wake script said "did NOT come up" for a test site that was awake
 - `testing-tools/wake_branch.mjs` waited for the "DEV MODE Admin" button; sv13755 shows Google's sign-in page instead, so it never saw it. Now it asks the site's own sign-in address first: HTTP 401 or 404 = awake, a redirect (302 to sleep.qa) = asleep. Proved on sv13755 (awake) and a made-up site (stays "did NOT come up").
 - The check "did another session change a test" (`technician-production-run/baseline_words.py compare`, 15 seconds): a changed "Last checked" line only is no reason to run the test again; `save` afterwards.

@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/wo-board-tech-view/PROJECT-STATE.md · build/schedule/PROJECT-STATE.md · playbook "§P — SCHEDULE QA BRANCH sv8685" · playbook "§T — AN AUTOMATED KEYBOARD SWEEP CAN CLOCK YOU IN"
 
-## Facts (120)
+## Facts (121)
 
+- A second shop with a name that exists is refused; running the new-shop tests again in "… Organization B" · A second shop of the same test: script number with a letter, SW=5b final/lane.sh … tests/130-sw-make.spec.ts, records SW=5b GO='^\s*Start\s$' … 131-sw-data, run SFX=b TP_IDS=<id> … 132-sw-run (10008806: SFX=b … 133-sw-clockout). (L1055 · 2027-01-01)
 - Retest of a "too quick" fault (SV-15295): the control on Staging in the same minute, the user's own changes, and the limit the developer names · A fix that merges two sources is tried with the user's own change too: a technician added must stay, a technician taken off must not come back. (L1050 · 2026-12-31)
 - Technician Production, end of the round: why a script "hangs", old rows, grey downloads, and a real lost connection · Look at the times of the step pictures first (ls -l --time-style=+%H:%M:%S), they show at once whether a run stands or crawls. (L1025 · 2026-12-29)
 - Preparing the next full round while testing is paused: make the round's files, prove no test is missing, new status page, newest wording in the run · A run can show OLD words after another session rewords tests (309 of 443 in run 90): testing-tools/run_update_versions.py --run N lists them, --apply brings the run to the newest wording and compares every result before and after. (L1019 · 2026-12-29)
