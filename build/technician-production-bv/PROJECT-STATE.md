@@ -1,6 +1,6 @@
 # Technician Production (old name "Sales By Technician") - build verification state
 
-- **NEWEST, 31 Dec 2026, 19:55 UTC, v26.53.1-e1be285:** the 4 new tests C10008882 to C10008885 walked; 3 have the check line, C10008884 waits for the QA lead's yes on a set-up correction (`tms_orgsetup.py`, also C10008806, C10008803, C10008809). Details: last part of `findings-2026-12-29.md`; message for the tester session: `MESSAGE-TO-TESTER-2026-12-31b.md`.
+- **NEWEST, 1 Jan 2027, v26.53.1-e1be285:** the 4 new tests C10008882 to C10008885 are verified. Set-ups of C10008884, C10008806, C10008803, C10008809 corrected with the QA lead's yes (`tms_orgsetup.py`); the tester session retests these four: `MESSAGE-TO-TESTER-2027-01-01.md`. In use 494: 448 with the check line, 40 wait for staging, 6 need a developer's switch. Details: last part of `findings-2026-12-29.md`.
 
 - Asked for by the QA lead on 25 Dec 2026. QA site: sv13755. Build when started: **v26.50.1-9c5014a**.
 - **RESULT 25 Dec 2026 (17:50 UTC): 295 of 333 tests READY on v26.50.1-9c5014a (build read again at the end, same).** 25 cannot be made as written (`NEEDS-DECISION-2026-12-25.md`), 7 wait for staging, 6 stay on hold. Run 90: 326 tests, all at the latest version, no result existed and none was lost.
