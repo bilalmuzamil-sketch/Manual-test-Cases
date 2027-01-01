@@ -743,3 +743,6 @@ QA lead said yes to trying it on staging and commenting. Staging v26.52.5-16c3ca
 - Joe's fault not seen on staging; his copy runs ShopCoach from 15 December. Ticket stays Open, status not touched.
 - Gate: version and ticket re-read just before posting; 4 marks viewed in close-up; comment read back (2 pictures, 2 tables, mention).
 - Lesson: never sign in again (setup()) while chats are running: it replaces the cookie file and running reads fail with 401. Make all work orders first.
+
+## 1 January 2027: for when SV-15301 and SV-15325 reach testing
+Joe's comments 85454 and 85455 (31 Dec): the fuel-filter cases are **put off to ShopCoach Chat V1.1 (SV-15459)**, signed off by Joe, and his change does not solve them. So a fuel filter planned twice ("Fuel filter" plus "Fuel filter kit" / "(seal included)") on SV-15301, and a customer-supplied fuel filter coming back after two drafts are combined on SV-15325, are known and already ticketed: test our own reported cases (steer tires, starter; tires then "Only one axle"), do not file the filter cases again, and ask the QA lead how to word the verdict if only those remain.

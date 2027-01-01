@@ -26,7 +26,7 @@ while True:
     d = get('/rest/api/3/search/jql', **p); issues += d['issues']; tok = d.get('nextPageToken')
     if not tok: break
 old = json.load(open(STATE)) if os.path.exists(STATE) else {}
-new, hits, first = {}, [], not old
+new, hits, notes, first = {}, [], [], not old
 for i in issues:
     st = i['fields']['status']['name']; cs = [c for c in i['fields']['comment']['comments'] if c['author'].get('accountId') != ME]
     new[i['key']] = max([int(c['id']) for c in cs] or [0])
@@ -34,6 +34,7 @@ for i in issues:
     # moved past testing without our QAcomplete label = nobody tested it: list it
     if st.lower() in {'done', 'qa complete', 'ready for production'} and 'QAcomplete' not in i['fields']['labels'] and int(i['key'][3:]) >= 15096:
         hits.append((i['key'], st + ' (NOT tested by us)', i['fields']['summary'], fresh)); continue
+    if fresh and st.lower() in SKIP: notes.append((i['key'], st, fresh))  # not to be tested, but read the comment
     if st.lower() in SKIP: continue
     if st.lower() in TESTING or fresh: hits.append((i['key'], st, i['fields']['summary'], fresh))
 json.dump(new, open(STATE, 'w'), indent=0, sort_keys=True)
@@ -42,4 +43,7 @@ print(f'{len(issues)} Shop Coach tickets checked; in Code Review (do not test): 
 if not hits: print('NOTHING FIXED')
 for k, st, s, fresh in hits:
     print(f'\n{k} | {st} | {s}')
+    for c in fresh: print(f"   {c['created'][:16]} {c['author']['displayName']}: {text(c['body'])[:500]}")
+for k, st, fresh in notes:
+    print(f'\nNew comment, NOT ready to test: {k} | {st}')
     for c in fresh: print(f"   {c['created'][:16]} {c['author']['displayName']}: {text(c['body'])[:500]}")
